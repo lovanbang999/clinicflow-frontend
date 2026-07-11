@@ -48,43 +48,147 @@ export function MedicalReport({ record }: MedicalReportProps) {
         return <p className="text-[14px] text-slate-900 font-medium leading-relaxed">{resultText}</p>;
       }
 
-      const parsed = JSON.parse(resultText) as LabResultJson;
+      const parsed = JSON.parse(resultText) as Record<string, unknown>;
 
-      if (!parsed.results || !Array.isArray(parsed.results)) {
-        return <p className="text-[14px] text-slate-900 font-medium leading-relaxed">{resultText}</p>;
+      // ── Standard lab format: { results: [{name, value, unit, reference}] } ──
+      if (parsed.results && Array.isArray(parsed.results)) {
+        const data = parsed as unknown as LabResultJson;
+        return (
+          <div className="space-y-3">
+            <table className="w-full text-[12px] border-collapse">
+              <thead>
+                <tr className="border-b border-slate-300">
+                  <th className="py-1 text-left font-bold text-slate-500 w-[45%]">Tên chỉ số</th>
+                  <th className="py-1 text-center font-bold text-slate-500 w-[20%]">Kết quả</th>
+                  <th className="py-1 text-center font-bold text-slate-500 w-[15%]">Đơn vị</th>
+                  <th className="py-1 text-right font-bold text-slate-500 w-[20%]">Tham chiếu</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {data.results.map((item, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/50">
+                    <td className="py-1.5 text-slate-900 font-bold">{item.name}</td>
+                    <td className="py-1.5 text-center text-slate-900 font-black">{item.value}</td>
+                    <td className="py-1.5 text-center text-slate-600">{item.unit}</td>
+                    <td className="py-1.5 text-right text-slate-400 font-medium">{item.reference}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {(data.device || data.generalComment) && (
+              <div className="pt-2 border-t border-dashed border-slate-200 flex justify-between items-center text-[10px] italic text-slate-400">
+                {data.device && <span>Thiết bị: {data.device}</span>}
+                {data.generalComment && <span>Ghi chú: {data.generalComment}</span>}
+              </div>
+            )}
+          </div>
+        );
       }
 
-      return (
-        <div className="space-y-3">
-          <table className="w-full text-[12px] border-collapse">
-            <thead>
-              <tr className="border-b border-slate-300">
-                <th className="py-1 text-left font-bold text-slate-500 w-[45%]">Tên chỉ số</th>
-                <th className="py-1 text-center font-bold text-slate-500 w-[20%]">Kết quả</th>
-                <th className="py-1 text-center font-bold text-slate-500 w-[15%]">Đơn vị</th>
-                <th className="py-1 text-right font-bold text-slate-500 w-[20%]">Tham chiếu</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {parsed.results.map((item, idx) => (
-                <tr key={idx} className="hover:bg-slate-50/50">
-                  <td className="py-1.5 text-slate-900 font-bold">{item.name}</td>
-                  <td className="py-1.5 text-center text-slate-900 font-black">{item.value}</td>
-                  <td className="py-1.5 text-center text-slate-600">{item.unit}</td>
-                  <td className="py-1.5 text-right text-slate-400 font-medium">{item.reference}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      // ── Spirometry / Pulmonary Function Test ──
+      // Detects by presence of fvc, fev1, or goldStage keys
+      if ('fvc' in parsed || 'fev1' in parsed || 'goldStage' in parsed) {
+        type SpiroVal = { value?: number; percent?: number } | number | null | undefined;
+        const s = parsed as {
+          preBronchodilator?: boolean;
+          quality?: string;
+          fvc?: SpiroVal;
+          fev1?: SpiroVal;
+          fev1FvcRatio?: number;
+          pef?: SpiroVal;
+          fef2575?: SpiroVal;
+          mvv?: SpiroVal;
+          goldStage?: string;
+          description?: string;
+          conclusion?: string;
+        };
 
-          {(parsed.device || parsed.generalComment) && (
-            <div className="pt-2 border-t border-dashed border-slate-200 flex justify-between items-center text-[10px] italic text-slate-400">
-              {parsed.device && <span>Thiết bị: {parsed.device}</span>}
-              {parsed.generalComment && <span>Ghi chú: {parsed.generalComment}</span>}
+        const fmtVal = (v: SpiroVal): string => {
+          if (v == null) return '—';
+          if (typeof v === 'object' && v !== null && 'value' in v) {
+            const val = v.value != null ? String(v.value) : '—';
+            const pct = v.percent != null ? ` (${v.percent}%)` : '';
+            return `${val}${pct}`;
+          }
+          return String(v);
+        };
+
+        const metrics: { label: string; unit: string; val: SpiroVal }[] = [
+          { label: 'FVC — Dung tích sống thở mạnh', unit: 'L / %dự đoán', val: s.fvc },
+          { label: 'FEV1 — Thể tích thở ra mạnh 1 giây', unit: 'L / %dự đoán', val: s.fev1 },
+          { label: 'Tỉ lệ FEV1/FVC', unit: '%', val: s.fev1FvcRatio },
+          { label: 'PEF — Lưu lượng đỉnh thở ra', unit: 'L/s', val: s.pef },
+          { label: 'FEF 25–75%', unit: 'L/s', val: s.fef2575 },
+          { label: 'MVV — Thông khí tối đa', unit: 'L/ph', val: s.mvv },
+        ].filter(m => m.val != null && m.val !== 0);
+
+        return (
+          <div className="space-y-3 text-[12px]">
+            {/* Badges */}
+            <div className="flex gap-2 flex-wrap">
+              {s.preBronchodilator != null && (
+                <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-[11px]">
+                  {s.preBronchodilator ? 'Trước giãn phế quản' : 'Sau giãn phế quản'}
+                </span>
+              )}
+              {s.quality && (
+                <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[11px]">
+                  Chất lượng: {s.quality}
+                </span>
+              )}
             </div>
-          )}
-        </div>
-      );
+
+            {/* Metrics table */}
+            {metrics.length > 0 && (
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-300">
+                    <th className="py-1 text-left font-bold text-slate-500 w-[55%]">Chỉ số</th>
+                    <th className="py-1 text-center font-bold text-slate-500 w-[25%]">Kết quả</th>
+                    <th className="py-1 text-right font-bold text-slate-500 w-[20%]">Đơn vị</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {metrics.map((m, idx) => (
+                    <tr key={idx}>
+                      <td className="py-1.5 text-slate-800 font-semibold">{m.label}</td>
+                      <td className="py-1.5 text-center text-slate-900 font-black">{fmtVal(m.val)}</td>
+                      <td className="py-1.5 text-right text-slate-400">{m.unit}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+
+            {/* GOLD Stage */}
+            {s.goldStage && (
+              <div className="flex items-center gap-2 pt-1.5 border-t border-dashed border-slate-200">
+                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Phân loại GOLD:</span>
+                <span className="font-black text-slate-900">{s.goldStage}</span>
+              </div>
+            )}
+
+            {/* Description */}
+            {s.description && (
+              <div className="flex items-start gap-2">
+                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest shrink-0 mt-0.5">Mô tả:</span>
+                <span className="text-slate-700 font-medium">{s.description}</span>
+              </div>
+            )}
+
+            {/* Conclusion */}
+            {s.conclusion && (
+              <div className="p-2 bg-slate-50 border border-slate-200 rounded">
+                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Kết luận</p>
+                <p className="text-[13px] text-slate-900 font-bold leading-snug">{s.conclusion}</p>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      // ── Fallback: unknown JSON structure ──
+      return <p className="text-[14px] text-slate-900 font-medium leading-relaxed">{resultText}</p>;
     } catch {
       return <p className="text-[14px] text-slate-900 font-medium leading-relaxed">{resultText}</p>;
     }

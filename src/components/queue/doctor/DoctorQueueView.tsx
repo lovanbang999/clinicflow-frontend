@@ -37,7 +37,14 @@ export function DoctorQueueView({
   // Logic for counts
   const stats = useMemo(() => ({
     inExam: queueItems.filter(q => q.booking.status === BookingStatus.IN_PROGRESS && (!q.booking.medicalRecord || q.isVisitServiceOrder)).length,
-    waitingResults: queueItems.filter(q => (q.booking.status === BookingStatus.AWAITING_RESULTS || q.booking.status === BookingStatus.IN_PROGRESS) && q.booking.medicalRecord && !q.booking.medicalRecord.isFinalized && !q.isVisitServiceOrder).length,
+    waitingResults: queueItems.filter(q => {
+      if (q.isVisitServiceOrder) return false;
+      // AWAITING_RESULTS: always in this tab (medicalRecord guaranteed by status but may not be fetched)
+      if (q.booking.status === BookingStatus.AWAITING_RESULTS) return true;
+      // IN_PROGRESS: only if medicalRecord exists and not finalized (distinguishes from active exam)
+      if (q.booking.status === BookingStatus.IN_PROGRESS) return !!q.booking.medicalRecord && !q.booking.medicalRecord.isFinalized;
+      return false;
+    }).length,
     waiting: queueItems.filter(q => q.booking.status === BookingStatus.CHECKED_IN).length,
     completed: queueItems.filter(q => q.booking.status === BookingStatus.COMPLETED).length,
     noShow: queueItems.filter(q => q.booking.status === BookingStatus.NO_SHOW).length,
@@ -66,8 +73,17 @@ export function DoctorQueueView({
       if (activeFilter === 'IN_EXAM') {
         statusMatch = q.booking.status === BookingStatus.IN_PROGRESS && (!q.booking.medicalRecord || !!q.isVisitServiceOrder);
       } else if (activeFilter === 'WAITING_RESULTS') {
-        statusMatch = (q.booking.status === BookingStatus.AWAITING_RESULTS || q.booking.status === BookingStatus.IN_PROGRESS) &&
-          !!q.booking.medicalRecord && !q.booking.medicalRecord?.isFinalized && !q.isVisitServiceOrder;
+        if (q.isVisitServiceOrder) {
+          statusMatch = false;
+        } else if (q.booking.status === BookingStatus.AWAITING_RESULTS) {
+          // AWAITING_RESULTS: patient finished labs and returned — always show here
+          statusMatch = true;
+        } else if (q.booking.status === BookingStatus.IN_PROGRESS) {
+          // IN_PROGRESS: only if medicalRecord present and not finalized
+          statusMatch = !!q.booking.medicalRecord && !q.booking.medicalRecord?.isFinalized;
+        } else {
+          statusMatch = false;
+        }
       } else {
         statusMatch = q.booking.status === activeFilter as BookingStatus;
       }
