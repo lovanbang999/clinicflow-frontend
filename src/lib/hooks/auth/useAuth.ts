@@ -47,6 +47,7 @@ export const useAuth = () => {
           case 'ADMIN': router.push(`/${locale}/admin`); break;
           case 'DOCTOR': router.push(`/${locale}/doctor`); break;
           case 'RECEPTIONIST': router.push(`/${locale}/receptionist`); break;
+          case 'TECHNICIAN': router.push(`/${locale}/technician`); break;
           case 'PATIENT': {
             const params = new URLSearchParams(window.location.search);
             const callbackUrl = params.get('callbackUrl');
