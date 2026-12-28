@@ -24,6 +24,7 @@ import {
 } from '@phosphor-icons/react';
 import { getInitials } from '@/lib/utils/helpers';
 import type { PatientRow } from '@/features/patients/components/admin/PatientTable';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 type PatientQuickViewDrawerProps = {
   open: boolean;
@@ -179,7 +180,7 @@ export function PatientQuickViewDrawer({
                 </div>
                 <div className="flex items-center gap-2 text-xs">
                   <ShieldCheckIcon size={14} className="text-[#1392ec]" weight="fill" />
-                  <span className="text-slate-600 dark:text-slate-300 font-medium">SmartClinic #{profile?.patientCode || patient.id.substring(0, 6)}</span>
+                  <span className="text-slate-600 dark:text-slate-300 font-medium">{BRAND_NAME} #{profile?.patientCode || patient.id.substring(0, 6)}</span>
                 </div>
               </div>
             </div>

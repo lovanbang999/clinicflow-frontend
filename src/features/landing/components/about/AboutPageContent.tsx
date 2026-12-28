@@ -8,6 +8,7 @@ import {
   UsersIcon,
 } from '@phosphor-icons/react';
 import Image from 'next/image';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 export function AboutPageContent() {
   const t = useTranslations('landing.about');
@@ -38,7 +39,7 @@ export function AboutPageContent() {
               <div className="absolute inset-0 bg-blue-900/5 z-10"></div>
               <Image 
                 src="/images/about-medical-team.png" 
-                alt="Smart Clinic Medical Team" 
+                alt={`${BRAND_NAME} medical team`} 
                 className="absolute inset-0 w-full h-full object-cover"
                 fill
                 priority

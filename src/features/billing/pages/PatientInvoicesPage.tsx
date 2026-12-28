@@ -26,6 +26,7 @@ import { PatientInvoiceDetails } from '@/features/billing/components/patient/Pat
 // Utilities
 import { printInvoice } from '@/features/billing/utils/print-invoice';
 import { formatCurrency } from '@/lib/utils/formatters';
+import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 
 export default function PatientInvoicesPage() {
   const t = useTranslations('patientOverview');
@@ -75,8 +76,9 @@ export default function PatientInvoicesPage() {
     setExpandedInvoiceId(expandedInvoiceId === id ? null : id);
   };
 
+  const clinic = useClinicProfile();
   const handlePrint = (inv: Invoice) => {
-    printInvoice(inv, t);
+    printInvoice(inv, t, clinic);
   };
 
   return (

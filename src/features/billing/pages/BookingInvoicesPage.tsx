@@ -30,6 +30,7 @@ import { AddInvoiceItemDto } from '@/features/billing/api/billing';
 import { useTranslations } from 'next-intl';
 import { InvoiceCard } from '@/features/billing/components/InvoiceCard';
 import { formatCurrency } from '@/lib/utils/formatters';
+import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 
 // Main Page
 
@@ -62,6 +63,7 @@ export default function BookingInvoicesPage() {
   
   // Printing states
   const [printingContent, setPrintingContent] = useState<'invoice' | 'ticket' | null>(null);
+  useClinicProfile(); // Loaded early, so it is ready when printing starts.
   const [printingInvoice, setPrintingInvoice] = useState<Invoice | null>(null);
 
   useEffect(() => {

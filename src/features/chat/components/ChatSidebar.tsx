@@ -10,6 +10,7 @@ import type { AiSessionSummary } from '@/features/chat/api/ai';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useTranslations } from 'next-intl';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 interface ChatSidebarProps {
   sessions: AiSessionSummary[];
@@ -100,7 +101,7 @@ export function ChatSidebar({
               <Bot className="h-5.5 w-5.5 text-white" />
             </div>
             <div>
-              <p className="text-[15px] font-bold text-slate-800 leading-none">SmartClinic AI</p>
+              <p className="text-[15px] font-bold text-slate-800 leading-none">{BRAND_NAME} AI</p>
               <p className="text-[11px] text-slate-400 mt-1">{t('healthAssistant')}</p>
             </div>
           </Link>

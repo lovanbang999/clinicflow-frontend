@@ -21,6 +21,7 @@ import {
   XIcon
 } from '@phosphor-icons/react';
 import { useState } from 'react';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 interface PatientPortalHeaderProps {
   user: {
@@ -72,7 +73,7 @@ export function PatientPortalHeader({ user }: PatientPortalHeaderProps) {
               <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 relative">
                 <Image src="/logo.svg" alt="Logo" width={32} height={32} className="md:w-10 md:h-10" />
               </div>
-              <span className="text-lg md:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Smart Clinic</span>
+              <span className="text-lg md:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">{BRAND_NAME}</span>
             </Link>
             <nav className="hidden md:flex items-center gap-8">
               {navItems.map((item) => {

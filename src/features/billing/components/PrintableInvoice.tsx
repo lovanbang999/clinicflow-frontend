@@ -7,9 +7,13 @@ import { useTranslations, useLocale } from 'next-intl';
 import { format } from 'date-fns';
 import { vi, enUS } from 'date-fns/locale';
 import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 
 export function PrintableInvoice({ invoice }: { invoice: Invoice }) {
   const t = useTranslations('doctorWorkspace.printables.invoice');
+  const clinic = useClinicProfile();
+  const clinicName = clinic.name || t('clinicName');
+  const clinicPhone = clinic.phone || t('contact');
   const locale = useLocale();
   const dateLocale = locale === 'vi' ? vi : enUS;
   const [mounted, setMounted] = useState(false);
@@ -55,11 +59,11 @@ export function PrintableInvoice({ invoice }: { invoice: Invoice }) {
 
       {/* Clean Header */}
       <div className="border-b-2 border-slate-900 pb-4 mb-6">
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight uppercase">{t('clinicName')}</h1>
+        <h1 className="text-2xl font-black text-slate-900 tracking-tight uppercase">{clinicName}</h1>
         <p className="text-[10pt] font-medium text-slate-500 uppercase tracking-widest">{t('clinicSub')}</p>
         <div className="mt-2 text-[9pt] space-y-0.5 text-slate-600">
-           <p><span className="font-semibold">Địa chỉ:</span> {t('address')}</p>
-           <p><span className="font-semibold">Hotline:</span> {t('contact')} - <span className="font-semibold">Mã số thuế:</span> {t('taxId')}</p>
+           <p><span className="font-semibold">Địa chỉ:</span> {clinic.address || t('address')}</p>
+           <p><span className="font-semibold">Hotline:</span> {clinicPhone} - <span className="font-semibold">Mã số thuế:</span> {clinic.taxId || t('taxId')}</p>
         </div>
       </div>
 
@@ -143,14 +147,14 @@ export function PrintableInvoice({ invoice }: { invoice: Invoice }) {
           <p className="font-bold">{t('clinicConfirm')}</p>
           <div className="h-12 flex items-center justify-center">
             <div className="border border-red-500 rounded px-2 py-1 text-red-500 text-[8pt] font-black uppercase rotate-[-5deg] opacity-50">
-              {t('paidStamp').replace('\n', ' ')}
+              {clinicName} {t('paidStamp')}
             </div>
           </div>
         </div>
       </div>
 
       <div className="mt-12 text-center text-[7pt] text-gray-400 border-t border-gray-100 pt-2">
-        {t('footerText')} - ID: {invoice.id.substring(0,8).toUpperCase()}
+        {t('footerText', { phone: clinicPhone })} - ID: {invoice.id.substring(0,8).toUpperCase()}
       </div>
     </div>
   );

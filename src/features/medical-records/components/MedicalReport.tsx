@@ -6,6 +6,8 @@ import { format } from 'date-fns';
 import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
+import { BRAND_NAME } from '@/lib/seo/site';
+import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 
 interface MedicalReportProps {
   record: VisitResultsResponse;
@@ -25,6 +27,7 @@ interface LabResultJson {
 }
 
 export function MedicalReport({ record }: MedicalReportProps) {
+  const clinic = useClinicProfile();
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const handle = requestAnimationFrame(() => setMounted(true));
@@ -237,12 +240,12 @@ export function MedicalReport({ record }: MedicalReportProps) {
         <div className="flex justify-between items-start">
           <div className="flex gap-4">
             <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shrink-0 overflow-hidden p-2 relative">
-              <Image src="/logo.svg" alt="SmartClinic" fill className="object-contain p-2" />
+              <Image src="/logo.svg" alt={BRAND_NAME} fill className="object-contain p-2" />
             </div>
             <div className="space-y-0.5">
-              <h1 className="text-lg font-black text-slate-900 uppercase tracking-tight leading-tight">{t('printHeader.clinicName')}</h1>
-              <p className="text-[11px] text-slate-500 font-bold">{t('printHeader.clinicAddress')}</p>
-              <p className="text-[11px] text-slate-800 font-black">{t('printHeader.clinicPhone')}</p>
+              <h1 className="text-lg font-black text-slate-900 uppercase tracking-tight leading-tight">{clinic.name || t('printHeader.clinicName')}</h1>
+              <p className="text-[11px] text-slate-500 font-bold">{clinic.address || t('printHeader.clinicAddress')}</p>
+              <p className="text-[11px] text-slate-800 font-black">{clinic.phone ? `Hotline: ${clinic.phone}` : t('printHeader.clinicPhone')}</p>
             </div>
           </div>
           <div className="text-right flex flex-col items-end">

@@ -12,6 +12,7 @@ import { medicalRecordsApi, type VisitResultsResponse } from '@/features/medical
 import { QueueStatusTabs, type FilterType } from './QueueStatusTabs';
 import { QueueTaskFilters, type TaskTypeFilter } from './QueueTaskFilters';
 import { GroupedQueueList } from './GroupedQueueList';
+import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 
 
 interface DoctorQueueViewProps {
@@ -52,6 +53,7 @@ export function DoctorQueueView({
 
   const [activeFilter, setActiveFilter] = useState<FilterType>(BookingStatus.CHECKED_IN);
   const [taskTypeFilter, setTaskTypeFilter] = useState<TaskTypeFilter>('ALL');
+  useClinicProfile(); // Loaded early, so it is ready when printing starts.
   const [selectedPrintRecord, setSelectedPrintRecord] = useState<VisitResultsResponse | null>(null);
 
   const handleDirectPrint = async (record: QueueRecord) => {

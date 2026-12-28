@@ -25,6 +25,7 @@ import { QuickAddInvoiceModal } from '@/features/billing/components/QuickAddInvo
 import { PrintableInvoice } from '@/features/billing/components/PrintableInvoice';
 import { PrintableTicket, TicketData, TicketItem } from '@/components/shared/PrintableTicket';
 import { formatLocaleCurrency, formatNumber } from '@/lib/utils/formatters';
+import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 
 interface BillingDetailWorkspaceProps {
   bookingId: string;
@@ -62,6 +63,7 @@ export function BillingDetailWorkspace({ bookingId, onRefreshQueue }: BillingDet
 
   // Printing states
   const [printingContent, setPrintingContent] = useState<'invoice' | 'ticket' | null>(null);
+  useClinicProfile(); // Loaded early, so it is ready when printing starts.
   const [printingInvoice, setPrintingInvoice] = useState<Invoice | null>(null);
   const [printingTicketData, setPrintingTicketData] = useState<TicketData | null>(null);
 

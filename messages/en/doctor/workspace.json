@@ -345,9 +345,9 @@
   },
   "printables": {
     "exam": {
-      "clinicName": "SmartClinic Center",
+      "clinicName": "{brand}",
       "address": "123 Xa Dan, Dong Da, Hanoi",
-      "contact": "Hotline: 1900 1234 - Website: smartclinic.vn",
+      "contact": "Hotline: 1900 1234 - Website: sclinic.tech",
       "title": "Examination Result Form",
       "printDate": "Date:",
       "patientCode": "Patient ID:",
@@ -367,7 +367,7 @@
       "dateFormat": "Date: {month}/{day}/{year}",
       "doctorTitle": "Attending Doctor",
       "signatureNote": "(Sign & full name)",
-      "slogan": "SmartClinic - Dedication - Professionalism - Efficiency"
+      "slogan": "{brand} - Dedication - Professionalism - Efficiency"
     },
     "lab": {
       "title": "LABORATORY ORDER FORM",
@@ -401,11 +401,11 @@
       "footerNote1": "* Please bring this prescription to the Pharmacy to purchase medicine.",
       "footerNote2": "* Check medicine name, quantity, and expiry date before leaving.",
       "footerNote3": "* Follow up as scheduled or when abnormal signs appear.",
-      "slogan": "SmartClinic - Bringing smiles and health to the community"
+      "slogan": "{brand} - Bringing smiles and health to the community"
     },
     "invoice": {
-      "clinicName": "SMART CLINIC",
-      "clinicSub": "SMART GENERAL POLYCLINIC SYSTEM",
+      "clinicName": "{brand}",
+      "clinicSub": "GENERAL OUTPATIENT CLINIC",
       "address": "123 Xa Dan, Dong Da, Hanoi",
       "contact": "1900 1234",
       "taxId": "0102030405",
@@ -433,11 +433,11 @@
       "signed": "(Signed)",
       "datePlace": "Hanoi, {date}",
       "clinicConfirm": "Clinic Confirmation",
-      "paidStamp": "SMART CLINIC\nPAID",
-      "footerText": "For any inquiries, please contact Hotline 1900 1234. Thank you for choosing Smart Clinic!"
+      "paidStamp": "PAID",
+      "footerText": "For any inquiries, please call {phone}. Thank you for choosing {brand}!"
     },
       "ticket": {
-        "clinicName": "SMART CLINIC",
+        "clinicName": "{brand}",
         "address": "123 Xa Dan, Dong Da, Hanoi",
         "contact": "Hotline: 1900 1234",
         "title": "WAITING TICKET",

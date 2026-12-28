@@ -8,6 +8,7 @@ import { useAuth } from '@/features/auth/hooks/useAuth';
 import { useUIStore } from '@/lib/store/uiStore';
 import { cn } from '@/lib/utils';
 import { findActiveNavItem, type NavItem } from './navigation';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 interface DashboardSidebarProps {
   items: readonly NavItem[];
@@ -56,7 +57,7 @@ export function DashboardSidebar({
         <Image src="/logo.svg" alt="Logo" width={36} height={36} className="shrink-0" />
         {!isSidebarCollapsed && (
           <div className="overflow-hidden flex flex-col justify-center">
-            <h1 className="text-[#111518] text-lg font-bold leading-none truncate">Smart Clinic</h1>
+            <h1 className="text-[#111518] text-lg font-bold leading-none truncate">{BRAND_NAME}</h1>
             <p className="text-[#1392ec]/70 text-[10px] font-semibold uppercase tracking-wider mt-1 leading-tight line-clamp-2">
               {tagline}
             </p>

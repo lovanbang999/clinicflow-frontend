@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { useTranslations } from 'next-intl';
 import { ClinicProfile } from '@/features/settings/api/settings';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 interface ClinicProfileTabProps {
   data: ClinicProfile;
@@ -49,7 +50,7 @@ export const ClinicProfileTab: React.FC<ClinicProfileTabProps> = ({ data, onSave
                 name="name"
                 value={formData.name || ''}
                 onChange={handleChange}
-                placeholder="SmartClinic Central"
+                placeholder={BRAND_NAME}
                 className="bg-white dark:bg-slate-800"
               />
             </div>

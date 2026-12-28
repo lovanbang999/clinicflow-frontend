@@ -21,6 +21,7 @@ import { validateEmail, validatePassword, validatePhone } from '@/lib/utils/vali
 import { Spinner } from '@/components/ui/spinner';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { useRouter } from '@/i18n/navigation';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -158,7 +159,7 @@ export default function RegisterPage() {
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl">
               <Image
                 src="/logo.svg"
-                alt="Smart Clinic Logo"
+                alt={BRAND_NAME}
                 width={56}
                 height={56}
                 className="object-contain"

@@ -322,7 +322,7 @@
       },
       "printHeader": {
         "title": "PHIẾU KẾT QUẢ KHÁM BỆNH",
-        "clinicName": "Hệ thống Phòng khám Smart Clinic",
+        "clinicName": "{brand}",
         "clinicAddress": "123 Đường Láng, Đống Đa, Hà Nội",
         "clinicPhone": "Hotline: 1900 6789 - 024.3322.1100"
       },

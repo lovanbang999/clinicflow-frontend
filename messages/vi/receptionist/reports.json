@@ -51,13 +51,13 @@
     "pdf": "In báo cáo (PDF)"
   },
   "print": {
-    "clinicName": "SMART CLINIC - PHÒNG KHÁM ĐA KHOA THÔNG MINH",
+    "clinicName": "{brand}",
     "systemName": "Hệ Thống Quản Lý Khám Bệnh Toàn Diện",
     "reportTitle": "Báo cáo doanh thu & hoạt động phòng khám",
     "period": "Kỳ báo cáo:"
   },
   "csvReport": {
-    "header": "BÁO CÁO DOANH THU PHÒNG KHÁM (SMART CLINIC)",
+    "header": "BÁO CÁO DOANH THU - {brand}",
     "period": "Kỳ báo cáo:",
     "totalRevenue": "Tổng doanh thu:",
     "checkIns": "Lượt tiếp nhận:",

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 export function PatientPortalFooter() {
   return (
@@ -9,9 +10,9 @@ export function PatientPortalFooter() {
           <div className="w-10 h-10 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 relative">
             <Image src="/logo.svg" alt="Logo" width={40} height={40} />
           </div>
-          <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Smart Clinic</span>
+          <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">{BRAND_NAME}</span>
         </Link>
-        <p className="text-slate-500 dark:text-slate-400 text-sm text-center">© 2026 Smart Clinic Patient Portal. Your health, our priority.</p>
+        <p className="text-slate-500 dark:text-slate-400 text-sm text-center">© 2026 {BRAND_NAME} Patient Portal. Your health, our priority.</p>
         <div className="flex justify-center gap-6">
           <Link href="#" className="text-xs font-semibold text-slate-400 hover:text-blue-500">Support</Link>
           <Link href="#" className="text-xs font-semibold text-slate-400 hover:text-blue-500">Privacy Policy</Link>

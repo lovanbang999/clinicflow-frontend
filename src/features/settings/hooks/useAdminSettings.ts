@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { settingsApi, AdminSettings, ClinicProfile, BookingRules, NotificationConfig } from '@/features/settings/api/settings';
+import { setClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 import { useTranslations } from 'next-intl';
 import { useApiHandler } from '@/hooks/useApiHandler';
 
@@ -30,6 +31,7 @@ export const useAdminSettings = () => {
       onSuccessMsg: t('saveSuccess'),
       onSuccess: (updated) => {
         setSettings(prev => prev ? { ...prev, clinic: updated } : null);
+        setClinicProfile(updated);
       }
     });
   };

@@ -321,7 +321,7 @@
       },
       "printHeader": {
         "title": "MEDICAL EXAMINATION REPORT",
-        "clinicName": "Smart Clinic Healthcare System",
+        "clinicName": "{brand}",
         "clinicAddress": "123 Lang St., Dong Da Dist, Hanoi",
         "clinicPhone": "Hotline: 1900 6789 - 024.3322.1100"
       },
