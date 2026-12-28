@@ -12,6 +12,7 @@ import {
 } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 import { useResultForm } from '@/features/lab/hooks/useResultForm';
+import { parseResultText } from '@/features/lab/utils/parse-result-text';
 import { FormSection } from './shared/FormSection';
 import { FormField } from './shared/FormField';
 import { UploadCard } from './shared/UploadCard';
@@ -69,7 +70,11 @@ export function FunctionalForm({
     handleFileDelete,
     handleSubmit,
   } = useResultForm<FunctionalFinding>({
-    initialData: initialResultText ? JSON.parse(initialResultText) : (isSpirometry ? DEFAULT_SPIROMETRY : DEFAULT_ECG),
+    initialData: parseResultText<FunctionalFinding>(
+      initialResultText,
+      isSpirometry ? DEFAULT_SPIROMETRY : DEFAULT_ECG,
+      'description'
+    ),
     initialFileUrl,
     initialIsAbnormal,
     initialAbnormalNote,

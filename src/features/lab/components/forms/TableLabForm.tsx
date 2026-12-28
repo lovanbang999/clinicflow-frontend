@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 import { useResultForm } from '@/features/lab/hooks/useResultForm';
+import { parseResultText } from '@/features/lab/utils/parse-result-text';
 import { FormSection } from './shared/FormSection';
 import { FormSelect } from './shared/FormSelect';
 import { FormField } from './shared/FormField';
@@ -66,7 +67,7 @@ export function TableLabForm({
     handleSubmit,
     form: { formState: { errors } },
   } = useResultForm<LabFindings>({
-    initialData: initialResultText ? JSON.parse(initialResultText) : getDefaultFindings(gender),
+    initialData: parseResultText(initialResultText, getDefaultFindings(gender), 'generalComment'),
     initialFileUrl,
     initialIsAbnormal,
     initialAbnormalNote,
@@ -104,7 +105,9 @@ export function TableLabForm({
   const results = useMemo(() => watchedResults || [], [watchedResults]);
 
   useEffect(() => {
-    const anyAbnormal = results.some(r => {
+    // Nothing typed in the table, so keep the saved status.
+    const hasValues = results.some(r => r.value !== '');
+    const anyAbnormal = !hasValues ? initialIsAbnormal : results.some(r => {
       const evaluation = evaluateValue(r.value, r.reference);
       return evaluation === 'high' || evaluation === 'low';
     });
@@ -112,7 +115,7 @@ export function TableLabForm({
     if (anyAbnormal !== isAbnormal) {
       setIsAbnormal(anyAbnormal);
     }
-  }, [results, isAbnormal, setIsAbnormal]);
+  }, [results, isAbnormal, initialIsAbnormal, setIsAbnormal]);
 
   return (
     <form id="clinical-result-form" onSubmit={handleSubmit} className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">

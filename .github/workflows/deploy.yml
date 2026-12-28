@@ -7,6 +7,7 @@ on:
       - master
   pull_request:
     branches:
+      - development
       - main
       - master
 
@@ -16,10 +17,10 @@ env:
 
 jobs:
   # ============================================================
-  # Job 1: Lint & Type Check
+  # Job 1: Lint, type check, tests and build
   # ============================================================
-  lint:
-    name: 🔍 Lint & Type Check
+  check:
+    name: 🔍 Checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -34,8 +35,17 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Run lint
+      - name: Lint
         run: yarn lint
+
+      - name: Type check
+        run: yarn tsc --noEmit
+
+      - name: Unit tests
+        run: yarn vitest run
+
+      - name: Build
+        run: yarn build
 
   # ============================================================
   # Job 2: Build & Push Docker Image
@@ -43,7 +53,7 @@ jobs:
   build:
     name: 🐳 Build & Push Docker Image
     runs-on: ubuntu-latest
-    needs: lint
+    needs: check
     # Chỉ build khi push lên main/master (không build trên PR)
     if: github.event_name == 'push'
     permissions:
