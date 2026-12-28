@@ -505,7 +505,8 @@
       "resultLabel": "Result:",
       "abnormalLabel": "Abnormal:",
       "noNote": "No notes",
-      "viewAttachment": "View attachment"
+      "viewAttachment": "View attachment",
+      "openFileError": "Could not open the file. Please try again."
     },
     "specialist": {
       "recordResultTitle": "Record Specialist Examination Results",

@@ -77,7 +77,7 @@
       "formTitle": "Add Additional Service",
       "nameLabel": "Service Name",
       "namePlaceholder": "e.g., Abdominal Ultrasound, Consultation...",
-      "priceLabel": "Unit Price ($)",
+      "priceLabel": "Unit Price (₫)",
       "pricePlaceholder": "0",
       "qtyLabel": "Qty",
       "cancelBtn": "Cancel",

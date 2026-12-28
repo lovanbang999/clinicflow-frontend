@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { LandingContent } from '@/components/landing/LandingContent';
+import { LandingContent } from '@/features/landing/components/LandingContent';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { createPageMetadata } from '@/lib/seo/metadata';
 import { createWebSiteJsonLd } from '@/lib/seo/json-ld';

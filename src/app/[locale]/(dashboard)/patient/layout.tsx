@@ -1,5 +1,5 @@
-import { PatientPortalLayout } from '@/components/layout/PatientPortalLayout';
-import { RouteGuard } from '@/components/auth/RouteGuard';
+import { PatientPortalLayout } from '@/layouts/patient/PatientPortalLayout';
+import { RouteGuard } from '@/features/auth/components/RouteGuard';
 
 export default function PatientLayout({
   children,

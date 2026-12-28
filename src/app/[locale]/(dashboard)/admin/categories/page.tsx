@@ -1,7 +1,1 @@
-'use client';
-
-import { redirect } from 'next/navigation';
-
-export default function AdminCategoriesPage() {
-  redirect('/admin/services');
-}
+export { default } from '@/features/services/pages/AdminCategoriesPage';

@@ -1,5 +1,5 @@
-import { ReceptionistDashboardLayout } from '@/components/layout/receptionist/ReceptionistDashboardLayout';
-import { RouteGuard } from '@/components/auth/RouteGuard';
+import { ReceptionistDashboardLayout } from '@/layouts/receptionist/ReceptionistDashboardLayout';
+import { RouteGuard } from '@/features/auth/components/RouteGuard';
 
 export default function ReceptionistLayout({
   children,

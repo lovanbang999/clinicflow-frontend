@@ -1,5 +1,5 @@
-import { LandingNavbar } from '@/components/landing/Navbar';
-import { LandingFooter } from '@/components/landing/Footer';
+import { LandingNavbar } from '@/layouts/public/Navbar';
+import { LandingFooter } from '@/layouts/public/Footer';
 
 export default function PublicLayout({
   children,
