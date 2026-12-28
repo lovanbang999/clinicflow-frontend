@@ -253,7 +253,7 @@ export function TabLabs({ medicalRecord, draftLabs, setDraftLabs, onChange, isRe
                         <div className="mt-2">
                           <LabResultContent
                             text={lab.result.resultText}
-                            imageUrls={lab.result.resultFileUrl ? [lab.result.resultFileUrl] : []}
+                            fileUrls={lab.result.resultFileUrl}
                             className="!p-2 !bg-white/50"
                           />
                         </div>

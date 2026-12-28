@@ -10,7 +10,9 @@ import {
   FileTextIcon,
   CalendarIcon,
 } from '@phosphor-icons/react';
+import { splitLabFileUrls } from '@/features/lab/api/lab-files';
 import { LabOrder } from '@/features/lab/api/lab-orders';
+import { LabFileButton } from '@/features/lab/components/results/LabFile';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
@@ -267,17 +269,15 @@ export function WorkbenchSidebar({
                 <div className="pt-2 border-t border-slate-100">
                   <span className="font-bold text-slate-500 block text-xs uppercase tracking-wider mb-1">{t('workspace.sidebar.attachedFile')}</span>
                   <div className="flex flex-wrap gap-2">
-                    {selectedHistory.result.resultFileUrl.split(',').map((url: string, index: number) => (
-                      <a
+                    {splitLabFileUrls(selectedHistory.result.resultFileUrl).map((url, index) => (
+                      <LabFileButton
                         key={index}
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        url={url}
                         className="text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg border border-blue-100 font-bold transition-all inline-flex items-center gap-1.5"
                       >
                         <FileTextIcon size={14} />
                         {t('workspace.sidebar.viewDocument', { num: index + 1 })}
-                      </a>
+                      </LabFileButton>
                     ))}
                   </div>
                 </div>

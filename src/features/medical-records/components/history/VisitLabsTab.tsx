@@ -1,9 +1,12 @@
 import { AlertCircle, Download, Image as ImageIcon } from 'lucide-react';
+import { splitLabFileUrls } from '@/features/lab/api/lab-files';
+import { LabFileButton } from '@/features/lab/components/results/LabFile';
 import type { VisitLabResult } from '@/features/medical-records/types/history.types';
 
 function LabResultCard({ order }: { order: VisitLabResult }) {
   const { isAbnormal } = order;
   const isOrderCompleted = order.status === 'COMPLETED';
+  const files = splitLabFileUrls(order.resultFileUrl);
 
   return (
     <div 
@@ -57,16 +60,19 @@ function LabResultCard({ order }: { order: VisitLabResult }) {
       </div>
 
       {/* Actions */}
-      {isOrderCompleted && order.resultFileUrl && (
-        <a 
-          href={order.resultFileUrl} 
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[11px] md:text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/20 hover:bg-blue-100 dark:hover:bg-blue-950/40 active:scale-95 transition-all shrink-0 cursor-pointer"
-        >
-          <Download className="w-3.5 h-3.5" />
-          Tải file kết quả PDF
-        </a>
+      {isOrderCompleted && files.length > 0 && (
+        <div className="flex flex-wrap gap-2 shrink-0">
+          {files.map((url, index) => (
+            <LabFileButton
+              key={url}
+              url={url}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[11px] md:text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/20 hover:bg-blue-100 dark:hover:bg-blue-950/40 active:scale-95 transition-all shrink-0 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Mở tệp kết quả{files.length > 1 ? ` ${index + 1}` : ''}
+            </LabFileButton>
+          ))}
+        </div>
       )}
     </div>
   );

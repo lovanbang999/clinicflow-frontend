@@ -147,7 +147,7 @@ export function TabServices({ item, medicalRecord, draftServices, setDraftServic
                         <div className="mt-2">
                           <LabResultContent
                             text={order.resultText}
-                            imageUrls={order.resultFileUrl ? [order.resultFileUrl] : []}
+                            fileUrls={order.resultFileUrl}
                             className="!p-2 !bg-white/50"
                           />
                         </div>

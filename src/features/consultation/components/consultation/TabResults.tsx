@@ -95,21 +95,11 @@ export function TabResults({ medicalRecord }: TabResultsProps) {
                       <div className="animate-in fade-in slide-in-from-top-1 duration-500">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{tr('resultLabel')}</span>
-                          {item.resultFileUrl && (
-                            <a 
-                              href={item.resultFileUrl} 
-                              target="_blank" 
-                              rel="noopener noreferrer" 
-                              className="text-[11px] text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1"
-                            >
-                              📄 {tr('viewAttachment')}
-                            </a>
-                          )}
                         </div>
                         
                         <LabResultContent 
                           text={item.resultText || ''} 
-                          imageUrls={item.resultFileUrl ? [item.resultFileUrl] : []}
+                          fileUrls={item.resultFileUrl}
                           noDetailDesc="—" 
                         />
                         

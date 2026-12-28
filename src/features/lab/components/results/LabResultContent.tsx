@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ImageLightbox } from '@/components/shared/ImageLightbox';
-import Image from 'next/image';
+import { FileTextIcon } from '@phosphor-icons/react';
+import { isLabImage, splitLabFileUrls } from '@/features/lab/api/lab-files';
+import { LabFileButton, LabFileImage, LabFileLightbox } from './LabFile';
 import { useTranslations } from 'next-intl';
 
 function formatKey(key: string, t: ReturnType<typeof useTranslations>) {
@@ -36,19 +37,24 @@ function formatKey(key: string, t: ReturnType<typeof useTranslations>) {
 
 interface LabResultContentProps {
   text: string;
-  imageUrls?: string[];
+  /** `resultFileUrl` of the result: one or more files, images or documents. */
+  fileUrls?: string | null;
   noDetailDesc?: string;
   className?: string;
 }
 
-export function LabResultContent({ text, imageUrls = [], noDetailDesc, className = '' }: LabResultContentProps) {
+export function LabResultContent({ text, fileUrls, noDetailDesc, className = '' }: LabResultContentProps) {
   const t = useTranslations('emr.visit');
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const files = splitLabFileUrls(fileUrls);
+  const imageUrls = files.filter(isLabImage);
+  const documentUrls = files.filter((url) => !isLabImage(url));
 
   const defaultNoDetail = noDetailDesc || t('services.results.empty');
 
   const renderImages = () => {
-    if (!imageUrls || imageUrls.length === 0) return null;
+    if (imageUrls.length === 0) return null;
     return (
       <div className="mt-6 border-t border-slate-100 pt-4">
         <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2">
@@ -65,10 +71,9 @@ export function LabResultContent({ text, imageUrls = [], noDetailDesc, className
               className="group relative aspect-square bg-slate-50 rounded-xl overflow-hidden border border-slate-200 hover:border-cyan-400 hover:shadow-md hover:shadow-cyan-100 transition-all cursor-zoom-in"
               onClick={() => setSelectedImage(url)}
             >
-              <Image 
-                src={url} 
-                alt={`Lab result ${idx + 1}`} 
-                fill
+              <LabFileImage
+                url={url}
+                alt={`Lab result ${idx + 1}`}
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all flex items-end justify-center pb-3">
@@ -85,7 +90,26 @@ export function LabResultContent({ text, imageUrls = [], noDetailDesc, className
     );
   };
 
-  if (!text && imageUrls.length === 0) return <p className={`text-[13px] text-slate-400 italic py-4 ${className}`}>{defaultNoDetail}</p>;
+  const renderDocuments = () => {
+    if (documentUrls.length === 0) return null;
+    return (
+      <div className="mt-4 flex flex-wrap gap-2">
+        {documentUrls.map((url, idx) => (
+          <LabFileButton
+            key={url}
+            url={url}
+            className="inline-flex items-center gap-1.5 text-[12px] font-medium text-blue-600 hover:text-blue-700"
+          >
+            <FileTextIcon size={14} />
+            {t('resultsTab.viewAttachment')}
+            {documentUrls.length > 1 ? ` ${idx + 1}` : ''}
+          </LabFileButton>
+        ))}
+      </div>
+    );
+  };
+
+  if (!text && files.length === 0) return <p className={`text-[13px] text-slate-400 italic py-4 ${className}`}>{defaultNoDetail}</p>;
 
   let parsedData: Record<string, unknown> | null = null;
   try {
@@ -155,7 +179,7 @@ export function LabResultContent({ text, imageUrls = [], noDetailDesc, className
         );
       })}
     </div>
-  ) : (
+  ) : !text ? null : (
     <div className={`p-4 bg-white border border-slate-100 rounded-xl text-[14px] leading-relaxed whitespace-pre-wrap text-slate-700 shadow-sm ${className}`}>
       {text}
     </div>
@@ -164,14 +188,9 @@ export function LabResultContent({ text, imageUrls = [], noDetailDesc, className
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
       {content}
+      {renderDocuments()}
       {renderImages()}
-      {selectedImage && (
-        <ImageLightbox 
-          url={selectedImage} 
-          isOpen={!!selectedImage} 
-          onClose={() => setSelectedImage(null)} 
-        />
-      )}
+      {selectedImage && <LabFileLightbox url={selectedImage} onClose={() => setSelectedImage(null)} />}
     </div>
   );
 }

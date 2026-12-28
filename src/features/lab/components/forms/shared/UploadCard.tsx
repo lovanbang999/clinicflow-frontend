@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { UploadSimpleIcon, MagnifyingGlassIcon, EyeIcon, TrashIcon } from '@phosphor-icons/react';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/lib/utils';
-import { ImageLightbox } from '@/components/shared/ImageLightbox';
+import { isLabImage, splitLabFileUrls } from '@/features/lab/api/lab-files';
+import { LabFileButton, LabFileImage, LabFileLightbox } from '@/features/lab/components/results/LabFile';
 
 interface UploadCardProps {
   onFileSelect: (file: File) => void;
@@ -45,7 +45,7 @@ export function UploadCard({
   };
 
   const accentStyles = getAccentStyles();
-  const urls = fileUrl ? fileUrl.split(',').filter(Boolean) : [];
+  const urls = splitLabFileUrls(fileUrl);
 
   return (
     <div className="space-y-4">
@@ -77,7 +77,7 @@ export function UploadCard({
       {urls.length > 0 && (
         <div className="space-y-2.5">
           {urls.map((url, index) => {
-            const isImage = /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(url) || url.startsWith('data:image/');
+            const isImage = isLabImage(url);
             return (
               <div
                 key={url + '-' + index}
@@ -90,13 +90,10 @@ export function UploadCard({
                 <div className="relative w-12 h-12 rounded-xl bg-white flex items-center justify-center shrink-0 overflow-hidden border border-slate-100 shadow-sm group/preview">
                   {isImage ? (
                     <>
-                      <Image 
-                        src={url} 
-                        alt="Preview" 
-                        width={48}
-                        height={48}
-                        unoptimized
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover/preview:scale-110" 
+                      <LabFileImage
+                        url={url}
+                        alt="Preview"
+                        className="object-cover transition-transform duration-300 group-hover/preview:scale-110"
                       />
                       <div 
                         className="absolute inset-0 bg-black/40 opacity-0 group-hover/preview:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
@@ -129,14 +126,12 @@ export function UploadCard({
                       {t('forms.shared.uploadCardViewImg')}
                     </button>
                   ) : (
-                    <a 
-                      href={url} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
+                    <LabFileButton
+                      url={url}
                       className="px-3 py-1.5 bg-white/80 hover:bg-white text-[10px] font-black uppercase rounded-lg shadow-sm border border-slate-200 transition-all active:scale-95 text-slate-600 hover:text-slate-800"
                     >
                       {t('forms.shared.uploadCardViewFile')}
-                    </a>
+                    </LabFileButton>
                   )}
 
                   {!disabled && onFileDelete && (
@@ -155,13 +150,7 @@ export function UploadCard({
         </div>
       )}
 
-      {lightboxUrl && (
-        <ImageLightbox 
-          url={lightboxUrl} 
-          isOpen={true} 
-          onClose={() => setLightboxUrl(null)} 
-        />
-      )}
+      {lightboxUrl && <LabFileLightbox url={lightboxUrl} onClose={() => setLightboxUrl(null)} />}
     </div>
   );
 }

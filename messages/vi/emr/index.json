@@ -507,7 +507,8 @@
       "resultLabel": "Kết quả:",
       "abnormalLabel": "Bất thường:",
       "noNote": "Không có ghi chú",
-      "viewAttachment": "Xem file đính kèm"
+      "viewAttachment": "Xem file đính kèm",
+      "openFileError": "Không mở được tệp. Vui lòng thử lại."
     },
     "specialist": {
       "recordResultTitle": "Ghi nhận kết quả khám chuyên khoa",
