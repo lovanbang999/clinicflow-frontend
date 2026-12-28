@@ -6,6 +6,7 @@ import { Invoice } from '@/features/billing/api/billing';
 import { useTranslations, useLocale } from 'next-intl';
 import { format } from 'date-fns';
 import { vi, enUS } from 'date-fns/locale';
+import { BRAND_SHORT_NAME } from '@/lib/seo/site';
 
 export function PrintableQueueTicket({ invoice }: { invoice: Invoice }) {
   const locale = useLocale();
@@ -115,7 +116,7 @@ export function PrintableQueueTicket({ invoice }: { invoice: Invoice }) {
 
         {/* Footer */}
         <div className="mt-8 text-center text-[8px] text-slate-400 font-bold uppercase tracking-widest">
-          SmartClinic - Powered by ANTIGRAVITY
+          {BRAND_SHORT_NAME} - Powered by ANTIGRAVITY
         </div>
       </div>
     </div>

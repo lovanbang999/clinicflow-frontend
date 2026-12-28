@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { useTranslations, useLocale } from 'next-intl';
 import { format } from 'date-fns';
 import { vi, enUS } from 'date-fns/locale';
+import { BRAND_SHORT_NAME } from '@/lib/seo/site';
 
 export interface TicketItem {
   serviceName: string;
@@ -181,7 +182,7 @@ export function PrintableTicket({ ticket }: { ticket: TicketData | null }) {
         {/* Footer */}
         <div className="text-center">
           <p className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">{t('thanks')}</p>
-          <p className="text-[8px] text-slate-300 mt-2 font-medium">SmartClinic - Powered by ANTIGRAVITY</p>
+          <p className="text-[8px] text-slate-300 mt-2 font-medium">{BRAND_SHORT_NAME} - Powered by ANTIGRAVITY</p>
         </div>
       </div>
     </div>

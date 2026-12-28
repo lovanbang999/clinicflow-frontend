@@ -1,5 +1,6 @@
 import {getRequestConfig} from 'next-intl/server';
 import {hasLocale} from 'next-intl';
+import {withBrand} from './brand';
 import {routing} from './routing';
  
 export default getRequestConfig(async ({requestLocale}) => {
@@ -75,7 +76,7 @@ export default getRequestConfig(async ({requestLocale}) => {
 
   return {
     locale,
-    messages: {
+    messages: withBrand({
       // Core
       common: common.default,
       landing: landing.default,
@@ -123,6 +124,6 @@ export default getRequestConfig(async ({requestLocale}) => {
       emr: emr.default,
       technicianWorklist: technicianWorklist.default,
       chat: chat.default,
-    }
+    })
   };
 });

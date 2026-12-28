@@ -11,7 +11,7 @@ export interface PaginatedResult<T> {
 }
 
 /**
- * Universal adapter to parse paginated response from SmartClinic Backend.
+ * Universal adapter to parse paginated response from the backend.
  */
 export function adaptPaginatedResponse<T>(
   data: unknown,

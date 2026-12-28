@@ -58,7 +58,7 @@ export const useAdminPatients = () => {
     await execute(
       async () => {
         const blob = await adminPatientsApi.exportPatients(query);
-        downloadBlob(blob, `smartclinic_patients_${getExportDateStamp()}.xlsx`);
+        downloadBlob(blob, `sclinic_patients_${getExportDateStamp()}.xlsx`);
       },
       {
         onSuccessMsg: 'exportPatientsSuccess',

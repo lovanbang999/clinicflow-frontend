@@ -85,7 +85,7 @@
   },
   "receipt": {
     "title": "HÓA ĐƠN THANH TOÁN DỊCH VỤ Y TẾ",
-    "clinicName": "Hệ thống Phòng khám Đa khoa SmartClinic",
+    "clinicName": "{brand}",
     "clinicAddress": "Số 123 Đường Sức Khỏe, Quận Trung Tâm, TP. Hà Nội",
     "clinicPhone": "Hotline: 1900 6868",
     "patientName": "Khách hàng / Bệnh nhân",

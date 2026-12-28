@@ -1,6 +1,6 @@
-# Đồ án: Hệ thống Quản lý Đặt lịch khám và Xếp hàng thông minh (SmartClinic) - Frontend Portal
+# Đồ án: Hệ thống Quản lý Đặt lịch khám và Xếp hàng thông minh (Seedwell Clinic) - Frontend Portal
 
-Dự án này là phân hệ **Frontend Portal** của hệ thống **SmartClinic** (Hệ thống Quản lý Đặt lịch khám và Xếp hàng thông minh). Ứng dụng được xây dựng trên nền tảng **Next.js 16** và **React 19**, mang lại giao diện hiện đại, tối ưu hiệu năng và cung cấp trải nghiệm sử dụng mượt mà cho 4 nhóm đối tượng người dùng: Bệnh nhân, Bác sĩ, Tiếp tân và Quản trị viên.
+Dự án này là phân hệ **Frontend Portal** của hệ thống **Seedwell Clinic** (Hệ thống Quản lý Đặt lịch khám và Xếp hàng thông minh). Ứng dụng được xây dựng trên nền tảng **Next.js 16** và **React 19**, mang lại giao diện hiện đại, tối ưu hiệu năng và cung cấp trải nghiệm sử dụng mượt mà cho 4 nhóm đối tượng người dùng: Bệnh nhân, Bác sĩ, Tiếp tân và Quản trị viên.
 
 ---
 
@@ -18,7 +18,7 @@ Dự án này là phân hệ **Frontend Portal** của hệ thống **SmartClini
 
 ## 1. Giới thiệu phân hệ Frontend
 
-Phân hệ Frontend đóng vai trò là cổng giao tiếp trực tiếp của người dùng với hệ thống SmartClinic. Ứng dụng tập trung tối ưu hóa trải nghiệm người dùng (UX) thông qua các tiêu chí:
+Phân hệ Frontend đóng vai trò là cổng giao tiếp trực tiếp của người dùng với hệ thống Seedwell Clinic. Ứng dụng tập trung tối ưu hóa trải nghiệm người dùng (UX) thông qua các tiêu chí:
 - **Tối ưu hóa thiết bị di động (Mobile-First Design):** Hỗ trợ hiển thị responsive mượt mà trên điện thoại, máy tính bảng và máy tính để bàn.
 - **Hỗ trợ đa ngôn ngữ (Bilingual English/Vietnamese):** Bản địa hóa hoàn chỉnh nội dung giao diện.
 - **Thời gian thực (Real-time updates):** Cập nhật liên tục trạng thái hàng đợi và lịch khám không cần tải lại trang.
@@ -178,7 +178,7 @@ export default function WelcomeHeader() {
 
 #### 1. Di chuyển vào thư mục Frontend
 ```bash
-cd SmartClinic/frontend
+cd sclinic-frontend
 ```
 
 #### 2. Cài đặt thư viện phụ thuộc
@@ -199,9 +199,6 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api
 
 # Địa chỉ chạy Frontend
 NEXT_PUBLIC_APP_URL=http://localhost:3000
-
-# Tên ứng dụng hiển thị trên trình duyệt
-NEXT_PUBLIC_APP_NAME="SmartClinic"
 
 # Ngôn ngữ mặc định của trang web (vi: Tiếng Việt, en: Tiếng Anh)
 NEXT_PUBLIC_DEFAULT_LOCALE=vi

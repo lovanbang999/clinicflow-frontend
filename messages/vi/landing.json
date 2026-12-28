@@ -130,13 +130,13 @@
   },
   "cta": {
     "title": "Sức Khỏe Của Bạn Là Ưu Tiên Của Chúng Tôi",
-    "subtitle": "Hàng nghìn gia đình tin tưởng Smart Clinic cho nhu cầu y tế của họ. Trải nghiệm chăm sóc sức khỏe thực sự quan tâm.",
+    "subtitle": "Hàng nghìn gia đình tin tưởng {brand} cho nhu cầu y tế của họ. Trải nghiệm chăm sóc sức khỏe thực sự quan tâm.",
     "button": "Đặt Lịch Khám",
     "secondaryButton": "Tìm Phòng Khám"
   },
   "footer": {
     "tagline": "Cung cấp dịch vụ chăm sóc sức khỏe đẳng cấp thế giới với trọng tâm là sự thoải mái của bệnh nhân và điều trị y tế tiên tiến.",
-    "copyright": "© {year} Smart Clinic. Tất cả quyền được bảo lưu.",
+    "copyright": "© {year} {brand}. Tất cả quyền được bảo lưu.",
     "patients": "Bệnh nhân",
     "findDoctor": "Tìm bác sĩ",
     "bookAppointment": "Đặt lịch khám",
@@ -190,11 +190,11 @@
     "closed": "Đóng cửa"
   },
   "about": {
-    "title": "Về Smart Clinic",
+    "title": "Về {brand}",
     "subtitle": "Kết nối Đổi mới và Sự tận tâm trong Chăm sóc Sức khỏe",
     "story": {
       "title": "Câu chuyện của chúng tôi",
-      "p1": "Được thành lập vào năm 2020, Smart Clinic bắt đầu với một tầm nhìn đơn giản nhưng mạnh mẽ: giúp mọi người tiếp cận dịch vụ y tế chất lượng cao một cách hiệu quả và thân thiện thông qua đổi mới kỹ thuật số.",
+      "p1": "Được thành lập vào năm 2020, {brand} bắt đầu với một tầm nhìn đơn giản nhưng mạnh mẽ: giúp mọi người tiếp cận dịch vụ y tế chất lượng cao một cách hiệu quả và thân thiện thông qua đổi mới kỹ thuật số.",
       "p2": "Chúng tôi tin rằng công nghệ nên trao quyền cho mối quan hệ giữa bác sĩ và bệnh nhân, chứ không phải thay thế nó. Nền tảng của chúng tôi được thiết kế để giảm thiểu gánh nặng hành chính, cho phép các đội ngũ y tế tập trung vào điều quan trọng nhất — sức khỏe của bạn."
     },
     "mission": {
@@ -217,7 +217,7 @@
       }
     },
     "stats": {
-      "title": "Smart Clinic qua những con số",
+      "title": "{brand} qua những con số",
       "doctors": "Bác sĩ đang hoạt động",
       "patients": "Bệnh nhân hài lòng",
       "appointments": "Lượt khám hàng tháng",

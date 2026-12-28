@@ -6,7 +6,7 @@ const mockAuthState = () => {
     state: {
       user: {
         id: 'rec-1',
-        email: 'receptionist@smartclinic.com',
+        email: 'receptionist@sclinic.tech',
         fullName: 'Receptionist Test',
         role: 'RECEPTIONIST'
       },

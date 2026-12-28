@@ -6,6 +6,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import { format } from 'date-fns';
 import { vi, enUS } from 'date-fns/locale';
 import { Booking } from '@/types';
+import { BRAND_SHORT_NAME } from '@/lib/seo/site';
 
 interface PrintableWalkinTicketProps {
   booking: Booking;
@@ -128,7 +129,7 @@ export function PrintableWalkinTicket({ booking, queue }: PrintableWalkinTicketP
 
         {/* Footer */}
         <div className="mt-8 text-center text-[8px] text-slate-400 font-bold uppercase tracking-widest">
-          SmartClinic - Powered by ANTIGRAVITY
+          {BRAND_SHORT_NAME} - Powered by ANTIGRAVITY
         </div>
       </div>
     </div>

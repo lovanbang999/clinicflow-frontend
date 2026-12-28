@@ -1,4 +1,5 @@
 import { Invoice, InvoiceStatus } from '@/features/billing/api/billing';
+import type { PrintedClinicProfile } from '@/features/settings/api/settings';
 import { format } from 'date-fns';
 import { formatCurrency } from '@/lib/utils/formatters';
 
@@ -10,7 +11,7 @@ const escapeHtml = (value: unknown): string =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-export const printInvoice = (inv: Invoice, t: (key: string) => string) => {
+export const printInvoice = (inv: Invoice, t: (key: string) => string, clinic: PrintedClinicProfile) => {
   const printWindow = window.open('', '_blank', 'width=800,height=900');
   if (!printWindow) return;
   printWindow.opener = null;
@@ -80,9 +81,9 @@ export const printInvoice = (inv: Invoice, t: (key: string) => string) => {
       <body>
         <div class="header">
           <div class="clinic-info">
-            <div class="clinic-name">${escapeHtml(t('receipt.clinicName'))}</div>
-            <div class="clinic-detail">${escapeHtml(t('receipt.clinicAddress'))}</div>
-            <div class="clinic-detail">${escapeHtml(t('receipt.clinicPhone'))}</div>
+            <div class="clinic-name">${escapeHtml(clinic.name || t('receipt.clinicName'))}</div>
+            <div class="clinic-detail">${escapeHtml(clinic.address || t('receipt.clinicAddress'))}</div>
+            <div class="clinic-detail">${escapeHtml(clinic.phone ? `Hotline: ${clinic.phone}` : t('receipt.clinicPhone'))}</div>
           </div>
           <div class="invoice-meta">
             <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">#${escapeHtml(inv.invoiceNumber)}</div>

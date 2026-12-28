@@ -8,6 +8,7 @@ import { Printer, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { formatCurrency } from '@/lib/utils/formatters';
+import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 
 interface PatientInvoiceDetailsProps {
   inv: Invoice;
@@ -16,6 +17,7 @@ interface PatientInvoiceDetailsProps {
 
 export function PatientInvoiceDetails({ inv, onPrint }: PatientInvoiceDetailsProps) {
   const t = useTranslations('patientOverview');
+  const clinic = useClinicProfile();
   const locale = useLocale();
   const dateLocale = locale === 'vi' ? vi : undefined;
 
@@ -31,13 +33,13 @@ export function PatientInvoiceDetails({ inv, onPrint }: PatientInvoiceDetailsPro
       <div className="flex flex-col md:flex-row justify-between items-start gap-4 pb-4 border-b border-slate-200/60 dark:border-slate-850">
         <div className="space-y-1">
           <h4 className="font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {t('receipt.clinicName')}
+            {clinic.name || t('receipt.clinicName')}
           </h4>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            {t('receipt.clinicAddress')}
+            {clinic.address || t('receipt.clinicAddress')}
           </p>
           <p className="text-xs text-slate-400 dark:text-slate-500">
-            {t('receipt.clinicPhone')}
+            {clinic.phone ? `Hotline: ${clinic.phone}` : t('receipt.clinicPhone')}
           </p>
         </div>
         <div className="text-left md:text-right space-y-1 md:self-end">

@@ -1,4 +1,5 @@
 import { LockSimpleIcon } from '@phosphor-icons/react/dist/ssr';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 export function AdminFooter() {
   return (
@@ -13,7 +14,7 @@ export function AdminFooter() {
           <span>Data Fully Encrypted (AES-256)</span>
         </div>
       </div>
-      <div>© 2026 Smart Clinic • v1.0.0</div>
+      <div>© 2026 {BRAND_NAME} • v1.0.0</div>
     </footer>
   );
 }

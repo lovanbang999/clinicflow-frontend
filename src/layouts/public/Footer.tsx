@@ -3,6 +3,7 @@
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 const disabledFooterLinkClass = 'text-slate-600 cursor-not-allowed';
 
@@ -20,7 +21,7 @@ export function LandingFooter() {
               <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center">
                 <Image src="/logo.svg" alt="Logo" width={32} height={32} className="w-8 h-8 md:w-10 md:h-10" />
               </div>
-              <span className="font-bold text-2xl text-white tracking-tight">Smart Clinic</span>
+              <span className="font-bold text-2xl text-white tracking-tight">{BRAND_NAME}</span>
             </div>
             <p className="max-w-xs mb-10 text-lg leading-relaxed">
               {t('tagline')}

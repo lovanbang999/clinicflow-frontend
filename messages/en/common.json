@@ -217,7 +217,7 @@
     "createProfileFailedError": "Failed to create profile"
   },
   "metadata": {
-    "title": "SmartClinic - Fast & Professional Medical Booking",
+    "title": "{brand} - Fast & Professional Medical Booking",
     "description": "Smart management system for medical appointments and queues."
   }
 }

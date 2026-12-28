@@ -219,7 +219,7 @@
     "savePrescriptionError": "Không thể lưu đơn thuốc. Vui lòng thử lại."
   },
   "metadata": {
-    "title": "Phòng Khám SmartClinic - Đặt lịch khám nhanh chóng, tiện lợi",
+    "title": "{brand} - Đặt lịch khám nhanh chóng, tiện lợi",
     "description": "Hệ thống quản lý đặt lịch và hàng đợi thông minh cho phòng khám"
   }
 }

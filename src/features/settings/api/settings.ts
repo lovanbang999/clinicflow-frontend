@@ -34,7 +34,15 @@ export interface AdminSettings {
   security: Record<string, unknown>;
 }
 
+/** Details printed on invoices, receipts and medical records. */
+export type PrintedClinicProfile = Partial<Pick<ClinicProfile, 'name' | 'address' | 'phone' | 'taxId'>>;
+
 export const settingsApi = {
+  getClinicProfile: async (): Promise<PrintedClinicProfile> => {
+    const response = await apiClient.get<ApiResponse<PrintedClinicProfile>>('/clinic-profile');
+    return response.data.data ?? {};
+  },
+
   getAllSettings: async (): Promise<AdminSettings> => {
     const response = await apiClient.get<ApiResponse<AdminSettings>>('/admin/settings');
     if (!response.data.data) throw new Error('Failed to fetch admin settings');

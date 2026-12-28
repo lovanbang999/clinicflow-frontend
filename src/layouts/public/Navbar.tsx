@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import Image from 'next/image';
 import { ListIcon, XIcon } from '@phosphor-icons/react';
+import { BRAND_NAME } from '@/lib/seo/site';
 
 export function LandingNavbar() {
   const tLanding = useTranslations('landing');
@@ -32,7 +33,7 @@ export function LandingNavbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 md:gap-3">
             <Image src="/logo.svg" alt="Logo" width={32} height={32} className="w-8 h-8 md:w-10 md:h-10" />
-            <span className="font-bold text-xl md:text-2xl tracking-tight text-slate-900">Smart Clinic</span>
+            <span className="font-bold text-xl md:text-2xl tracking-tight text-slate-900">{BRAND_NAME}</span>
           </Link>
 
           {/* Navigation Links - Desktop */}

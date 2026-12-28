@@ -85,7 +85,7 @@
   },
   "receipt": {
     "title": "MEDICAL SERVICE INVOICE",
-    "clinicName": "SmartClinic General Clinic System",
+    "clinicName": "{brand}",
     "clinicAddress": "123 Health Street, Central District, Hanoi",
     "clinicPhone": "Hotline: 1900 6868",
     "patientName": "Customer / Patient",
