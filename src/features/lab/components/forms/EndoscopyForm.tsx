@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 import { useResultForm } from '@/features/lab/hooks/useResultForm';
+import { parseResultText } from '@/features/lab/utils/parse-result-text';
 import { FormSection } from './shared/FormSection';
 import { FormSelect } from './shared/FormSelect';
 import { FormField } from './shared/FormField';
@@ -53,7 +54,7 @@ export function EndoscopyForm({
     handleFileDelete,
     handleSubmit,
   } = useResultForm<EndoscopyFinding>({
-    initialData: initialResultText ? JSON.parse(initialResultText) : DEFAULT_FINDINGS,
+    initialData: parseResultText(initialResultText, DEFAULT_FINDINGS, 'description'),
     initialFileUrl,
     initialIsAbnormal,
     initialAbnormalNote,

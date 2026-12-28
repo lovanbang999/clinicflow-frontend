@@ -9,6 +9,7 @@ import {
   MonitorIcon,
 } from '@phosphor-icons/react';
 import { useResultForm } from '@/features/lab/hooks/useResultForm';
+import { parseResultText } from '@/features/lab/utils/parse-result-text';
 import { FormSection } from './shared/FormSection';
 import { UploadCard } from './shared/UploadCard';
 import { ImagingParameterGrid } from './sub-components/imaging/ImagingParameterGrid';
@@ -51,7 +52,7 @@ export function ImagingForm({
     handleFileDelete,
     handleSubmit,
   } = useResultForm<ImagingFinding>({
-    initialData: initialResultText ? JSON.parse(initialResultText) : DEFAULT_FINDINGS,
+    initialData: parseResultText(initialResultText, DEFAULT_FINDINGS, 'conclusion'),
     initialFileUrl,
     initialIsAbnormal,
     initialAbnormalNote,
