@@ -1,13 +1,9 @@
-name: 🚀 CI/CD - Seedwell Clinic Frontend
+name: 🚀 Deploy - Seedwell Clinic Frontend
 
+# Only when development is merged into main. Pull requests run ci.yml.
 on:
   push:
     branches:
-      - main
-      - master
-  pull_request:
-    branches:
-      - development
       - main
       - master
 
@@ -17,35 +13,11 @@ env:
 
 jobs:
   # ============================================================
-  # Job 1: Lint, type check, tests and build
+  # Job 1: All checks from ci.yml
   # ============================================================
   check:
     name: 🔍 Checks
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: "yarn"
-
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-
-      - name: Lint
-        run: yarn lint
-
-      - name: Type check
-        run: yarn tsc --noEmit
-
-      - name: Unit tests
-        run: yarn vitest run
-
-      - name: Build
-        run: yarn build
+    uses: ./.github/workflows/ci.yml
 
   # ============================================================
   # Job 2: Build & Push Docker Image
@@ -54,8 +26,6 @@ jobs:
     name: 🐳 Build & Push Docker Image
     runs-on: ubuntu-latest
     needs: check
-    # Chỉ build khi push lên main/master (không build trên PR)
-    if: github.event_name == 'push'
     permissions:
       contents: read
       packages: write
@@ -104,7 +74,6 @@ jobs:
     name: 🚢 Deploy to VPS
     runs-on: ubuntu-latest
     needs: build
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     environment: production
 
     steps:
