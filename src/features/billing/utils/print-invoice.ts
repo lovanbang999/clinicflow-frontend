@@ -87,7 +87,7 @@ export const printInvoice = (inv: Invoice, t: (key: string) => string, clinic: P
           </div>
           <div class="invoice-meta">
             <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">#${escapeHtml(inv.invoiceNumber)}</div>
-            <div>Ngày tạo: <strong>${escapeHtml(formattedDate)}</strong></div>
+            <div>${escapeHtml(t('receipt.createdAt'))}: <strong>${escapeHtml(formattedDate)}</strong></div>
           </div>
         </div>
         

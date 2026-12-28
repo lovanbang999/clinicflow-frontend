@@ -22,16 +22,10 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
 } from '@phosphor-icons/react';
+import { calcAge } from '@/lib/utils/patient.utils';
+import { resultSummary } from '@/features/lab/utils/result-summary';
 
-const CATEGORY_OPTIONS = [
-  { value: 'ALL', label: 'Tất cả danh mục' },
-  { value: 'BLOOD_LAB', label: 'Huyết học / Sinh hóa' },
-  { value: 'IMAGING', label: 'Chẩn đoán hình ảnh' },
-  { value: 'ECG', label: 'Thăm dò chức năng (Điện tim)' },
-  { value: 'ENDOSCOPY', label: 'Nội soi tiêu hóa' },
-  { value: 'SPIROMETRY', label: 'Thăm dò chức năng phổi' },
-  { value: 'GENERAL', label: 'Cận lâm sàng chung' },
-];
+const CATEGORIES = ['ALL', 'BLOOD_LAB', 'IMAGING', 'ECG', 'ENDOSCOPY', 'SPIROMETRY', 'GENERAL'];
 
 export default function TechnicianHistoryPage() {
   const t = useTranslations('technicianWorklist');
@@ -122,9 +116,9 @@ export default function TechnicianHistoryPage() {
               <SelectValue placeholder={t('historyPage.allCategories')} />
             </SelectTrigger>
             <SelectContent position="popper">
-              {CATEGORY_OPTIONS.map((opt) => (
-                <SelectItem key={opt.value} value={opt.value}>
-                  {opt.value === 'ALL' ? t('historyPage.allCategories') : t(`workspace.types.${opt.value}` as Parameters<typeof t>[0])}
+              {CATEGORIES.map((category) => (
+                <SelectItem key={category} value={category}>
+                  {category === 'ALL' ? t('historyPage.allCategories') : t(`workspace.types.${category}` as Parameters<typeof t>[0])}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -218,10 +212,10 @@ export default function TechnicianHistoryPage() {
                       </div>
 
                       {/* Doctor Notes / Result Preview */}
-                      {order.result?.resultText && (
+                      {resultSummary(order.result?.resultText) && (
                         <div className="text-xs text-slate-500 line-clamp-2 bg-slate-50/50 border border-slate-100 p-3 rounded-xl font-medium max-w-3xl">
                           <span className="font-bold text-slate-600 block mb-0.5 uppercase tracking-wider text-[9px]">{t('forms.shared.conclusion')}</span>
-                          {order.result.resultText}
+                          {resultSummary(order.result?.resultText)}
                         </div>
                       )}
 
@@ -230,7 +224,7 @@ export default function TechnicianHistoryPage() {
                         <span className="flex items-center gap-1">
                           <UserIcon size={14} weight="bold" />
                           {p?.gender === 'MALE' ? t('workspace.gender.male') : p?.gender === 'FEMALE' ? t('workspace.gender.female') : 'N/A'}
-                          {p?.dateOfBirth ? ` • ${new Date().getFullYear() - new Date(p.dateOfBirth).getFullYear()} ${t('workspace.sidebar.ageUnit')}` : ''}
+                          {p?.dateOfBirth ? ` • ${calcAge(p.dateOfBirth)} ${t('workspace.sidebar.ageUnit')}` : ''}
                         </span>
                         <span className="flex items-center gap-1">
                           <CalendarIcon size={14} weight="bold" />

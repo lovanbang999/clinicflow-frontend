@@ -25,6 +25,7 @@ import {
 import { getInitials } from '@/lib/utils/helpers';
 import type { PatientRow } from '@/features/patients/components/admin/PatientTable';
 import { BRAND_NAME } from '@/lib/seo/site';
+import { QuestionIcon } from '@phosphor-icons/react';
 
 type PatientQuickViewDrawerProps = {
   open: boolean;
@@ -296,7 +297,10 @@ export function PatientQuickViewDrawer({
                             </span>
                           ))
                         ) : (
-                          <span className="text-sm text-red-500/70 italic">{t('allergies.empty')}</span>
+                          <span className="flex items-center gap-2 text-[13px] font-medium text-amber-800">
+                            <QuestionIcon size={18} weight="fill" />
+                            {t('allergies.empty')}
+                          </span>
                         )}
                       </div>
                     </div>

@@ -2,9 +2,11 @@
 
 import { useTranslations } from 'next-intl';
 import { useWalkinBooking } from '@/features/walkin-booking/components/WalkinBookingContext';
+import { usePermissions } from '@/lib/auth/usePermissions';
 
 export function CreatePatientForm() {
   const t = useTranslations('receptionistWalkinBooking.patient');
+  const canEditHealth = usePermissions()('patient.health.edit');
   const {
     newPatient,
     setNewPatient,
@@ -90,6 +92,7 @@ export function CreatePatientForm() {
             <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">{t('nationalIdLabel')}</label>
             <input type="text" value={newPatient.nationalId} onChange={(e) => setNewPatient({ ...newPatient, nationalId: e.target.value })} className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium focus:outline-none focus:border-[#1570EF] focus:ring-[3px] focus:ring-[#1570EF]/10 transition-all" placeholder={t('nationalIdPlaceholder')} />
           </div>
+          {canEditHealth && (
           <div className="col-span-2 sm:col-span-1">
             <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">{t('bloodTypeLabel')}</label>
             <select value={newPatient.bloodType} onChange={(e) => setNewPatient({ ...newPatient, bloodType: e.target.value })} className="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl text-[14px] font-medium focus:outline-none focus:border-[#1570EF] focus:ring-[3px] focus:ring-[#1570EF]/10 transition-all appearance-none cursor-pointer">
@@ -104,6 +107,7 @@ export function CreatePatientForm() {
               <option value="AB-">AB-</option>
             </select>
           </div>
+          )}
 
           <div className="col-span-2">
             <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">{t('addressLabel')}</label>

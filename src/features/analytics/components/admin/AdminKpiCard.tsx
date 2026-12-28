@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 
 import { TrendUpIcon, TrendDownIcon } from '@phosphor-icons/react';
 
@@ -24,9 +25,10 @@ export function TrendDownBadge({ value }: { value: string }) {
 }
 
 export function StableBadge() {
+  const t = useTranslations('common');
   return (
     <span className="text-[#64748b] bg-[#f1f5f9] px-2 py-0.5 rounded-full text-xs font-bold">
-      Stable
+      {t('noChange')}
     </span>
   );
 }
@@ -38,7 +40,7 @@ interface AdminKpiCardProps {
   iconColor: string;
   title: string;
   value: string;
-  badge: React.ReactNode;
+  badge?: React.ReactNode;
   sub?: string;
 }
 

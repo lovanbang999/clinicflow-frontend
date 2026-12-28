@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslations, useLocale } from 'next-intl';
@@ -19,6 +20,7 @@ export function PrintableWalkinTicket({ booking, queue }: PrintableWalkinTicketP
   const locale = useLocale();
   const dateLocale = locale === 'vi' ? vi : enUS;
   const t = useTranslations('doctorWorkspace.printables.ticket');
+  const doctorName = useDoctorName();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -69,7 +71,7 @@ export function PrintableWalkinTicket({ booking, queue }: PrintableWalkinTicketP
         {/* Header */}
         <div className="text-center mb-6 border-b-2 border-slate-900 pb-4">
           <h1 className="text-2xl font-bold text-slate-900 uppercase tracking-tighter">{t('clinicName')}</h1>
-          <p className="text-[10px] font-bold text-slate-600 mt-1 uppercase tracking-tight">Hệ thống quản lý phòng khám thông minh</p>
+          <p className="text-[10px] font-bold text-slate-600 mt-1 uppercase tracking-tight">{t('tagline')}</p>
           <p className="text-[10px] text-slate-500 mt-1">{t('address')}</p>
         </div>
 
@@ -83,7 +85,7 @@ export function PrintableWalkinTicket({ booking, queue }: PrintableWalkinTicketP
              {booking.service?.name || 'KHÁM TỔNG QUÁT'}
           </p>
           <p className="text-xs font-bold text-slate-700 mt-1">
-            {t('doctor')}: {booking.doctor?.fullName || 'N/A'}
+            {t('doctor')}: {doctorName(booking.doctor?.fullName) || 'N/A'}
           </p>
           {booking.room && (
             <p className="text-xs font-black text-slate-900 mt-1">

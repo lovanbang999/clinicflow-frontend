@@ -13,6 +13,8 @@ import {
   StethoscopeIcon,
 } from '@phosphor-icons/react';
 import { useConsultation, type DraftServiceOrder, type DraftLabOrder } from './ConsultationContext';
+import { useDoctorName } from '@/hooks/useDoctorName';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 
 export function ConsultationRightPanel({ 
   isSaving, 
@@ -114,6 +116,7 @@ export function ConsultationRightPanel({
 
 function WorkflowStatus({ isPhase2, isFinalized, doctorName }: { isPhase2: boolean; isFinalized: boolean; doctorName?: string }) {
   const t = useTranslations('emr.visit');
+  const formatName = useDoctorName();
   
   return (
     <div>
@@ -129,7 +132,7 @@ function WorkflowStatus({ isPhase2, isFinalized, doctorName }: { isPhase2: boole
         />
         <StatusItem 
           label={t('rightPanel.workflow.consulting')} 
-          desc={`${t('rightPanel.dr') || 'BS.'} ${doctorName}`}
+          desc={formatName(doctorName)}
           isDone={isPhase2}
           isActive={!isPhase2}
           isLast={false}
@@ -211,6 +214,7 @@ interface SummaryItemProps {
 }
 
 function SummaryItem({ icon, label, count, total }: SummaryItemProps) {
+  const formatMoney = useLocaleCurrency();
   return (
     <div className="flex justify-between items-center text-[12px]">
       <span className="text-slate-500 flex items-center gap-1">
@@ -218,7 +222,7 @@ function SummaryItem({ icon, label, count, total }: SummaryItemProps) {
         {label} ({count})
       </span>
       <span className="font-medium text-slate-800">
-        {total > 0 ? `${total.toLocaleString('vi-VN')} đ` : '—'}
+        {total > 0 ? formatMoney(total) : '—'}
       </span>
     </div>
   );
@@ -375,6 +379,7 @@ interface DraftConfirmationDialogProps {
 function DraftConfirmationDialog({ isOpen, onClose, onConfirm, draftServices, draftLabs, expectedTotal, isSaving }: DraftConfirmationDialogProps) {
   const t = useTranslations('emr.visit');
   const tl = useTranslations('emr.lab');
+  const formatMoney = useLocaleCurrency();
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[425px]">
@@ -393,7 +398,7 @@ function DraftConfirmationDialog({ isOpen, onClose, onConfirm, draftServices, dr
                   <li key={`${d.service.id}-${i}`} className="flex flex-col gap-0.5">
                     <div className="flex justify-between gap-4">
                       <span className="truncate flex-1 text-slate-700">· {d.service.name}</span>
-                      <span className="font-medium">{(d.service.price ?? 0).toLocaleString('vi-VN')} đ</span>
+                      <span className="font-medium">{formatMoney(d.service.price ?? 0)}</span>
                     </div>
                   </li>
                 ))}
@@ -410,7 +415,7 @@ function DraftConfirmationDialog({ isOpen, onClose, onConfirm, draftServices, dr
                 {draftLabs.map((s, i) => (
                   <li key={`${s.service.id}-${i}`} className="flex justify-between gap-4">
                     <span className="truncate flex-1 text-slate-700">· {s.service.name}</span>
-                    <span className="font-medium">{(s.service.price ?? 0).toLocaleString('vi-VN')} đ</span>
+                    <span className="font-medium">{formatMoney(s.service.price ?? 0)}</span>
                   </li>
                 ))}
               </ul>
@@ -420,7 +425,7 @@ function DraftConfirmationDialog({ isOpen, onClose, onConfirm, draftServices, dr
           <div className="pt-3 border-t border-gray-100 flex justify-between items-center bg-blue-50/50 p-3 rounded-lg border border-blue-100">
             <span className="font-bold text-[13px] text-slate-700">{t('rightPanel.confirmDialog.totalExpected')}</span>
             <span className="font-bold text-[16px] text-blue-700">
-              {expectedTotal.toLocaleString('vi-VN')} đ
+              {formatMoney(expectedTotal)}
             </span>
           </div>
         </div>

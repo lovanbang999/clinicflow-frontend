@@ -1,3 +1,4 @@
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { format } from 'date-fns';
@@ -21,9 +22,10 @@ import {
   User, History, Fingerprint
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { resultSummary } from '@/features/lab/utils/result-summary';
 
 interface DoctorPatientDrawerProps {
-  patient: DoctorPatientSummary | null;
+  patient: (Pick<DoctorPatientSummary, 'id' | 'fullName'> & { patientCode?: string }) | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
@@ -31,6 +33,7 @@ interface DoctorPatientDrawerProps {
 export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatientDrawerProps) {
   const t = useTranslations('doctorPatients');
   const tEmr = useTranslations('emr');
+  const doctorName = useDoctorName();
   const currentLocale = useLocale();
   const locale = currentLocale === 'vi' ? vi : enUS;
 
@@ -244,7 +247,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                         </div>
                         {order.status === 'COMPLETED' && (order.resultText || order.resultFileUrl) && (
                           <div className="text-[11px] font-medium text-slate-500 ml-3 truncate max-w-[40%] flex items-center gap-1.5">
-                            {order.resultText && <span className="italic text-brand-600 dark:text-brand-400">{order.resultText}</span>}
+                            <span className="truncate">{resultSummary(order.resultText)}</span>
                             {order.resultFileUrl && (
                               <ImageIcon className="h-3 w-3 text-brand-500" />
                             )}
@@ -268,7 +271,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                         </div>
                         {order.status === 'COMPLETED' && (order.result?.resultText || order.result?.resultFileUrl) && (
                           <div className="text-[11px] font-medium text-slate-500 ml-3 truncate max-w-[40%] flex items-center gap-1.5">
-                            {order.result?.resultText && <span className="italic text-brand-600 dark:text-brand-400">{order.result.resultText}</span>}
+                            <span className="truncate">{resultSummary(order.result?.resultText)}</span>
                             {order.result?.resultFileUrl && (
                               <ImageIcon className="h-3 w-3 text-brand-500" />
                             )}
@@ -380,13 +383,10 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
             {t('drawer.desc')}
           </SheetDescription>
           {/* Background elements */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-indigo-500/5 rounded-full blur-3xl -ml-16 -mb-16 pointer-events-none" />
           
           <div className="relative flex flex-col md:flex-row gap-6 items-center md:items-start text-center md:text-left">
             <div className="relative shrink-0 group">
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-500 to-indigo-600 rounded-[28px] blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
-              <div className="w-24 h-24 rounded-[28px] bg-gradient-to-br from-brand-500 to-indigo-600 text-white shadow-2xl flex items-center justify-center font-black text-4xl shrink-0 ring-8 ring-white dark:ring-[#0c101a] relative">
+              <div className="w-24 h-24 rounded-[28px] bg-[#0f75bd] text-white shadow-2xl flex items-center justify-center font-black text-4xl shrink-0 ring-8 ring-white dark:ring-[#0c101a] relative">
                 {historyData?.patientProfile.fullName.substring(0, 1) || patient?.fullName.substring(0, 1)}
               </div>
               <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-2xl bg-white dark:bg-slate-800 shadow-xl border-4 border-white dark:border-[#0c101a] flex items-center justify-center">
@@ -525,7 +525,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                                     <div className="text-[12px] text-slate-500 font-bold flex items-center gap-2 opacity-80 truncate">
                                       <span className="text-slate-800 dark:text-slate-200">{visit.booking?.service?.name || '--'}</span>
                                       <span className="text-slate-300">/</span>
-                                      <span className="truncate">{visit.booking?.doctor?.fullName || '--'}</span>
+                                      <span className="truncate">{doctorName(visit.booking?.doctor?.fullName) || '--'}</span>
                                     </div>
                                   </div>
                                 </div>

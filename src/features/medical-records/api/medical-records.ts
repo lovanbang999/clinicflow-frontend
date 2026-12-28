@@ -401,6 +401,7 @@ export const medicalRecordsApi = {
     const res = await apiClient.get(`medical-records/${bookingId}/results`);
     return res.data.data;
   },
+  logPrint: (bookingId: string) => apiClient.post(`medical-records/${bookingId}/print`),
   saveDiagnosis: async (bookingId: string, dto: SaveDiagnosisDto) => {
     const res = await apiClient.patch(`medical-records/${bookingId}/diagnose`, dto);
     return res.data.data;

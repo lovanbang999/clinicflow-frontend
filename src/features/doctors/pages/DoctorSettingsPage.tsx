@@ -10,6 +10,7 @@ import { UserCircleIcon, CameraIcon, LockSimpleIcon, StethoscopeIcon } from '@ph
 import { PersonalInfoTab } from '@/features/doctors/components/settings/PersonalInfoTab';
 import { ProfessionalTab } from '@/features/doctors/components/settings/ProfessionalTab';
 import { SecurityTab } from '@/features/doctors/components/settings/SecurityTab';
+import { usePermissions } from '@/lib/auth/usePermissions';
 
 export default function DoctorSettingsPage() {
   const t = useTranslations('doctorSettings');
@@ -17,6 +18,8 @@ export default function DoctorSettingsPage() {
   const tSec = useTranslations('doctorSettings.security');
   
   const { user } = useAuthStore();
+  // The public profile is kept by the clinic owner
+  const canEditProfile = usePermissions()('staff.manage');
   const { updateProfile, uploadAvatar, changePassword, isLoading } = useProfile();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -162,7 +165,7 @@ export default function DoctorSettingsPage() {
                 />
               </div>
             ) : (
-              <div className="size-20 rounded-full bg-gradient-to-br from-[#1392ec] to-blue-700 flex items-center justify-center text-white text-2xl font-bold shadow-md">
+              <div className="size-20 rounded-full bg-[#0f75bd] flex items-center justify-center text-white text-2xl font-bold shadow-md">
                 {initials}
               </div>
             )}
@@ -202,7 +205,7 @@ export default function DoctorSettingsPage() {
           { id: 'info', label: t('tabs.personalInfo'), icon: UserCircleIcon },
           { id: 'professional', label: t('tabs.professionalProfile'), icon: StethoscopeIcon },
           { id: 'security', label: t('tabs.security'), icon: LockSimpleIcon },
-        ] as const).map(({ id, label, icon: Icon }) => (
+        ] as const).filter(({ id }) => id !== 'professional' || canEditProfile).map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             onClick={() => setActiveTab(id)}

@@ -12,6 +12,7 @@ import {
   ClockIcon,
 } from '@phosphor-icons/react';
 import { NextBooking } from '@/types/dashboard';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 interface NextAppointmentProps {
   nextBooking: NextBooking | null | undefined;
@@ -19,6 +20,7 @@ interface NextAppointmentProps {
 
 export function NextAppointmentCard({ nextBooking }: NextAppointmentProps) {
   const t = useTranslations('patientOverview');
+  const doctorName = useDoctorName();
   const locale = useLocale();
   const dateLocale = locale === 'vi' ? vi : enUS;
 
@@ -67,7 +69,7 @@ export function NextAppointmentCard({ nextBooking }: NextAppointmentProps) {
               {nextBooking.service?.name || t('labels.generalConsultation') || 'Khám tổng quát'}
             </h2>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              {t('doctorPrefix')} {nextBooking.doctor?.fullName || t('unknownDoctor') || 'Bác sĩ'}
+              {doctorName(nextBooking.doctor?.fullName) || t('unknownDoctor')}
             </p>
           </div>
         </div>
@@ -85,7 +87,7 @@ export function NextAppointmentCard({ nextBooking }: NextAppointmentProps) {
             {nextBooking.service?.name || t('labels.generalConsultation') || 'Khám tổng quát'}
           </h2>
           <p className="hidden md:block text-slate-500 dark:text-slate-400 mb-6 text-lg">
-            {t('withDoctor')} <span className="text-slate-900 dark:text-white font-semibold">{t('doctorPrefix')} {nextBooking.doctor?.fullName || t('unknownDoctor') || 'Bác sĩ'}</span>
+            {t('withDoctor')} <span className="text-slate-900 dark:text-white font-semibold">{doctorName(nextBooking.doctor?.fullName) || t('unknownDoctor')}</span>
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-8 w-full">

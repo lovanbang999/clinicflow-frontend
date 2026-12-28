@@ -16,6 +16,7 @@ import {
 import { User, Gender } from '@/types';
 import { RegisterPatientDto } from '@/features/users/api/users';
 import { cn } from '@/lib/utils';
+import { usePermissions } from '@/lib/auth/usePermissions';
 
 type PatientEditModalProps = {
   open: boolean;
@@ -40,6 +41,7 @@ export function PatientEditModal({
   onSubmit,
 }: PatientEditModalProps) {
   const t = useTranslations('receptionistPatients.editModal');
+  const canEditHealth = usePermissions()('patient.health.edit');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -246,6 +248,7 @@ export function PatientEditModal({
                     className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
                   />
                 </div>
+                {canEditHealth && (
                 <div>
                   <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.bloodType')}</label>
                   <select
@@ -265,35 +268,8 @@ export function PatientEditModal({
                     <option value="AB-">AB-</option>
                   </select>
                 </div>
-                <div>
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.insuranceNumber')}</label>
-                  <input
-                    name="insuranceNumber"
-                    value={formData.insuranceNumber}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.insuranceProvider')}</label>
-                  <input
-                    name="insuranceProvider"
-                    value={formData.insuranceProvider}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
-                    placeholder={t('form.insuranceProviderPlaceholder')}
-                  />
-                </div>
-                <div className="col-span-2">
-                   <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.insuranceExpiry')}</label>
-                   <input
-                    type="date"
-                    name="insuranceExpiry"
-                    value={formData.insuranceExpiry}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
-                  />
-                </div>
+                )}
+                {canEditHealth && (
                 <div className="col-span-2">
                   <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.allergies')}</label>
                   <textarea
@@ -305,6 +281,8 @@ export function PatientEditModal({
                     placeholder={t('form.allergiesPlaceholder')}
                   />
                 </div>
+                )}
+                {canEditHealth && (
                 <div className="col-span-2">
                   <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.chronicConditions')}</label>
                   <textarea
@@ -316,6 +294,7 @@ export function PatientEditModal({
                     placeholder={t('form.chronicConditionsPlaceholder')}
                   />
                 </div>
+                )}
               </div>
             </div>
           </form>

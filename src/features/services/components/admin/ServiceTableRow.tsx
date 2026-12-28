@@ -11,7 +11,7 @@ import * as LucideIcons from 'lucide-react';
 import { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { type Service, iconColor } from './types';
-import { formatCurrency } from '@/lib/utils/formatters';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 import { getLeadingInitials } from '@/lib/utils/helpers';
 
 type Props = {
@@ -24,6 +24,7 @@ type Props = {
 
 export function ServiceTableRow({ service, index, onEdit, onDelete, onRestore }: Props) {
   const t = useTranslations('adminServices.table');
+  const formatCurrency = useLocaleCurrency();
 
   const IconComponent = service.iconUrl && (LucideIcons as unknown as Record<string, LucideIcon>)[service.iconUrl] 
     ? (LucideIcons as unknown as Record<string, LucideIcon>)[service.iconUrl] 

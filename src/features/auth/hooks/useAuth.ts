@@ -1,8 +1,10 @@
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { useAuthStore } from '@/lib/store/authStore';
 import { authApi } from '@/features/auth/api/auth';
-import type { LoginRequest, RegisterRequest } from '@/types/auth';
+import { markActivity } from '@/lib/auth/idle';
+import type { LoginRequest, RegisterRequest, StaffLoginRequest } from '@/types/auth';
+import type { User } from '@/types';
 import { toast } from 'sonner';
 import { useApiHandler } from '@/hooks/useApiHandler';
 
@@ -14,65 +16,31 @@ export const useAuth = () => {
     user,
     isAuthenticated,
     isLoading: storeLoading,
-    login: setLogin,
-    logout: clearAuth,
     setLoading,
   } = useAuthStore();
 
   const { execute, isLoading: actionLoading } = useApiHandler();
 
-  const login = async (credentials: LoginRequest) => {
-    return execute(
-      async () => {
-        setLoading(true);
-        const response = await authApi.login(credentials);
-        if (!response.success) throw new Error(response.message || 'Login failed');
-        
-        const { user: authedUser, accessToken, refreshToken } = response.data;
-        setLogin(authedUser, accessToken, refreshToken);
-        
-        // Show success toast manually because dynamic description is used
+  /** Where to go next is up to `PublicRoute`, which sees the session appear. */
+  const signIn = (request: () => Promise<User>) => {
+    setLoading(true);
+    return execute(request, {
+      showSuccessToast: false,
+      errorFallbackMsg: t('login.failed'),
+      onSuccess: (signedIn) => {
+        markActivity();
         toast.success(t('login.success'), {
-          description: t('login.successDescription', { name: authedUser.fullName }),
+          description: t('login.successDescription', { name: signedIn.fullName }),
         });
-
-        const locale = window.location.pathname.split('/')[1] || 'vi';
-
-        if (authedUser.isPasswordTemp) {
-          router.push(`/${locale}/change-password`);
-          return response;
-        }
-
-        switch (authedUser.role) {
-          case 'ADMIN': router.push(`/${locale}/admin`); break;
-          case 'DOCTOR': router.push(`/${locale}/doctor`); break;
-          case 'RECEPTIONIST': router.push(`/${locale}/receptionist`); break;
-          case 'TECHNICIAN': router.push(`/${locale}/technician`); break;
-          case 'PATIENT': {
-            const params = new URLSearchParams(window.location.search);
-            const callbackUrl = params.get('callbackUrl');
-            if (callbackUrl) {
-              const decoded = decodeURIComponent(callbackUrl);
-              const isSafeInternalPath =
-                decoded.startsWith('/') &&
-                !decoded.startsWith('//') &&
-                !decoded.includes('\\');
-              router.push(isSafeInternalPath ? decoded : `/${locale}/patient`);
-            } else {
-              router.push(`/${locale}/patient`);
-            }
-            break;
-          }
-          default: router.push(`/${locale}/`);
-        }
-        return response;
       },
-      {
-        showSuccessToast: false, // Handled manually above
-        errorFallbackMsg: t('login.failed'),
-      }
-    ).finally(() => setLoading(false));
+    }).finally(() => setLoading(false));
   };
+
+  const login = (credentials: LoginRequest) =>
+    signIn(() => authApi.login(credentials));
+
+  const staffLogin = (credentials: StaffLoginRequest) =>
+    signIn(() => authApi.staffLogin(credentials));
 
   const register = async (data: RegisterRequest) => {
     return execute(
@@ -92,23 +60,14 @@ export const useAuth = () => {
   };
 
   const logout = async () => {
-    try {
-      setLoading(true);
-      await authApi.logout();
-      clearAuth();
-
-      toast.success(t('logout.success'), {
-        description: t('logout.successDescription'),
-      });
-
-      router.push('/login');
-    } catch (err) {
-      console.error('Logout error:', err);
-      clearAuth();
-      router.push('/login');
-    } finally {
-      setLoading(false);
-    }
+    const isStaff = user?.accountType === 'STAFF';
+    setLoading(true);
+    await authApi.logout();
+    setLoading(false);
+    toast.success(t('logout.success'), {
+      description: t('logout.successDescription'),
+    });
+    router.push(isStaff ? '/staff/login' : '/login');
   };
 
   const verifyEmail = async (email: string, otp: string) => {
@@ -183,6 +142,7 @@ export const useAuth = () => {
     isAuthenticated,
     isLoading: storeLoading || actionLoading,
     login,
+    staffLogin,
     register,
     logout,
     verifyEmail,

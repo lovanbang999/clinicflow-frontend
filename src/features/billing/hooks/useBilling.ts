@@ -4,7 +4,7 @@ import { useState, useCallback } from 'react';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 import { useApiHandler } from '@/hooks/useApiHandler';
-import { InvoiceType, Invoice, PaginationData, LabOrderForBilling, ListInvoicesParams, billingApi, CreateInvoiceDto, AddPaymentDto, AddInvoiceItemDto, WorkspaceQueueItem, WorkspaceKpis } from '@/features/billing/api/billing';
+import { Invoice, PaginationData, LabOrderForBilling, ListInvoicesParams, billingApi, CreateInvoiceDto, AddPaymentDto, AddInvoiceItemDto, WorkspaceQueueItem, WorkspaceKpis } from '@/features/billing/api/billing';
 
 export interface ApiError extends Error {
   messageCode?: string;
@@ -21,16 +21,6 @@ export const getErrorKey = (messageCode?: string, defaultKey = 'generic') => {
     return `${parts[0]}.${parts[1]}`;
   }
   return defaultKey;
-};
-
-/** Returns a display label for an InvoiceType */
-export const getInvoiceTypeLabel = (type: InvoiceType): string => {
-  switch (type) {
-    case InvoiceType.CONSULTATION: return 'Khám';
-    case InvoiceType.SERVICE:       return 'Dịch vụ & CLS';
-    case InvoiceType.PHARMACY:     return 'Thuốc';
-    default:                       return type;
-  }
 };
 
 export const useBilling = () => {
@@ -139,7 +129,7 @@ export const useBilling = () => {
       {
         onSuccess: (updatedInvoice) => {
           if (updatedInvoice.status === 'PAID') {
-            toast.success('Đã thanh toán & hoàn tất hoá đơn');
+            toast.success(t('paidInFull'));
           } else {
             toast.success(t('paymentSuccess'));
           }

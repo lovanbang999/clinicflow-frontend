@@ -183,7 +183,7 @@
     },
     "allergies": {
       "title": "Allergies & Risks",
-      "empty": "No allergies recorded."
+      "empty": "Allergies not asked yet."
     },
     "activity": {
       "title": "Recent Activity",

@@ -65,7 +65,7 @@ export function ScheduleDayGantt({ visibleDoctors, filteredSchedules, loadingLis
                       <div className="flex flex-col min-w-0">
                         <p className="text-sm font-bold text-[#111518] truncate w-28" title={doc.fullName}>{doc.fullName}</p>
                         <p className="text-xs text-[#64748b] truncate w-28">
-                          {(doc as { doctorProfile?: { specialties?: string[] } }).doctorProfile?.specialties?.[0] ?? 'Đa khoa'}
+                          {(doc as { doctorProfile?: { specialties?: string[] } }).doctorProfile?.specialties?.[0] ?? tMs('slot.general')}
                         </p>
                       </div>
                     </div>
@@ -115,13 +115,13 @@ export function ScheduleDayGantt({ visibleDoctors, filteredSchedules, loadingLis
                         )}
                         style={style}
                         onClick={() => onEditSlot(slot)}
-                        title={`${slot.startTime}–${slot.endTime} · ${slot.maxPatients} BN${slot.room?.name ? ` · ${slot.room.name}` : ''} — Nhấp để chỉnh sửa`}
+                        title={`${slot.startTime} - ${slot.endTime} · ${tMs('slot.patients', { count: slot.maxPatients })}${slot.room?.name ? ` · ${slot.room.name}` : ''}`}
                       >
                         <p className={cn('text-xs font-bold leading-tight line-clamp-1', !slot.isActive ? 'text-gray-700' : color.textDark)}>
-                          {slot.startTime}–{slot.endTime}
+                          {slot.startTime} - {slot.endTime}
                         </p>
                         <p className={cn('text-[10px]', !slot.isActive ? 'text-gray-500' : color.textLight)}>
-                          {slot.maxPatients} BN {slot.room?.name && `· ${slot.room.name}`} {!slot.isActive && '(Đã tắt)'}
+                          {tMs('slot.patients', { count: slot.maxPatients })} {slot.room?.name && `· ${slot.room.name}`} {!slot.isActive && `(${tMs('slot.off')})`}
                         </p>
                       </div>
                     );

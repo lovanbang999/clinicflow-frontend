@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/select';
 import { useState, useRef } from 'react';
 import html2canvas from 'html2canvas';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { DownloadIcon, UserIcon } from '@phosphor-icons/react';
 import { useAdminRevenueChart } from '@/features/analytics/hooks/useAdminDashboard';
 import { RevenueChartItem } from '@/features/analytics/api/dashboard';
@@ -42,16 +42,16 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-// Format "YYYY-MM-01" -> "Jan", "Feb", etc.
-function formatMonth(dateStr: string): string {
+// "YYYY-MM-01" as the name of its month
+function formatMonth(dateStr: string, locale: string): string {
   const d = new Date(dateStr + 'T00:00:00');
-  return d.toLocaleString('en-US', { month: 'short' });
+  return d.toLocaleDateString(locale, { month: 'short' });
 }
 
-// Format "YYYY-MM-DD" -> "Jan 01", etc.
-function formatDay(dateStr: string): string {
+// "YYYY-MM-DD" as day and month
+function formatDay(dateStr: string, locale: string): string {
   const d = new Date(dateStr + 'T00:00:00');
-  return d.toLocaleString('en-US', { month: 'short', day: 'numeric' });
+  return d.toLocaleDateString(locale, { month: 'numeric', day: 'numeric' });
 }
 
 export function AdminRevenueTrendChart({ 
@@ -64,6 +64,7 @@ export function AdminRevenueTrendChart({
   const [isExporting, setIsExporting] = useState(false);
   const chartRef = useRef<HTMLDivElement>(null);
   const t = useTranslations('adminOverview.chart');
+  const dateLocale = useLocale() === 'vi' ? 'vi-VN' : 'en-GB';
 
   // If external data is NOT provided, use internal hook
   const { data: internalData, loading: internalLoading } = useAdminRevenueChart(
@@ -76,7 +77,7 @@ export function AdminRevenueTrendChart({
   const loading = externalLoading !== undefined ? externalLoading : internalLoading;
 
   const chartData = (data ?? []).map((point) => ({
-    label: isExternalRange ? formatDay(point.date) : (range === 'quarter' ? formatMonth(point.date) : formatDay(point.date)),
+    label: !isExternalRange && range === 'quarter' ? formatMonth(point.date, dateLocale) : formatDay(point.date, dateLocale),
     revenue: point.revenue,
   }));
 
@@ -187,13 +188,6 @@ export function AdminRevenueTrendChart({
             data={chartData}
             margin={{ top: 8, right: 4, left: 0, bottom: 0 }}
           >
-            <defs>
-              <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%"  stopColor="#1392ec" stopOpacity={0.15} />
-                <stop offset="95%" stopColor="#1392ec" stopOpacity={0} />
-              </linearGradient>
-            </defs>
-
             <CartesianGrid
               vertical={false}
               stroke="#f1f5f9"
@@ -204,14 +198,14 @@ export function AdminRevenueTrendChart({
               dataKey="label"
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 11, fill: '#cbd5e1', fontWeight: 600 }}
+              tick={{ fontSize: 11, fill: '#64748b', fontWeight: 600 }}
               dy={6}
             />
 
             <YAxis
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: '#cbd5e1', fontWeight: 600 }}
+              tick={{ fontSize: 10, fill: '#64748b', fontWeight: 600 }}
               tickFormatter={(v: number) =>
                 v >= 1_000_000
                   ? `${(v / 1_000_000).toFixed(1)}M`
@@ -239,7 +233,8 @@ export function AdminRevenueTrendChart({
               dataKey="revenue"
               stroke="#1392ec"
               strokeWidth={2.5}
-              fill="url(#revenueGradient)"
+              fill="#1392ec"
+              fillOpacity={0.1}
               dot={false}
               activeDot={{
                 r: 5,

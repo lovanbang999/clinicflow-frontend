@@ -58,10 +58,8 @@ export function Hero() {
   };
 
   return (
-    <header className="relative pt-12 pb-32 overflow-hidden bg-gradient-to-b from-white to-[#F0F7FF]">
+    <header className="relative pt-12 pb-32 overflow-hidden bg-[#F0F7FF]">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-[-10%] left-[10%] w-[50rem] h-[50rem] bg-blue-100/40 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-[-10%] right-[10%] w-[40rem] h-[40rem] bg-indigo-50/60 rounded-full blur-[80px]"></div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -71,7 +69,7 @@ export function Hero() {
               {t('hero.badge')}
             </div>
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 mb-6 leading-[1.1]">
-              {t('hero.titleLine1')} <br /><span className="text-gradient">{t('hero.titleLine2')}</span>
+              {t('hero.titleLine1')} <br /><span className="text-[#0f75bd]">{t('hero.titleLine2')}</span>
             </h1>
             <p className="max-w-xl text-lg text-slate-600 mb-10 font-medium leading-relaxed">
               {t('hero.description')}
@@ -145,7 +143,7 @@ export function Hero() {
             </div>
           </div>
           <div className="relative lg:h-[600px] w-full hidden lg:block">
-            <div className="absolute inset-0 bg-gradient-to-tr from-blue-100 to-white rounded-[40px] rotate-3 opacity-50"></div>
+            <div className="absolute inset-0 bg-blue-100 rounded-[40px] rotate-3 opacity-50"></div>
             <Image
               alt="Modern Medical Clinic Interior"
               className="object-cover rounded-[40px] shadow-2xl shadow-blue-900/10"
@@ -175,7 +173,6 @@ export function Hero() {
 
         {/* Search Feature */}
         <div className="max-w-4xl mx-auto mt-16 relative">
-          <div className="absolute -inset-1 bg-gradient-to-r from-[#1392ec]/10 to-blue-400/10 rounded-[24px] blur-md"></div>
           <div className="relative bg-white p-2 rounded-2xl shadow-lg border border-slate-100">
             <form onSubmit={handleSearch} className="flex flex-col md:flex-row items-center gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-100">
               <div className="flex-1 w-full relative group">

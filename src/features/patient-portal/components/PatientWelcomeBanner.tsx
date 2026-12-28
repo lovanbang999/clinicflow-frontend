@@ -16,7 +16,7 @@ export function PatientWelcomeBanner() {
   else if (hour >= 18 || hour < 5) greetingKey = 'greetingEvening';
 
   return (
-    <section className="bg-gradient-to-br from-[#EFF6FF] to-[#DBEAFE] dark:from-[#1E293B] dark:to-[#0F172A] rounded-2xl p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-blue-100 dark:border-slate-800">
+    <section className="bg-[#EAF4FD] dark:bg-[#1E293B] rounded-2xl p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-blue-100 dark:border-slate-800">
       <div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
           {user?.fullName ? t(greetingKey, { name: user.fullName }) : t('welcomeDefault')}

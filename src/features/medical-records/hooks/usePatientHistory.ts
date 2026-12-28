@@ -21,7 +21,7 @@ export function usePatientHistory() {
   );
 
   const visits = useMemo<PatientHistoryItem[]>(() => data?.items || [], [data?.items]);
-  const total = data?.total || 0;
+  const total = data?.pagination?.total ?? 0;
 
   // Auto-expand the first visit only once, after the first load
   const hasInitialized = useRef(false);

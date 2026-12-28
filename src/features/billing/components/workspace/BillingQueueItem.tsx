@@ -14,6 +14,8 @@ import { format } from 'date-fns';
 
 import { useTranslations } from 'next-intl';
 import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useDoctorName } from '@/hooks/useDoctorName';
+import { hasPaymentDue } from '@/features/billing/utils/payment-due';
 
 interface BillingQueueItemProps {
   item: WorkspaceQueueItem;
@@ -23,7 +25,9 @@ interface BillingQueueItemProps {
 
 export function BillingQueueItem({ item, isSelected, onClick }: BillingQueueItemProps) {
   const t = useTranslations('receptionistBilling');
-  const isPaid = item.pendingAmount === 0 && item.totalAmount > 0;
+  const doctorName = useDoctorName();
+  const mustPay = hasPaymentDue(item);
+  const isPaid = !mustPay && item.totalAmount > 0;
 
   const formatVND = useLocaleCurrency();
 
@@ -63,7 +67,7 @@ export function BillingQueueItem({ item, isSelected, onClick }: BillingQueueItem
 
           <div className="flex items-center gap-1.5 mt-1 text-xs text-slate-500">
             <StethoscopeIcon size={14} />
-            <span className="truncate">{t('queueItem.doctorPrefix')} {item.doctorName}</span>
+            <span className="truncate">{doctorName(item.doctorName)}</span>
           </div>
 
           <div className="flex flex-wrap gap-2 mt-3">
@@ -85,7 +89,7 @@ export function BillingQueueItem({ item, isSelected, onClick }: BillingQueueItem
                 <CheckCircleIcon size={12} weight="fill" />
                 {t('queueItem.paid')}
               </div>
-            ) : item.pendingAmount > 0 ? (
+            ) : mustPay ? (
               <div className="flex items-center gap-1 text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
                 <ClockIcon size={12} weight="fill" />
                 {t('queueItem.awaiting')}

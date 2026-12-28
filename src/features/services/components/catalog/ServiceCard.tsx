@@ -32,7 +32,7 @@ export function ServiceCard({ service, icon: Icon, color }: ServiceCardProps) {
             priority={false}
           />
         ) : (
-          <div className={`w-full h-full bg-gradient-to-br ${color} flex items-center justify-center`}>
+          <div className={`w-full h-full ${color} flex items-center justify-center`}>
             <Icon className="h-12 w-12 text-white opacity-90 group-hover:scale-110 transition-transform duration-500" />
           </div>
         )}
@@ -44,7 +44,6 @@ export function ServiceCard({ service, icon: Icon, color }: ServiceCardProps) {
           </div>
         )}
         
-        <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
       </div>
 
       {/* Card Content Area */}

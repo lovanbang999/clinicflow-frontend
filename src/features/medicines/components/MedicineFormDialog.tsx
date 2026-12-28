@@ -242,7 +242,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
               ) : (
                 <div className="flex flex-col items-center gap-1.5 text-[#94a3b8]">
                   <Pill size={28} weight="light" className="text-[#94a3b8]" />
-                  <span className="text-[10px] font-bold text-slate-400">Chưa có ảnh</span>
+                  <span className="text-[10px] font-bold text-slate-400">{tAdd('noImage')}</span>
                 </div>
               )}
             </div>
@@ -254,7 +254,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 </Label>
                 {form.imageUrl && (
                   <span className="text-[10px] bg-[#1392ec]/10 text-[#1392ec] px-2.5 py-0.5 rounded-full font-bold">
-                    Có hình ảnh
+                    {tAdd('hasImage')}
                   </span>
                 )}
               </div>
@@ -266,7 +266,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] bg-white text-xs"
               />
               <p className="text-[10px] text-slate-400 leading-normal">
-                Dán URL hình ảnh từ nguồn crawl hoặc website chính thức để hiển thị trong đơn thuốc của bác sĩ và giao diện bán hàng.
+                {tAdd('imageHint')}
               </p>
             </div>
           </div>

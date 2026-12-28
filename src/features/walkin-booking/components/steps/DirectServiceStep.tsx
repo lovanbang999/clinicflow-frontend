@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
@@ -30,6 +31,7 @@ const ITEMS_PER_PAGE = 8;
 
 export function DirectServiceStep() {
   const t = useTranslations('receptionistWalkinBooking.directService');
+  const doctorName = useDoctorName();
   const {
     currentStep,
     setCurrentStep,
@@ -325,8 +327,8 @@ export function DirectServiceStep() {
               {specialistServices.length > 0 && (
                 <div className="border-t border-slate-100 pt-5 space-y-3">
                   <div>
-                    <p className="text-[13px] font-bold text-slate-800">Bác sĩ thực hiện</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Chọn bác sĩ thực hiện cho từng dịch vụ chuyên khoa</p>
+                    <p className="text-[13px] font-bold text-slate-800">{t('performer')}</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">{t('performerDesc')}</p>
                   </div>
                   {specialistServices.map((svc: Service) => {
                     const assignedDoctorId = serviceAssignments[svc.id];
@@ -354,9 +356,9 @@ export function DirectServiceStep() {
                             className="text-[11px] font-bold text-[#1570EF] hover:text-[#1165D8] flex items-center gap-1 cursor-pointer"
                           >
                             {assignedDoctor ? (
-                              <><CheckCircleIcon size={13} weight="fill" />{assignedDoctor.fullName}</>
+                              <><CheckCircleIcon size={13} weight="fill" />{doctorName(assignedDoctor.fullName)}</>
                             ) : (
-                              <span className="text-amber-500">⚠ Chưa chọn bác sĩ</span>
+                              <span className="text-amber-500">{t('noPerformer')}</span>
                             )}
                           </button>
                         </div>
@@ -369,7 +371,7 @@ export function DirectServiceStep() {
                               <input
                                 autoFocus
                                 type="text"
-                                placeholder="Tìm bác sĩ..."
+                                placeholder={t('searchDoctor')}
                                 value={pickerSearch}
                                 onChange={e => setPickerSearch(e.target.value)}
                                 className="w-full pl-8 pr-8 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-[#1570EF]/30 focus:border-[#1570EF] transition-all"
@@ -385,7 +387,7 @@ export function DirectServiceStep() {
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto">
                               {pickerDoctors.length === 0 ? (
-                                <p className="col-span-2 text-center text-[11px] text-slate-400 py-3">Không tìm thấy bác sĩ phù hợp</p>
+                                <p className="col-span-2 text-center text-[11px] text-slate-400 py-3">{t('noDoctor')}</p>
                               ) : pickerDoctors.slice(0, 6).map((doc: Doctor) => {
                                 const isChosen = assignedDoctorId === doc.id;
                                 return (
@@ -409,7 +411,7 @@ export function DirectServiceStep() {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                       <p className="text-[11px] font-bold text-slate-700 truncate">{doc.fullName}</p>
-                                      <p className="text-[10px] text-slate-400 truncate">{doc.specialties?.[0] ?? 'Đa khoa'}</p>
+                                      <p className="text-[10px] text-slate-400 truncate">{doc.specialties?.[0] ?? t('general')}</p>
                                     </div>
                                     {isChosen && <CheckCircleIcon size={14} weight="fill" className="text-[#1570EF] shrink-0" />}
                                   </button>
@@ -438,7 +440,7 @@ export function DirectServiceStep() {
                   <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
                   <input
                     type="text"
-                    placeholder="Tìm bác sĩ trực..."
+                    placeholder={t('searchDuty')}
                     value={docSearch}
                     onChange={(e) => { setDocSearch(e.target.value); setDocPage(1); }}
                     className="w-full pl-8 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1570EF]/20 focus:border-[#1570EF] transition-all"
@@ -485,12 +487,12 @@ export function DirectServiceStep() {
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className={`text-[12px] font-bold truncate ${isSelected ? 'text-slate-900' : 'text-slate-700'}`}>
-                                {doctor.fullName}
+                                {doctorName(doctor.fullName)}
                               </p>
                               {isBooked ? (
-                                <span className="text-[10px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-md">Đã có lịch hôm nay</span>
+                                <span className="text-[10px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-md">{t('hasShift')}</span>
                               ) : (
-                                <p className="text-[10px] text-slate-400 truncate">{doctor.specialties?.[0] ?? 'Bác sĩ đa khoa'}</p>
+                                <p className="text-[10px] text-slate-400 truncate">{doctor.specialties?.[0] ?? t('general')}</p>
                               )}
                             </div>
                             {isSelected && !isBooked && (
@@ -537,7 +539,7 @@ export function DirectServiceStep() {
                 className="w-full flex items-center justify-center gap-2 bg-[#1570EF] text-white py-3.5 rounded-xl font-bold text-sm hover:bg-[#1165D8] transition-all shadow-lg shadow-[#1570EF]/20 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <ArrowRightIcon size={16} weight="bold" />
-                Tiếp theo — Chọn thời gian
+                {t('nextTime')}
               </button>
             </div>
           ) : (
@@ -547,11 +549,11 @@ export function DirectServiceStep() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[11px] font-bold text-[#1570EF] bg-[#EFF4FF] px-2 py-0.5 rounded-lg border border-[#1570EF]/20">
-                      {selectedServices.length} dịch vụ
+                      {t('serviceCount', { count: selectedServices.length })}
                     </span>
                     {dutyDoctor && (
                       <span className="text-[11px] text-slate-500 font-medium truncate">
-                        · {dutyDoctor.fullName}
+                        · {doctorName(dutyDoctor.fullName)}
                       </span>
                     )}
                   </div>
@@ -562,7 +564,7 @@ export function DirectServiceStep() {
                       </span>
                     ))}
                     {selectedServices.length > 3 && (
-                      <span className="text-[11px] text-slate-400 font-medium">+{selectedServices.length - 3} nữa</span>
+                      <span className="text-[11px] text-slate-400 font-medium">{t('more', { count: selectedServices.length - 3 })}</span>
                     )}
                   </div>
                 </div>
@@ -572,7 +574,7 @@ export function DirectServiceStep() {
                     onClick={() => setCurrentStep(2)}
                     className="text-xs font-bold text-[#1570EF] hover:text-[#1165D8] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer hover:underline"
                   >
-                    <PencilSimpleIcon size={12} weight="bold" /> Thay đổi
+                    <PencilSimpleIcon size={12} weight="bold" /> {t('change')}
                   </button>
                 </div>
               </div>

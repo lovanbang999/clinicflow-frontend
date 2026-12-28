@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useTranslations } from 'next-intl';
 import { Doctor } from '@/types/doctor';
 import { resolveAvatarUrl } from '@/lib/utils/avatar-url';
@@ -12,16 +13,17 @@ interface DoctorCardProps {
 }
 
 const AVATAR_COLORS = [
-  'from-blue-500 to-blue-600',
-  'from-green-500 to-emerald-600',
-  'from-orange-500 to-amber-600',
-  'from-purple-500 to-indigo-600',
-  'from-pink-500 to-rose-600',
-  'from-cyan-500 to-teal-600',
+  'bg-blue-700',
+  'bg-emerald-700',
+  'bg-amber-700',
+  'bg-indigo-700',
+  'bg-rose-700',
+  'bg-teal-700',
 ];
 
 export function DoctorCard({ doctor, dateQuery }: DoctorCardProps) {
   const t = useTranslations('doctors.card');
+  const doctorName = useDoctorName();
 
   // Generate consistent color based on doctor ID
   const colorIndex = parseInt(doctor.id.slice(0, 8), 16) % AVATAR_COLORS.length;
@@ -61,14 +63,14 @@ export function DoctorCard({ doctor, dateQuery }: DoctorCardProps) {
               className="w-full h-full rounded-full object-cover"
             />
           ) : (
-            <div className={`w-full h-full rounded-full bg-gradient-to-br ${avatarColor} flex items-center justify-center text-3xl font-bold text-white`}>
+            <div className={`w-full h-full rounded-full ${avatarColor} flex items-center justify-center text-3xl font-bold text-white`}>
               {initials}
             </div>
           )}
         </div>
 
         <h3 className="text-xl font-bold text-slate-900 mb-2 text-center line-clamp-1">
-          {doctor.fullName}
+          {doctorName(doctor.fullName)}
         </h3>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <p className="text-[#0066FF] text-sm font-semibold bg-blue-50 px-3 py-1.5 rounded-lg text-center">

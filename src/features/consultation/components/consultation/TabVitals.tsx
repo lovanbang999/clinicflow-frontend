@@ -337,7 +337,7 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
               {!isReadOnly && (
                 <QuickSuggestions 
                   className="gap-1 mt-1.5"
-                  suggestions={['Sốt', 'Ho', 'Đau đầu', 'Đau bụng', 'Mệt mỏi', 'Khó thở', 'Đau họng', 'Chảy mũi']} 
+                  suggestions={t.raw('symptoms.quick.chief') as string[]} 
                   onSelect={(s) => handleChange('chiefComplaint', (formData.chiefComplaint ? `${formData.chiefComplaint}, ${s}` : s))}
                 />
               )}
@@ -354,7 +354,7 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
               {!isReadOnly && (
                 <QuickSuggestions 
                   className="gap-1 mt-1.5"
-                  suggestions={['Chóng mặt', 'Buồn nôn', 'Biếng ăn', 'Mất ngủ', 'Đau người', 'Phát ban', 'Táo bón', 'Tiêu chảy']} 
+                  suggestions={t.raw('symptoms.quick.other') as string[]} 
                   onSelect={(s) => handleChange('additionalSymptoms', (formData.additionalSymptoms ? `${formData.additionalSymptoms}, ${s}` : s))}
                 />
               )}
@@ -379,7 +379,7 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
             {!isReadOnly && (
               <QuickSuggestions 
                 className="flex-none gap-1 mt-1.5"
-                suggestions={['Tim đều, T1 T2 rõ', 'Phổi trong, không rale', 'Bụng mềm, không chướng', 'Họng đỏ nhẹ', 'Amidan không sưng']} 
+                suggestions={t.raw('symptoms.quick.findings') as string[]} 
                 onSelect={(s) => handleChange('clinicalFindings', (formData.clinicalFindings ? `${formData.clinicalFindings}, ${s}` : s))}
               />
             )}

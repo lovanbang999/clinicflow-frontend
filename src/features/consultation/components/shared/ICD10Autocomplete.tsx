@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { medicalRecordsApi } from '@/features/medical-records/api/medical-records';
+import { useTranslations } from 'next-intl';
 
 // Inline hook implementation to avoid extra dependencies
 function useOnClickOutside<T extends HTMLElement>(ref: React.RefObject<T | null>, handler: (event: MouseEvent | TouchEvent) => void) {
@@ -31,6 +32,7 @@ interface ICD10AutocompleteProps {
 }
 
 export function ICD10Autocomplete({ value, onChange, onSelect, placeholder, className, disabled }: ICD10AutocompleteProps) {
+  const t = useTranslations('common');
   const [query, setQuery] = useState(value);
   const [results, setResults] = useState<{ code: string; name: string }[]>([]);
   const [isOpen, setIsOpen] = useState(false);
@@ -107,7 +109,7 @@ export function ICD10Autocomplete({ value, onChange, onSelect, placeholder, clas
       
       {isOpen && isLoading && query.length >= 2 && results.length === 0 && (
         <div className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg px-3 py-2">
-          <div className="text-[11px] text-slate-500 text-center animate-pulse">Đang tìm...</div>
+          <div className="text-[11px] text-slate-500 text-center animate-pulse">{t('searching')}</div>
         </div>
       )}
     </div>

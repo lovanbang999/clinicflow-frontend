@@ -5,6 +5,10 @@ import type { QueueRecord } from '@/features/queue/api/queue';
 import { useTranslations } from 'next-intl';
 import { useConsultation } from './ConsultationContext';
 import { medicalRecordsApi, type VisitHistoryItem } from '@/features/medical-records/api/medical-records';
+import { QuestionIcon, WarningIcon } from '@phosphor-icons/react';
+import { calcAge } from '@/lib/utils/patient.utils';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 interface ConsultationLeftPanelProps {
   item: QueueRecord;
@@ -23,15 +27,16 @@ export function ConsultationLeftPanel({ item: propItem }: ConsultationLeftPanelP
     if (!patient?.id) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoadingHistory(true);
-    medicalRecordsApi.getPatientHistory(patient.id, 1, 5)
+    medicalRecordsApi.getPatientHistory(patient.id, 1, 6)
       .then((data) => {
         if (data && Array.isArray(data.items)) {
-          setHistory(data.items);
+          // The visit on screen is not part of the history yet
+          setHistory(data.items.filter((visit: VisitHistoryItem) => visit.bookingId !== item.bookingId).slice(0, 5));
         }
       })
       .catch((err) => console.error('Failed to load patient history', err))
       .finally(() => setLoadingHistory(false));
-  }, [patient?.id]);
+  }, [patient?.id, item.bookingId]);
   
   if (!patient) return null;
 
@@ -39,7 +44,6 @@ export function ConsultationLeftPanel({ item: propItem }: ConsultationLeftPanelP
   const chronicConditions = patient.chronicConditions ? patient.chronicConditions.split(',').map(a => a.trim()).filter(Boolean) : [];
 
   const consultationInvoice = item.booking.invoices?.find(inv => inv.invoiceType === 'CONSULTATION');
-  const actualFee = consultationInvoice ? Number(consultationInvoice.totalAmount) : 0;
 
   return (
     <div className="bg-white border-r border-gray-200 overflow-y-auto p-4 flex flex-col gap-4">
@@ -66,13 +70,13 @@ export function ConsultationLeftPanel({ item: propItem }: ConsultationLeftPanelP
         label={t('leftPanel.clinicalWarning')} 
         title={t('leftPanel.allergyTitle')} 
         items={allergies} 
-        emptyLabel={t('leftPanel.noAllergies')} 
+        emptyLabel={t('leftPanel.allergiesNotAsked')} 
         isWarning 
       />
 
       <Separator />
 
-      <ClinicalAlert label={t('leftPanel.chronicConditions')} items={chronicConditions} emptyLabel={t('leftPanel.none')} />
+      <ClinicalAlert label={t('leftPanel.chronicConditions')} items={chronicConditions} emptyLabel={t('leftPanel.notRecorded')} />
 
       <Separator />
 
@@ -85,7 +89,7 @@ export function ConsultationLeftPanel({ item: propItem }: ConsultationLeftPanelP
 
       <Separator />
 
-      <FeeStatus label={t('leftPanel.feeStatus')} doctorName={item.booking.doctor?.fullName} fee={actualFee} />
+      <FeeStatus label={t('leftPanel.feeStatus')} doctorName={item.booking.doctor?.fullName} invoice={consultationInvoice} />
     </div>
   );
 }
@@ -112,7 +116,7 @@ function PatientHeader({
   weightKg
 }: PatientHeaderProps) {
   const t = useTranslations('emr.visit');
-  const age = dateOfBirth ? new Date().getFullYear() - new Date(dateOfBirth).getFullYear() : '?';
+  const age = calcAge(dateOfBirth);
   const genderLabel = gender === 'MALE' ? t('patientBanner.male') : gender === 'FEMALE' ? t('patientBanner.female') : t('patientBanner.other');
   const bookingType = isPreBooked ? t('leftPanel.bookingPre') : t('leftPanel.bookingWalkin');
 
@@ -132,7 +136,7 @@ function PatientHeader({
             </span>
           </div>
           <div className="text-[12px] text-slate-500 leading-tight mt-1.5 truncate">
-             {genderLabel} · {age} {t('patientInfo.yearsOld')} · {bookingType}
+             {[genderLabel, age !== null && `${age} ${t('patientInfo.yearsOld')}`, bookingType].filter(Boolean).join(' · ')}
           </div>
         </div>
       </div>
@@ -194,8 +198,8 @@ function ClinicalAlert({
       <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-2">{label}</div>
       {items.length > 0 ? (
         isWarning ? (
-          <div className="bg-red-50 border-2 border-red-300 rounded-xl p-3 text-[12px] text-red-700 flex items-start gap-2 shadow-sm animate-pulse">
-            <span className="text-lg leading-none mt-0.5">⚠️</span>
+          <div className="bg-red-50 border-2 border-red-300 rounded-xl p-3 text-[12px] text-red-700 flex items-start gap-2">
+            <WarningIcon size={18} weight="fill" className="shrink-0 mt-0.5" />
             <div className="min-w-0">
               {title && <div className="font-extrabold text-[12px] uppercase tracking-wide text-red-800 mb-0.5">{title}</div>}
               <div className="font-semibold break-words">{items.join(', ')}</div>
@@ -210,8 +214,13 @@ function ClinicalAlert({
             ))}
           </div>
         )
+      ) : isWarning ? (
+        <div className="flex items-center gap-2 rounded-xl border border-dashed border-amber-400 bg-amber-50 p-3 text-[13px] font-medium text-amber-800">
+          <QuestionIcon size={18} weight="fill" className="shrink-0" />
+          {emptyLabel}
+        </div>
       ) : (
-        <div className="text-slate-400 text-[12px] italic">{emptyLabel}</div>
+        <div className="text-slate-500 text-[13px]">{emptyLabel}</div>
       )}
     </div>
   );
@@ -229,6 +238,7 @@ function PastVisitsTimeline({
   emptyLabel: string; 
 }) {
   const t = useTranslations('emr.visit');
+  const formatName = useDoctorName();
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   if (loading) {
@@ -262,7 +272,7 @@ function PastVisitsTimeline({
             month: '2-digit',
             year: 'numeric',
           });
-          const doctorName = record.booking?.doctor?.fullName || 'Bác sĩ';
+          const doctorName = formatName(record.booking?.doctor?.fullName) || '-';
           const diagnosis = record.diagnosisName || record.diagnosisCode || t('timeline.noDiagnosis') || 'Chưa có chẩn đoán';
           const serviceName = record.booking?.service?.name || t('generalExam') || 'Khám tổng quát';
 
@@ -303,17 +313,17 @@ function PastVisitsTimeline({
                     <div className="pt-1.5 border-t border-slate-100/50 mt-1.5 flex flex-wrap gap-x-2 gap-y-1 text-[10px]">
                       {record.bloodPressure && (
                         <span className="bg-slate-100 px-1 py-0.5 rounded text-slate-700">
-                          HA: {record.bloodPressure} mmHg
+                          {t('timeline.bp')}: {record.bloodPressure} mmHg
                         </span>
                       )}
                       {record.heartRate && (
                         <span className="bg-slate-100 px-1 py-0.5 rounded text-slate-700">
-                          Mạch: {record.heartRate} bpm
+                          {t('timeline.pulse')}: {record.heartRate} bpm
                         </span>
                       )}
                       {record.temperature && (
                         <span className="bg-slate-100 px-1 py-0.5 rounded text-slate-700">
-                          Nhiệt độ: {record.temperature}°C
+                          {t('timeline.temp')}: {record.temperature}°C
                         </span>
                       )}
                     </div>
@@ -329,7 +339,7 @@ function PastVisitsTimeline({
                         {record.prescription.items.map((rxItem) => (
                           <li key={rxItem.id} className="truncate">
                             <span className="font-medium text-slate-800">{rxItem.medicineName}</span>{' '}
-                            <span className="text-slate-400">({rxItem.quantity} viên)</span>
+                            <span className="text-slate-400">({rxItem.quantity} {rxItem.unit ?? ''})</span>
                           </li>
                         ))}
                       </ul>
@@ -345,17 +355,28 @@ function PastVisitsTimeline({
   );
 }
 
-function FeeStatus({ label, doctorName, fee }: { label: string; doctorName?: string; fee: number }) {
+type VisitInvoice = NonNullable<QueueRecord['booking']['invoices']>[number];
+
+function FeeStatus({ label, doctorName, invoice }: { label: string; doctorName?: string; invoice?: VisitInvoice }) {
+  const formatName = useDoctorName();
   const t = useTranslations('emr.visit');
+  const formatMoney = useLocaleCurrency();
+  const fee = Number(invoice?.totalAmount ?? 0);
+  const isPaid = invoice?.status === 'PAID';
+  const status = !invoice
+    ? t('leftPanel.feeNoInvoice')
+    : fee === 0
+      ? t('leftPanel.feeFree')
+      : `${formatMoney(fee)} · ${t(isPaid ? 'leftPanel.feePaid' : 'leftPanel.feeUnpaid')}`;
   return (
     <div>
       <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-2">{label}</div>
       <div className="flex justify-between items-center p-2.5 bg-blue-50 border border-blue-100 rounded-xl">
         <span className="text-[12px] text-blue-800 font-medium whitespace-nowrap overflow-hidden text-ellipsis mr-2">
-          {doctorName}
+          {formatName(doctorName)}
         </span>
-        <span className="text-[11px] text-green-700 bg-green-50 border border-[#C0DD97] rounded-full px-2 py-0.5 whitespace-nowrap shrink-0">
-          {fee > 0 ? `${fee.toLocaleString('vi-VN')} đ` : t('leftPanel.feeFree')}
+        <span className="text-[13px] font-medium text-slate-700 whitespace-nowrap shrink-0">
+          {status}
         </span>
       </div>
     </div>

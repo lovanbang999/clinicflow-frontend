@@ -11,7 +11,6 @@ import {
   UserIcon,
   DropIcon,
   PhoneIcon,
-  ShieldCheckIcon,
   CalendarPlusIcon,
   PencilSimpleIcon,
   PlusIcon,
@@ -24,8 +23,10 @@ import {
 } from '@phosphor-icons/react';
 import { getInitials } from '@/lib/utils/helpers';
 import { User } from '@/types';
+import { usePermissions } from '@/lib/auth/usePermissions';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { QuestionIcon } from '@phosphor-icons/react';
 
 type PatientDetailDrawerProps = {
   open: boolean;
@@ -49,14 +50,18 @@ export function PatientDetailDrawer({
   );
 
   const t = useTranslations('receptionistPatients.quickView');
+  // The front desk gets no health information, so there is nothing to show
+  const canSeeHealth = usePermissions()('emr.read');
 
   const [activeTab, setActiveTab] = useState('overview');
 
   const tabs = [
     { id: 'overview', label: t('tabs.overview') },
-    { id: 'medical_records', label: t('tabs.medical_records') },
-    { id: 'prescriptions', label: t('tabs.prescriptions') },
-    { id: 'lab_results', label: t('tabs.lab_results') },
+    ...(canSeeHealth ? [
+      { id: 'medical_records', label: t('tabs.medical_records') },
+      { id: 'prescriptions', label: t('tabs.prescriptions') },
+      { id: 'lab_results', label: t('tabs.lab_results') },
+    ] : []),
     { id: 'appointments', label: t('tabs.appointments') },
   ];
 
@@ -149,10 +154,12 @@ export function PatientDetailDrawer({
                   <UserIcon size={14} />
                   {patient.gender || '—'}
                 </span>
+                {canSeeHealth && (
                 <span className="flex items-center gap-1">
                   <DropIcon size={14} weight="fill" />
                   {profile?.bloodType || '—'}
                 </span>
+                )}
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -160,14 +167,6 @@ export function PatientDetailDrawer({
                   <PhoneIcon size={14} className="text-[#1392ec]" weight="fill" />
                   <span className="text-slate-600 dark:text-slate-300">{patient.phone || "—"}</span>
                 </div>
-                {profile?.insuranceNumber && (
-                  <div className="flex items-center gap-2 text-xs">
-                    <ShieldCheckIcon size={14} className="text-[#1392ec]" weight="fill" />
-                    <span className="text-slate-600 dark:text-slate-300 font-medium">
-                      {profile.insuranceProvider || 'Insurance'} #{profile.insuranceNumber}
-                    </span>
-                  </div>
-                )}
               </div>
             </div>
 
@@ -209,7 +208,7 @@ export function PatientDetailDrawer({
             {/* Tab Content Rendering */}
             {activeTab === 'overview' && (
               <div className="space-y-8 animate-in fade-in duration-300">
-                {/* Vitals Row - Mock data matching Admin look */}
+                {canSeeHealth && (
                 <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
                   <div className="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-xl min-w-max flex-1 border border-slate-100 dark:border-slate-800 font-display">
                     <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2 block whitespace-nowrap">{t('vitals.weight')}</span>
@@ -251,11 +250,12 @@ export function PatientDetailDrawer({
                     </div>
                   </div>
                 </div>
+                )}
 
                 {/* Main Content Columns */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-display">
 
-                  {/* Left Column */}
+                  {canSeeHealth && (
                   <div className="space-y-8">
                     {/* Active Conditions */}
                     <div>
@@ -291,11 +291,15 @@ export function PatientDetailDrawer({
                             </span>
                           ))
                         ) : (
-                          <p className="text-xs text-slate-400 italic">{t('comingSoon.desc')}</p>
+                          <p className="flex items-center gap-2 text-[13px] font-medium text-amber-800">
+                            <QuestionIcon size={18} weight="fill" />
+                            {t('allergies.empty')}
+                          </p>
                         )}
                       </div>
                     </div>
                   </div>
+                  )}
 
                   {/* Right Column */}
                   <div>

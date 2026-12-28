@@ -59,16 +59,7 @@ export function DoctorsPageContent({ initialSearchParams }: DoctorsPageContentPr
 
   return (
     <>
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#F0F5FF] to-[#E6F0FF] pt-12 sm:pt-20 pb-20 sm:pb-32">
-        <div className="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.6,-46.6C91.4,-34.1,98.1,-19.2,95.8,-4.9C93.5,9.4,82.2,23.1,70.6,34.2C59,45.3,47.1,53.8,35.1,60.8C23.1,67.8,11,73.3,-2.2,77.1C-15.4,80.9,-29.8,83,-42.6,76.6C-55.4,70.2,-66.6,55.3,-74.6,39.6C-82.6,23.9,-87.4,7.4,-85.2,-7.9C-83,-23.2,-73.8,-37.3,-62.1,-48.6C-50.4,-59.9,-36.2,-68.4,-21.8,-75.4C-7.4,-82.4,7.2,-87.9,22.4,-86.5C37.6,-85.1,53.4,-76.8,44.7,-76.4Z"
-              fill="#0066FF"
-              transform="translate(100 100)"
-            ></path>
-          </svg>
-        </div>
+      <div className="relative overflow-hidden bg-[#EEF5FD] pt-12 sm:pt-20 pb-20 sm:pb-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-600 font-semibold text-xs uppercase tracking-wider mb-4 sm:mb-6">
@@ -76,7 +67,7 @@ export function DoctorsPageContent({ initialSearchParams }: DoctorsPageContentPr
               {t('page.worldClassCare')}
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-slate-900 mb-4 sm:mb-6 tracking-tight leading-tight">
-              {t('page.meetOur')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0066FF] to-[#1392ec]">{t('page.specialists')}</span>
+              {t('page.meetOur')} <span className="text-[#0f75bd]">{t('page.specialists')}</span>
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-slate-600 font-medium leading-relaxed mb-8 sm:mb-10 px-2">
               {t('page.subtitle')}

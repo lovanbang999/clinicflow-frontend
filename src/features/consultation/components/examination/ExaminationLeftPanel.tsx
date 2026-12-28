@@ -32,7 +32,7 @@ export function ExaminationLeftPanel({ item, orders }: ExaminationLeftPanelProps
         <div className="pb-8">
 
         {/* Patient Header */}
-        <div className="p-5 border-b border-gray-100 flex items-center gap-3 bg-gradient-to-br from-slate-50 to-white">
+        <div className="p-5 border-b border-gray-100 flex items-center gap-3 bg-slate-50">
           <div className="w-[42px] h-[42px] rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[16px] shadow-sm shrink-0 border border-blue-200">
             {patient.fullName.charAt(0)}
           </div>

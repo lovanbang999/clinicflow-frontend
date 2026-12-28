@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
@@ -12,6 +13,7 @@ export function DoctorProfilePageContent() {
   const params = useParams();
   const doctorId = params.id as string;
   const t = useTranslations('doctors.profile');
+  const doctorName = useDoctorName();
   const { doctor, isLoading } = useDoctor(doctorId);
 
   if (isLoading) {
@@ -24,7 +26,7 @@ export function DoctorProfilePageContent() {
 
   if (!doctor) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center bg-[#fdfdfe] bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:20px_20px] p-6">
+      <div className="min-h-[80vh] flex flex-col items-center justify-center bg-[#fdfdfe] p-6">
         <div className="bg-white rounded-3xl p-10 max-w-lg w-full shadow-[0_20px_40px_-4px_rgba(20,25,40,0.06)] border border-slate-100 text-center relative z-10 flex flex-col items-center">
           <div className="relative mb-8">
             <div className="w-24 h-24 rounded-full bg-slate-50 border-4 border-white shadow-sm flex items-center justify-center">
@@ -64,12 +66,12 @@ export function DoctorProfilePageContent() {
   }
 
   const AVATAR_COLORS = [
-    'from-blue-500 to-blue-600',
-    'from-green-500 to-emerald-600',
-    'from-orange-500 to-amber-600',
-    'from-purple-500 to-indigo-600',
-    'from-pink-500 to-rose-600',
-    'from-cyan-500 to-teal-600',
+    'bg-blue-700',
+    'bg-emerald-700',
+    'bg-amber-700',
+    'bg-indigo-700',
+    'bg-rose-700',
+    'bg-teal-700',
   ];
   const colorIndex = parseInt(doctor.id.slice(0, 8), 16) % AVATAR_COLORS.length;
   const avatarColor = AVATAR_COLORS[colorIndex];
@@ -84,7 +86,6 @@ export function DoctorProfilePageContent() {
         <aside className="lg:col-span-4 space-y-6">
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 text-center">
             <div className="relative inline-block mb-6">
-              <div className="absolute inset-0 bg-[#1392ec]/10 blur-3xl rounded-full scale-125"></div>
               <div className="relative h-48 w-48 rounded-full border-4 border-white shadow-2xl overflow-hidden mx-auto bg-slate-100 flex items-center justify-center">
                 {avatarSrc ? (
                   <Image
@@ -95,7 +96,7 @@ export function DoctorProfilePageContent() {
                     height={192}
                   />
                 ) : (
-                  <div className={`w-full h-full bg-gradient-to-br ${avatarColor} flex items-center justify-center text-5xl font-bold text-white`}>
+                  <div className={`w-full h-full ${avatarColor} flex items-center justify-center text-5xl font-bold text-white`}>
                     {initials}
                   </div>
                 )}
@@ -105,7 +106,7 @@ export function DoctorProfilePageContent() {
               </div>
             </div>
             
-            <h1 className="text-2xl font-bold text-[#0a1118] mb-1">{doctor.fullName}</h1>
+            <h1 className="text-2xl font-bold text-[#0a1118] mb-1">{doctorName(doctor.fullName)}</h1>
             <p className="text-[#1392ec] font-bold mb-4 tracking-wide uppercase text-xs">
               {doctor.specialties[0] || t('generalPractice')}
             </p>

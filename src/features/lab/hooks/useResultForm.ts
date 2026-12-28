@@ -65,7 +65,8 @@ export function useResultForm<T extends { abnormalNote?: string }>({
     setIsSubmitting(true);
     try {
       await onSave({
-        resultText: JSON.stringify(values),
+        // The form still holds the flag it was opened with
+        resultText: JSON.stringify({ ...values, isAbnormal }),
         isAbnormal,
         abnormalNote: values.abnormalNote || '',
         fileUrl,

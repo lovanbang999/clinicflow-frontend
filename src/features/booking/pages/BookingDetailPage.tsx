@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { use, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useLocale } from 'next-intl';
@@ -40,6 +41,7 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
   const { id } = use(params);
 
   const td = useTranslations('booking.detail');
+  const doctorName = useDoctorName();
   const router = useRouter();
   const locale = useLocale();
   const dateLocale = locale === 'vi' ? vi : enUS;
@@ -150,7 +152,7 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
 
         {/* Hero Card */}
         <DetailHero 
-          doctorName={booking.doctor?.fullName || ''}
+          doctorName={doctorName(booking.doctor?.fullName)}
           serviceName={booking.service?.name || ''}
           status={booking.status}
           queuePosition={booking.queueRecord?.queuePosition}
@@ -166,7 +168,7 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
         {/* Service & Practitioner */}
         <DetailSectionCard title={td('service')}>
           <DetailInfoRow icon={StethoscopeIcon} label={td('service')} value={booking.service?.name ?? '—'} />
-          <DetailInfoRow icon={UserIcon} label={td('doctor')} value={booking.doctor?.fullName ?? '—'} />
+          <DetailInfoRow icon={UserIcon} label={td('doctor')} value={doctorName(booking.doctor?.fullName) || '-'} />
           <DetailInfoRow icon={CurrencyDollarIcon} label={td('price')} value={price} />
         </DetailSectionCard>
 

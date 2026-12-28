@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   CurrencyCircleDollarIcon,
   UsersIcon,
@@ -23,7 +23,7 @@ import {
   useReceptionistRevenueTrend, 
   useReceptionistOperationalStats 
 } from '@/features/analytics/hooks/useReceptionistAnalytics';
-import { AdminKpiCard, StableBadge } from '@/features/analytics/components/admin/AdminKpiCard';
+import { AdminKpiCard } from '@/features/analytics/components/admin/AdminKpiCard';
 import { AdminRevenueTrendChart } from '@/features/analytics/components/admin/AdminRevenueTrendChart';
 import { AdminAppointmentStatusChart } from '@/features/analytics/components/admin/AdminAppointmentStatusChart';
 import { AdminTopServices } from '@/features/analytics/components/admin/AdminTopServices';
@@ -31,13 +31,19 @@ import { DateRangePicker } from '@/components/shared/DateRangePicker';
 import { Skeleton } from '@/components/ui/skeleton';
 import { downloadCsv, getExportDateStamp, toCsvRow } from '@/lib/utils/download';
 import { formatCompactCurrency } from '@/lib/utils/formatters';
+import { usePermissions } from '@/lib/auth/usePermissions';
+
+const IN_CLINIC_STATUSES = ['CHECKED_IN', 'IN_PROGRESS', 'AWAITING_RESULTS'];
 
 export default function ReceptionistReportsPage() {
   const t = useTranslations('receptionistReports');
+  const dateLocale = useLocale() === 'vi' ? 'vi-VN' : 'en-GB';
+  // The front desk sees the visits, the money is for the cashier
+  const canSeeMoney = usePermissions()('report.cashdesk');
 
   // Default to last 7 days (this week)
   const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
-    from: subDays(new Date(), 6),
+    from: startOfDay(subDays(new Date(), 6)),
     to: endOfDay(new Date()),
   });
 
@@ -50,8 +56,8 @@ export default function ReceptionistReportsPage() {
     to: dateRange?.to?.toISOString(),
   }), [dateRange]);
 
-  const { data: overview, loading: loadingOverview } = useReceptionistOverview(apiRange);
-  const { data: revenueTrend, loading: loadingTrend } = useReceptionistRevenueTrend(apiRange);
+  const { data: overview, loading: loadingOverview } = useReceptionistOverview(apiRange, canSeeMoney);
+  const { data: revenueTrend, loading: loadingTrend } = useReceptionistRevenueTrend(apiRange, canSeeMoney);
   const { data: operational, loading: loadingOps } = useReceptionistOperationalStats(apiRange);
 
   // Close dropdown on click outside
@@ -91,7 +97,7 @@ export default function ReceptionistReportsPage() {
 
     const rows = [
       [t('csvReport.header'), ''],
-      [t('csvReport.period'), `${dateRange?.from ? new Date(dateRange.from).toLocaleDateString('vi-VN') : ''} - ${dateRange?.to ? new Date(dateRange.to).toLocaleDateString('vi-VN') : ''}`],
+      [t('csvReport.period'), `${dateRange?.from ? new Date(dateRange.from).toLocaleDateString(dateLocale) : ''} - ${dateRange?.to ? new Date(dateRange.to).toLocaleDateString(dateLocale) : ''}`],
       [t('csvReport.totalRevenue'), `${overview.totalRevenue || 0} VND`],
       [t('csvReport.checkIns'), overview.checkIns || 0],
       [t('csvReport.newPatients'), overview.newPatients || 0],
@@ -180,7 +186,7 @@ export default function ReceptionistReportsPage() {
         <p className="text-xs text-slate-500 mt-1">{t('print.systemName')}</p>
         <p className="text-sm font-semibold text-slate-800 mt-4 uppercase">{t('print.reportTitle')}</p>
         <p className="text-xs text-slate-500 mt-1">
-          {t('print.period')} {dateRange?.from ? new Date(dateRange.from).toLocaleDateString('vi-VN') : ''} - {dateRange?.to ? new Date(dateRange.to).toLocaleDateString('vi-VN') : ''}
+          {t('print.period')} {dateRange?.from ? new Date(dateRange.from).toLocaleDateString(dateLocale) : ''} - {dateRange?.to ? new Date(dateRange.to).toLocaleDateString(dateLocale) : ''}
         </p>
       </div>
 
@@ -240,7 +246,7 @@ export default function ReceptionistReportsPage() {
           />
 
           {/* Export Dropdown */}
-          <div className="relative" ref={dropdownRef}>
+          {canSeeMoney && <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setExportDropdownOpen(!exportDropdownOpen)}
               className="flex items-center gap-2 h-10 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors font-bold text-xs shadow-sm cursor-pointer"
@@ -267,12 +273,12 @@ export default function ReceptionistReportsPage() {
                 </button>
               </div>
             )}
-          </div>
+          </div>}
         </div>
       </div>
 
       {/* KPI Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {canSeeMoney && <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {loadingOverview ? (
           [1, 2, 3, 4].map((i) => (
              <div key={i} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
@@ -289,7 +295,6 @@ export default function ReceptionistReportsPage() {
               iconColor="text-blue-600"
               title={t('kpis.revenue')}
               value={formatCompactCurrency(overview?.totalRevenue || 0)}
-              badge={<StableBadge />}
               sub={t('kpis.revenueSub')}
             />
             <AdminKpiCard
@@ -298,7 +303,6 @@ export default function ReceptionistReportsPage() {
               iconColor="text-emerald-600"
               title={t('kpis.checkIns')}
               value={(overview?.checkIns || 0).toLocaleString()}
-              badge={<StableBadge />}
               sub={t('kpis.checkInsSub')}
             />
             <AdminKpiCard
@@ -307,7 +311,6 @@ export default function ReceptionistReportsPage() {
               iconColor="text-amber-600"
               title={t('kpis.newPatients')}
               value={(overview?.newPatients || 0).toLocaleString()}
-              badge={<StableBadge />}
               sub={t('kpis.newPatientsSub')}
             />
             <AdminKpiCard
@@ -316,23 +319,23 @@ export default function ReceptionistReportsPage() {
               iconColor="text-rose-600"
               title={t('kpis.pendingInvoices')}
               value={(overview?.pendingInvoices || 0).toLocaleString()}
-              badge={<StableBadge />}
               sub={t('kpis.pendingInvoicesSub')}
             />
           </>
         )}
-      </div>
+      </div>}
 
+      <div className={canSeeMoney ? 'space-y-6' : 'grid grid-cols-1 lg:grid-cols-2 gap-6'}>
       {/* Charts Row (Hidden on print or configured carefully) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch no-print">
-        <div className="lg:col-span-2 h-full">
+      <div className={`grid grid-cols-1 gap-6 items-stretch no-print ${canSeeMoney ? 'lg:grid-cols-3' : ''}`}>
+        {canSeeMoney && <div className="lg:col-span-2 h-full">
           <AdminRevenueTrendChart 
             data={revenueTrend} 
             loading={loadingTrend} 
             isExternalRange={true}
             chartHeight="h-full min-h-[350px]"
           />
-        </div>
+        </div>}
         
         <div className="h-full">
            <AdminAppointmentStatusChart 
@@ -344,7 +347,9 @@ export default function ReceptionistReportsPage() {
               const upcoming = operational.appointmentStatuses.reduce((acc, curr) => 
                 (curr.label === 'CONFIRMED' || curr.label === 'PENDING') ? acc + curr.value : acc, 0
               );
-              const cancelled = operational.appointmentStatuses.find(s => s.label === 'CANCELLED')?.value || 0;
+              const cancelled = operational.appointmentStatuses
+                .filter(s => s.label === 'CANCELLED' || s.label === 'NO_SHOW')
+                .reduce((acc, s) => acc + s.value, 0);
               
               const safeDiv = (n: number, d: number) => (d > 0 ? Math.round((n / d) * 100) : 0);
               
@@ -353,7 +358,9 @@ export default function ReceptionistReportsPage() {
                 completed,
                 upcoming,
                 cancelled,
-                inProgress: 0,
+                inProgress: operational.appointmentStatuses
+                  .filter(s => IN_CLINIC_STATUSES.includes(s.label))
+                  .reduce((acc, s) => acc + s.value, 0),
                 completedPct: safeDiv(completed, total),
                 upcomingPct: safeDiv(upcoming, total),
                 cancelledPct: safeDiv(cancelled, total),
@@ -365,8 +372,9 @@ export default function ReceptionistReportsPage() {
       </div>
 
       {/* Bottom Insights */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      <div className={`grid grid-cols-1 gap-6 items-stretch ${canSeeMoney ? 'lg:grid-cols-3' : ''}`}>
          
+         {canSeeMoney && <>
          {/* Revenue Categories Section */}
          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
             <div>
@@ -498,6 +506,8 @@ export default function ReceptionistReportsPage() {
             )}
          </div>
 
+         </>}
+
          {/* Top Services Section */}
          <div className="h-full">
             {loadingOps ? (
@@ -519,6 +529,7 @@ export default function ReceptionistReportsPage() {
               />
             )}
          </div>
+      </div>
       </div>
     </div>
   );

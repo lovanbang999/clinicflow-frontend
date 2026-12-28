@@ -17,9 +17,8 @@ export function AboutPageContent() {
   return (
     <div className="bg-white">
       {/* Header Section */}
-      <section className="relative pt-16 md:pt-20 pb-16 md:pb-24 overflow-hidden bg-gradient-to-b from-[#F0F7FF] to-white">
+      <section className="relative pt-16 md:pt-20 pb-16 md:pb-24 overflow-hidden bg-[#F0F7FF]">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none overflow-hidden -z-10">
-          <div className="absolute top-[-10%] left-[10%] w-[50rem] h-[50rem] bg-blue-100/40 rounded-full blur-[100px]"></div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-slate-900 mb-4 sm:mb-6">
@@ -71,7 +70,6 @@ export function AboutPageContent() {
 
       {/* Stats Section */}
       <section className="py-12 md:py-20 bg-slate-900 text-white rounded-[30px] md:rounded-[60px] mx-4 lg:mx-8 my-10 overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#1392ec]/20 rounded-full blur-[120px] -mr-48 -mt-48"></div>
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-8 relative z-10 text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-10 md:mb-16">{t('stats.title')}</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">

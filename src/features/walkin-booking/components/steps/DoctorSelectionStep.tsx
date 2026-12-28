@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
@@ -18,6 +19,7 @@ type PriceRange = 'all' | 'free' | 'under300' | 'over300';
 
 export function DoctorSelectionStep() {
   const t = useTranslations('receptionistWalkinBooking.doctor');
+  const doctorName = useDoctorName();
   const {
     currentStep,
     setCurrentStep,
@@ -250,7 +252,6 @@ export function DoctorSelectionStep() {
                           {isUnavailable && (
                             <div className="absolute top-2 right-2 z-20">
                               <div className={`${currentColors} text-[10px] font-bold px-2 py-0.5 rounded-md border shadow-sm flex items-center gap-1`}>
-                                <span>{availability.status === 'booked' ? '⌚' : '🚫'}</span> {availability.label}
                               </div>
                             </div>
                           )}
@@ -264,7 +265,7 @@ export function DoctorSelectionStep() {
                             </div>
                             <div className="flex-1 min-w-0">
                               <h4 className="font-bold text-slate-900 leading-tight text-[14px] group-hover:text-[#1570EF] transition-colors truncate">
-                                {doctor.fullName}
+                                {doctorName(doctor.fullName)}
                               </h4>
                               <p className="text-[11px] text-slate-500 mt-1 font-medium truncate">
                                 {doctor.specialties?.[0] || t('generalPractitioner')}

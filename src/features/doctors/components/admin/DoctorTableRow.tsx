@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import {
@@ -20,6 +21,7 @@ type Props = {
 
 export function DoctorTableRow({ doctor, onEdit, onMore }: Props) {
   const t = useTranslations('adminDoctors');
+  const doctorName = useDoctorName();
   const moreButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const statusStyles = STATUS_STYLES[doctor.status];
@@ -42,7 +44,7 @@ export function DoctorTableRow({ doctor, onEdit, onMore }: Props) {
             </div>
           )}
           <div>
-            <p className="text-sm font-bold text-[#111518]">{doctor.fullName}</p>
+            <p className="text-sm font-bold text-[#111518]">{doctorName(doctor.fullName)}</p>
             <p className="text-xs text-[#64748b]">{doctor.email}</p>
           </div>
         </div>
@@ -68,7 +70,7 @@ export function DoctorTableRow({ doctor, onEdit, onMore }: Props) {
           </span>
           {doctor.roomName && (
             <span className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
-              🏢 {doctor.roomName}
+              {doctor.roomName}
             </span>
           )}
         </div>

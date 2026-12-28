@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { UserPlusIcon, UserIcon, EyeIcon, EyeSlashIcon } from '@phosphor-icons/react';
+import { UserPlusIcon, UserIcon } from '@phosphor-icons/react';
 import {
   Dialog,
   DialogContent,
@@ -21,6 +21,15 @@ import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 import { useAdminDoctors } from '@/features/doctors/hooks/useAdminDoctors';
+import { StaffIdentityFields } from '@/features/users/components/StaffIdentityFields';
+import { TemporaryPasswordDialog, type TemporaryPassword } from '@/features/users/components/TemporaryPasswordDialog';
+import {
+  EMPTY_STAFF_FORM,
+  toStaffPayload,
+  validateStaffForm,
+  type StaffFormErrors,
+  type StaffFormValues,
+} from '@/features/users/lib/staff-form';
 import { ALL_SPECIALTIES } from './types';
 import { adminServicesApi, type AdminService } from '@/features/services/api/admin-services';
 import { adminRoomsApi, type AdminRoom } from '@/features/rooms/api/admin-rooms';
@@ -83,10 +92,6 @@ function Toggle({
 
 // Form state
 interface AddDoctorForm {
-  fullName: string;
-  email: string;
-  phone: string;
-  password: string;
   specialty: string;
   qualifications: string;
   yearsOfExperience: string;
@@ -98,10 +103,6 @@ interface AddDoctorForm {
 }
 
 const DEFAULT_FORM: AddDoctorForm = {
-  fullName: '',
-  email: '',
-  phone: '',
-  password: '',
   specialty: '',
   qualifications: '',
   yearsOfExperience: '',
@@ -111,6 +112,8 @@ const DEFAULT_FORM: AddDoctorForm = {
   serviceIds: [],
   roomId: '',
 };
+
+const DOCTOR_FORM: StaffFormValues = { ...EMPTY_STAFF_FORM, roles: ['DOCTOR'] };
 
 // Props
 interface AddDoctorDialogProps {
@@ -130,7 +133,9 @@ export function AddDoctorDialog({ open, onOpenChange, onDoctorAdded }: AddDoctor
   const [form, setForm] = useState<AddDoctorForm>(DEFAULT_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof AddDoctorForm, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
+  const [staff, setStaff] = useState(DOCTOR_FORM);
+  const [staffErrors, setStaffErrors] = useState<StaffFormErrors>({});
+  const [issued, setIssued] = useState<TemporaryPassword | null>(null);
 
   // Fetch services and rooms when open
   useEffect(() => {
@@ -151,17 +156,6 @@ export function AddDoctorDialog({ open, onOpenChange, onDoctorAdded }: AddDoctor
 
   const validate = (): boolean => {
     const newErrors: Partial<Record<keyof AddDoctorForm, string>> = {};
-    if (!form.fullName.trim()) newErrors.fullName = t('errors.nameRequired');
-    if (!form.email.trim()) {
-      newErrors.email = t('errors.emailRequired');
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      newErrors.email = t('errors.emailInvalid');
-    }
-    if (!form.password) {
-      newErrors.password = t('errors.passwordRequired');
-    } else if (form.password.length < 8) {
-      newErrors.password = t('errors.passwordTooShort');
-    }
     if (!form.specialty) newErrors.specialty = t('errors.specialtyRequired');
     if (form.yearsOfExperience) {
       const val = parseInt(form.yearsOfExperience, 10);
@@ -172,21 +166,26 @@ export function AddDoctorDialog({ open, onOpenChange, onDoctorAdded }: AddDoctor
       if (isNaN(val) || val < 0) newErrors.consultationFee = t('errors.feeInvalid');
     }
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    const newStaffErrors = validateStaffForm(staff);
+    setStaffErrors(newStaffErrors);
+    return Object.keys(newErrors).length + Object.keys(newStaffErrors).length === 0;
   };
 
   const handleSubmit = async () => {
     if (!validate()) return;
     setIsSubmitting(true);
     try {
-      // Step 1: Create the user account with role DOCTOR
+      // Step 1: Create the account; the backend gives it the DOCTOR role
+      const { roles, ...account } = toStaffPayload(staff);
+      void roles;
       const newUser = await createDoctor({
-        fullName: form.fullName,
-        email: form.email,
-        phone: form.phone || undefined,
-        password: form.password,
+        ...account,
         isActive: form.isActive,
       });
+
+      if (!newUser) return;
+      // Shown whatever happens next: it cannot be read again
+      setIssued({ ...newUser, password: newUser.temporaryPassword });
 
       // Step 2: set up the doctor profile
       const qualsList = form.qualifications
@@ -194,7 +193,7 @@ export function AddDoctorDialog({ open, onOpenChange, onDoctorAdded }: AddDoctor
         .map((q) => q.trim())
         .filter(Boolean);
 
-      await updateDoctorProfile(newUser?.id ?? '', {
+      await updateDoctorProfile(newUser.id, {
         specialties: [form.specialty],
         qualifications: qualsList.length > 0 ? qualsList : undefined,
         yearsOfExperience: form.yearsOfExperience ? parseInt(form.yearsOfExperience, 10) : undefined,
@@ -202,11 +201,11 @@ export function AddDoctorDialog({ open, onOpenChange, onDoctorAdded }: AddDoctor
         consultationFee: form.consultationFee ? parseFloat(form.consultationFee) : 0,
         serviceIds: form.serviceIds,
         roomId: form.roomId || null,
-      });
+        // The account exists either way; the toast says the profile is still to fill in
+      }).catch(() => {});
 
+      reset();
       onDoctorAdded?.();
-      setForm(DEFAULT_FORM);
-      setErrors({});
       onOpenChange(false);
     } catch {
       // toast handled in hook
@@ -215,13 +214,20 @@ export function AddDoctorDialog({ open, onOpenChange, onDoctorAdded }: AddDoctor
     }
   };
 
-  const handleCancel = () => {
+  const reset = () => {
     setForm(DEFAULT_FORM);
     setErrors({});
+    setStaff(DOCTOR_FORM);
+    setStaffErrors({});
+  };
+
+  const handleCancel = () => {
+    reset();
     onOpenChange(false);
   };
 
   return (
+    <>
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-full max-w-xl p-0">
         <DialogHeader className="px-6 pt-6 pb-0">
@@ -241,77 +247,14 @@ export function AddDoctorDialog({ open, onOpenChange, onDoctorAdded }: AddDoctor
           <div className="space-y-3">
             <p className="text-xs font-bold text-[#1392ec] uppercase tracking-wider">{t('sectionAccount')}</p>
 
-            {/* Full Name */}
-            <Field label={t('fullName')} htmlFor="add-doctor-fullname" required>
-              <Input
-                id="add-doctor-fullname"
-                placeholder={t('fullNamePlaceholder')}
-                value={form.fullName}
-                onChange={(e) => set('fullName', e.target.value)}
-                className={cn(
-                  'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20',
-                  errors.fullName && 'border-red-400 focus-visible:border-red-400',
-                )}
-              />
-              {errors.fullName && <p className="text-xs text-red-500 mt-0.5">{errors.fullName}</p>}
-            </Field>
-
-            {/* Email + Phone */}
-            <div className="grid grid-cols-2 gap-4">
-              <Field label={t('email')} htmlFor="add-doctor-email" required>
-                <Input
-                  id="add-doctor-email"
-                  type="email"
-                  autoComplete="off"
-                  placeholder={t('emailPlaceholder')}
-                  value={form.email}
-                  onChange={(e) => set('email', e.target.value)}
-                  className={cn(
-                    'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20',
-                    errors.email && 'border-red-400 focus-visible:border-red-400',
-                  )}
-                />
-                {errors.email && <p className="text-xs text-red-500 mt-0.5">{errors.email}</p>}
-              </Field>
-
-              <Field label={t('phone')} htmlFor="add-doctor-phone">
-                <Input
-                  id="add-doctor-phone"
-                  type="tel"
-                  placeholder={t('phonePlaceholder')}
-                  value={form.phone}
-                  onChange={(e) => set('phone', e.target.value)}
-                  className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20"
-                />
-              </Field>
-            </div>
-
-            {/* Password */}
-            <Field label={t('password')} htmlFor="add-doctor-password" required>
-              <div className="relative">
-                <Input
-                  id="add-doctor-password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="new-password"
-                  placeholder={t('passwordPlaceholder')}
-                  value={form.password}
-                  onChange={(e) => set('password', e.target.value)}
-                  className={cn(
-                    'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20 pr-10',
-                    errors.password && 'border-red-400 focus-visible:border-red-400',
-                  )}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-[#64748b] transition-colors cursor-pointer z-10"
-                >
-                  {showPassword ? <EyeSlashIcon size={16} /> : <EyeIcon size={16} />}
-                </button>
-              </div>
-              {errors.password && <p className="text-xs text-red-500 mt-0.5">{errors.password}</p>}
-              <p className="text-xs text-[#94a3b8]">{t('passwordHint')}</p>
-            </Field>
+            <StaffIdentityFields
+              values={staff}
+              errors={staffErrors}
+              onChange={(field, value) => {
+                setStaff((prev) => ({ ...prev, [field]: value }));
+                setStaffErrors((prev) => ({ ...prev, [field]: undefined }));
+              }}
+            />
           </div>
 
           <div className="border-t border-[#f0f3f4]" />
@@ -508,5 +451,7 @@ export function AddDoctorDialog({ open, onOpenChange, onDoctorAdded }: AddDoctor
         </DialogFooter>
       </DialogContent>
     </Dialog>
+    <TemporaryPasswordDialog issued={issued} onClose={() => setIssued(null)} />
+    </>
   );
 }

@@ -115,7 +115,7 @@ export function PatientPortalHeader({ user }: PatientPortalHeaderProps) {
                       <p className="text-[11px] font-medium text-slate-500 dark:text-slate-500 uppercase tracking-wider">Patient ID: #{user.id.substring(0, 5)}</p>
                     </div>
                     <div className="flex items-center gap-1">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-blue-400 flex items-center justify-center text-white text-sm font-bold ring-2 ring-white dark:ring-slate-800 shadow-md">
+                      <div className="w-10 h-10 rounded-full bg-[#0f75bd] flex items-center justify-center text-white text-sm font-bold ring-2 ring-white dark:ring-slate-800 shadow-md">
                         {user.fullName.substring(0, 2).toUpperCase()}
                       </div>
                     </div>
@@ -181,7 +181,7 @@ export function PatientPortalHeader({ user }: PatientPortalHeaderProps) {
           <div className="p-4 space-y-2">
             {/* Mobile User Info */}
             <div className="flex items-center gap-4 bg-slate-50 dark:bg-slate-800/40 p-2 rounded-[1rem] border border-slate-100 dark:border-slate-800/60">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-500 to-blue-400 flex items-center justify-center text-white text-xl font-black ring-4 ring-white dark:ring-slate-900 shadow-xl">
+              <div className="w-14 h-14 rounded-full bg-[#0f75bd] flex items-center justify-center text-white text-xl font-black ring-4 ring-white dark:ring-slate-900 shadow-xl">
                 {user.fullName.substring(0, 2).toUpperCase()}
               </div>
               <div className="flex flex-col">

@@ -38,7 +38,7 @@ export function SearchCheckIn() {
           <h3 className="font-bold text-slate-900">{t('title')}</h3>
         </div>
         <Link 
-          href="/receptionist/bookings/walkin"
+          href="/receptionist/walkin-booking"
           className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-bold text-sm bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
         >
           <PlusIcon weight="bold" size={14} />

@@ -1,0 +1,31 @@
+'use client';
+
+import { SessionGate } from '@/features/auth/components/SessionGate';
+import { usePathname } from '@/i18n/navigation';
+import { IdleLogout } from './IdleLogout';
+import { PageDenied } from './PageDenied';
+import { canOpenPage } from '@/lib/auth/staff-pages';
+import { StaffHeader } from './StaffHeader';
+import { StaffSidebar } from './StaffSidebar';
+
+/** One frame for all staff: the menu and the open pages follow the permissions. */
+export function StaffLayout({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+
+  return (
+    <SessionGate accountType="STAFF">
+      {(user) => (
+        <div className="flex h-[100dvh] overflow-hidden bg-[#f6f7f8]">
+          <StaffSidebar user={user} />
+          <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+            <StaffHeader user={user} />
+            <main className="flex-1 overflow-y-auto">
+              {canOpenPage(user, path) ? children : <PageDenied key={path} user={user} path={path} />}
+            </main>
+          </div>
+          <IdleLogout />
+        </div>
+      )}
+    </SessionGate>
+  );
+}

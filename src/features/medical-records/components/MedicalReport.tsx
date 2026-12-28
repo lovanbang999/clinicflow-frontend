@@ -8,6 +8,8 @@ import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
 import { BRAND_NAME } from '@/lib/seo/site';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
+import { useDoctorName } from '@/hooks/useDoctorName';
+import { LabResultContent } from '@/features/lab/components/results/LabResultContent';
 
 interface MedicalReportProps {
   record: VisitResultsResponse;
@@ -36,6 +38,7 @@ export function MedicalReport({ record }: MedicalReportProps) {
 
   const t = useTranslations('emr.visit.summary');
   const commonT = useTranslations('emr.visit');
+  const doctorName = useDoctorName();
 
   if (!mounted) return null;
 
@@ -61,10 +64,10 @@ export function MedicalReport({ record }: MedicalReportProps) {
             <table className="w-full text-[12px] border-collapse">
               <thead>
                 <tr className="border-b border-slate-300">
-                  <th className="py-1 text-left font-bold text-slate-500 w-[45%]">Tên chỉ số</th>
-                  <th className="py-1 text-center font-bold text-slate-500 w-[20%]">Kết quả</th>
-                  <th className="py-1 text-center font-bold text-slate-500 w-[15%]">Đơn vị</th>
-                  <th className="py-1 text-right font-bold text-slate-500 w-[20%]">Tham chiếu</th>
+                  <th className="py-1 text-left font-bold text-slate-500 w-[45%]">{t('print.indicator')}</th>
+                  <th className="py-1 text-center font-bold text-slate-500 w-[20%]">{t('print.value')}</th>
+                  <th className="py-1 text-center font-bold text-slate-500 w-[15%]">{t('print.unit')}</th>
+                  <th className="py-1 text-right font-bold text-slate-500 w-[20%]">{t('print.reference')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -80,8 +83,8 @@ export function MedicalReport({ record }: MedicalReportProps) {
             </table>
             {(data.device || data.generalComment) && (
               <div className="pt-2 border-t border-dashed border-slate-200 flex justify-between items-center text-[10px] italic text-slate-400">
-                {data.device && <span>Thiết bị: {data.device}</span>}
-                {data.generalComment && <span>Ghi chú: {data.generalComment}</span>}
+                {data.device && <span>{t('print.device')}: {data.device}</span>}
+                {data.generalComment && <span>{t('print.comment')}: {data.generalComment}</span>}
               </div>
             )}
           </div>
@@ -117,12 +120,12 @@ export function MedicalReport({ record }: MedicalReportProps) {
         };
 
         const metrics: { label: string; unit: string; val: SpiroVal }[] = [
-          { label: 'FVC — Dung tích sống thở mạnh', unit: 'L / %dự đoán', val: s.fvc },
-          { label: 'FEV1 — Thể tích thở ra mạnh 1 giây', unit: 'L / %dự đoán', val: s.fev1 },
-          { label: 'Tỉ lệ FEV1/FVC', unit: '%', val: s.fev1FvcRatio },
-          { label: 'PEF — Lưu lượng đỉnh thở ra', unit: 'L/s', val: s.pef },
-          { label: 'FEF 25–75%', unit: 'L/s', val: s.fef2575 },
-          { label: 'MVV — Thông khí tối đa', unit: 'L/ph', val: s.mvv },
+          { label: t('print.fvc'), unit: t('print.predicted'), val: s.fvc },
+          { label: t('print.fev1'), unit: t('print.predicted'), val: s.fev1 },
+          { label: t('print.ratio'), unit: '%', val: s.fev1FvcRatio },
+          { label: t('print.pef'), unit: 'L/s', val: s.pef },
+          { label: 'FEF 25-75%', unit: 'L/s', val: s.fef2575 },
+          { label: t('print.mvv'), unit: t('print.perMinute'), val: s.mvv },
         ].filter(m => m.val != null && m.val !== 0);
 
         return (
@@ -131,12 +134,12 @@ export function MedicalReport({ record }: MedicalReportProps) {
             <div className="flex gap-2 flex-wrap">
               {s.preBronchodilator != null && (
                 <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-[11px]">
-                  {s.preBronchodilator ? 'Trước giãn phế quản' : 'Sau giãn phế quản'}
+                  {s.preBronchodilator ? t('print.before') : t('print.after')}
                 </span>
               )}
               {s.quality && (
                 <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[11px]">
-                  Chất lượng: {s.quality}
+                  {t('print.quality')}: {s.quality}
                 </span>
               )}
             </div>
@@ -146,9 +149,9 @@ export function MedicalReport({ record }: MedicalReportProps) {
               <table className="w-full border-collapse">
                 <thead>
                   <tr className="border-b border-slate-300">
-                    <th className="py-1 text-left font-bold text-slate-500 w-[55%]">Chỉ số</th>
-                    <th className="py-1 text-center font-bold text-slate-500 w-[25%]">Kết quả</th>
-                    <th className="py-1 text-right font-bold text-slate-500 w-[20%]">Đơn vị</th>
+                    <th className="py-1 text-left font-bold text-slate-500 w-[55%]">{t('print.indicator')}</th>
+                    <th className="py-1 text-center font-bold text-slate-500 w-[25%]">{t('print.value')}</th>
+                    <th className="py-1 text-right font-bold text-slate-500 w-[20%]">{t('print.unit')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -166,7 +169,7 @@ export function MedicalReport({ record }: MedicalReportProps) {
             {/* GOLD Stage */}
             {s.goldStage && (
               <div className="flex items-center gap-2 pt-1.5 border-t border-dashed border-slate-200">
-                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Phân loại GOLD:</span>
+                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{t('print.gold')}:</span>
                 <span className="font-black text-slate-900">{s.goldStage}</span>
               </div>
             )}
@@ -174,7 +177,7 @@ export function MedicalReport({ record }: MedicalReportProps) {
             {/* Description */}
             {s.description && (
               <div className="flex items-start gap-2">
-                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest shrink-0 mt-0.5">Mô tả:</span>
+                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest shrink-0 mt-0.5">{t('print.description')}:</span>
                 <span className="text-slate-700 font-medium">{s.description}</span>
               </div>
             )}
@@ -182,7 +185,7 @@ export function MedicalReport({ record }: MedicalReportProps) {
             {/* Conclusion */}
             {s.conclusion && (
               <div className="p-2 bg-slate-50 border border-slate-200 rounded">
-                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Kết luận</p>
+                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">{t('print.conclusion')}</p>
                 <p className="text-[13px] text-slate-900 font-bold leading-snug">{s.conclusion}</p>
               </div>
             )}
@@ -190,8 +193,7 @@ export function MedicalReport({ record }: MedicalReportProps) {
         );
       }
 
-      // ── Fallback: unknown JSON structure ──
-      return <p className="text-[14px] text-slate-900 font-medium leading-relaxed">{resultText}</p>;
+      return <LabResultContent text={resultText} />;
     } catch {
       return <p className="text-[14px] text-slate-900 font-medium leading-relaxed">{resultText}</p>;
     }
@@ -285,7 +287,7 @@ export function MedicalReport({ record }: MedicalReportProps) {
           </div>
           <div className="col-span-2 flex flex-col gap-1">
             <span className="text-[10px] text-slate-400 uppercase font-black tracking-widest">{t('patientLabels.doctor')}</span>
-            <span className="font-black text-slate-900 uppercase">{doctor?.fullName || '---'}</span>
+            <span className="font-black text-slate-900 uppercase">{doctorName(doctor?.fullName) || '---'}</span>
           </div>
         </div>
       </div>
@@ -375,14 +377,14 @@ export function MedicalReport({ record }: MedicalReportProps) {
         {visitServiceOrders.length > 0 && (
           <section className="space-y-4">
             <h3 className="text-[14px] font-black text-slate-900 uppercase tracking-widest border-l-4 border-slate-900 pl-3">
-              {t('sections.specialistResults') || 'Kết quả khám Chuyên khoa'}
+              {t('sections.specialistResults')}
             </h3>
             <div className="border border-slate-800 overflow-hidden">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-800">
-                    <th className="px-4 py-4 text-[12px] font-black text-slate-900 uppercase tracking-wider w-[40%] border-r border-slate-300">Dịch vụ chuyên khoa</th>
-                    <th className="px-4 py-4 text-[12px] font-black text-slate-900 uppercase tracking-wider">Kết quả & Khuyên nghị</th>
+                    <th className="px-4 py-4 text-[12px] font-black text-slate-900 uppercase tracking-wider w-[40%] border-r border-slate-300">{t('print.specialistService')}</th>
+                    <th className="px-4 py-4 text-[12px] font-black text-slate-900 uppercase tracking-wider">{t('print.resultAndAdvice')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -391,21 +393,21 @@ export function MedicalReport({ record }: MedicalReportProps) {
                       <td className="px-4 py-4 border-r border-slate-200">
                         <div className="font-black text-slate-900 text-[14px] uppercase">{vso.service?.name}</div>
                         {vso.performer?.fullName && (
-                          <div className="text-[11px] text-slate-400 font-bold mt-1 italic">BS. {vso.performer.fullName}</div>
+                          <div className="text-[11px] text-slate-400 font-bold mt-1 italic">{doctorName(vso.performer.fullName)}</div>
                         )}
                       </td>
                       <td className="px-4 py-4">
                         {vso.status === 'COMPLETED' ? (
                           <div className="space-y-3">
                             {vso.resultText && (
-                              <p className="text-[14px] text-slate-900 font-medium leading-relaxed whitespace-pre-wrap">{vso.resultText}</p>
+                              <LabResultContent text={vso.resultText} />
                             )}
 
                             {vso.isAbnormal && (
                               <div className="flex items-center gap-2 p-2 bg-red-50 border border-red-100 rounded-lg">
                                 <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                                 <p className="text-[12px] text-red-700 font-black uppercase tracking-tight">
-                                  {vso.abnormalNote || 'Phát hiện bất thường'}
+                                  {vso.abnormalNote || t('print.abnormal')}
                                 </p>
                               </div>
                             )}
@@ -564,7 +566,7 @@ export function MedicalReport({ record }: MedicalReportProps) {
               </div>
             </div>
             <div className="space-y-1 translate-y-4">
-              <p className="text-[18px] font-black text-slate-900 uppercase leading-none">{doctor?.fullName}</p>
+              <p className="text-[18px] font-black text-slate-900 uppercase leading-none">{doctorName(doctor?.fullName)}</p>
               <p className="text-[11px] text-slate-400 font-black uppercase tracking-widest">{doctor?.title || 'Bác sĩ chuyên khoa'}</p>
             </div>
           </div>

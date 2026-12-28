@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useReceptionistDashboard } from '@/features/check-in/hooks/useReceptionistDashboard';
+import { BookingStatus } from '@/types';
 
 export function OverviewCards() {
   const t = useTranslations('receptionistOverview.stats');
@@ -24,14 +25,14 @@ export function OverviewCards() {
     );
   }
 
-  const totalToday = (stats?.pending?.value ?? 0) +
-    (stats?.confirmed?.value ?? 0) +
-    (stats?.completed?.value ?? 0) +
-    (stats?.cancelled?.value ?? 0);
+  const totalToday = stats?.total.value ?? 0;
 
   const waitingCheckIn = stats?.confirmed?.value ?? 0;
   const completedToday = stats?.completed?.value ?? 0;
-  const inQueueCount = queueRecords.length;
+  // The queue list also returns the visits that are over
+  const inQueueCount = queueRecords.filter(
+    (record) => record.booking.status !== BookingStatus.COMPLETED,
+  ).length;
 
   return (
     <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

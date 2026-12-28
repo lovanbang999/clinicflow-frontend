@@ -8,7 +8,8 @@ import {
 } from '@phosphor-icons/react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { WorkspaceKpis } from '@/features/billing/api/billing';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatNumber } from '@/lib/utils/formatters';
 
 interface BillingKpiStripProps {
   kpis: WorkspaceKpis | null;
@@ -17,6 +18,7 @@ interface BillingKpiStripProps {
 
 export function BillingKpiStrip({ kpis, isLoading }: BillingKpiStripProps) {
   const t = useTranslations('receptionistBilling');
+  const locale = useLocale();
 
   if (isLoading || !kpis) {
     return (
@@ -81,7 +83,7 @@ export function BillingKpiStrip({ kpis, isLoading }: BillingKpiStripProps) {
             </p>
             <div className="flex items-baseline gap-1">
               <span className={`text-base font-black ${item.color} tracking-tight`}>
-                {item.isCurrency ? item.value.toLocaleString('vi-VN') : item.value}
+                {item.isCurrency ? formatNumber(item.value, locale) : item.value}
               </span>
               <span className="text-[10px] font-bold text-slate-400 uppercase">
                 {item.unit}

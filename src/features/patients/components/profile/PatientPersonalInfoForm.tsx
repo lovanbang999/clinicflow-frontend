@@ -56,7 +56,6 @@ export function PatientPersonalInfoForm({ user }: PatientPersonalInfoFormProps) 
 
   const [formData, setFormData] = useState<UpdateProfileDto>({
     fullName: user.fullName || '',
-    email: user.email || '',
     phone: user.phone || '',
     dateOfBirth: formatDateForInput(user.dateOfBirth),
     gender: user.gender as Gender | undefined,
@@ -70,8 +69,7 @@ export function PatientPersonalInfoForm({ user }: PatientPersonalInfoFormProps) 
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setFormData({
       fullName: user.fullName || '',
-      email: user.email || '',
-      phone: user.phone || '',
+        phone: user.phone || '',
       dateOfBirth: formatDateForInput(user.dateOfBirth),
       gender: user.gender as Gender | undefined,
       address: user.address || '',
@@ -140,7 +138,6 @@ export function PatientPersonalInfoForm({ user }: PatientPersonalInfoFormProps) 
   const handleProfileCancel = () => {
     setFormData({
       fullName: user?.fullName || '',
-      email: user?.email || '',
       phone: user?.phone || '',
       dateOfBirth: formatDateForInput(user?.dateOfBirth),
       gender: user?.gender as Gender | undefined,
@@ -231,7 +228,7 @@ export function PatientPersonalInfoForm({ user }: PatientPersonalInfoFormProps) 
             <Input
               required
               disabled
-              value={formData.email}
+              value={user.email ?? ''}
               className="h-12 cursor-not-allowed bg-slate-100 dark:bg-slate-800/50 opacity-70 border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus-visible:ring-0"
               type="email"
             />

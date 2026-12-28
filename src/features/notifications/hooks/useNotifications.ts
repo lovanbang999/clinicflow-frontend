@@ -2,9 +2,12 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { useApiHandler } from '@/hooks/useApiHandler';
 import { InAppNotification, notificationsApi } from '@/features/notifications/api/notifications';
-import { SOCKET_URL } from '@/lib/api/client';
+import { SOCKET_URL, socketAuth } from '@/lib/api/client';
 import { useAuthStore } from '@/lib/store/authStore';
 import { toast } from 'sonner';
+
+/** The bell is not worth an error message: it tries again on the next page. */
+const QUIET = { showErrorToast: false, onError: () => {} };
 
 export function useNotifications() {
   const [notifications, setNotifications] = useState<InAppNotification[]>([]);
@@ -12,13 +15,14 @@ export function useNotifications() {
   const { execute: executeFetch, isLoading: loading } = useApiHandler();
   const { execute: executeAction } = useApiHandler();
   const user = useAuthStore((state) => state.user);
-  const accessToken = useAuthStore((state) => state.accessToken);
+  // Only whether there is one: a renewed token must not restart the socket
+  const isSignedIn = useAuthStore((state) => state.accessToken !== null);
   const socketRef = useRef<Socket | null>(null);
 
   const fetchNotifications = useCallback(async () => {
     const data = await executeFetch(
       () => notificationsApi.getMyNotifications(),
-      { showErrorToast: false }
+      QUIET
     );
     if (data) {
       setNotifications(data.notifications || []);
@@ -28,15 +32,18 @@ export function useNotifications() {
 
   // WebSocket Connection (authenticated via JWT handshake)
   useEffect(() => {
-    if (!user?.id || !accessToken) return;
+    if (!user?.id || !isSignedIn) return;
 
     const socket = io(`${SOCKET_URL}/notifications`, {
       transports: ['websocket'],
       autoConnect: true,
-      auth: { token: accessToken },
+      auth: socketAuth,
     });
 
+    const seenIds = new Set<string>();
     socket.on('newNotification', (newNotif: InAppNotification) => {
+      if (seenIds.has(newNotif.id)) return;
+      seenIds.add(newNotif.id);
       setNotifications((prev) => [newNotif, ...prev]);
       setUnreadCount((prev) => prev + 1);
 
@@ -53,7 +60,7 @@ export function useNotifications() {
       socket.disconnect();
       socketRef.current = null;
     };
-  }, [user?.id, accessToken]);
+  }, [user?.id, isSignedIn]);
 
   const markAsRead = useCallback(async (id: string) => {
     await executeAction(
@@ -64,7 +71,7 @@ export function useNotifications() {
         );
         setUnreadCount((prev) => Math.max(0, prev - 1));
       },
-      { showErrorToast: false }
+      QUIET
     );
   }, [executeAction]);
 
@@ -75,17 +82,17 @@ export function useNotifications() {
         setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
         setUnreadCount(0);
       },
-      { showErrorToast: false }
+      QUIET
     );
   }, [executeAction]);
 
   useEffect(() => {
-    if (!user?.id || !accessToken) return;
+    if (!user?.id || !isSignedIn) return;
     const timer = setTimeout(() => {
       void fetchNotifications();
     }, 0);
     return () => clearTimeout(timer);
-  }, [fetchNotifications, user?.id, accessToken]);
+  }, [fetchNotifications, user?.id, isSignedIn]);
 
   const onNewNotification = useCallback(
     (callback: (notif: InAppNotification) => void) => {

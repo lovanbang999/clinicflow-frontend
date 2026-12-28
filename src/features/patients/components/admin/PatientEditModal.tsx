@@ -412,51 +412,6 @@ export function PatientEditModal({ open, patientId, onClose, onSubmit }: Patient
                   </div>
                 </div>
               </section>
-
-              <div className="h-px bg-slate-100 dark:bg-slate-800 w-full" />
-
-              {/* Section 3: Insurance */}
-              <section>
-                <h4 className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white mb-4 uppercase tracking-wider">
-                  <span className="flex items-center justify-center size-5 rounded-full bg-purple-500/10 text-purple-600 text-xs">3</span>
-                  {t('sectionInsurance')}
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="form-group">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{t('insuranceType')}</label>
-                    <select
-                      name="insuranceProvider"
-                      value={formData.insuranceProvider}
-                      onChange={handleChange}
-                      className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-[#1392ec] outline-none transition-all dark:text-white"
-                    >
-                      <option value="">{t('insuranceTypePlaceholder')}</option>
-                      <option value="BHYT">{t('form.insuranceProviderPlaceholder')?.split(',')[0] || 'BHYT'}</option>
-                      <option value="Private">{t('form.insuranceProviderPlaceholder')?.split(',')[1] || 'Private'}</option>
-                    </select>
-                  </div>
-                  <div className="form-group">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{t('insuranceNumber')}</label>
-                    <input
-                      name="insuranceNumber"
-                      value={formData.insuranceNumber}
-                      onChange={handleChange}
-                      className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-[#1392ec] outline-none transition-all dark:text-white"
-                      placeholder={t('insuranceNumberPlaceholder')}
-                    />
-                  </div>
-                  <div className="form-group md:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{t('insuranceExpiry')}</label>
-                    <input
-                      type="date"
-                      name="insuranceExpiry"
-                      value={formData.insuranceExpiry}
-                      onChange={handleChange}
-                      className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-[#1392ec] outline-none transition-all dark:text-white max-w-[50%]"
-                    />
-                  </div>
-                </div>
-              </section>
             </form>
           )}
         </div>

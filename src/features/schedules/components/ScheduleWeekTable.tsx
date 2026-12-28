@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { AdminScheduleSlot } from '@/types';
 import { SlotPopoverCard } from './SlotPopoverCard';
 import { DAY_LABELS, getDoctorColor, VisibleDoctor } from './schedule.types';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 type Props = {
   weekDays: Date[];
@@ -30,6 +31,7 @@ export function ScheduleWeekTable({
   onRestore,
 }: Props) {
   const tMs = useTranslations('adminSchedules.masterSchedule');
+  const doctorName = useDoctorName();
 
   return (
     <div className="overflow-x-auto">
@@ -87,7 +89,7 @@ export function ScheduleWeekTable({
                       </div>
                       <div className="min-w-0">
                         <p className="font-semibold text-slate-900 text-sm truncate max-w-[120px]" title={doc.fullName}>
-                          BS. {doc.fullName}
+                          {doctorName(doc.fullName)}
                         </p>
                         <p className="text-[11px] text-slate-400 truncate max-w-[120px]">
                           {(doc as { doctorProfile?: { specialties?: string[] } }).doctorProfile?.specialties?.[0] ?? 'Đa khoa'}

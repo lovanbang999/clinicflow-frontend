@@ -6,6 +6,7 @@ import { medicalRecordsApi, type VisitResultsResponse, type PrescriptionItemInpu
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { TrashIcon, PlusIcon } from '@phosphor-icons/react';
 
 interface MedicineAutocompleteProps {
@@ -15,6 +16,7 @@ interface MedicineAutocompleteProps {
   disabled?: boolean;
   placeholder?: string;
   className?: string;
+  invalid?: boolean;
 }
 
 function MedicineAutocomplete({
@@ -24,7 +26,9 @@ function MedicineAutocomplete({
   disabled,
   placeholder,
   className,
+  invalid,
 }: MedicineAutocompleteProps) {
+  const tp = useTranslations('emr.visit.prescriptionTab');
   const [suggestions, setSuggestions] = useState<MedicineResponse[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -63,6 +67,8 @@ function MedicineAutocomplete({
   return (
     <div ref={containerRef} className="relative w-full">
       <input
+        aria-label={placeholder}
+        aria-invalid={invalid}
         value={value}
         onChange={(e) => {
           onChange(e.target.value);
@@ -77,16 +83,16 @@ function MedicineAutocomplete({
       {isOpen && (suggestions.length > 0 || isLoading) && (
         <div className="absolute left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg z-50 py-1">
           {isLoading && (
-            <div className="px-3 py-2 text-xs text-slate-400 italic">Đang tìm kiếm...</div>
+            <div className="px-3 py-2 text-xs text-slate-400 italic">{tp('searching')}</div>
           )}
           {!isLoading && suggestions.map((med) => {
             const displayName = med.brandName
               ? `${med.brandName} (${med.genericName})`
               : med.genericName;
             const details = [
-              med.concentration && `HL: ${med.concentration}`,
-              med.dosageForm && `Dạng: ${med.dosageForm}`,
-              med.defaultUnit && `Đơn vị: ${med.defaultUnit}`,
+              med.concentration && `${tp('strength')}: ${med.concentration}`,
+              med.dosageForm && `${tp('form')}: ${med.dosageForm}`,
+              med.defaultUnit && `${tp('unitLabel')}: ${med.defaultUnit}`,
             ].filter(Boolean).join(' - ');
 
             return (
@@ -110,6 +116,11 @@ function MedicineAutocomplete({
   );
 }
 
+const REQUIRED_FIELDS = ['medicineName', 'dosage', 'frequency'] as const;
+type RequiredField = (typeof REQUIRED_FIELDS)[number];
+
+const hasText = (value?: string) => Boolean(value?.trim());
+
 interface TabPrescriptionProps {
   item: QueueRecord;
   medicalRecord: VisitResultsResponse | null;
@@ -125,6 +136,8 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
   const [items, setItems] = useState<PrescriptionItemInput[]>([]);
   const [notes, setNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showMissing, setShowMissing] = useState(false);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [mode, setMode] = useState<'NONE' | 'GENERAL' | 'DETAILED'>('GENERAL');
 
   useEffect(() => {
@@ -195,24 +208,29 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
     setItems(newItems);
   };
 
+  const itemsToSave = mode === 'NONE' ? [] : items;
+  const finishKey = itemsToSave.length > 0 ? 'finish' : 'finishWithout';
+
+  const handleFinish = () => {
+    if (isReadOnly) return;
+    if (itemsToSave.some(i => REQUIRED_FIELDS.some(field => !hasText(i[field])) || !i.quantity)) {
+      setShowMissing(true);
+      toast.error(tp('errors.incomplete'));
+      return;
+    }
+    setIsConfirmOpen(true);
+  };
+
   const handleSave = async () => {
     if (isReadOnly) return;
     try {
-      let itemsToSave = items;
-      if (mode === 'NONE') {
-        itemsToSave = [];
-      }
-
-      if (itemsToSave.some(i => !i.medicineName || !i.dosage || !i.frequency || !i.quantity)) {
-        toast.error(tp('errors.incomplete'));
-        return;
-      }
       setIsSubmitting(true);
       await medicalRecordsApi.savePrescription(item.bookingId, {
         notes,
         items: itemsToSave
       });
       toast.success(t('messages.saveSuccess'));
+      setIsConfirmOpen(false);
       onChange();
     } catch (error) {
       void error;
@@ -221,6 +239,15 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
       setIsSubmitting(false);
     }
   };
+
+  const isMissing = (med: PrescriptionItemInput, field: RequiredField) =>
+    showMissing && !hasText(med[field]);
+  const requiredClass = (missing: boolean) =>
+    `w-full text-[13px] px-3 py-1.5 border rounded focus:outline-none disabled:opacity-70 disabled:bg-slate-50 ${
+      missing ? 'border-red-500 bg-red-50 focus:border-red-600' : 'border-gray-200 focus:border-blue-400'
+    }`;
+  const requiredHint = (missing: boolean) =>
+    missing && <p className="mt-1 text-[13px] text-red-600">{tp('errors.required')}</p>;
 
   const renderItemLine = (med: PrescriptionItemInput, index: number) => (
     <div key={index} className="p-3 bg-white border border-slate-200 rounded-lg flex flex-col gap-2 relative shadow-sm mb-3 last:mb-0">
@@ -256,7 +283,8 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
               }}
               disabled={isReadOnly}
               placeholder={tp('medNamePlaceholder')}
-              className="w-full text-[13px] px-3 py-1.5 border border-gray-200 rounded focus:border-blue-400 focus:outline-none disabled:opacity-70 disabled:bg-slate-50"
+              className={requiredClass(isMissing(med, 'medicineName'))}
+              invalid={isMissing(med, 'medicineName')}
             />
           ) : (
             <input 
@@ -266,6 +294,7 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
               disabled={true}
             />
           )}
+          {requiredHint(isMissing(med, 'medicineName'))}
           <div className="mt-1 flex items-center gap-1.5">
             {med.medicineId ? (
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 shadow-sm">
@@ -283,22 +312,28 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
         <div className="col-span-6 md:col-span-3">
           <input 
             placeholder={tp('dosagePlaceholder')}
-            className="w-full text-[13px] px-3 py-1.5 border border-gray-200 rounded focus:border-blue-400 focus:outline-none disabled:opacity-70 disabled:bg-slate-50"
+            aria-label={tp('dosagePlaceholder')}
+            aria-invalid={isMissing(med, 'dosage')}
+            className={requiredClass(isMissing(med, 'dosage'))}
             value={med.dosage}
             onChange={e => handleChangeItem(index, 'dosage', e.target.value)}
             disabled={isReadOnly}
           />
+          {requiredHint(isMissing(med, 'dosage'))}
         </div>
         <div className="col-span-6 md:col-span-4">
           <input 
             placeholder={tp('freqPlaceholder')}
-            className="w-full text-[13px] px-3 py-1.5 border border-gray-200 rounded focus:border-blue-400 focus:outline-none disabled:opacity-70 disabled:bg-slate-50"
+            aria-label={tp('freqPlaceholder')}
+            aria-invalid={isMissing(med, 'frequency')}
+            className={requiredClass(isMissing(med, 'frequency'))}
             value={med.frequency}
             onChange={e => handleChangeItem(index, 'frequency', e.target.value)}
             disabled={isReadOnly}
           />
+          {requiredHint(isMissing(med, 'frequency'))}
         </div>
-        <div className="col-span-6 md:col-span-3">
+        <div className="col-span-12 md:col-span-5">
           <div className="flex items-center">
             <span className="text-[11px] text-slate-500 mr-2 whitespace-nowrap">{tp('qtyLabel')}</span>
             <input 
@@ -311,14 +346,14 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
             />
             <input 
               placeholder={tp('unitPlaceholder')}
-              className="w-16 text-[13px] px-2 py-1.5 border border-gray-200 border-l-0 rounded-r focus:border-blue-400 focus:outline-none bg-white disabled:opacity-70 disabled:bg-slate-50"
+              className="min-w-0 flex-1 text-[13px] px-2 py-1.5 border border-gray-200 border-l-0 rounded-r focus:border-blue-400 focus:outline-none bg-white disabled:opacity-70 disabled:bg-slate-50"
               value={med.unit}
               onChange={e => handleChangeItem(index, 'unit', e.target.value)}
               disabled={isReadOnly}
             />
           </div>
         </div>
-        <div className="col-span-12 md:col-span-9">
+        <div className="col-span-12 md:col-span-7">
           <input 
             placeholder={tp('usagePlaceholder')}
             className="w-full text-[13px] px-3 py-1.5 border border-gray-200 rounded focus:border-blue-400 focus:outline-none disabled:opacity-70 disabled:bg-slate-50"
@@ -388,7 +423,7 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
           {mode !== 'NONE' && mode === 'GENERAL' && (
             <div className="border border-blue-100 bg-blue-50/30 rounded-xl">
               <div className="bg-blue-50/60 px-4 py-2 border-b border-blue-100 flex justify-between items-center rounded-t-xl">
-                <div className="text-[12px] font-semibold text-blue-800">💊 {tp('generalHeader')}</div>
+                <div className="text-[12px] font-semibold text-blue-800">{tp('generalHeader')}</div>
                 {!isReadOnly && (
                   <Button 
                     onClick={() => handleAddItem()} 
@@ -415,7 +450,7 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
           {mode === 'DETAILED' && medicalRecord?.visitServiceOrders?.filter(v => v.status !== 'CANCELLED').map(vso => (
             <div key={vso.id} className="border border-violet-100 bg-violet-50/10 rounded-xl">
               <div className="bg-violet-50/50 px-4 py-2 border-b border-violet-100 flex justify-between items-center rounded-t-xl">
-                <div className="text-[12px] font-semibold text-violet-800">🩺 {tp('vsoHeader', { name: vso.service?.name || '' })}</div>
+                <div className="text-[12px] font-semibold text-violet-800">{tp('vsoHeader', { name: vso.service?.name || '' })}</div>
                 {!isReadOnly && (
                   <Button 
                     onClick={() => handleAddItem(vso.id, undefined)} 
@@ -442,7 +477,7 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
           {mode === 'DETAILED' && medicalRecord?.labOrders?.filter(l => l.status !== 'CANCELLED').map(lab => (
             <div key={lab.id} className="border border-teal-100 bg-teal-50/10 rounded-xl">
               <div className="bg-teal-50/50 px-4 py-2 border-b border-teal-100 flex justify-between items-center rounded-t-xl">
-                <div className="text-[12px] font-semibold text-teal-800">🔬 {tp('labHeader', { name: lab.testName || '' })}</div>
+                <div className="text-[12px] font-semibold text-teal-800">{tp('labHeader', { name: lab.testName || '' })}</div>
                 {!isReadOnly && (
                   <Button 
                     onClick={() => handleAddItem(undefined, lab.id)} 
@@ -480,17 +515,42 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
         </div>
 
         {!isReadOnly && (
-          <div className="flex justify-end gap-3 hover:translate-y-[1px]">
+          <div className="flex justify-end gap-3">
             <Button 
-              onClick={handleSave} 
+              onClick={handleFinish} 
               disabled={isSubmitting}
-              className="bg-slate-800 hover:bg-slate-900 text-white font-medium text-[13px] h-9 px-5"
+              className="bg-[#0f75bd] hover:bg-[#0c5f9a] text-white font-medium text-[13px] h-9 px-5"
             >
-              {isSubmitting ? t('symptoms.saving') : t('symptoms.save')}
+              {isSubmitting ? t('messages.saving') : tp(finishKey)}
             </Button>
           </div>
         )}
       </div>
+
+      <Dialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
+        <DialogContent className="sm:max-w-[440px]">
+          <DialogHeader>
+            <DialogTitle>{tp('confirm.title')}</DialogTitle>
+            <DialogDescription>
+              {itemsToSave.length > 0
+                ? tp('confirm.withItems', { count: itemsToSave.length })
+                : tp('confirm.noItems')}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="mt-3 gap-2">
+            <Button variant="outline" onClick={() => setIsConfirmOpen(false)} disabled={isSubmitting}>
+              {tp('confirm.back')}
+            </Button>
+            <Button
+              onClick={handleSave}
+              disabled={isSubmitting}
+              className="bg-[#0f75bd] hover:bg-[#0c5f9a] text-white"
+            >
+              {isSubmitting ? t('messages.saving') : tp(finishKey)}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -1,17 +1,19 @@
 'use client';
 
 import React, { useState } from 'react';
-import { FileTextIcon } from '@phosphor-icons/react';
+import { ArrowDownIcon, ArrowUpIcon, FileTextIcon } from '@phosphor-icons/react';
 import { isLabImage, splitLabFileUrls } from '@/features/lab/api/lab-files';
 import { LabFileButton, LabFileImage, LabFileLightbox } from './LabFile';
 import { useTranslations } from 'next-intl';
+import { evaluateValue } from '@/features/lab/utils/evaluate-value';
 
 function formatKey(key: string, t: ReturnType<typeof useTranslations>) {
+  const resultKey = `resultsTab.fields.${key}`;
+  if (t.has(resultKey)) return t(resultKey);
+
   // Mapping for common medical terms
   const labels: Record<string, string | undefined> = {
     heartRate: t.has('symptoms.heartRate') ? t('symptoms.heartRate') : undefined,
-    description: t.has('diagnosis.followUpNote') ? t('diagnosis.followUpNote') : undefined,
-    conclusion: t.has('specialist.forms.shared.conclusion') ? t('specialist.forms.shared.conclusion') : undefined,
     abnormalNote: t.has('specialist.abnormalNoteLabel') ? t('specialist.abnormalNoteLabel') : undefined,
   };
 
@@ -34,6 +36,9 @@ function formatKey(key: string, t: ReturnType<typeof useTranslations>) {
   const result = key.replace(/([A-Z])/g, ' $1');
   return result.charAt(0).toUpperCase() + result.slice(1);
 }
+
+/** Shown on their own next to the result, from the columns and not from this text. */
+const HIDDEN_KEYS = new Set(['abnormalNote', 'isAbnormal']);
 
 interface LabResultContentProps {
   text: string;
@@ -76,7 +81,7 @@ export function LabResultContent({ text, fileUrls, noDetailDesc, className = '' 
                 alt={`Lab result ${idx + 1}`}
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all flex items-end justify-center pb-3">
+              <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-all flex items-end justify-center pb-3">
                 <button 
                   className="bg-white/95 text-cyan-700 text-[11px] font-bold px-4 py-1.5 rounded-full shadow-lg backdrop-blur-sm transform translate-y-2 group-hover:translate-y-0 transition-all duration-300"
                 >
@@ -126,7 +131,7 @@ export function LabResultContent({ text, fileUrls, noDetailDesc, className = '' 
   const content = parsedData ? (
     <div className={`mt-4 space-y-6 ${className}`}>
       {Object.entries(parsedData).map(([key, value]) => {
-        if (value === '' || key === 'abnormalNote' || value === null) return null;
+        if (value === '' || HIDDEN_KEYS.has(key) || value === null || value === undefined) return null;
 
         if (Array.isArray(value)) {
           return (
@@ -136,22 +141,33 @@ export function LabResultContent({ text, fileUrls, noDetailDesc, className = '' 
                 {formatKey(key, t)}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {value.map((item, idx) => (
-                  <div key={idx} className="bg-white p-3 rounded-lg border border-slate-100 shadow-sm flex flex-col group hover:border-cyan-200 transition-colors">
-                    <span className="text-[10px] text-slate-500 font-semibold truncate mb-1" title={item.name}>
-                      {item.name}
-                    </span>
-                    <div className="flex items-baseline gap-1.5 mt-0.5">
-                      <span className="text-[15px] font-bold text-slate-800">{item.value}</span>
-                      <span className="text-[11px] text-slate-500 font-medium">{item.unit}</span>
+                {value.map((item, idx) => {
+                  const evaluation = evaluateValue(item.value, item.reference);
+                  const outOfRange = evaluation === 'low' || evaluation === 'high';
+                  return (
+                  <div
+                    key={idx}
+                    className={`p-3 rounded-lg border flex flex-col ${outOfRange ? 'bg-red-50 border-red-200' : 'bg-white border-slate-100'}`}
+                  >
+                    <span className="text-[13px] text-slate-600 font-medium mb-1">{item.name}</span>
+                    <div className="flex flex-wrap items-baseline gap-1.5 mt-0.5">
+                      <span className={`text-[15px] font-bold ${outOfRange ? 'text-red-700' : 'text-slate-800'}`}>{item.value}</span>
+                      <span className="text-[13px] text-slate-500">{item.unit}</span>
+                      {outOfRange && (
+                        <span className="ml-auto inline-flex items-center gap-1 text-[13px] font-semibold text-red-700">
+                          {evaluation === 'high' ? <ArrowUpIcon size={13} weight="bold" /> : <ArrowDownIcon size={13} weight="bold" />}
+                          {t(evaluation === 'high' ? 'resultsTab.high' : 'resultsTab.low')}
+                        </span>
+                      )}
                     </div>
                     {item.reference && (
-                      <span className="text-[10px] text-slate-400 mt-2 border-t border-slate-50 pt-1">
-                        Ref: <span className="font-medium text-slate-500">{item.reference}</span>
+                      <span className="text-[13px] text-slate-500 mt-2 border-t border-slate-100 pt-1">
+                        {t('resultsTab.reference')}: {item.reference}
                       </span>
                     )}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           );

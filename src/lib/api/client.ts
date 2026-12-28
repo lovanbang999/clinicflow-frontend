@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 import { useAuthStore } from '@/lib/store/authStore';
+import { isTokenExpired, tokenUserId } from '@/lib/auth/access-token';
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api';
@@ -25,147 +26,132 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * Helper to get current locale from the window URL
- */
-const getCurrentLocale = (): string => {
-  if (typeof window === 'undefined') return 'vi';
-  const path = window.location.pathname;
-  const segments = path.split('/');
-  // Expected segments: ["", "vi", "dashboard"] -> "vi"
-  return ['vi', 'en'].includes(segments[1]) ? segments[1] : 'vi';
-};
-
 const AUTH_BYPASS_PATHS = [
   '/auth/login',
+  '/auth/staff/login',
   '/auth/refresh',
+  '/auth/logout',
   '/auth/register',
   '/auth/verify-email',
+  '/auth/resend-otp',
   '/auth/forgot-password',
   '/auth/verify-reset-otp',
   '/auth/reset-password',
-  '/auth/change-password',
 ];
 
-class ApiClient {
-  private client: AxiosInstance;
-  private refreshPromise: Promise<string> | null = null;
-
-  constructor() {
-    this.client = axios.create({
-      baseURL: API_BASE_URL,
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      timeout: 30000,
-    });
-
-    this.setupInterceptors();
-  }
-
-  private setupInterceptors() {
-    // Request interceptor
-    this.client.interceptors.request.use(
-      (config: InternalAxiosRequestConfig) => {
-        const { accessToken } = useAuthStore.getState();
-        if (accessToken && config.headers) {
-          config.headers.Authorization = `Bearer ${accessToken}`;
-        }
-        return config;
-      },
-      (error: AxiosError) => {
-        return Promise.reject(error);
-      }
-    );
-
-    // Response interceptor
-    this.client.interceptors.response.use(
-      (response) => response,
-      async (error: AxiosError) => {
-        const originalRequest = error.config as
-          | (InternalAxiosRequestConfig & { _retry?: boolean })
-          | undefined;
-
-        const requestUrl = originalRequest?.url ?? '';
-        const isAuthEndpoint = AUTH_BYPASS_PATHS.some((path) =>
-          requestUrl.includes(path)
-        );
-
-        if (
-          error.response?.status === 401 &&
-          originalRequest &&
-          !originalRequest._retry &&
-          !isAuthEndpoint
-        ) {
-          originalRequest._retry = true;
-
-          try {
-            const newAccessToken = await this.getOrStartRefresh();
-
-            if (originalRequest.headers) {
-              originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-            }
-
-            return this.client(originalRequest);
-          } catch (refreshError) {
-            useAuthStore.getState().clearAuth();
-
-            if (typeof window !== 'undefined') {
-              const locale = getCurrentLocale();
-              window.location.href = `/${locale}/login`;
-            }
-            return Promise.reject(refreshError);
-          }
-        }
-
-        if (
-          error.response?.data &&
-          typeof error.response.data === 'object' &&
-          error.response.data !== null
-        ) {
-          return Promise.reject(
-            new ApiError(error.response.data as Record<string, unknown>)
-          );
-        }
-
-        return Promise.reject(error);
-      }
-    );
-  }
-
-  private async getOrStartRefresh(): Promise<string> {
-    if (this.refreshPromise) {
-      return this.refreshPromise;
-    }
-
-    const { refreshToken, setTokens } = useAuthStore.getState();
-    if (!refreshToken) {
-      throw new Error('No refresh token available');
-    }
-
-    this.refreshPromise = this.refreshAccessToken(refreshToken)
-      .then((response) => {
-        const { accessToken: newAccessToken, refreshToken: newRefreshToken } =
-          response.data.data;
-        setTokens(newAccessToken, newRefreshToken);
-        return newAccessToken as string;
-      })
-      .finally(() => {
-        this.refreshPromise = null;
-      });
-
-    return this.refreshPromise;
-  }
-
-  private async refreshAccessToken(refreshToken: string) {
-    return axios.post(`${API_BASE_URL}/auth/refresh`, { refreshToken });
-  }
-
-  public getClient(): AxiosInstance {
-    return this.client;
-  }
+/** Sends somebody without a session to the sign-in page of their kind. */
+function goToLogin(isStaff: boolean) {
+  if (typeof window === 'undefined') return;
+  const [, segment, ...rest] = window.location.pathname.split('/');
+  const locale = segment === 'en' ? 'en' : 'vi';
+  const page = isStaff ? 'staff/login' : 'login';
+  const back = `/${rest.join('/')}${window.location.search}`;
+  window.location.href = `/${locale}/${page}?callbackUrl=${encodeURIComponent(back)}`;
 }
 
-export const apiClient = new ApiClient().getClient();
-export default apiClient;
+let refreshing: Promise<string> | null = null;
 
+async function requestNewToken(): Promise<string> {
+  const response = await axios.post<{ data: { accessToken: string } }>(
+    `${API_BASE_URL}/auth/refresh`,
+    undefined,
+    { withCredentials: true, timeout: 30000 },
+  );
+  const { accessToken } = response.data.data;
+
+  // The cookie is shared by all tabs: somebody else may have signed in next door
+  const { user, setAccessToken } = useAuthStore.getState();
+  if (user && tokenUserId(accessToken) !== user.id) {
+    window.location.reload();
+    return new Promise(() => {});
+  }
+  setAccessToken(accessToken);
+  return accessToken;
+}
+
+/**
+ * Exchanges the refresh cookie for a new access token. The cookie works once,
+ * so requests in this tab share one call and other tabs wait their turn.
+ */
+export function refreshAccessToken(): Promise<string> {
+  if (refreshing) return refreshing;
+  const request = async () =>
+    navigator.locks
+      ? await navigator.locks.request('auth-refresh', requestNewToken)
+      : await requestNewToken();
+  refreshing = request().finally(() => {
+    refreshing = null;
+  });
+  return refreshing;
+}
+
+/** A token that still works, for sockets and `fetch`, which skip the client below. */
+export async function getValidAccessToken(): Promise<string | null> {
+  const { accessToken } = useAuthStore.getState();
+  if (!accessToken || !isTokenExpired(accessToken)) return accessToken;
+  return refreshAccessToken().catch(() => null);
+}
+
+/** The `auth` option of socket.io: asked again on every reconnect. */
+export function socketAuth(callback: (data: { token: string | null }) => void) {
+  void getValidAccessToken().then((token) => callback({ token }));
+}
+
+/** The backend refused the cookie, as opposed to not being reachable. */
+export const isSessionOver = (error: unknown) =>
+  axios.isAxiosError(error) &&
+  (error.response?.status === 401 || error.response?.status === 403);
+
+export const apiClient: AxiosInstance = axios.create({
+  baseURL: API_BASE_URL,
+  headers: { 'Content-Type': 'application/json' },
+  timeout: 30000,
+  withCredentials: true,
+});
+
+apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  const { accessToken } = useAuthStore.getState();
+  if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
+  return config;
+});
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  async (error: AxiosError) => {
+    const request = error.config as
+      | (InternalAxiosRequestConfig & { _retry?: boolean })
+      | undefined;
+    const isAuthEndpoint = AUTH_BYPASS_PATHS.some((path) =>
+      request?.url?.includes(path),
+    );
+
+    if (
+      error.response?.status === 401 &&
+      request &&
+      !request._retry &&
+      !isAuthEndpoint
+    ) {
+      request._retry = true;
+      try {
+        request.headers.Authorization = `Bearer ${await refreshAccessToken()}`;
+      } catch (refreshError) {
+        const { session, clearAuth } = useAuthStore.getState();
+        if (isSessionOver(refreshError)) {
+          clearAuth();
+          goToLogin(session?.accountType === 'STAFF');
+        }
+        return Promise.reject(refreshError);
+      }
+      return apiClient(request);
+    }
+
+    if (error.response?.data && typeof error.response.data === 'object') {
+      return Promise.reject(
+        new ApiError(error.response.data as Record<string, unknown>),
+      );
+    }
+    return Promise.reject(error);
+  },
+);
+
+export default apiClient;

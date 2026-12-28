@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
@@ -10,18 +11,19 @@ import { resolveMediaUrl } from '@/lib/utils/media-url';
 import { resolveAvatarUrl } from '@/lib/utils/avatar-url';
 
 const AVATAR_COLORS = [
-  'from-blue-500 to-blue-600',
-  'from-green-500 to-emerald-600',
-  'from-orange-500 to-amber-600',
-  'from-sky-500 to-indigo-600',
-  'from-pink-500 to-rose-600',
-  'from-cyan-500 to-teal-600',
+  'bg-blue-700',
+  'bg-emerald-700',
+  'bg-amber-700',
+  'bg-indigo-700',
+  'bg-rose-700',
+  'bg-teal-700',
 ];
 
 export function ServiceDetailPageContent() {
   const params = useParams();
   const serviceId = params.id as string;
   const t = useTranslations('services.detail');
+  const doctorName = useDoctorName();
   const locale = useLocale();
   const { service, isLoading } = useService(serviceId);
   const serviceImageSrc = resolveMediaUrl(service?.iconUrl);
@@ -269,12 +271,12 @@ export function ServiceDetailPageContent() {
                         className="w-full h-full rounded-full object-cover"
                       />
                     ) : (
-                      <div className={`w-full h-full rounded-full bg-gradient-to-br ${avatarColor} flex items-center justify-center text-2xl font-bold text-white`}>
+                      <div className={`w-full h-full rounded-full ${avatarColor} flex items-center justify-center text-2xl font-bold text-white`}>
                         {initials}
                       </div>
                     )}
                   </div>
-                  <h4 className="font-bold text-slate-900 dark:text-white line-clamp-1">{user.fullName}</h4>
+                  <h4 className="font-bold text-slate-900 dark:text-white line-clamp-1">{doctorName(user.fullName)}</h4>
                   <p className="text-sm text-slate-500 mb-4 line-clamp-1">
                     {Array.isArray(specialties) && specialties.length > 0
                       ? specialties[0]

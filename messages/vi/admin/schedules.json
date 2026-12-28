@@ -39,7 +39,10 @@
       "confirmDelete": "Xóa lịch này?",
       "confirmDeleteDesc": "Thao tác này sẽ tắt lịch. Các lịch hẹn hiện tại sẽ không bị ảnh hưởng.",
       "cancel": "Hủy",
-      "confirm": "Xóa"
+      "confirm": "Xóa",
+      "general": "Đa khoa",
+      "patients": "{count} bệnh nhân",
+      "off": "Đã tắt"
     }
   },
   "addSlot": {
@@ -53,7 +56,7 @@
     "maxPatients": "Số BN tối đa",
     "maxPatientsPlaceholder": "VD: 5",
     "cancel": "Hủy",
-    "save": "Tạo Lịch",
+    "save": "Lưu thay đổi",
     "saving": "Đang tạo...",
     "errors": {
       "doctorRequired": "Bác sĩ là bắt buộc",
@@ -76,7 +79,11 @@
       "therapy": "Trị Liệu"
     },
     "notes": "Ghi Chú Thêm",
-    "notesPlaceholder": "Bất kỳ hướng dẫn cụ thể nào..."
+    "notesPlaceholder": "Bất kỳ hướng dẫn cụ thể nào...",
+    "updated": "Đã cập nhật lịch",
+    "updateFailed": "Không cập nhật được lịch",
+    "active": "Hoạt động",
+    "activeDesc": "Bệnh nhân đặt được vào khung giờ này"
   },
   "leaveRequests": {
     "title": "Yêu cầu nghỉ phép chờ duyệt",
@@ -101,5 +108,9 @@
       "rejectSuccess": "Từ chối yêu cầu nghỉ phép thành công",
       "rejectError": "Không thể từ chối yêu cầu nghỉ phép"
     }
+  },
+  "tabs": {
+    "schedules": "Lịch làm việc bác sĩ",
+    "leaves": "Yêu cầu nghỉ phép"
   }
 }

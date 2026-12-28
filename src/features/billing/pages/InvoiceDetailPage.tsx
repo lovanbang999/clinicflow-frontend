@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import {
   CaretLeftIcon,
   PrinterIcon,
@@ -28,6 +29,7 @@ import { PrintableInvoice } from '@/features/billing/components/PrintableInvoice
 import { InvoiceStatusBadge } from '@/features/billing/components/InvoiceStatusBadge';
 import { useLabOrderSocket } from '@/features/lab/hooks/useLabOrderSocket';
 import { toast } from 'sonner';
+import { getTicketRoom } from '@/features/billing/utils/ticket-room';
 
 export default function InvoiceDetailPage() {
   const params = useParams();
@@ -35,6 +37,7 @@ export default function InvoiceDetailPage() {
   const id = params.id as string;
   const t = useTranslations('receptionistBilling');
   const tTypes = useTranslations('receptionistBilling.bookingInvoices.types');
+  const doctorName = useDoctorName();
   const locale = useLocale();
   const dateLocale = locale === 'vi' ? vi : enUS;
 
@@ -83,15 +86,11 @@ export default function InvoiceDetailPage() {
     amount: number,
     method: PaymentMethod,
     labOrderId?: string,
-    insuranceCovered?: number,
-    insuranceNumber?: string,
   ) => {
     await addPayment(currentInvoice.id, {
       amountPaid: amount,
       paymentMethod: method,
       labOrderId,
-      insuranceCovered,
-      insuranceNumber,
     });
     fetchInvoiceById(currentInvoice.id); // refresh
   };
@@ -190,12 +189,7 @@ export default function InvoiceDetailPage() {
                       const booking = currentInvoice.booking;
                       const ticketItems: TicketItem[] = currentInvoice.items.map((item) => ({
                         serviceName: item.itemName,
-                        roomName: item.labOrder
-                          ? (item.labOrder.service?.category?.code === 'CAT_XETNGHIEM' ? 'PHÒNG 02' : 
-                             item.labOrder.service?.category?.code === 'CAT_CDHA' ? 'PHÒNG 03' : 
-                             item.labOrder.service?.category?.name?.toUpperCase() || 'PHÒNG KỸ THUẬT')
-                          : (booking?.room?.name?.toUpperCase().includes('PHÒNG KHÁM') ? 'PHÒNG 01' : 
-                             booking?.room?.name?.toUpperCase() || 'PHÒNG 01'),
+                        roomName: getTicketRoom(item, booking?.room?.name, t),
                         queueNumber: item.labOrder?.queueNumber || item.visitServiceOrder?.queueNumber || 'N/A',
                         suggestedOrder: item.labOrder?.suggestedOrder || item.visitServiceOrder?.suggestedOrder,
                         preparationNotes: item.labOrder?.service?.preparationNotes || item.visitServiceOrder?.service?.preparationNotes,
@@ -205,7 +199,7 @@ export default function InvoiceDetailPage() {
                       const data: TicketData = {
                         patientName: booking?.patientProfile?.fullName || 'N/A',
                         patientCode: booking?.patientProfile?.patientCode || 'N/A',
-                        doctorName: booking?.doctor?.fullName,
+                        doctorName: doctorName(booking?.doctor?.fullName) || undefined,
                         items: ticketItems,
                         date: new Date(),
                       };

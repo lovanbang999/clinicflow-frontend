@@ -26,19 +26,19 @@ export function StatusBadge({ status }: StatusBadgeProps) {
     case BookingStatus.CHECKED_IN:
       return (
         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
-          Checked In
+          {t('checkedIn')}
         </span>
       );
     case BookingStatus.IN_PROGRESS:
       return (
         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-50 text-purple-700 border border-purple-100">
-          Đang khám
+          {t('inProgress')}
         </span>
       );
     case BookingStatus.AWAITING_RESULTS:
       return (
         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-100">
-          Đang ở phòng lab
+          {t('awaitingResults')}
         </span>
       );
     case BookingStatus.COMPLETED:
@@ -56,7 +56,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
     default:
       return (
         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
-          {status}
+          {status === BookingStatus.NO_SHOW ? t('noShow') : status}
         </span>
       );
   }

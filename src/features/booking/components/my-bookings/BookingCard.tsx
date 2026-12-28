@@ -12,6 +12,7 @@ import {
   DownloadSimpleIcon,
 } from '@phosphor-icons/react';
 import { BookingStatusBadge } from './BookingStatusBadge';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 interface BookingCardProps {
   booking: Booking;
@@ -57,7 +58,7 @@ export function BookingCard({ booking, isCancelling, onCancel, onViewDetails }: 
     : format(bookingDate, 'MMM dd, yyyy', { locale: dateLocale });
   const formattedTime = booking.startTime;
 
-  const doctorName = booking.doctor?.fullName ?? '';
+  const doctorName = useDoctorName()(booking.doctor?.fullName);
   const serviceName = booking.service?.name ?? t('initialConsultation');
   const specialty   = booking.service?.name ?? t('doctor');
 

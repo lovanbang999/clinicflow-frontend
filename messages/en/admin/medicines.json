@@ -87,7 +87,10 @@
       "genericNameRequired": "Generic name is required",
       "defaultPriceInvalid": "Default price must be a non-negative number",
       "stockQuantityInvalid": "Stock quantity must be a non-negative number"
-    }
+    },
+    "noImage": "No picture",
+    "hasImage": "Has a picture",
+    "imageHint": "Paste a picture link from the official site. It appears in the prescription."
   },
   "editMedicine": {
     "title": "Edit Medicine",
@@ -177,6 +180,8 @@
     "infoClinical": "Clinical & Usage",
     "tabGeneral": "General Info",
     "tabClinical": "Clinical Instructions",
-    "tabSafety": "Warnings & Notes"
+    "tabSafety": "Warnings & Notes",
+    "noIndications": "No indications recorded for this medicine.",
+    "noWarnings": "No warnings or notes for this medicine."
   }
 }

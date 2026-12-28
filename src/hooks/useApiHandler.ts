@@ -64,12 +64,7 @@ export function useApiHandler() {
       
       if (options?.showErrorToast !== false) {
         const errorKey = getErrorKey(apiError.messageCode, 'generic');
-        let errorMessage = tErrors(errorKey);
-        
-        
-        if (errorMessage === `errors.${errorKey}` || errorMessage === errorKey) {
-          errorMessage = apiError.message || tErrors('generic');
-        }
+        const errorMessage = tErrors(tErrors.has(errorKey) ? errorKey : 'generic');
 
         // Translate fallback message if provided
         let fallbackMsg = tErrors('generic');

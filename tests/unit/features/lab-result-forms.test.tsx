@@ -99,3 +99,11 @@ it('marks a blood result as abnormal from the typed values', async () => {
     expect(screen.queryByText('forms.general.tableLabSystemAbnormal')).not.toBeInTheDocument()
   );
 });
+
+it('does not call a blood test normal before any value is entered', () => {
+  const { container } = renderForm(TableLabForm, 'Blood count', {});
+  expect(screen.getByText('forms.general.tableLabSystemPending')).toBeInTheDocument();
+
+  fireEvent.change(field(container, 'results.0.value')!, { target: { value: '5' } });
+  expect(screen.getByText('forms.general.tableLabSystemNormal')).toBeInTheDocument();
+});

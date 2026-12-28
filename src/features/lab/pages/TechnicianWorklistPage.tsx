@@ -27,12 +27,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 type TabKey = 'pending' | 'inProgress';
 type UnifiedOrder = LabOrder;
 
 export default function TechnicianWorklistPage() {
   const t = useTranslations('technicianWorklist');
+  const doctorName = useDoctorName();
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabKey>('pending');
   const [searchQuery, setSearchQuery] = useState('');
@@ -85,7 +87,7 @@ export default function TechnicianWorklistPage() {
   const { onNewLabOrder } = useLabOrderSocket();
   useEffect(() => {
     const unsubscribe = onNewLabOrder((payload) => {
-      toast.info(`🧪 ${t('messages.newOrderArrived', { name: payload.patientName })}`);
+      toast.info(t('messages.newOrderArrived', { name: payload.patientName }));
 
       // Track new IDs to show pulse animation
       setNewOrderIds(prev => {
@@ -240,18 +242,18 @@ export default function TechnicianWorklistPage() {
                           {doctor && (
                             <div className="flex items-center gap-1.5 text-sm text-slate-500">
                               <MicroscopeIcon size={16} className="text-slate-400" />
-                              <span>{t('worklist.doctorPrefix')} {doctor.fullName}</span>
+                              <span>{doctorName(doctor.fullName)}</span>
                             </div>
                           )}
 
                           {/* Assignment badge */}
                           {order.assignedTechnicianId ? (
                             <Badge className="text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 px-2">
-                              👤 {t('worklist.assigned')}
+                              {t('worklist.assigned')}
                             </Badge>
                           ) : (
                             <Badge className="text-[10px] font-bold bg-slate-50 text-slate-500 border border-slate-200 px-2">
-                              🔄 {t('worklist.auto')}
+                              {t('worklist.auto')}
                             </Badge>
                           )}
                         </div>

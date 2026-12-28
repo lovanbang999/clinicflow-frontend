@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   PencilSimpleIcon,
+  KeyIcon,
   ProhibitIcon,
   TrashIcon,
   CaretUpDownIcon,
@@ -16,15 +17,8 @@ import { DeleteUserDialog } from './DeleteUserDialog';
 import { getLeadingInitials } from '@/lib/utils/helpers';
 
 type Status = 'Active' | 'Inactive';
-type SortKey = 'fullName' | 'role' | 'createdAt';
+type SortKey = 'fullName' | 'createdAt';
 type SortDir = 'asc' | 'desc';
-
-const ROLE_STYLES: Record<string, string> = {
-  DOCTOR: 'bg-blue-50 text-blue-700 border-blue-100',
-  PATIENT: 'bg-purple-50 text-purple-700 border-purple-100',
-  RECEPTIONIST: 'bg-amber-50 text-amber-700 border-amber-100',
-  ADMIN: 'bg-indigo-50 text-indigo-700 border-indigo-100',
-};
 
 const STATUS_STYLES: Record<Status, { wrapper: string; dot: string }> = {
   Active: {
@@ -37,12 +31,11 @@ const STATUS_STYLES: Record<Status, { wrapper: string; dot: string }> = {
   },
 };
 
-const toPascalCase = (str: string) => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-
 interface AdminUserTableProps {
   users: User[];
   loadingList: boolean;
   onEdit: (user: User) => void;
+  onResetPassword: (user: User) => void;
   onToggleStatus: (user: User, reason: string) => void;
   onDelete: (id: string) => void;
 }
@@ -56,10 +49,13 @@ export function AdminUserTable({
   users,
   loadingList,
   onEdit,
+  onResetPassword,
   onToggleStatus,
   onDelete,
 }: AdminUserTableProps) {
   const t = useTranslations('adminUsers');
+  const tRoles = useTranslations('staff.roles');
+  const tPassword = useTranslations('staff.temporaryPassword');
   const [suspendConfirmUser, setSuspendConfirmUser] = useState<User | null>(null);
   const [deleteConfirmUser, setDeleteConfirmUser] = useState<User | null>(null);
   const [sortKey, setSortKey] = useState<SortKey>('createdAt');
@@ -79,7 +75,6 @@ export function AdminUserTable({
       let valA: string | number = '';
       let valB: string | number = '';
       if (sortKey === 'fullName') { valA = a.fullName.toLowerCase(); valB = b.fullName.toLowerCase(); }
-      else if (sortKey === 'role') { valA = a.role; valB = b.role; }
       else if (sortKey === 'createdAt') { valA = a.createdAt; valB = b.createdAt; }
       if (valA < valB) return sortDir === 'asc' ? -1 : 1;
       if (valA > valB) return sortDir === 'asc' ? 1 : -1;
@@ -102,15 +97,8 @@ export function AdminUserTable({
                 <SortIcon col="fullName" sortKey={sortKey} sortDir={sortDir} />
               </span>
             </th>
-            {/* Sortable: role */}
-            <th
-              onClick={() => handleSort('role')}
-              className="py-4 px-6 text-xs font-bold text-[#64748b] uppercase tracking-wider cursor-pointer hover:text-[#1392ec] select-none"
-            >
-              <span className="flex items-center gap-1.5">
-                {t('table.columns.role')}
-                <SortIcon col="role" sortKey={sortKey} sortDir={sortDir} />
-              </span>
+            <th className="py-4 px-6 text-xs font-bold text-[#64748b] uppercase tracking-wider">
+              {t('table.columns.role')}
             </th>
             {/* Status - not sortable */}
             <th className="py-4 px-6 text-xs font-bold text-[#64748b] uppercase tracking-wider">
@@ -164,18 +152,23 @@ export function AdminUserTable({
                       )}
                       <div>
                         <p className="text-sm font-bold text-[#111518]">{u.fullName}</p>
-                        <p className="text-xs text-[#64748b]">{u.email}</p>
+                        <p className="text-[13px] text-[#64748b]">{u.username ?? u.email}</p>
                       </div>
                     </div>
                   </td>
 
                   {/* Role */}
                   <td className="py-4 px-6">
-                    <span
-                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${ROLE_STYLES[u.role]}`}
-                    >
-                      {t(`table.roles.${toPascalCase(u.role)}`)}
-                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {u.roles.map((role) => (
+                        <span
+                          key={role}
+                          className="rounded-full border border-[#e5e7eb] bg-slate-50 px-2.5 py-1 text-[13px] text-slate-700"
+                        >
+                          {tRoles(role)}
+                        </span>
+                      ))}
+                    </div>
                   </td>
 
                   {/* Status */}
@@ -201,13 +194,22 @@ export function AdminUserTable({
 
                   {/* Actions */}
                   <td className="py-4 px-6 text-right">
-                    <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => onEdit(u)}
                         title={t('table.actions.edit')}
+                        aria-label={t('table.actions.edit')}
                         className="p-1.5 hover:bg-blue-50 text-[#64748b] hover:text-blue-600 rounded-lg transition-colors cursor-pointer"
                       >
                         <PencilSimpleIcon size={18} />
+                      </button>
+                      <button
+                        onClick={() => onResetPassword(u)}
+                        title={tPassword('reset')}
+                        aria-label={tPassword('reset')}
+                        className="p-1.5 hover:bg-blue-50 text-[#64748b] hover:text-blue-600 rounded-lg transition-colors cursor-pointer"
+                      >
+                        <KeyIcon size={18} />
                       </button>
                       <button
                         onClick={() => setSuspendConfirmUser(u)}
@@ -219,6 +221,7 @@ export function AdminUserTable({
                       <button
                         onClick={() => setDeleteConfirmUser(u)}
                         title={t('table.actions.delete')}
+                        aria-label={t('table.actions.delete')}
                         className="p-1.5 hover:bg-red-50 text-[#64748b] hover:text-red-600 rounded-lg transition-colors cursor-pointer"
                       >
                         <TrashIcon size={18} />

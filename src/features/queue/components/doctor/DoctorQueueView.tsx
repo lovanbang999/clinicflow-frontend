@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { InfoIcon, SpinnerIcon, ClipboardTextIcon } from '@phosphor-icons/react';
 import type { QueueRecord } from '@/features/queue/api/queue';
 import { BookingStatus } from '@/types';
+import { getQueueTab } from '@/features/queue/utils/queue-tab';
 import { DoctorQueueCard } from './DoctorQueueCard';
 import { DoctorStatsPanel } from './DoctorStatsPanel';
 import { MedicalReport } from '@/features/medical-records/components/MedicalReport';
@@ -36,20 +37,16 @@ export function DoctorQueueView({
   const t = useTranslations('doctorWorkspace.queueView');
 
   // Logic for counts
-  const stats = useMemo(() => ({
-    inExam: queueItems.filter(q => q.booking.status === BookingStatus.IN_PROGRESS && (!q.booking.medicalRecord || q.isVisitServiceOrder)).length,
-    waitingResults: queueItems.filter(q => {
-      if (q.isVisitServiceOrder) return false;
-      // AWAITING_RESULTS: always in this tab (medicalRecord guaranteed by status but may not be fetched)
-      if (q.booking.status === BookingStatus.AWAITING_RESULTS) return true;
-      // IN_PROGRESS: only if medicalRecord exists and not finalized (distinguishes from active exam)
-      if (q.booking.status === BookingStatus.IN_PROGRESS) return !!q.booking.medicalRecord && !q.booking.medicalRecord.isFinalized;
-      return false;
-    }).length,
-    waiting: queueItems.filter(q => q.booking.status === BookingStatus.CHECKED_IN).length,
-    completed: queueItems.filter(q => q.booking.status === BookingStatus.COMPLETED).length,
-    noShow: queueItems.filter(q => q.booking.status === BookingStatus.NO_SHOW).length,
-  }), [queueItems]);
+  const stats = useMemo(() => {
+    const count = (tab: ReturnType<typeof getQueueTab>) => queueItems.filter((item) => getQueueTab(item) === tab).length;
+    return {
+      inExam: count('IN_EXAM'),
+      waitingResults: count('WAITING_RESULTS'),
+      waiting: count(BookingStatus.CHECKED_IN),
+      completed: count(BookingStatus.COMPLETED),
+      noShow: count(BookingStatus.NO_SHOW),
+    };
+  }, [queueItems]);
 
   const [activeFilter, setActiveFilter] = useState<FilterType>(BookingStatus.CHECKED_IN);
   const [taskTypeFilter, setTaskTypeFilter] = useState<TaskTypeFilter>('ALL');
@@ -59,6 +56,8 @@ export function DoctorQueueView({
   const handleDirectPrint = async (record: QueueRecord) => {
     try {
       const fullRecord = await medicalRecordsApi.getVisitResults(record.bookingId);
+      // The access log has to know before anything leaves the printer
+      await medicalRecordsApi.logPrint(record.bookingId);
       setSelectedPrintRecord(fullRecord);
       setTimeout(() => {
         window.print();
@@ -71,32 +70,17 @@ export function DoctorQueueView({
 
   const filteredItems = useMemo(() => {
     return queueItems.filter(q => {
-      let statusMatch = false;
-      if (activeFilter === 'IN_EXAM') {
-        statusMatch = q.booking.status === BookingStatus.IN_PROGRESS && (!q.booking.medicalRecord || !!q.isVisitServiceOrder);
-      } else if (activeFilter === 'WAITING_RESULTS') {
-        if (q.isVisitServiceOrder) {
-          statusMatch = false;
-        } else if (q.booking.status === BookingStatus.AWAITING_RESULTS) {
-          // AWAITING_RESULTS: patient finished labs and returned — always show here
-          statusMatch = true;
-        } else if (q.booking.status === BookingStatus.IN_PROGRESS) {
-          // IN_PROGRESS: only if medicalRecord present and not finalized
-          statusMatch = !!q.booking.medicalRecord && !q.booking.medicalRecord?.isFinalized;
-        } else {
-          statusMatch = false;
-        }
-      } else {
-        statusMatch = q.booking.status === activeFilter as BookingStatus;
-      }
-
-      if (!statusMatch) return false;
+      if (getQueueTab(q) !== activeFilter) return false;
 
       if (taskTypeFilter === 'CONSULTATION') return !q.isVisitServiceOrder;
       if (taskTypeFilter === 'EXAMINATION') return !!q.isVisitServiceOrder;
       return true;
     });
   }, [queueItems, activeFilter, taskTypeFilter]);
+
+  const queueVersion = queueItems
+    .map(({ booking }) => `${booking.id}:${booking.status}:${booking.medicalRecord?.visitStep ?? ''}`)
+    .join();
 
   const isCheckedInTab = activeFilter === BookingStatus.CHECKED_IN;
   const hasResultsReady = useMemo(() => {
@@ -115,7 +99,7 @@ export function DoctorQueueView({
                 {isConnected && <ConnectionBadge label={t('live')} />}
               </div>
 
-              <DoctorStatsPanel avgWaitMins={avgWaitMins} />
+              <DoctorStatsPanel avgWaitMins={avgWaitMins} queueVersion={queueVersion} />
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-8">
                 <QueueStatusTabs active={activeFilter} onChange={setActiveFilter} stats={stats} />

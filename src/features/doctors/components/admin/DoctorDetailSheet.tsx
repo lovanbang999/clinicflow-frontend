@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import * as Dialog from '@radix-ui/react-dialog';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { XIcon, BriefcaseIcon, GraduationCapIcon, InfoIcon, PhoneIcon, ShieldCheckIcon, CalendarIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { BackendUser } from '@/types';
@@ -20,6 +21,8 @@ interface DoctorDetailSheetProps {
 export function DoctorDetailSheet({ isOpen, onClose, doctor }: DoctorDetailSheetProps) {
   const t = useTranslations('adminDoctors.detailSheet');
   const tTable = useTranslations('adminDoctors.table');
+  const tRoles = useTranslations('staff.roles');
+  const doctorName = useDoctorName();
 
   if (!doctor) return null;
 
@@ -81,7 +84,7 @@ export function DoctorDetailSheet({ isOpen, onClose, doctor }: DoctorDetailSheet
                 </div>
                 
                 <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-[#111518]">{doctor.fullName}</h3>
+                  <h3 className="text-xl font-bold text-[#111518]">{doctorName(doctor.fullName)}</h3>
                   <p className="text-sm text-[#64748b]">{doctor.email}</p>
                 </div>
 
@@ -185,7 +188,7 @@ export function DoctorDetailSheet({ isOpen, onClose, doctor }: DoctorDetailSheet
                       <ShieldCheckIcon size={14} /> {t('fields.role')}
                     </span>
                     <span className="font-bold text-[#111518] uppercase tracking-tight text-xs bg-slate-100 px-2 py-0.5 rounded italic">
-                      {doctor.role}
+                      {tRoles('DOCTOR')}
                     </span>
                   </div>
                   <div className="flex justify-between py-3">

@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useTranslations } from 'next-intl';
 import { format } from 'date-fns';
 import { useWalkinBooking } from '../WalkinBookingContext';
@@ -10,10 +11,13 @@ import {
   TestTubeIcon,
   FlaskIcon,
 } from '@phosphor-icons/react';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 
 export function BookingSummaryCard() {
   const t = useTranslations('receptionistWalkinBooking.summary');
+  const formatMoney = useLocaleCurrency();
   const tTime = useTranslations('receptionistWalkinBooking.time');
+  const doctorName = useDoctorName();
   const {
     currentStep,
     setCurrentStep,
@@ -63,7 +67,7 @@ export function BookingSummaryCard() {
         {isModeB && (
           <div className="mb-4 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EFF4FF] border border-[#1570EF]/20">
             <FlaskIcon size={13} className="text-[#1570EF]" weight="fill" />
-            <span className="text-[11px] font-bold text-[#1570EF]">Đặt thẳng dịch vụ · B3→B4</span>
+            <span className="text-[11px] font-bold text-[#1570EF]">{t('modeBBadge')}</span>
           </div>
         )}
 
@@ -115,11 +119,11 @@ export function BookingSummaryCard() {
               <div className="text-[14px] font-bold text-slate-900 flex flex-col gap-0.5">
                 {selectedDoctor ? (
                   <>
-                    <span>{selectedDoctor.fullName}</span>
+                    <span>{doctorName(selectedDoctor.fullName)}</span>
                     <span className="text-[12px] text-blue-600 font-bold">
-                      Phí khám: {selectedDoctor.consultationFee && Number(selectedDoctor.consultationFee) > 0
-                        ? `${Number(selectedDoctor.consultationFee).toLocaleString('vi-VN')} ₫`
-                        : 'Miễn phí'}
+                      {t('consultationFee')}: {selectedDoctor.consultationFee && Number(selectedDoctor.consultationFee) > 0
+                        ? formatMoney(selectedDoctor.consultationFee)
+                        : t('free')}
                     </span>
                   </>
                 ) : <span className="text-slate-300 italic font-normal">{t('notSelected')}</span>}
@@ -150,7 +154,7 @@ export function BookingSummaryCard() {
                           <span className="text-[13px] font-medium text-slate-800">{svc.name}</span>
                         </div>
                         <span className="text-[12px] font-bold text-slate-600 shrink-0">
-                          {svc.price && Number(svc.price) > 0 ? `${Number(svc.price).toLocaleString('vi-VN')} ₫` : 'Miễn phí'}
+                          {svc.price && Number(svc.price) > 0 ? formatMoney(svc.price) : t('free')}
                         </span>
                       </div>
                     ))}
@@ -158,7 +162,7 @@ export function BookingSummaryCard() {
                       <div className="flex items-center justify-between pt-1.5 mt-1.5 border-t border-slate-100">
                         <span className="text-[12px] font-bold text-slate-700">{t('modeBTotalLabel')}</span>
                         <span className="text-[14px] font-black text-[#1570EF]">
-                          {totalAmount.toLocaleString('vi-VN')} ₫
+                          {formatMoney(totalAmount)}
                         </span>
                       </div>
                     )}
@@ -174,7 +178,7 @@ export function BookingSummaryCard() {
                 <div className="text-[14px] font-bold text-slate-900 flex flex-col gap-0.5">
                   {dutyDoctor ? (
                     <>
-                      <span>{dutyDoctor.fullName}</span>
+                      <span>{doctorName(dutyDoctor.fullName)}</span>
                       <span className="text-[11px] text-[#1570EF] font-bold">{t('modeBDutyDoctorNote')}</span>
                     </>
                   ) : <span className="text-slate-300 italic font-normal">{t('notSelected')}</span>}

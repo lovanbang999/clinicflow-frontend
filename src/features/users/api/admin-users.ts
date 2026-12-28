@@ -4,6 +4,7 @@ import {
   AdminCreateUserDto,
   AdminUpdateUserDto,
   AdminSuspendUserDto,
+  CreatedStaff,
   UserFilters,
   UsersListResponse,
   User,
@@ -47,8 +48,8 @@ export const adminUsersApi = {
   },
 
   // Create a new user (Admin)
-  createUser: async (data: AdminCreateUserDto): Promise<User> => {
-    const response = await apiClient.post<ApiResponse<User>>('/admin/users', data);
+  createUser: async (data: AdminCreateUserDto): Promise<CreatedStaff> => {
+    const response = await apiClient.post<ApiResponse<CreatedStaff>>('/admin/users', data);
 
     if (!response.data.data) {
       throw new Error('Failed to create user');
@@ -66,6 +67,19 @@ export const adminUsersApi = {
     }
 
     return response.data.data;
+  },
+
+  /** Returns the new temporary password, which is shown once. */
+  resetPassword: async (id: string): Promise<string> => {
+    const response = await apiClient.post<ApiResponse<{ temporaryPassword: string }>>(
+      `/admin/users/${id}/reset-password`,
+    );
+
+    if (!response.data.data) {
+      throw new Error('Failed to reset password');
+    }
+
+    return response.data.data.temporaryPassword;
   },
 
   // Suspend/Reinstate user

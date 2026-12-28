@@ -7,7 +7,7 @@ import { InvoiceStatus, type Invoice } from '@/features/billing/api/billing';
 import { Printer, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { formatCurrency } from '@/lib/utils/formatters';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 
 interface PatientInvoiceDetailsProps {
@@ -17,6 +17,7 @@ interface PatientInvoiceDetailsProps {
 
 export function PatientInvoiceDetails({ inv, onPrint }: PatientInvoiceDetailsProps) {
   const t = useTranslations('patientOverview');
+  const formatCurrency = useLocaleCurrency();
   const clinic = useClinicProfile();
   const locale = useLocale();
   const dateLocale = locale === 'vi' ? vi : undefined;

@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useTranslations } from 'next-intl';
 import { MonitorPlayIcon, ArrowUpIcon } from '@phosphor-icons/react';
 import { useReceptionistDashboard } from '@/features/check-in/hooks/useReceptionistDashboard';
@@ -9,6 +10,7 @@ import { BookingStatus } from '@/types';
 
 export function LiveQueue() {
   const t = useTranslations('receptionistOverview.liveQueue');
+  const doctorName = useDoctorName();
   const { queueRecords, loadingQueue, promoteQueue } = useReceptionistDashboard();
 
   return (
@@ -68,7 +70,7 @@ export function LiveQueue() {
                 </div>
                 <div className="flex items-center gap-2 mt-0.5">
                    <p className="text-[11px] text-slate-400 font-medium truncate">
-                     {record.booking.doctor?.fullName}
+                     {doctorName(record.booking.doctor?.fullName)}
                    </p>
                    <span className="w-1 h-1 bg-slate-200 rounded-full"></span>
                    <p className="text-[11px] text-slate-500 font-bold truncate">
@@ -95,7 +97,7 @@ export function LiveQueue() {
 
               {record.booking.status === BookingStatus.AWAITING_RESULTS && (
                  <div className="bg-amber-50 text-amber-600 px-2 py-1 rounded text-[10px] font-black uppercase tracking-wider text-center">
-                   🧪 Lab
+                   {t('awaitingResults')}
                  </div>
               )}
             </div>

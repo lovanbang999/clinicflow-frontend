@@ -18,6 +18,7 @@ export const PRIVATE_ROUTE_PREFIXES = [
   '/receptionist',
   '/patient',
   '/technician',
+  '/staff',
 ] as const;
 
 export type AppLocale = (typeof routing.locales)[number];

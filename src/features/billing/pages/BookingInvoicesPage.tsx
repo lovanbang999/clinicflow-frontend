@@ -15,7 +15,7 @@ import {
   PlusIcon,
   StethoscopeIcon,
   TestTubeIcon,
-  PillIcon,
+  PillIcon, FlaskIcon,
   ReceiptIcon,
   CheckCircleIcon,
   ClockIcon,
@@ -29,13 +29,16 @@ import { QuickAddInvoiceModal } from '@/features/billing/components/QuickAddInvo
 import { AddInvoiceItemDto } from '@/features/billing/api/billing';
 import { useTranslations } from 'next-intl';
 import { InvoiceCard } from '@/features/billing/components/InvoiceCard';
-import { formatCurrency } from '@/lib/utils/formatters';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
+import { usePermissions } from '@/lib/auth/usePermissions';
 
 // Main Page
 
 export default function BookingInvoicesPage() {
+  const allowed = usePermissions();
   const t = useTranslations('receptionistBilling.bookingInvoices');
+  const formatCurrency = useLocaleCurrency();
   const params = useParams();
   const router = useRouter();
   const bookingId = params.bookingId as string;
@@ -89,26 +92,15 @@ export default function BookingInvoicesPage() {
     amount: number,
     method: PaymentMethod,
     labOrderId?: string,
-    insuranceCovered?: number,
-    insuranceNumber?: string,
   ) => {
     if (!selectedInvoice) return;
     await addPayment(selectedInvoice.id, {
       amountPaid: amount,
       paymentMethod: method,
       labOrderId,
-      insuranceCovered,
-      insuranceNumber,
     });
     
-    // Auto check-in if consultation
-    if (selectedInvoice.invoiceType === InvoiceType.CONSULTATION && !selectedInvoice.booking?.queueRecord) {
-      try {
-        await bookingsApi.checkIn(bookingId);
-      } catch (e) {
-        void e;
-      }
-    }
+    // The backend puts the patient in the queue when a consultation is paid
 
     // B8 — Tự động fulfill prescription khi PHARMACY invoice được thanh toán
     if (selectedInvoice.invoiceType === InvoiceType.PHARMACY) {
@@ -162,7 +154,7 @@ export default function BookingInvoicesPage() {
   const handlePrintTicket = async (invoice: Invoice) => {
     let targetInvoice = invoice;
 
-    if (!invoice.booking?.queueRecord) {
+    if (!invoice.booking?.queueRecord && allowed('visit.checkin')) {
       try {
         const checkInRes = await bookingsApi.checkIn(bookingId);
         targetInvoice = {
@@ -233,10 +225,10 @@ export default function BookingInvoicesPage() {
       {/* AWAITING_RESULTS Banner — patient is at the lab */}
       {booking?.status === BookingStatus.AWAITING_RESULTS && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 flex items-center gap-3">
-          <span className="text-2xl">🧪</span>
+          <FlaskIcon size={24} weight="fill" className="text-amber-600 shrink-0" />
           <div>
-            <p className="font-semibold text-amber-800 text-sm">Bệnh nhân đang ở phòng xét nghiệm / thủ thuật</p>
-            <p className="text-xs text-amber-600 mt-0.5">Đang chờ kết quả từ Kỹ thuật viên. Hóa đơn thuốc sẽ được tạo sau khi bác sĩ hoàn tất khám.</p>
+            <p className="font-semibold text-amber-800 text-sm">{t('atLabTitle')}</p>
+            <p className="text-xs text-amber-600 mt-0.5">{t('atLabDesc')}</p>
           </div>
         </div>
       )}
@@ -329,8 +321,8 @@ export default function BookingInvoicesPage() {
                 <div className="flex items-start gap-3">
                   <PillIcon size={20} weight="fill" className="text-emerald-600 mt-0.5 shrink-0" />
                   <div className="flex-1">
-                    <p className="font-semibold text-emerald-800 text-sm">Bệnh nhân có muốn mua thuốc tại phòng khám?</p>
-                    <p className="text-xs text-emerald-600 mt-1 mb-3">Bác sĩ đã kê đơn. Nếu bệnh nhân muốn mua thuốc tại đây, tạo hóa đơn thuốc để thu tiền.</p>
+                    <p className="font-semibold text-emerald-800 text-sm">{t('buyMedicineTitle')}</p>
+                    <p className="text-xs text-emerald-600 mt-1 mb-3">{t('buyMedicineDesc')}</p>
                     <Button
                       size="sm"
                       onClick={() => handleCreateInvoice(InvoiceType.PHARMACY)}
@@ -345,7 +337,7 @@ export default function BookingInvoicesPage() {
               </div>
             ) : (
               <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-4 text-center">
-                <span className="text-slate-400 text-sm font-medium">Hóa đơn thuốc sẽ xuất hiện sau khi bác sĩ hoàn tất khám</span>
+                <span className="text-slate-400 text-sm font-medium">{t('medicineLater')}</span>
               </div>
             )}
           </div>
