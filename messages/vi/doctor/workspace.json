@@ -11,7 +11,7 @@
     "stats": {
       "waiting": "Đang chờ",
       "completed": "Hoàn thành",
-      "noShow": "No-show"
+      "noShow": "Không đến"
     },
     "status": {
       "inProgress": "Đang khám",
@@ -23,14 +23,14 @@
   },
   "queueView": {
     "title": "Hàng đợi hôm nay",
-    "live": "Live",
+    "live": "Trực tuyến",
     "stats": {
       "waiting": "Đang chờ",
       "inExam": "Đang khám",
       "waitingResults": "Chờ kết quả",
       "inProgress": "Đang khám / Chờ KQ",
       "completed": "Hoàn thành",
-      "noShow": "No-show"
+      "noShow": "Không đến"
     },
     "avgWaitTime": "T.gian chờ TB:",
     "minutes": "phút",
@@ -45,10 +45,11 @@
       "inProgress": "Đang khám",
       "waiting": "Chờ",
       "urgent": "Ưu tiên",
-      "noShow": "No-show",
+      "noShow": "Không đến",
       "preBooked": "Đặt trước",
-      "walkIn": "Walk-in",
+      "walkIn": "Khách vãng lai",
       "awaitingConsultation": "Chờ tư vấn",
+      "resultsReady": "Đã có kết quả",
       "awaitingExam": "Chờ khám",
       "atLabs": "Đang làm dịch vụ",
       "completed": "Hoàn thành"
@@ -77,15 +78,9 @@
       "avgWaitTime": "T.gian chờ TB",
       "waitingListHeader": "Danh sách chờ khám"
     },
-    "legend": {
-      "title": "Phân loại lượt khám:",
-      "consultationDesc": "Tư vấn ban đầu (B2 — ghi sinh hiệu, chỉ định)",
-      "examinationDesc": "Khám chuyên khoa (B4' — từ BS khác chỉ định)",
-      "resultsReadyDesc": "Đọc kết quả & kê đơn (B7 — kết quả CLS sẵn sàng)"
-    },
     "waitingTooLong": "Chờ lâu — {minutes} phút",
     "infoNote": "Chỉ có thể <strong>Vào phòng khám</strong> với bệnh nhân đang được gọi. Các bệnh nhân đang chờ chỉ hiển thị để tham khảo — không thể chỉnh sửa.",
-    "statusLabel": "Trạng thái",
+    "estimatedWait": "Dự kiến chờ",
     "gender": {
       "male": "Nam",
       "female": "Nữ",
@@ -241,7 +236,7 @@
     },
     "prescription": {
       "header": "B5 — Kê đơn thuốc",
-      "pendingAlert": "🔒 Vui lòng hoàn tất Chẩn đoán (B4) trước khi kê đơn thuốc.",
+      "pendingAlert": "Vui lòng hoàn tất Chẩn đoán (B4) trước khi kê đơn thuốc.",
       "medicineName": "Tên thuốc",
       "medicineNamePlaceholder": "Ibuprofen",
       "dosage": "Liều",
@@ -352,9 +347,9 @@
   },
   "printables": {
     "exam": {
-      "clinicName": "Phòng Khám Đa Khoa SmartClinic",
+      "clinicName": "{brand}",
       "address": "Số 123 Xã Đàn, Đống Đa, Hà Nội",
-      "contact": "Hotline: 1900 1234 - Website: smartclinic.vn",
+      "contact": "Hotline: 1900 1234 - Website: sclinic.tech",
       "title": "Phiếu Kết Quả Khám Bệnh",
       "printDate": "Ngày khám:",
       "patientCode": "Mã BN:",
@@ -374,7 +369,7 @@
       "dateFormat": "Ngày {day} tháng {month} năm {year}",
       "doctorTitle": "Bác sĩ điều trị",
       "signatureNote": "(Ký và ghi rõ họ tên)",
-      "slogan": "SmartClinic - Tận tâm - Chuyên nghiệp - Hiệu quả"
+      "slogan": "{brand} - Tận tâm - Chuyên nghiệp - Hiệu quả"
     },
     "lab": {
       "title": "PHIẾU CHỈ ĐỊNH CẬN LÂM SÀNG",
@@ -408,11 +403,11 @@
       "footerNote1": "* Bệnh nhân vui lòng mang đơn thuốc này đến Nhà thuốc để mua thuốc.",
       "footerNote2": "* Kiểm tra tên thuốc, số lượng và hạn sử dụng trước khi rời quầy.",
       "footerNote3": "* Tái khám đúng hẹn hoặc khi có dấu hiệu bất thường.",
-      "slogan": "SmartClinic - Mang lại nụ cười và sức khỏe cho cộng đồng"
+      "slogan": "{brand} - Mang lại nụ cười và sức khỏe cho cộng đồng"
     },
     "invoice": {
-      "clinicName": "SMART CLINIC",
-      "clinicSub": "HỆ THỐNG PHÒNG KHÁM ĐA KHOA THÔNG MINH",
+      "clinicName": "{brand}",
+      "clinicSub": "PHÒNG KHÁM ĐA KHOA",
       "address": "Số 123 Xã Đàn, Đống Đa, Hà Nội",
       "contact": "1900 1234",
       "taxId": "0102030405",
@@ -440,43 +435,47 @@
       "signed": "(Đã ký)",
       "datePlace": "Hà Nội, {date}",
       "clinicConfirm": "Xác nhận của Bệnh viện",
-      "paidStamp": "SMART CLINIC\nPAID",
-      "footerText": "Mọi thắc mắc vui lòng liên hệ Hotline 1900 1234. Cảm ơn quý khách đã tin tưởng sử dụng dịch vụ tại Smart Clinic!"
+      "paidStamp": "ĐÃ THANH TOÁN",
+      "footerText": "Mọi thắc mắc vui lòng liên hệ Hotline {phone}. Cảm ơn quý khách đã tin tưởng sử dụng dịch vụ tại {brand}!",
+      "addressLabel": "Địa chỉ",
+      "taxIdLabel": "Mã số thuế",
+      "numberLabel": "Số"
     },
-      "ticket": {
-        "clinicName": "SMART CLINIC",
-        "clinicSub": "HỆ THỐNG PHÒNG KHÁM ĐA KHOA THÔNG MINH",
-        "address": "Số 123 Xã Đàn, Đống Đa, Hà Nội",
-        "contact": "Hotline: 1900 1234",
-        "title": "PHIẾU CHỜ KHÁM",
-        "titleConsult": "PHIẾU CHỜ KHÁM",
-        "titleLab": "PHIẾU CHỜ XÉT NGHIỆM",
-        "printTime": "Thời gian in:",
-        "fullName": "Họ và tên:",
-        "patient": "Bệnh nhân:",
-        "code": "Mã BN:",
-        "bookingCode": "Mã đặt lịch",
-        "phone": "Số điện thoại",
-        "service": "Dịch vụ:",
-        "room": "Phòng:",
-        "doctor": "Bác sĩ:",
-        "queueNumber": "Số Thứ Tự Của Bạn",
-        "queueNumberSuffix": "",
-        "estimatedWait": "Thời gian chờ dự kiến:",
-        "waitUnit": "phút",
-        "waitingCount": "Số người đang chờ trước bạn:",
-        "instruction1": "Vui lòng ngồi chờ tại khu vực Phòng khám.",
-        "instruction2": "Để ý màn hình hiển thị hoặc lắng nghe loa thông báo.",
-        "instruction3": "Xin cảm ơn!",
-        "greeting": "Kính chúc quý khách sức khỏe!",
-        "multiTitle": "PHIẾU CHỈ ĐỊNH TỔNG HỢP",
-        "suggestedOrder": "Thứ tự thực hiện (Gợi ý tối ưu)",
-        "importantNote": "LƯU Ý QUAN TRỌNG",
-        "prepHarmAlert": "Vui lòng thực hiện dịch vụ có ký hiệu cảnh báo TRƯỚC TIÊN.",
-        "estimatedDuration": "Ước tính",
-        "completedBefore": "Hoàn tất trước",
-        "thanks": "Trân trọng cảm ơn quý khách"
-      }
+    "ticket": {
+      "clinicName": "{brand}",
+      "clinicSub": "PHÒNG KHÁM ĐA KHOA",
+      "address": "Số 123 Xã Đàn, Đống Đa, Hà Nội",
+      "contact": "Hotline: 1900 1234",
+      "title": "PHIẾU CHỜ KHÁM",
+      "titleConsult": "PHIẾU CHỜ KHÁM",
+      "titleLab": "PHIẾU CHỜ XÉT NGHIỆM",
+      "printTime": "Thời gian in:",
+      "fullName": "Họ và tên:",
+      "patient": "Bệnh nhân:",
+      "code": "Mã BN:",
+      "bookingCode": "Mã đặt lịch",
+      "phone": "Số điện thoại",
+      "service": "Dịch vụ:",
+      "room": "Phòng:",
+      "doctor": "Bác sĩ:",
+      "queueNumber": "Số Thứ Tự Của Bạn",
+      "queueNumberSuffix": "",
+      "estimatedWait": "Thời gian chờ dự kiến:",
+      "waitUnit": "phút",
+      "waitingCount": "Số người đang chờ trước bạn:",
+      "instruction1": "Vui lòng ngồi chờ tại khu vực Phòng khám.",
+      "instruction2": "Để ý màn hình hiển thị hoặc lắng nghe loa thông báo.",
+      "instruction3": "Xin cảm ơn!",
+      "greeting": "Kính chúc quý khách sức khỏe!",
+      "multiTitle": "PHIẾU CHỈ ĐỊNH TỔNG HỢP",
+      "suggestedOrder": "Thứ tự thực hiện (Gợi ý tối ưu)",
+      "importantNote": "LƯU Ý QUAN TRỌNG",
+      "prepHarmAlert": "Vui lòng thực hiện dịch vụ có ký hiệu cảnh báo TRƯỚC TIÊN.",
+      "estimatedDuration": "Ước tính",
+      "completedBefore": "Hoàn tất trước",
+      "thanks": "Trân trọng cảm ơn quý khách",
+      "tagline": "Phòng khám đa khoa"
+    }
   },
   "patientsPerMonth": "Bệnh nhân theo tháng",
   "patientsPerMonthDesc": "Số lượt khám trong 6 tháng gần nhất",

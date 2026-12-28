@@ -42,11 +42,15 @@ export const ERROR_MESSAGE_MAP: Record<string, string> = {
   'AUTH.REFRESH.INVALID_TOKEN': 'auth.refresh.invalidToken',
   'AUTH.REFRESH.TOKEN_EXPIRED': 'auth.refresh.expired',
   
+  'AUTH.PERMISSION_DENIED': 'auth.permissionDenied',
+
   // User errors
   'USER.NOT_FOUND': 'user.notFound',
   'USER.EMAIL.EXISTS': 'user.emailExists',
   'USER.PHONE.EXISTS': 'user.phoneExists',
   
+  'PATIENT.NOT_FOUND': 'patient.notFound',
+
   // Category errors
   'CATEGORY.NOT_FOUND': 'category.notFound',
   'CATEGORY.CREATE.CODE_EXISTS': 'category.codeExists',

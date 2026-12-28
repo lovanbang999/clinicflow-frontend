@@ -156,7 +156,8 @@
       "title": "Tình trạng hiện tại"
     },
     "allergies": {
-      "title": "Dị ứng & Rủi ro"
+      "title": "Dị ứng & Rủi ro",
+      "empty": "Chưa hỏi bệnh nhân về dị ứng."
     },
     "activity": {
       "title": "Hoạt động gần đây",
@@ -179,5 +180,20 @@
       "title": "Không tìm thấy dữ liệu",
       "desc": "Nội dung cho tab này sẽ sớm được cập nhật."
     }
+  },
+  "tempPassword": {
+    "copied": "Đã sao chép mật khẩu tạm",
+    "copyFailed": "Không sao chép được. Hãy chọn và sao chép bằng tay.",
+    "copiedAll": "Đã sao chép thông tin tài khoản",
+    "title": "Đã tạo tài khoản",
+    "subtitle": "Đưa thông tin này cho bệnh nhân",
+    "fullName": "Họ và tên",
+    "email": "Email đăng nhập",
+    "password": "Mật khẩu tạm",
+    "copiedShort": "Đã chép",
+    "copy": "Sao chép",
+    "warning": "Hướng dẫn đăng nhập đã được gửi qua email. Mật khẩu này chỉ dùng cho lần đăng nhập đầu tiên, sau đó bệnh nhân phải đổi.",
+    "copyAll": "Sao chép tất cả",
+    "done": "Xong"
   }
 }

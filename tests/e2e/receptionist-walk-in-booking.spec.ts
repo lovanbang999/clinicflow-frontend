@@ -1,22 +1,5 @@
 import { test, expect } from '@playwright/test';
-
-// Common auth state injection
-const mockAuthState = () => {
-  return {
-    state: {
-      user: {
-        id: 'rec-1',
-        email: 'receptionist@smartclinic.com',
-        fullName: 'Receptionist Test',
-        role: 'RECEPTIONIST'
-      },
-      accessToken: 'fake-token',
-      refreshToken: 'fake-refresh',
-      isAuthenticated: true
-    },
-    version: 0
-  };
-};
+import { signInAs } from '../fixtures/signed-in';
 
 test.describe('Receptionist Walk-in Booking', () => {
   test.beforeEach(async ({ page }) => {
@@ -35,10 +18,7 @@ test.describe('Receptionist Walk-in Booking', () => {
       route.continue();
     });
 
-    // Inject auth state
-    await page.addInitScript((state) => {
-      window.localStorage.setItem('auth-storage', JSON.stringify(state));
-    }, mockAuthState());
+    await signInAs(page, 'RECEPTIONIST');
 
     // Mock APIs
     await page.route('**/api/users/public/doctors*', async route => {

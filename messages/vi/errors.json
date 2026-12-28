@@ -8,7 +8,8 @@
       "invalidCredentials": "Email hoặc mật khẩu không đúng",
       "notVerified": "Vui lòng xác thực email trước khi đăng nhập",
       "failed": "Đăng nhập thất bại. Vui lòng thử lại",
-      "accountInactive": "Tài khoản đã bị khóa"
+      "accountInactive": "Tài khoản đã bị khóa",
+      "locked": "Sai mật khẩu 5 lần. Tài khoản tạm khóa 15 phút"
     },
     "verify": {
       "invalidOtp": "Mã OTP không đúng",
@@ -25,7 +26,11 @@
     "refresh": {
       "invalidToken": "Token không hợp lệ",
       "expired": "Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại"
-    }
+    },
+    "password": {
+      "changeRequired": "Bạn cần đổi mật khẩu tạm trước khi dùng tiếp"
+    },
+    "permissionDenied": "Bạn không có quyền làm việc này"
   },
   "user": {
     "notFound": "Không tìm thấy người dùng",
@@ -33,6 +38,15 @@
     "phoneExists": "Số điện thoại đã tồn tại",
     "password": {
       "sameAsOld": "Mật khẩu mới không được trùng với mật khẩu cũ"
+    },
+    "username": {
+      "exists": "Tên đăng nhập này đã có người dùng"
+    },
+    "license": {
+      "required": "Vai trò này cần số chứng chỉ hành nghề và ngày cấp"
+    },
+    "roles": {
+      "lastOwner": "Phòng khám phải còn ít nhất một chủ phòng khám đang hoạt động"
     }
   },
   "category": {
@@ -79,6 +93,38 @@
   "http": {
     "400": {
       "failed": "Yêu cầu không hợp lệ. Vui lòng kiểm tra lại."
+    },
+    "401": {
+      "failed": "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại."
+    },
+    "403": {
+      "failed": "Bạn không có quyền thực hiện việc này."
+    },
+    "404": {
+      "failed": "Không tìm thấy dữ liệu."
+    },
+    "409": {
+      "failed": "Dữ liệu vừa được thay đổi. Vui lòng tải lại trang."
+    },
+    "429": {
+      "failed": "Quá nhiều yêu cầu. Vui lòng thử lại sau ít phút."
+    },
+    "500": {
+      "failed": "Hệ thống gặp lỗi. Vui lòng thử lại."
     }
+  },
+  "access": {
+    "record": {
+      "notInCare": "Người bệnh này không do bạn khám. Cần xem ngay thì dùng Mở khẩn hồ sơ"
+    },
+    "emergency": {
+      "notFound": "Không tìm thấy lần mở khẩn này",
+      "notNeeded": "Bạn đã xem được hồ sơ này, không cần mở khẩn",
+      "alreadyReviewed": "Lần mở khẩn này đã được duyệt",
+      "ownReview": "Lần mở khẩn của bạn phải do người khác duyệt"
+    }
+  },
+  "patient": {
+    "notFound": "Không tìm thấy người bệnh"
   }
 }

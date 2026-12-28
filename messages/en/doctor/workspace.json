@@ -17,7 +17,8 @@
       "inProgress": "Examining",
       "waiting": "Waiting",
       "noShow": "No-show",
-      "completed": "Completed"
+      "completed": "Completed",
+      "awaitingExam": "Waiting"
     }
   },
   "queueView": {
@@ -48,6 +49,7 @@
       "preBooked": "Pre-booked",
       "walkIn": "Walk-in",
       "awaitingConsultation": "Awaiting Consultation",
+      "resultsReady": "Results Ready",
       "awaitingExam": "Awaiting Exam",
       "atLabs": "Processing services",
       "completed": "Completed"
@@ -65,7 +67,7 @@
     },
     "waitingTooLong": "Waiting too long — {minutes} mins",
     "infoNote": "You can only <strong>Enter Room</strong> with the currently called patient. Waiting patients are for reference only and cannot be examined yet.",
-    "statusLabel": "Status",
+    "estimatedWait": "Estimated wait",
     "gender": {
       "male": "Male",
       "female": "Female",
@@ -234,7 +236,7 @@
     },
     "prescription": {
       "header": "S5 — Prescription",
-      "pendingAlert": "🔒 Please complete Diagnosis (S4) before prescribing.",
+      "pendingAlert": "Please complete Diagnosis (S4) before prescribing.",
       "medicineName": "Medicine Name",
       "medicineNamePlaceholder": "Ibuprofen",
       "dosage": "Dosage",
@@ -345,9 +347,9 @@
   },
   "printables": {
     "exam": {
-      "clinicName": "SmartClinic Center",
+      "clinicName": "{brand}",
       "address": "123 Xa Dan, Dong Da, Hanoi",
-      "contact": "Hotline: 1900 1234 - Website: smartclinic.vn",
+      "contact": "Hotline: 1900 1234 - Website: sclinic.tech",
       "title": "Examination Result Form",
       "printDate": "Date:",
       "patientCode": "Patient ID:",
@@ -367,7 +369,7 @@
       "dateFormat": "Date: {month}/{day}/{year}",
       "doctorTitle": "Attending Doctor",
       "signatureNote": "(Sign & full name)",
-      "slogan": "SmartClinic - Dedication - Professionalism - Efficiency"
+      "slogan": "{brand} - Dedication - Professionalism - Efficiency"
     },
     "lab": {
       "title": "LABORATORY ORDER FORM",
@@ -401,11 +403,11 @@
       "footerNote1": "* Please bring this prescription to the Pharmacy to purchase medicine.",
       "footerNote2": "* Check medicine name, quantity, and expiry date before leaving.",
       "footerNote3": "* Follow up as scheduled or when abnormal signs appear.",
-      "slogan": "SmartClinic - Bringing smiles and health to the community"
+      "slogan": "{brand} - Bringing smiles and health to the community"
     },
     "invoice": {
-      "clinicName": "SMART CLINIC",
-      "clinicSub": "SMART GENERAL POLYCLINIC SYSTEM",
+      "clinicName": "{brand}",
+      "clinicSub": "GENERAL OUTPATIENT CLINIC",
       "address": "123 Xa Dan, Dong Da, Hanoi",
       "contact": "1900 1234",
       "taxId": "0102030405",
@@ -433,45 +435,47 @@
       "signed": "(Signed)",
       "datePlace": "Hanoi, {date}",
       "clinicConfirm": "Clinic Confirmation",
-      "paidStamp": "SMART CLINIC\nPAID",
-      "footerText": "For any inquiries, please contact Hotline 1900 1234. Thank you for choosing Smart Clinic!"
+      "paidStamp": "PAID",
+      "footerText": "For any inquiries, please call {phone}. Thank you for choosing {brand}!",
+      "addressLabel": "Address",
+      "taxIdLabel": "Tax code",
+      "numberLabel": "No."
     },
-      "ticket": {
-        "clinicName": "SMART CLINIC",
-        "address": "123 Xa Dan, Dong Da, Hanoi",
-        "contact": "Hotline: 1900 1234",
-        "title": "WAITING TICKET",
-        "printTime": "Printed:",
-        "patientInfo": "Patient Info:",
-        "fullName": "Full Name:",
-        "dob": "DOB:",
-        "phone": "Phone:",
-        "bookingCode": "Booking Code",
-        "serviceInfo": "Service Info:",
-        "department": "Department:",
-        "doctor": "Doctor:",
-        "room": "Room:",
-        "roomNumber": "Room {room}",
-        "queueNumber": "Your Queue Number",
-        "queueNumberSuffix": "",
-        "estimatedWait": "Estimated Wait Time:",
-        "waitUnit": "mins",
-        "waitingCount": "Patients waiting before you:",
-        "instructionTitle": "Note:",
-        "instruction1": "Please wait in the clinic waiting area.",
-        "instruction2": "Pay attention to the display screen or audio announcements.",
-        "instruction3": "Thank you!",
-        "greeting": "Wishing you good health!",
-        "titleConsult": "CONSULTATION TICKET",
-        "titleLab": "SERVICE TICKET",
-        "multiTitle": "INTEGRATED SERVICE TICKET",
-        "suggestedOrder": "Sequence of Visit (Optimized)",
-        "importantNote": "IMPORTANT NOTE",
-        "prepHarmAlert": "Please perform services with the warning symbol FIRST.",
-        "estimatedDuration": "Est. Duration",
-        "completedBefore": "Comp. Before",
-        "thanks": "Thank you for visiting"
-      }
+    "ticket": {
+      "clinicName": "{brand}",
+      "address": "123 Xa Dan, Dong Da, Hanoi",
+      "contact": "Hotline: 1900 1234",
+      "title": "WAITING TICKET",
+      "printTime": "Printed:",
+      "fullName": "Full Name:",
+      "phone": "Phone:",
+      "bookingCode": "Booking Code",
+      "doctor": "Doctor:",
+      "room": "Room:",
+      "queueNumber": "Your Queue Number",
+      "queueNumberSuffix": "",
+      "estimatedWait": "Estimated Wait Time:",
+      "waitUnit": "mins",
+      "waitingCount": "Patients waiting before you:",
+      "instruction1": "Please wait in the clinic waiting area.",
+      "instruction2": "Pay attention to the display screen or audio announcements.",
+      "instruction3": "Thank you!",
+      "greeting": "Wishing you good health!",
+      "titleConsult": "CONSULTATION TICKET",
+      "titleLab": "SERVICE TICKET",
+      "multiTitle": "INTEGRATED SERVICE TICKET",
+      "suggestedOrder": "Sequence of Visit (Optimized)",
+      "importantNote": "IMPORTANT NOTE",
+      "prepHarmAlert": "Please perform services with the warning symbol FIRST.",
+      "estimatedDuration": "Est. Duration",
+      "completedBefore": "Comp. Before",
+      "thanks": "Thank you for visiting",
+      "clinicSub": "GENERAL CLINIC",
+      "code": "Patient ID:",
+      "patient": "Patient:",
+      "service": "Service:",
+      "tagline": "General clinic"
+    }
   },
   "patientsPerMonth": "Patients per Month",
   "patientsPerMonthDesc": "Visit count over the last 6 months",

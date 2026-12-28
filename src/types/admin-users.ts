@@ -1,4 +1,4 @@
-import { UserRole } from './user';
+import type { StaffRole, User } from './user';
 
 export interface AdminUserStats {
   totalUsers: number;
@@ -9,21 +9,19 @@ export interface AdminUserStats {
 }
 
 export interface AdminCreateUserDto {
+  username: string;
   email: string;
-  password?: string;
   fullName: string;
   phone?: string;
-  role: UserRole;
-  isActive?: boolean;
+  roles: StaffRole[];
+  licenseNumber?: string;
+  licenseIssuedAt?: string;
 }
 
-export interface AdminUpdateUserDto {
-  fullName?: string;
-  email?: string;
-  phone?: string;
-  role?: UserRole;
-  isActive?: boolean;
-}
+export type AdminUpdateUserDto = Partial<AdminCreateUserDto>;
+
+/** The temporary password comes back once and is stored nowhere. */
+export type CreatedStaff = User & { temporaryPassword: string };
 
 export interface AdminSuspendUserDto {
   isActive: boolean;

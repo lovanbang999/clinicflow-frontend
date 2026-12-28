@@ -77,7 +77,7 @@
       "formTitle": "Add Additional Service",
       "nameLabel": "Service Name",
       "namePlaceholder": "e.g., Abdominal Ultrasound, Consultation...",
-      "priceLabel": "Unit Price ($)",
+      "priceLabel": "Unit Price (₫)",
       "pricePlaceholder": "0",
       "qtyLabel": "Qty",
       "cancelBtn": "Cancel",
@@ -115,7 +115,7 @@
       "pharmacyHint": "Ask patient if they wish to purchase at hospital pharmacy, then click below."
     },
     "alerts": {
-      "pendingLabs": "There are {count} new lab orders pending payment",
+      "pendingLabs": "{count, plural, one {# new lab order is} other {# new lab orders are}} waiting for payment",
       "collectLabFees": "Collect Lab Fees"
     },
     "summary": {
@@ -179,7 +179,9 @@
     "labRemaining": "Remaining:",
     "cancelBtn": "Cancel",
     "submitBtn": "Confirm & Record",
-    "processing": "Processing..."
+    "processing": "Processing...",
+    "cashGiven": "Cash received",
+    "cashChange": "Change to return"
   },
   "messages": {
     "loadListFailed": "Failed to load invoices",
@@ -188,7 +190,8 @@
     "paymentSuccess": "Payment recorded successfully",
     "finalizeFailed": "Failed to finalize invoice",
     "finalizeSuccess": "Invoice finalized successfully",
-    "errorTitle": "Billing Error"
+    "errorTitle": "Billing Error",
+    "paidInFull": "Paid in full"
   },
   "bookingInvoices": {
     "title": "Booking Invoices",
@@ -256,11 +259,21 @@
       "itemNamePharmacy": "Medicine Name (Custom)",
       "itemNamePlaceholder": "Enter name...",
       "quantity": "Quantity",
-      "price": "Unit Price (₫)",
+      "price": "Price",
       "addBtn": "Add to bill",
       "cancel": "Cancel",
       "submit": "Create Invoice",
       "submitting": "Creating..."
-    }
+    },
+    "atLabTitle": "The patient is having a test or procedure",
+    "atLabDesc": "Waiting for results. The medicine invoice can be created when the doctor ends the visit.",
+    "buyMedicineTitle": "Does the patient want to buy medicine here?",
+    "buyMedicineDesc": "If so, create a medicine invoice.",
+    "medicineLater": "The medicine invoice comes after the doctor ends the visit"
+  },
+  "listRefreshed": "The list was refreshed",
+  "ticketRooms": {
+    "numbered": "ROOM {number}",
+    "technical": "TEST ROOM"
   }
 }

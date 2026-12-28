@@ -112,31 +112,31 @@
     "general": {
       "name": "General Practice",
       "description": "Routine health checkups, preventive care, and general consultation for everyday health needs.",
-      "price": "From $50",
+      "price": "From 200,000 VND",
       "duration": "30 mins"
     },
     "cardiology": {
       "name": "Cardiology",
       "description": "Advanced heart care including ECG, echocardiograms, and consultation with heart specialists.",
-      "price": "From $120",
+      "price": "From 300,000 VND",
       "duration": "45 mins"
     },
     "pediatrics": {
       "name": "Pediatrics",
       "description": "Comprehensive care for infants, children, and adolescents in a friendly environment.",
-      "price": "From $60",
+      "price": "From 250,000 VND",
       "duration": "30 mins"
     }
   },
   "cta": {
     "title": "Your Health is Our Priority",
-    "subtitle": "Join thousands of families who trust Smart Clinic for their medical needs. Experience healthcare that cares.",
+    "subtitle": "Join thousands of families who trust {brand} for their medical needs. Experience healthcare that cares.",
     "button": "Book an Appointment",
     "secondaryButton": "Find a Location"
   },
   "footer": {
     "tagline": "Providing world-class healthcare services with a focus on patient comfort and advanced medical treatments.",
-    "copyright": "© {year} Smart Clinic. All rights reserved.",
+    "copyright": "© {year} {brand}. All rights reserved.",
     "patients": "Patients",
     "findDoctor": "Find a Doctor",
     "bookAppointment": "Book Appointment",
@@ -190,11 +190,11 @@
     "closed": "Closed"
   },
   "about": {
-    "title": "About Smart Clinic",
+    "title": "About {brand}",
     "subtitle": "Bridging Innovation and Compassion in Healthcare",
     "story": {
       "title": "Our Story",
-      "p1": "Founded in 2020, Smart Clinic began with a simple yet powerful vision: to make high-quality healthcare accessible, efficient, and patient-friendly through digital innovation.",
+      "p1": "Founded in 2020, {brand} began with a simple yet powerful vision: to make high-quality healthcare accessible, efficient, and patient-friendly through digital innovation.",
       "p2": "We believe that technology should empower the relationship between doctors and patients, not replace it. Our platform is designed to minimize administrative burdens, allowing healthcare providers to focus on what matters most—your health."
     },
     "mission": {
@@ -217,7 +217,7 @@
       }
     },
     "stats": {
-      "title": "Smart Clinic by the Numbers",
+      "title": "{brand} by the Numbers",
       "doctors": "Active Doctors",
       "patients": "Happy Patients",
       "appointments": "Monthly Visits",

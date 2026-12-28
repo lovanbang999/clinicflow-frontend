@@ -8,7 +8,6 @@
   "title": "Technician",
   "doctorPrefix": "Dr.",
   "sidebar": {
-    "smartClinic": "Smart Clinic",
     "healthcare": "Healthcare"
   },
   "worklist": {
@@ -141,7 +140,7 @@
       "otherOrders": "Other Services",
       "allergy": "Allergy",
       "ageUnit": "years",
-      "noAllergy": "None",
+      "noAllergy": "Not asked yet",
       "diagAndOrder": "Diagnosis & Order",
       "complaint": "Chief Complaint",
       "prelimDiag": "Preliminary Diagnosis",
@@ -188,7 +187,7 @@
     "notes": "Doctor's Notes",
     "form": {
       "fullNameLabel": "Full Name",
-      "patientCodeLabel": "Patient Code",
+      "bookingCodeLabel": "Booking Code",
       "genderLabel": "Gender",
       "birthYearLabel": "Birth Year",
       "resultText": "Result / Diagnosis Details",
@@ -316,6 +315,8 @@
       "tableLabUploadLabel": "Attached File (Machine Output)",
       "tableLabSystemAbnormal": "System: Abnormal Result",
       "tableLabSystemNormal": "System: Normal Result",
+      "tableLabSystemPending": "System: No Values Yet",
+      "tableLabSystemPendingHint": "Enter the values to see the evaluation",
       "tableLabSystemAbnormalHint": "Doctor will receive an alert",
       "tableLabSystemNormalHint": "All parameters within safe limits",
       "echoDEFAULT_organs_0": "Liver — size (cm)",

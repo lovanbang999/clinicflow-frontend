@@ -39,7 +39,10 @@
       "confirmDelete": "Delete this slot?",
       "confirmDeleteDesc": "This will deactivate the slot. Existing bookings will not be affected.",
       "cancel": "Cancel",
-      "confirm": "Delete"
+      "confirm": "Delete",
+      "general": "General",
+      "patients": "{count, plural, one {# patient} other {# patients}}",
+      "off": "Off"
     }
   },
   "addSlot": {
@@ -53,7 +56,7 @@
     "maxPatients": "Max Patients",
     "maxPatientsPlaceholder": "e.g. 5",
     "cancel": "Cancel",
-    "save": "Create Slot",
+    "save": "Save changes",
     "saving": "Creating...",
     "errors": {
       "doctorRequired": "Doctor is required",
@@ -76,7 +79,11 @@
       "therapy": "Therapy"
     },
     "notes": "Additional Notes",
-    "notesPlaceholder": "Any specific instructions for this slot..."
+    "notesPlaceholder": "Any specific instructions for this slot...",
+    "updated": "Schedule updated",
+    "updateFailed": "Could not update the schedule",
+    "active": "Active",
+    "activeDesc": "Patients can book this time"
   },
   "leaveRequests": {
     "title": "Pending Leave Requests",
@@ -101,5 +108,9 @@
       "rejectSuccess": "Leave request rejected successfully",
       "rejectError": "Failed to reject leave request"
     }
+  },
+  "tabs": {
+    "schedules": "Doctor schedules",
+    "leaves": "Leave requests"
   }
 }

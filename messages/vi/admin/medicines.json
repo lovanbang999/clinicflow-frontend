@@ -87,7 +87,10 @@
       "genericNameRequired": "Vui lòng nhập tên hoạt chất",
       "defaultPriceInvalid": "Đơn giá phải là số không âm",
       "stockQuantityInvalid": "Số lượng tồn kho phải là số không âm"
-    }
+    },
+    "noImage": "Chưa có ảnh",
+    "hasImage": "Có ảnh",
+    "imageHint": "Dán đường dẫn ảnh từ trang chính thức. Ảnh hiện trong đơn thuốc."
   },
   "editMedicine": {
     "title": "Chỉnh sửa thuốc",
@@ -177,6 +180,8 @@
     "infoClinical": "Chỉ dẫn & Lâm sàng",
     "tabGeneral": "Thông tin chung",
     "tabClinical": "Chỉ dẫn lâm sàng",
-    "tabSafety": "Cảnh báo & Lưu ý"
+    "tabSafety": "Cảnh báo & Lưu ý",
+    "noIndications": "Chưa có thông tin chỉ định cho thuốc này.",
+    "noWarnings": "Không có cảnh báo hoặc ghi chú cho thuốc này."
   }
 }

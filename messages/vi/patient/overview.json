@@ -48,7 +48,10 @@
     "empty": "Chưa có hoạt động nào gần đây.",
     "bookingConfirmed": "Đã xác nhận lịch hẹn",
     "bookingWait": "Đang chờ lịch hẹn",
-    "bookingDesc": "{service} với BS. {doctor}",
+    "bookingCompleted": "Đã khám xong",
+    "bookingCancelled": "Lịch hẹn đã hủy",
+    "bookingMissed": "Lỡ lịch hẹn",
+    "bookingDesc": "{service} với {doctor}",
     "invoicePaid": "Đã thanh toán hóa đơn",
     "invoiceIssued": "Hóa đơn mới được tạo",
     "invoiceDesc": "Hóa đơn #{invoiceNumber} trị giá {amount}"
@@ -85,7 +88,7 @@
   },
   "receipt": {
     "title": "HÓA ĐƠN THANH TOÁN DỊCH VỤ Y TẾ",
-    "clinicName": "Hệ thống Phòng khám Đa khoa SmartClinic",
+    "clinicName": "{brand}",
     "clinicAddress": "Số 123 Đường Sức Khỏe, Quận Trung Tâm, TP. Hà Nội",
     "clinicPhone": "Hotline: 1900 6868",
     "patientName": "Khách hàng / Bệnh nhân",
@@ -108,7 +111,8 @@
     "bank_transfer": "Chuyển khoản",
     "insurance": "BHYT bảo lãnh",
     "signaturePatient": "Bệnh nhân / Người đóng tiền\n(Ký, ghi rõ họ tên)",
-    "signatureStaff": "Người lập phiếu\n(Ký, ghi rõ họ tên)"
+    "signatureStaff": "Người lập phiếu\n(Ký, ghi rõ họ tên)",
+    "createdAt": "Ngày tạo"
   },
   "billingHistory": "Lịch sử thanh toán",
   "settingsSubtitle": "Cấu hình tài khoản và tùy chỉnh giao diện ứng dụng của bạn",
@@ -132,7 +136,14 @@
     "emptyDesc": "Thông tin các lần khám của bạn sẽ xuất hiện tại đây sau khi hoàn tất",
     "generalVisit": "Khám tổng quát",
     "completed": "Hoàn tất",
-    "doctorLabel": "Bác sĩ phụ trách:"
+    "doctorLabel": "Bác sĩ phụ trách:",
+    "filters": {
+      "all": "Tất cả",
+      "completed": "Hoàn thành",
+      "pending": "Đang chờ",
+      "cancelled": "Đã hủy"
+    },
+    "searchPlaceholder": "Tìm bác sĩ, chuyên khoa, chẩn đoán..."
   },
   "visitTrend": "Lịch sử khám bệnh",
   "visitTrendDesc": "Số lần khám theo từng tháng trong 12 tháng vừa qua",

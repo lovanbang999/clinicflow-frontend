@@ -1,8 +1,9 @@
 import { routing } from '@/i18n/routing';
 
-export const SITE_NAME = 'Smart Clinic';
-export const SITE_BRAND_NAME = 'SmartClinic';
-export const SITE_THEME_COLOR = '#1392ec';
+export const BRAND_NAME = 'Seedwell Clinic';
+/** For tight spaces such as app icons and printed labels. */
+export const BRAND_SHORT_NAME = 'Seedwell';
+export const SITE_THEME_COLOR = '#0b766c';
 
 export const PUBLIC_ROUTES = ['/', '/about', '/services', '/doctors'] as const;
 
@@ -17,6 +18,7 @@ export const PRIVATE_ROUTE_PREFIXES = [
   '/receptionist',
   '/patient',
   '/technician',
+  '/staff',
 ] as const;
 
 export type AppLocale = (typeof routing.locales)[number];
