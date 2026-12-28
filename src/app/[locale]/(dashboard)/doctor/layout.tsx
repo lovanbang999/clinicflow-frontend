@@ -1,6 +1,6 @@
 
-import { RouteGuard } from '@/components/auth/RouteGuard';
-import { DoctorDashboardLayout } from '@/components/layout/doctor/DoctorDashboardLayout';
+import { RouteGuard } from '@/features/auth/components/RouteGuard';
+import { DoctorDashboardLayout } from '@/layouts/doctor/DoctorDashboardLayout';
 
 export default function DoctorLayout({
   children,

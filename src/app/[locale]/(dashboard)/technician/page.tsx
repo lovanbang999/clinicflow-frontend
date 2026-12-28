@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { TechnicianStatsGrid } from '@/components/technician/TechnicianStatsGrid';
+import { TechnicianStatsGrid } from '@/features/lab/components/TechnicianStatsGrid';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr';
 

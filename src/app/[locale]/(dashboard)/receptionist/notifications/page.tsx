@@ -1,7 +1,1 @@
-'use client';
-
-import { BaseNotificationPage } from '@/components/notifications/BaseNotificationPage';
-
-export default function ReceptionistNotificationsPage() {
-  return <BaseNotificationPage role="RECEPTIONIST" dashboardPath="/receptionist" />;
-}
+export { default } from '@/features/notifications/pages/ReceptionistNotificationsPage';

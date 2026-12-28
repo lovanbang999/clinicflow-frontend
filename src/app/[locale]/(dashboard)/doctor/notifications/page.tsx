@@ -1,7 +1,1 @@
-'use client';
-
-import { BaseNotificationPage } from '@/components/notifications/BaseNotificationPage';
-
-export default function DoctorNotificationsPage() {
-  return <BaseNotificationPage role="DOCTOR" dashboardPath="/doctor" />;
-}
+export { default } from '@/features/notifications/pages/DoctorNotificationsPage';

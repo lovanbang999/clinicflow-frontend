@@ -1,5 +1,5 @@
-import { RouteGuard } from '@/components/auth/RouteGuard';
-import { TechnicianDashboardLayout } from '@/components/layout/technician/TechnicianDashboardLayout';
+import { RouteGuard } from '@/features/auth/components/RouteGuard';
+import { TechnicianDashboardLayout } from '@/layouts/technician/TechnicianDashboardLayout';
 
 export default function TechnicianLayout({
   children,
