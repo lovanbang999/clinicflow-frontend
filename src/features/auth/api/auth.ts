@@ -3,23 +3,31 @@ import { useAuthStore } from '@/lib/store/authStore';
 import type { 
   LoginRequest, 
   LoginResponse, 
+  StaffLoginRequest,
   RegisterRequest, 
   RegisterResponse,
   VerifyEmailRequest
 } from '@/types/auth';
+import type { ApiResponse, User } from '@/types';
+
+async function signIn(path: string, data: LoginRequest | StaffLoginRequest) {
+  const response = await apiClient.post<LoginResponse>(path, data);
+  const { user, accessToken } = response.data.data;
+  useAuthStore.getState().login(user, accessToken);
+  return user;
+}
 
 export const authApi = {
-  // Login
-  login: async (data: LoginRequest): Promise<LoginResponse> => {
-    const response = await apiClient.post<LoginResponse>('/auth/login', data);
-    
-    // Update Zustand store
-    if (response.data.success) {
-      const { accessToken, refreshToken, user } = response.data.data;
-      useAuthStore.getState().login(user, accessToken, refreshToken);
-    }
-    
-    return response.data;
+  /** Patients, with their email. The refresh token arrives in a cookie. */
+  login: (data: LoginRequest) => signIn('/auth/login', data),
+
+  /** Staff, with the username the clinic gave them. */
+  staffLogin: (data: StaffLoginRequest) => signIn('/auth/staff/login', data),
+
+  getProfile: async (): Promise<User> => {
+    const response = await apiClient.get<ApiResponse<User>>('/auth/profile');
+    if (!response.data.data) throw new Error('Failed to fetch profile');
+    return response.data.data;
   },
 
   // Register
@@ -40,32 +48,10 @@ export const authApi = {
     return response.data;
   },
 
-  // Logout
+  /** Signs out here even when the backend cannot be reached. */
   logout: async (): Promise<void> => {
-    try {
-      const { refreshToken, clearAuth } = useAuthStore.getState();
-      
-      if (refreshToken) {
-        await apiClient.post('/auth/logout', { refreshToken });
-      }
-      
-      // Clear Zustand store
-      clearAuth();
-    } catch (error) {
-      console.error('Logout error:', error);
-      // Still clear auth on failure
-      useAuthStore.getState().clearAuth();
-    }
-  },
-
-  // Get current user
-  getCurrentUser: () => {
-    return useAuthStore.getState().user;
-  },
-
-  // Check if user is authenticated
-  isAuthenticated: (): boolean => {
-    return useAuthStore.getState().isAuthenticated;
+    await apiClient.post('/auth/logout').catch(() => {});
+    useAuthStore.getState().clearAuth();
   },
 
   // Forgot Password — step 1: request OTP

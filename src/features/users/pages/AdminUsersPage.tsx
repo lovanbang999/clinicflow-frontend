@@ -1,14 +1,17 @@
 'use client';
 
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { CircleNotchIcon } from '@phosphor-icons/react';
-import { EditUserDialog } from '@/features/users/components/EditUserDialog';
+import { ResetPasswordDialog } from '@/features/users/components/ResetPasswordDialog';
+import { StaffFormDialog } from '@/features/users/components/StaffFormDialog';
+import { TemporaryPasswordDialog, type TemporaryPassword } from '@/features/users/components/TemporaryPasswordDialog';
 import { useAdminUsers } from '@/features/users/hooks/useAdminUsers';
 import { useDialogTarget } from '@/hooks/useDialogTarget';
 import { useSearchPagination } from '@/hooks/useSearchPagination';
 import { useToggleSet } from '@/hooks/useToggleSet';
 import { DEFAULT_PAGE_SIZE } from '@/lib/utils/pagination';
-import { UserRole, User } from '@/types';
+import type { StaffRole } from '@/lib/auth/permissions';
+import type { AdminCreateUserDto, User } from '@/types';
 import { AdminUserStats } from '@/features/users/components/AdminUserStats';
 import { AdminUserFilters } from '@/features/users/components/AdminUserFilters';
 import { AdminUserTable } from '@/features/users/components/AdminUserTable';
@@ -25,14 +28,20 @@ export default function AdminUsersPage() {
     stats,
     loadingStats,
     fetchStats,
+    createUser,
+    updateUser,
+    resetPassword,
     suspendUser,
     deleteUser,
   } = useAdminUsers();
 
   const { search, debouncedSearch, setSearch, page, setPage, resetPage } = useSearchPagination();
-  const roles = useToggleSet<UserRole>();
+  const roles = useToggleSet<StaffRole>();
   const statuses = useToggleSet<Status>();
   const editDialog = useDialogTarget<User>();
+  const resetDialog = useDialogTarget<User>();
+  const [isAdding, setIsAdding] = useState(false);
+  const [issued, setIssued] = useState<TemporaryPassword | null>(null);
 
   useEffect(() => {
     fetchStats();
@@ -60,7 +69,7 @@ export default function AdminUsersPage() {
     fetchStats();
   };
 
-  const toggleRole = (role: UserRole) => {
+  const toggleRole = (role: StaffRole) => {
     resetPage();
     roles.toggle(role);
   };
@@ -74,6 +83,25 @@ export default function AdminUsersPage() {
     roles.clear();
     statuses.clear();
     setSearch('');
+  };
+
+  const handleCreate = async (data: AdminCreateUserDto) => {
+    const created = await createUser(data);
+    if (!created) return;
+    setIssued({ ...created, password: created.temporaryPassword });
+    refresh();
+  };
+
+  const handleUpdate = async (data: AdminCreateUserDto) => {
+    if (!editDialog.target) return;
+    await updateUser(editDialog.target.id, data);
+    refresh();
+  };
+
+  const handleResetPassword = async (user: User) => {
+    const password = await resetPassword(user.id).catch(() => undefined);
+    resetDialog.close();
+    if (password) setIssued({ ...user, password });
   };
 
   const handleToggleStatus = async (user: User, reason: string) => {
@@ -107,13 +135,14 @@ export default function AdminUsersPage() {
           onToggleRole={toggleRole}
           onToggleStatus={toggleStatus}
           onClearFilters={clearFilters}
-          onUserAdded={refresh}
+          onAdd={() => setIsAdding(true)}
         />
 
         <AdminUserTable
           users={users}
           loadingList={loadingList}
           onEdit={editDialog.open}
+          onResetPassword={resetDialog.open}
           onToggleStatus={handleToggleStatus}
           onDelete={handleDelete}
         />
@@ -127,12 +156,20 @@ export default function AdminUsersPage() {
         />
       </div>
 
-      <EditUserDialog 
+      <StaffFormDialog user={null} open={isAdding} onOpenChange={setIsAdding} onSave={handleCreate} />
+      <StaffFormDialog
         user={editDialog.target}
         open={editDialog.isOpen}
         onOpenChange={editDialog.setIsOpen}
-        onUserUpdated={refresh}
+        onSave={handleUpdate}
       />
+      <ResetPasswordDialog
+        user={resetDialog.target}
+        open={resetDialog.isOpen}
+        onOpenChange={resetDialog.setIsOpen}
+        onConfirm={handleResetPassword}
+      />
+      <TemporaryPasswordDialog issued={issued} onClose={() => setIssued(null)} />
     </div>
   );
 }

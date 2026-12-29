@@ -130,10 +130,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-linear-to-b from-slate-50 to-white">
-      {/* Soft blobs */}
-      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-indigo-200/50 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-purple-200/50 blur-3xl" />
+    <div className="relative min-h-screen overflow-hidden bg-slate-50">
 
       {/* Language Switcher - Top Right */}
       <div className="absolute top-4 right-4 z-10">

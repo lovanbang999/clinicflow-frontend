@@ -1,65 +1,28 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter, usePathname } from '@/i18n/navigation';
+import { usePathname, useRouter } from '@/i18n/navigation';
+import { landingPath } from '@/lib/auth/landing';
 import { useAuthStore } from '@/lib/store/authStore';
-import { Loader2 } from 'lucide-react';
-import type { UserRole } from '@/types/user';
+import { FullPageLoading } from './FullPageLoading';
 
-const ROLE_DASHBOARD: Record<UserRole, string> = {
-  ADMIN: '/admin',
-  DOCTOR: '/doctor',
-  RECEPTIONIST: '/receptionist',
-  TECHNICIAN: '/technician/lab-worklist',
-  PATIENT: '/patient',
-};
-
-interface PublicRouteProps {
-  children: React.ReactNode;
-}
-
-export function PublicRoute({ children }: PublicRouteProps) {
+/** Sign-in pages: whoever is signed in already goes on to their own screen. */
+export function PublicRoute({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, isAuthenticated, _hasHydrated } = useAuthStore();
+  const user = useAuthStore((state) => state.user);
+  const isReady = useAuthStore((state) => state._hasHydrated);
+
+  const isChangingPassword = pathname === '/change-password';
+  const mustLeave = isChangingPassword
+    ? !user?.isPasswordTemp
+    : user !== null;
 
   useEffect(() => {
-    if (!_hasHydrated) return;
+    if (!isReady || !mustLeave) return;
+    const callbackUrl = new URLSearchParams(window.location.search).get('callbackUrl');
+    router.replace(user ? landingPath(user, callbackUrl) : '/login');
+  }, [isReady, mustLeave, user, router]);
 
-    if (isAuthenticated && user) {
-      if (user.isPasswordTemp) {
-        if (!pathname.endsWith('/change-password')) {
-          router.push('/change-password');
-        }
-        return;
-      }
-
-      const target = ROLE_DASHBOARD[user.role];
-      if (target) router.push(target);
-    }
-  }, [_hasHydrated, isAuthenticated, user, router, pathname]);
-
-  if (!_hasHydrated) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <div className="text-center">
-          <Loader2 className="mx-auto h-8 w-8 animate-spin text-blue-600" />
-          <p className="mt-4 text-sm text-slate-600">Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (isAuthenticated && user && !(user.isPasswordTemp && pathname.endsWith('/change-password'))) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <div className="text-center">
-          <Loader2 className="mx-auto h-8 w-8 animate-spin text-blue-600" />
-          <p className="mt-4 text-sm text-slate-600">Redirecting...</p>
-        </div>
-      </div>
-    );
-  }
-
-  return <>{children}</>;
+  return !isReady || mustLeave ? <FullPageLoading /> : children;
 }

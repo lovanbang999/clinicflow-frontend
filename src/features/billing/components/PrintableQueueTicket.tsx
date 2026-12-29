@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Invoice } from '@/features/billing/api/billing';
@@ -14,6 +15,7 @@ export function PrintableQueueTicket({ invoice }: { invoice: Invoice }) {
   const queuePosition = invoice.booking?.queueRecord?.queuePosition;
   const t = useTranslations('doctorWorkspace.printables.ticket');
   const tInvoice = useTranslations('doctorWorkspace.printables.invoice');
+  const doctorName = useDoctorName();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -79,7 +81,7 @@ export function PrintableQueueTicket({ invoice }: { invoice: Invoice }) {
              {invoice.booking?.service?.name || 'KHÁM TỔNG QUÁT'}
           </p>
           <p className="text-xs font-bold text-slate-700 mt-1">
-            {t('doctor')}: {invoice.booking?.doctor?.fullName || 'N/A'}
+            {t('doctor')}: {doctorName(invoice.booking?.doctor?.fullName) || 'N/A'}
           </p>
           <p className="text-xs font-black text-slate-900 mt-1">
             {t('room')}: {invoice.booking?.room?.name || invoice.items[0]?.labOrder?.roomName || 'PHÒNG 01'}

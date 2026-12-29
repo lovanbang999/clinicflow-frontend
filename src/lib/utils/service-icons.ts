@@ -26,16 +26,16 @@ export const SERVICE_ICON_MAP: Record<string, LucideIcon> = {
 };
 
 export const SERVICE_COLOR_MAP: Record<string, string> = {
-  'Khám tổng quát': 'from-blue-500 to-cyan-500',
-  'Khám tim mạch': 'from-red-500 to-pink-500',
-  'Khám da liễu': 'from-teal-500 to-emerald-500',
-  'Khám răng hàm mặt': 'from-indigo-500 to-purple-500',
-  'Khám mắt': 'from-amber-500 to-orange-500',
-  'Xét nghiệm': 'from-rose-500 to-red-500',
-  'Siêu âm tổng quát': 'from-sky-500 to-blue-500',
-  'Nội soi': 'from-violet-500 to-purple-500',
-  'Khám tai mũi họng': 'from-lime-500 to-green-500',
-  'Khám sản phụ khoa': 'from-pink-500 to-rose-500',
+  'Khám tổng quát': 'bg-blue-700',
+  'Khám tim mạch': 'bg-red-700',
+  'Khám da liễu': 'bg-teal-700',
+  'Khám răng hàm mặt': 'bg-indigo-700',
+  'Khám mắt': 'bg-amber-700',
+  'Xét nghiệm': 'bg-rose-700',
+  'Siêu âm tổng quát': 'bg-sky-700',
+  'Nội soi': 'bg-violet-700',
+  'Khám tai mũi họng': 'bg-green-700',
+  'Khám sản phụ khoa': 'bg-pink-700',
 };
 
 export function getServiceIcon(serviceName: string): LucideIcon {
@@ -43,5 +43,5 @@ export function getServiceIcon(serviceName: string): LucideIcon {
 }
 
 export function getServiceColor(serviceName: string): string {
-  return SERVICE_COLOR_MAP[serviceName] || 'from-slate-500 to-gray-500';
+  return SERVICE_COLOR_MAP[serviceName] || 'bg-slate-700';
 }

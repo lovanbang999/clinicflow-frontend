@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dialog';
 import { RegisterPatientDto, CreateGuestPatientDto } from '@/features/users/api/users';
 import { cn } from '@/lib/utils';
+import { usePermissions } from '@/lib/auth/usePermissions';
 
 type PatientRegistrationModalProps = {
   open: boolean;
@@ -32,6 +33,7 @@ export function PatientRegistrationModal({
   initialTab = 'standard',
 }: PatientRegistrationModalProps) {
   const t = useTranslations('receptionistPatients.registrationModal');
+  const canEditHealth = usePermissions()('patient.health.edit');
   const [activeTab, setActiveTab] = useState<'standard' | 'guest'>(initialTab);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -290,6 +292,7 @@ export function PatientRegistrationModal({
                 />
               </div>
 
+              {canEditHealth && (
               <div>
                 <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
                   {t('form.bloodType')}
@@ -311,6 +314,7 @@ export function PatientRegistrationModal({
                   <option value="AB-">AB-</option>
                 </select>
               </div>
+              )}
             </div>
           </form>
         </div>

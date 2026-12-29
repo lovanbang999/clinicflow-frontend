@@ -9,18 +9,19 @@ import { VisitLabsTab } from './VisitLabsTab';
 import { VisitPrescriptionTab } from './VisitPrescriptionTab';
 import { VisitSummaryTab } from './VisitSummaryTab';
 import { formatVisitDate, getVisitLabResults } from '@/features/medical-records/utils/visit-history.utils';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 const STATUS_BADGE = {
   cancelled: {
-    label: 'Đã huỷ',
+    labelKey: 'cancelled',
     className: 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400 border-red-100 dark:border-red-900/20',
   },
   completed: {
-    label: 'Hoàn tất',
+    labelKey: 'completed',
     className: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/20',
   },
   inProgress: {
-    label: 'Đang xử lý',
+    labelKey: 'inProgress',
     className: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400 border-amber-100 dark:border-amber-900/20',
   },
 };
@@ -68,6 +69,8 @@ interface VisitCardProps {
 
 export function VisitCard({ visit, isExpanded, onToggle }: VisitCardProps) {
   const tEmr = useTranslations('emr');
+  const t = useTranslations('emr.history.tabs');
+  const doctorName = useDoctorName();
   const locale = useLocale();
   const [activeTab, setActiveTab] = useState<VisitTab>('summary');
   const labResults = useMemo(() => getVisitLabResults(visit), [visit]);
@@ -99,12 +102,12 @@ export function VisitCard({ visit, isExpanded, onToggle }: VisitCardProps) {
           <div className="text-[11px] md:text-sm text-slate-500 truncate flex items-center gap-2">
             <span>{formatVisitDate(visit.createdAt, locale)}</span>
             <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></span>
-            <span className="font-semibold text-slate-700 dark:text-slate-300">BS. {visit.booking?.doctor?.fullName || '—'}</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">{doctorName(visit.booking?.doctor?.fullName) || '—'}</span>
           </div>
         </div>
         
         <div className={cn('rounded-full px-2.5 py-1 text-[10px] md:text-xs font-bold shrink-0 border', status.className)}>
-          {status.label}
+          {t(status.labelKey)}
         </div>
         
         <ChevronDown className={`w-4 h-4 md:w-5 md:h-5 shrink-0 transition-transform text-slate-400 duration-300 ${isExpanded ? 'rotate-180 text-blue-500' : ''}`} />
@@ -115,16 +118,16 @@ export function VisitCard({ visit, isExpanded, onToggle }: VisitCardProps) {
         <div className="border-t border-slate-100 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-900/10 p-4 md:p-6 space-y-5">
           {/* Tabs Menu */}
           <div className="flex border-b border-slate-200 dark:border-slate-800 gap-6">
-            <TabButton label="Tổng quan" isActive={activeTab === 'summary'} onClick={() => setActiveTab('summary')} />
+            <TabButton label={t('summary')} isActive={activeTab === 'summary'} onClick={() => setActiveTab('summary')} />
             <TabButton
-              label="Kết quả XN & CĐHA"
+              label={t('labs')}
               isActive={activeTab === 'labs'}
               onClick={() => setActiveTab('labs')}
               count={labResults.length}
               countClassName="bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300"
             />
             <TabButton
-              label="Đơn thuốc"
+              label={t('prescription')}
               isActive={activeTab === 'prescription'}
               onClick={() => setActiveTab('prescription')}
               count={visit.prescription?.items?.length}

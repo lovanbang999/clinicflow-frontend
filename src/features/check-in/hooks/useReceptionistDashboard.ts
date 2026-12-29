@@ -8,6 +8,8 @@ import { useApiHandler } from '@/hooks/useApiHandler';
 import { useNotifications } from '@/features/notifications/hooks/useNotifications';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
 
+const FINISHED = [BookingStatus.COMPLETED, BookingStatus.CANCELLED, BookingStatus.NO_SHOW];
+
 export const useReceptionistDashboard = () => {
   // Stats
   const [stats, setStats] = useState<ReceptionistStatsResponse | null>(null);
@@ -52,7 +54,7 @@ export const useReceptionistDashboard = () => {
    */
   const fetchQueue = useCallback(async () => {
     const res = await executeQueue(() => queueApi.getAll({ limit: 100 }));
-    if (res) setQueueRecords(res.queueRecords || []);
+    if (res) setQueueRecords((res.queueRecords || []).filter((record) => !FINISHED.includes(record.booking.status)));
   }, [executeQueue]);
 
   /**

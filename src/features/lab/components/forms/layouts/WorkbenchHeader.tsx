@@ -11,6 +11,7 @@ import {
 import { LabOrder } from '@/features/lab/api/lab-orders';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 interface WorkbenchHeaderProps {
   order: LabOrder;
@@ -54,6 +55,7 @@ export function WorkbenchHeader({
   };
 
   const t = useTranslations('technicianWorklist');
+  const doctorName = useDoctorName();
 
   return (
     <div className="bg-white/80 backdrop-blur-md border-b border-slate-200 h-20 px-8 flex items-center justify-between sticky top-0 z-10 shadow-sm">
@@ -81,7 +83,7 @@ export function WorkbenchHeader({
               </span>
             </div>
             <p className="text-xs text-slate-400 font-medium mt-0.5">
-              ID: <span className="text-slate-600 font-mono">#{order.id.split('-')[0].toUpperCase()}</span> · {t('workspace.doctor')}: <span className="text-slate-600 font-bold">{order.booking?.doctor.fullName}</span>
+              ID: <span className="text-slate-600 font-mono">#{order.id.split('-')[0].toUpperCase()}</span> · {t('workspace.doctor')}: <span className="text-slate-600 font-bold">{doctorName(order.booking?.doctor.fullName)}</span>
             </p>
           </div>
         </div>

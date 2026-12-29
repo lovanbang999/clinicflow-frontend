@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useBookingStore } from '@/features/booking/store/bookingStore';
@@ -30,6 +31,7 @@ export function BookingConfirmation() {
     resetBooking,
   } = useBookingStore();
   const t = useTranslations('booking');
+  const doctorName = useDoctorName();
 
   const [timeLeft, setTimeLeft] = useState(300); // 5 minutes
   const reservationAttempted = useRef(false);
@@ -238,7 +240,7 @@ export function BookingConfirmation() {
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="text-[11px] sm:text-sm font-bold text-slate-400 uppercase tracking-widest mb-1.5">{t('doctorSelector.specialist') || t('doctorInfo')}</h3>
-              <p className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white line-clamp-1">{selectedDoctor?.fullName}</p>
+              <p className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white line-clamp-1">{doctorName(selectedDoctor?.fullName)}</p>
               
               <div className="flex flex-wrap items-center gap-3 mt-4">
                 <div className="flex items-center gap-1 px-2.5 py-1 bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-lg text-xs font-bold shrink-0">
@@ -267,15 +269,15 @@ export function BookingConfirmation() {
           <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center shrink-0">
             <DollarSign className="w-4 h-4 text-blue-500" strokeWidth={2.5} />
           </div>
-          <span className="text-sm sm:text-base leading-tight">Chi phí dự kiến</span>
+          <span className="text-sm sm:text-base leading-tight">{t('cost.title')}</span>
         </h3>
 
         <div className="space-y-4">
           {/* Consultation Fee */}
           <div className="flex items-center justify-between py-2 border-b border-dashed border-slate-100 dark:border-slate-800">
             <div className="space-y-0.5">
-              <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Phí khám tư vấn</p>
-              <p className="text-[11px] text-slate-400 font-medium">Bác sĩ {selectedDoctor?.fullName}</p>
+              <p className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('cost.consultation')}</p>
+              <p className="text-[11px] text-slate-400 font-medium">{doctorName(selectedDoctor?.fullName)}</p>
             </div>
             <p className="font-bold text-slate-900 dark:text-white">
               {!selectedDoctor?.consultationFee || Number(selectedDoctor.consultationFee) === 0 
@@ -288,7 +290,7 @@ export function BookingConfirmation() {
           {selectedService && (
             <div className="flex items-center justify-between py-2 border-b border-dashed border-slate-100 dark:border-slate-800">
               <div className="space-y-0.5">
-                <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Phí dịch vụ chuyên khoa</p>
+                <p className="text-sm font-bold text-slate-700 dark:text-slate-300">{t('cost.service')}</p>
                 <p className="text-[11px] text-slate-400 font-medium">{selectedService.name}</p>
               </div>
               <p className="font-bold text-slate-900 dark:text-white">
@@ -299,20 +301,20 @@ export function BookingConfirmation() {
 
           {/* Total */}
           <div className="flex items-center justify-between pt-4">
-            <p className="text-base sm:text-lg font-black text-slate-900 dark:text-white uppercase tracking-tight">Tổng dự kiến</p>
+            <p className="text-base sm:text-lg font-black text-slate-900 dark:text-white uppercase tracking-tight">{t('cost.total')}</p>
             <div className="text-right">
               <p className="text-xl sm:text-2xl font-black text-blue-600">
                 {(Number(selectedDoctor?.consultationFee || 0) + Number(selectedService?.price || 0)).toLocaleString('vi-VN')} ₫
               </p>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-1">Thu tại quầy lễ tân</p>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-1">{t('cost.payAtDesk')}</p>
             </div>
           </div>
 
           {/* Note */}
           <div className="mt-6 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800">
              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-               <span className="text-blue-500 font-bold mr-1">Lưu ý:</span>
-               Tổng phí thực tế có thể thay đổi tùy thuộc vào các chỉ định cận lâm sàng hoặc thuốc phát sinh trong quá trình thăm khám của bác sĩ.
+               <span className="text-blue-500 font-bold mr-1">{t('cost.note')}</span>
+               {t('cost.noteText')}
              </p>
           </div>
         </div>

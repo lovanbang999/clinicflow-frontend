@@ -57,10 +57,14 @@ export function PatientDetails({
           <ClipboardTextIcon size={16} className="text-[#1275e2]" weight="fill" />
           <span className="font-semibold">{serviceName || t('generalExam')}</span>
         </div>
-        <span className="text-[#c4c6cf]">•</span>
-        <p>
-          {age} {t('age')}
-        </p>
+        {age !== null && (
+          <>
+            <span className="text-[#c4c6cf]">•</span>
+            <p>
+              {age} {t('age')}
+            </p>
+          </>
+        )}
         <span className="text-[#c4c6cf]">•</span>
         <p>{genderStr}</p>
 
@@ -127,7 +131,7 @@ export function WaitTime({ minutes, isUrgent }: { minutes?: number | null; isUrg
         <TimerIcon size={14} weight={isUrgent ? 'fill' : 'regular'} />
         {minutes || 0} {t('minutes')}
       </div>
-      <p className="text-[9px] text-[#44474e]/60 font-bold uppercase tracking-widest mt-1">{t('statusLabel')}</p>
+      <p className="text-[9px] text-[#44474e]/60 font-bold uppercase tracking-widest mt-1">{t('estimatedWait')}</p>
     </div>
   );
 }

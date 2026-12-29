@@ -8,6 +8,8 @@ export interface StatTrend {
 }
 
 export interface ReceptionistStatsResponse {
+  /** Every booking of today, whatever its status. */
+  total: StatTrend;
   pending: StatTrend;
   confirmed: StatTrend;
   completed: StatTrend;

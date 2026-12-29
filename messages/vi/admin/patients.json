@@ -37,42 +37,6 @@
       "status": "Trạng thái",
       "actions": "Thao tác"
     },
-    "registrationModal": {
-      "title": "Đăng ký Bệnh nhân",
-      "subtitle": "Tạo hồ sơ mới cho bệnh nhân",
-      "tabs": {
-        "standard": "Đăng ký chuẩn",
-        "guest": "Tiếp nhận vãng lai"
-      },
-      "form": {
-        "fullName": "Họ và tên (*)",
-        "dob": "Ngày sinh (*)",
-        "gender": "Giới tính (*)",
-        "phone": "Số điện thoại (*)",
-        "email": "Email",
-        "address": "Địa chỉ",
-        "bloodType": "Nhóm máu",
-        "insurance": "Bảo hiểm y tế",
-        "insuranceNumber": "Số thẻ BHYT",
-        "insuranceExpiry": "Ngày hết hạn",
-        "allergies": "Dị ứng",
-        "chronicConditions": "Bệnh lý mãn tính"
-      },
-      "actions": {
-        "cancel": "Hủy",
-        "register": "Đăng ký",
-        "registering": "Đang đăng ký..."
-      }
-    },
-    "editModal": {
-      "title": "Chỉnh sửa Hồ sơ",
-      "subtitle": "Cập nhật thông tin bệnh nhân",
-      "actions": {
-        "cancel": "Hủy",
-        "save": "Lưu thay đổi",
-        "saving": "Đang lưu..."
-      }
-    },
     "statuses": {
       "active": "Đang hoạt động",
       "inactive": "Không hoạt động",
@@ -219,7 +183,7 @@
     },
     "allergies": {
       "title": "Dị ứng & Rủi ro",
-      "empty": "Không có dị ứng nào được ghi nhận."
+      "empty": "Chưa hỏi bệnh nhân về dị ứng."
     },
     "activity": {
       "title": "Hoạt động gần đây",

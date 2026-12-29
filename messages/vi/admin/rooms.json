@@ -76,5 +76,11 @@
     "updateSuccess": "Cập nhật phòng thành công",
     "deleteSuccess": "Phòng đã được ngừng hoạt động",
     "error": "Có lỗi xảy ra, vui lòng thử lại"
+  },
+  "messages": {
+    "loadFailed": "Không tải được danh sách phòng",
+    "createFailed": "Không tạo được phòng",
+    "updateFailed": "Không cập nhật được phòng",
+    "closeFailed": "Không ngừng sử dụng được phòng"
   }
 }

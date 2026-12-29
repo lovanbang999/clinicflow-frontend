@@ -106,7 +106,7 @@ export default function DoctorPatientsPage() {
                     >
                       <TableCell className="px-8 py-5">
                         <div className="flex items-center gap-4">
-                          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-brand-500/10 group-hover:scale-110 transition-transform duration-500">
+                          <div className="w-11 h-11 rounded-xl bg-[#0f75bd] text-white flex items-center justify-center font-black text-lg shadow-lg shadow-brand-500/10 group-hover:scale-110 transition-transform duration-500">
                             {patient.fullName.substring(0, 1)}
                           </div>
                           <div>

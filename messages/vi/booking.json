@@ -102,8 +102,29 @@
     "min": "phút"
   },
   "datePicker": {
-    "months": ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"],
-    "weekdays": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
+    "months": [
+      "Tháng 1",
+      "Tháng 2",
+      "Tháng 3",
+      "Tháng 4",
+      "Tháng 5",
+      "Tháng 6",
+      "Tháng 7",
+      "Tháng 8",
+      "Tháng 9",
+      "Tháng 10",
+      "Tháng 11",
+      "Tháng 12"
+    ],
+    "weekdays": [
+      "CN",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
     "selected": "Đã chọn",
     "today": "Hôm nay",
     "past": "Đã qua"
@@ -196,5 +217,14 @@
     "title": "Chưa biết cần khám gì?",
     "desc": "Hỏi AI tư vấn để được hướng dẫn phù hợp",
     "cta": "Tư vấn ngay"
+  },
+  "cost": {
+    "title": "Chi phí dự kiến",
+    "consultation": "Phí khám",
+    "service": "Phí dịch vụ",
+    "total": "Tổng dự kiến",
+    "payAtDesk": "Thu tại quầy lễ tân",
+    "note": "Lưu ý:",
+    "noteText": "Tổng chi phí có thể thay đổi nếu bác sĩ chỉ định thêm xét nghiệm hoặc thuốc."
   }
 }

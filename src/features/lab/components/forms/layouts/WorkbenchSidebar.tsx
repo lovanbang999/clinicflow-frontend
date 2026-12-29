@@ -23,6 +23,10 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { usePermissions } from '@/lib/auth/usePermissions';
+import { calcAge } from '@/lib/utils/patient.utils';
+import { useDoctorName } from '@/hooks/useDoctorName';
+import { resultSummary } from '@/features/lab/utils/result-summary';
 
 interface WorkbenchSidebarProps {
   order: LabOrder;
@@ -40,14 +44,15 @@ export function WorkbenchSidebar({
   onSelectOrder,
 }: WorkbenchSidebarProps) {
   const t = useTranslations('technicianWorklist');
+  const allowed = usePermissions();
   const [selectedHistory, setSelectedHistory] = useState<RecentResultItem | null>(null);
 
   const p = order.patientProfile;
   const b = order.booking;
   const vitals = order.medicalRecord;
+  const doctorName = useDoctorName();
 
-  const calcAge = (dob?: string) =>
-    dob ? new Date().getFullYear() - new Date(dob).getFullYear() : 'N/A';
+  const age = calcAge(p?.dateOfBirth);
 
   return (
     <div className="space-y-6">
@@ -66,7 +71,7 @@ export function WorkbenchSidebar({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold text-slate-500">
-                {calcAge(p?.dateOfBirth)} {t('workspace.sidebar.ageUnit')} • {p?.gender === 'MALE' ? t('workspace.gender.male') : p?.gender === 'FEMALE' ? t('workspace.gender.female') : 'N/A'}
+                {age !== null && `${age} ${t('workspace.sidebar.ageUnit')} • `}{p?.gender === 'MALE' ? t('workspace.gender.male') : p?.gender === 'FEMALE' ? t('workspace.gender.female') : 'N/A'}
               </span>
               <span className="text-xs font-bold font-mono text-blue-600 bg-blue-50/50 px-1.5 py-0.5 rounded">
                 {p?.patientCode ?? 'N/A'}
@@ -74,27 +79,30 @@ export function WorkbenchSidebar({
             </div>
             {order.booking?.bookingCode && (
               <div className="text-xs text-slate-400 font-medium">
-                {t('result.form.patientCodeLabel')}: {order.booking.bookingCode}
+                {t('result.form.bookingCodeLabel')}: {order.booking.bookingCode}
               </div>
             )}
           </div>
 
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
-            <div className="flex items-center gap-2 text-rose-500">
+            {allowed('allergy.read') && (
+            <div className={`flex items-center gap-2 ${vitals?.allergies ? 'text-red-600' : 'text-amber-700'}`}>
               <WarningCircleIcon size={14} weight="fill" />
-              <span className="text-xs font-black uppercase tracking-tight">
+              <span className="text-[13px] font-semibold">
                 {t('workspace.sidebar.allergy')}: {vitals?.allergies || t('workspace.sidebar.noAllergy')}
               </span>
             </div>
+            )}
             <div className="flex items-center gap-2 text-slate-600">
               <StethoscopeIcon size={14} weight="bold" />
-              <span className="text-xs font-bold">{t('doctorPrefix')} {b?.doctor?.fullName ?? 'N/A'}</span>
+              <span className="text-xs font-bold">{doctorName(b?.doctor?.fullName) || 'N/A'}</span>
             </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* Vital Signs Card */}
+      {/* Doctors see these; technicians do not get them from the backend */}
+      {allowed('vitals.read') && (
       <Card className="rounded-2xl border-slate-200 shadow-sm overflow-hidden bg-white">
         <div className="bg-slate-50 border-b border-slate-100 px-5 py-3">
           <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
@@ -123,6 +131,7 @@ export function WorkbenchSidebar({
           )}
         </CardContent>
       </Card>
+      )}
 
       {/* Instructions & Diagnosis Card */}
       <Card className="rounded-2xl border-slate-200 shadow-sm overflow-hidden bg-white">
@@ -133,6 +142,8 @@ export function WorkbenchSidebar({
           </h3>
         </div>
         <CardContent className="p-4 space-y-3 text-xs">
+          {allowed('emr.read') && (
+            <>
           <div>
             <div className="font-bold text-slate-400 uppercase tracking-wider text-[9px] mb-0.5">{t('workspace.sidebar.complaint')}</div>
             <div className="text-slate-700 font-medium">{vitals?.chiefComplaint || '--'}</div>
@@ -141,6 +152,8 @@ export function WorkbenchSidebar({
             <div className="font-bold text-slate-400 uppercase tracking-wider text-[9px] mb-0.5">{t('workspace.sidebar.prelimDiag')}</div>
             <div className="text-slate-700 font-medium">{vitals?.diagnosisName || vitals?.clinicalFindings || '--'}</div>
           </div>
+            </>
+          )}
           <div className="pt-2 border-t border-slate-50">
             <div className="font-bold text-slate-400 uppercase tracking-wider text-[9px] mb-0.5">{t('workspace.sidebar.docNotes')}</div>
             <div className="text-slate-700 font-medium">{order.testDescription || vitals?.doctorNotes || '--'}</div>
@@ -169,9 +182,9 @@ export function WorkbenchSidebar({
                   <CalendarIcon size={12} />
                   {hist.result?.resultDate ? format(new Date(hist.result.resultDate), 'dd/MM/yyyy HH:mm') : 'N/A'}
                 </div>
-                {hist.result?.resultText && (
+                {resultSummary(hist.result?.resultText) && (
                   <div className="text-[11px] text-slate-500 truncate mt-1 bg-slate-50 p-1 rounded font-medium">
-                    {hist.result.resultText}
+                    {resultSummary(hist.result?.resultText)}
                   </div>
                 )}
               </button>

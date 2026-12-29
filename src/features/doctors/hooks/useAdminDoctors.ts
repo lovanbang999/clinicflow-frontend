@@ -3,10 +3,10 @@
 import {
   adminDoctorsApi,
   type AdminCreateDoctorDto,
+  type CreatedDoctor,
   type AdminUpdateDoctorProfileDto,
   type DoctorFiltersQuery,
 } from '@/features/doctors/api/admin-doctors';
-import { BackendUser } from '@/types';
 import { usePaginatedList } from '@/hooks/usePaginatedList';
 import { useApiResource } from '@/hooks/useApiResource';
 
@@ -31,7 +31,7 @@ export const useAdminDoctors = () => {
     fetchData: fetchStats,
   } = useApiResource(adminDoctorsApi.getStatistics, STATS_OPTIONS);
 
-  const createDoctor = async (data: AdminCreateDoctorDto): Promise<BackendUser | undefined> => {
+  const createDoctor = async (data: AdminCreateDoctorDto): Promise<CreatedDoctor | undefined> => {
     return execute(
       () => adminDoctorsApi.createDoctor(data),
       {

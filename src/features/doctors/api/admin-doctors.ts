@@ -1,5 +1,5 @@
 import { apiClient } from '@/lib/api/client';
-import { ApiResponse, BackendUser } from '@/types';
+import { AdminCreateUserDto, ApiResponse, BackendUser } from '@/types';
 import type { AxiosError } from 'axios';
 
 // Backend returns `doctors` key (not `users`) for the list endpoint
@@ -20,13 +20,10 @@ export interface AdminDoctorsListResponse {
 }
 
 // Payload types
-export interface AdminCreateDoctorDto {
-  fullName: string;
-  email: string;
-  phone?: string;
-  password: string;
-  isActive?: boolean;
-}
+/** A staff account; the backend gives it the doctor role. */
+export type AdminCreateDoctorDto = Omit<AdminCreateUserDto, 'roles'> & { isActive?: boolean };
+
+export type CreatedDoctor = BackendUser & { username: string; temporaryPassword: string };
 
 export interface AdminUpdateDoctorProfileDto {
   specialties?: string[];
@@ -107,9 +104,9 @@ export const adminDoctorsApi = {
   },
 
   // POST /admin/doctors
-  createDoctor: async (data: AdminCreateDoctorDto): Promise<BackendUser> => {
+  createDoctor: async (data: AdminCreateDoctorDto): Promise<CreatedDoctor> => {
     try {
-      const response = await apiClient.post<ApiResponse<BackendUser>>('/admin/doctors', data);
+      const response = await apiClient.post<ApiResponse<CreatedDoctor>>('/admin/doctors', data);
       if (!response.data.data) throw new Error('Failed to create doctor');
       return response.data.data;
     } catch (error) {

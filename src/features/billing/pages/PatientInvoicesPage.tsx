@@ -25,11 +25,12 @@ import { PatientInvoiceDetails } from '@/features/billing/components/patient/Pat
 
 // Utilities
 import { printInvoice } from '@/features/billing/utils/print-invoice';
-import { formatCurrency } from '@/lib/utils/formatters';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 
 export default function PatientInvoicesPage() {
   const t = useTranslations('patientOverview');
+  const formatCurrency = useLocaleCurrency();
   const locale = useLocale();
   const { invoices, isLoading: loading, fetchMyInvoices } = useMyInvoices();
 
@@ -227,26 +228,26 @@ export default function PatientInvoicesPage() {
       ) : (
         <div className="space-y-4">
           {/* Desktop Table View */}
-          <div className="hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 overflow-hidden shadow-xs">
+          <div className="hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 overflow-x-auto shadow-xs">
             <table className="w-full text-left">
               <thead className="bg-slate-50/50 dark:bg-slate-800/50">
                 <tr className="border-0">
-                  <th className="px-6 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11">
+                  <th className="whitespace-nowrap px-4 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11">
                     {t('invoiceNumber')}
                   </th>
-                  <th className="px-6 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11">
+                  <th className="whitespace-nowrap px-4 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11">
                     {t('date')}
                   </th>
-                  <th className="px-6 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11">
+                  <th className="whitespace-nowrap px-4 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11">
                     {t('service')}
                   </th>
-                  <th className="px-6 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11">
+                  <th className="whitespace-nowrap px-4 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11">
                     {t('status.label')}
                   </th>
-                  <th className="px-6 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11 text-right">
+                  <th className="whitespace-nowrap px-4 py-3 font-bold text-slate-400 uppercase tracking-widest text-[10px] h-11 text-right">
                     {t('total')}
                   </th>
-                  <th className="w-12 px-6 py-3"></th>
+                  <th className="w-12 px-4 py-3"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-50 dark:divide-slate-800/40">
@@ -256,27 +257,27 @@ export default function PatientInvoicesPage() {
                       onClick={() => toggleExpand(inv.id)}
                       className="hover:bg-slate-50/30 dark:hover:bg-slate-800/20 transition-colors cursor-pointer group"
                     >
-                      <td className="px-6 py-4.5">
+                      <td className="px-4 py-4.5">
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 bg-blue-50 dark:bg-blue-900/15 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400">
                             <SealCheckIcon size={18} weight="duotone" />
                           </div>
-                          <span className="font-bold text-slate-900 dark:text-white tabular-nums">
+                          <span className="font-bold text-slate-900 dark:text-white tabular-nums whitespace-nowrap">
                             #{inv.invoiceNumber}
                           </span>
                         </div>
                       </td>
-                      <td className="px-6 py-4.5 font-semibold text-slate-500 dark:text-slate-400 text-xs tabular-nums">
+                      <td className="px-4 py-4.5 font-semibold text-slate-500 dark:text-slate-400 text-xs tabular-nums">
                         <div className="flex items-center gap-2">
                           <CalendarBlankIcon size={13} className="text-slate-400" />
                           {format(new Date(inv.createdAt), 'dd/MM/yyyy', { locale: dateLocale })}
                         </div>
                       </td>
-                      <td className="px-6 py-4.5">
+                      <td className="px-4 py-4.5">
                         <div className="flex items-center gap-2">
                           <PatientInvoiceTypeBadge type={inv.invoiceType} />
                           <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate max-w-[200px]">
-                            {inv.items?.[0]?.itemName ?? 'Consultation'}
+                            {inv.items?.[0]?.itemName ?? t('defaults.serviceName')}
                           </span>
                           {inv.items.length > 1 && (
                             <span className="text-[10px] text-slate-400 font-medium">
@@ -285,13 +286,13 @@ export default function PatientInvoicesPage() {
                           )}
                         </div>
                       </td>
-                      <td className="px-6 py-4.5">
+                      <td className="px-4 py-4.5">
                         <PatientInvoiceStatusBadge status={inv.status} />
                       </td>
-                      <td className="px-6 py-4.5 text-right font-black tabular-nums text-slate-900 dark:text-white">
+                      <td className="px-4 py-4.5 text-right font-black tabular-nums whitespace-nowrap text-slate-900 dark:text-white">
                         {formatCurrency(inv.totalAmount)}
                       </td>
-                      <td className="px-6 py-4.5 text-right">
+                      <td className="px-4 py-4.5 text-right">
                         {expandedInvoiceId === inv.id ? (
                           <ChevronUp size={16} className="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors" />
                         ) : (
@@ -345,7 +346,7 @@ export default function PatientInvoicesPage() {
                   </div>
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">
-                      {inv.items?.[0]?.itemName ?? 'Consultation'}
+                      {inv.items?.[0]?.itemName ?? t('defaults.serviceName')}
                     </span>
                     {inv.items.length > 1 && (
                       <span className="text-[9px] text-slate-400 font-semibold shrink-0">

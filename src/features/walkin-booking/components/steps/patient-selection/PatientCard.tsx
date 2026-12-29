@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { User } from '@/types';
 import { UserIcon, CheckCircleIcon, PhoneCallIcon, CalendarBlankIcon } from '@phosphor-icons/react';
 import { useWalkinBooking } from '@/features/walkin-booking/components/WalkinBookingContext';
+import { calcAge } from '@/lib/utils/patient.utils';
 
 interface PatientCardProps {
   patient: User;
@@ -13,6 +14,7 @@ interface PatientCardProps {
 export function PatientCard({ patient }: PatientCardProps) {
   const t = useTranslations('receptionistWalkinBooking.patient');
   const { selectPatient } = useWalkinBooking();
+  const age = calcAge(patient.dateOfBirth);
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center gap-4 shadow-sm transition-shadow hover:shadow-md group">
@@ -35,7 +37,7 @@ export function PatientCard({ patient }: PatientCardProps) {
             <PhoneCallIcon size={14} className="text-slate-400" /> {patient.phone}
           </div>
           <div className="flex items-center gap-1.5 font-medium">
-            <CalendarBlankIcon size={14} className="text-slate-400" /> {t('age', { age: 34 })}
+            <CalendarBlankIcon size={14} className="text-slate-400" /> {age === null ? t('ageUnknown') : t('age', { age })}
           </div>
         </div>
       </div>

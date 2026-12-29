@@ -7,9 +7,13 @@ import { usePendingLabOrders } from '@/features/lab/hooks/useLabOrders';
 import { LabResultModal } from '@/features/lab/components/results/LabResultModal';
 import { format } from 'date-fns';
 import { SpinnerIcon, FlaskIcon, CheckCircleIcon, ClockIcon } from '@phosphor-icons/react';
+import { usePermissions } from '@/lib/auth/usePermissions';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 export default function ReceptionistLabsPage() {
   const t = useTranslations('receptionistLabs');
+  const doctorName = useDoctorName();
+  const canEnterResults = usePermissions()('result.write');
   const { orders, isLoading, refetch } = usePendingLabOrders(true);
 
   // Modal State
@@ -55,7 +59,9 @@ export default function ReceptionistLabsPage() {
                   <th className="px-6 py-4 font-semibold text-gray-600">{t('columns.testName')}</th>
                   <th className="px-6 py-4 font-semibold text-gray-600">{t('columns.doctor')}</th>
                   <th className="px-6 py-4 font-semibold text-gray-600">{t('columns.status')}</th>
-                  <th className="px-6 py-4 font-semibold text-gray-600 text-right">{t('columns.actions')}</th>
+                  {canEnterResults && (
+                    <th className="px-6 py-4 font-semibold text-gray-600 text-right">{t('columns.actions')}</th>
+                  )}
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -92,12 +98,16 @@ export default function ReceptionistLabsPage() {
                           )}
                         </td>
                         <td className="px-6 py-4 text-gray-700 font-medium">
-                          {t('dr')} {b?.doctor?.fullName}
+                          {doctorName(b?.doctor?.fullName)}
                         </td>
                         <td className="px-6 py-4">
                           {order.status === 'PENDING' ? (
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200">
                               <ClockIcon size={14} weight="bold" /> {t('status.pending')}
+                            </span>
+                          ) : order.status === 'PAID' ? (
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <CheckCircleIcon size={14} weight="bold" /> {t('status.paid')}
                             </span>
                           ) : (
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
@@ -105,6 +115,7 @@ export default function ReceptionistLabsPage() {
                             </span>
                           )}
                         </td>
+                        {canEnterResults && (
                         <td className="px-6 py-4 text-right">
                           <button
                             onClick={() => handleOpenModal(order)}
@@ -114,6 +125,7 @@ export default function ReceptionistLabsPage() {
                             {t('actions.enterResult')}
                           </button>
                         </td>
+                        )}
                       </tr>
                     );
                   })

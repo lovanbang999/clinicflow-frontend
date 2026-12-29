@@ -21,12 +21,13 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { downloadCsv, toCsvRow } from '@/lib/utils/download';
-import { formatCurrency } from '@/lib/utils/formatters';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 
 const COLORS = ['#1392ec', '#38bdf8', '#10b981', '#f59e0b'];
 
 export default function AdminRevenueReportPage() {
   const t = useTranslations('adminRevenueReport');
+  const formatCurrency = useLocaleCurrency();
   
   // Default to current month range
   const [dateRange, setDateRange] = React.useState<DateRange | undefined>({

@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useTranslations } from 'next-intl';
 import {
   CheckCircleIcon,
@@ -19,6 +20,7 @@ import { useRouter } from '@/i18n/navigation';
 
 export function CompletedBooking() {
   const t = useTranslations('receptionistWalkinBooking.success');
+  const doctorName = useDoctorName();
   const router = useRouter();
   const {
     selectedPatient, selectedDoctor, completedBooking, completedQueue,
@@ -101,14 +103,14 @@ export function CompletedBooking() {
                 <TestTubeIcon size={18} className="text-[#1570EF]" weight="fill" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">{t('doctorLabel')} phụ trách · Dịch vụ</p>
-                <p className="font-bold text-slate-900 truncate">{dutyDoctor?.fullName ?? '—'}</p>
+                <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">{t('doctorAndServices')}</p>
+                <p className="font-bold text-slate-900 truncate">{doctorName(dutyDoctor?.fullName) || '-'}</p>
                 <div className="mt-1 space-y-0.5">
                   {selectedServices.slice(0, 3).map(s => (
                     <p key={s.id} className="text-[11px] text-slate-500 truncate">· {s.name}</p>
                   ))}
                   {selectedServices.length > 3 && (
-                    <p className="text-[11px] text-slate-400">+{selectedServices.length - 3} dịch vụ khác</p>
+                    <p className="text-[11px] text-slate-400">{t('moreServices', { count: selectedServices.length - 3 })}</p>
                   )}
                 </div>
               </div>
@@ -121,7 +123,7 @@ export function CompletedBooking() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">{t('doctorLabel')}</p>
-                <p className="font-bold text-slate-900 truncate">{selectedDoctor?.fullName ?? '—'}</p>
+                <p className="font-bold text-slate-900 truncate">{doctorName(selectedDoctor?.fullName) || '-'}</p>
               </div>
             </div>
           )}

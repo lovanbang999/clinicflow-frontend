@@ -10,14 +10,17 @@ import { vi, enUS } from 'date-fns/locale';
 import { useLocale } from 'next-intl';
 import {
   CalendarCheckIcon,
+  CheckCircleIcon,
   CreditCardIcon,
   ReceiptIcon,
   HourglassIcon,
+  XCircleIcon,
 } from '@phosphor-icons/react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useBookings } from '@/features/booking/hooks/useBookings';
 import { useMyInvoices } from '@/features/billing/hooks/useMyInvoices';
 import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 type ActivityItem = {
   id: string;
@@ -30,8 +33,47 @@ type ActivityItem = {
   iconColor: string;
 };
 
+type BookingActivity = Pick<ActivityItem, 'icon' | 'iconBg' | 'iconColor'> & { titleKey: string };
+
+const ICON_CLASS = 'text-2xl';
+const CONFIRMED: BookingActivity = {
+  titleKey: 'activity.bookingConfirmed',
+  icon: <CalendarCheckIcon weight="fill" className={ICON_CLASS} />,
+  iconBg: 'bg-blue-100 dark:bg-blue-500/20',
+  iconColor: 'text-blue-500',
+};
+
+/** Every other status is a confirmed visit that is under way. */
+const BOOKING_ACTIVITY: Partial<Record<BookingStatus, BookingActivity>> = {
+  [BookingStatus.PENDING]: {
+    titleKey: 'activity.bookingWait',
+    icon: <HourglassIcon weight="fill" className={ICON_CLASS} />,
+    iconBg: 'bg-amber-100 dark:bg-amber-500/20',
+    iconColor: 'text-amber-500',
+  },
+  [BookingStatus.COMPLETED]: {
+    titleKey: 'activity.bookingCompleted',
+    icon: <CheckCircleIcon weight="fill" className={ICON_CLASS} />,
+    iconBg: 'bg-green-100 dark:bg-green-500/20',
+    iconColor: 'text-green-600',
+  },
+  [BookingStatus.CANCELLED]: {
+    titleKey: 'activity.bookingCancelled',
+    icon: <XCircleIcon weight="fill" className={ICON_CLASS} />,
+    iconBg: 'bg-slate-100 dark:bg-slate-500/20',
+    iconColor: 'text-slate-500',
+  },
+  [BookingStatus.NO_SHOW]: {
+    titleKey: 'activity.bookingMissed',
+    icon: <XCircleIcon weight="fill" className={ICON_CLASS} />,
+    iconBg: 'bg-slate-100 dark:bg-slate-500/20',
+    iconColor: 'text-slate-500',
+  },
+};
+
 export function RecentActivityList() {
   const t = useTranslations('patientOverview');
+  const doctorName = useDoctorName();
   const locale = useLocale();
   const formatMoney = useLocaleCurrency();
   const dateLocale = locale === 'vi' ? vi : enUS;
@@ -45,19 +87,20 @@ export function RecentActivityList() {
   }, [fetchMyBookings, fetchMyInvoices]);
 
   const activities = useMemo(() => {
-    const bookingItems: ActivityItem[] = bookings.map(b => ({
-      id: `booking-${b.id}`,
-      type: 'booking',
-      date: new Date(b.createdAt),
-      title: b.status === BookingStatus.CONFIRMED ? t('activity.bookingConfirmed') : t('activity.bookingWait'),
-      description: t('activity.bookingDesc', { 
-        service: b.service?.name || t('defaults.serviceName'), 
-        doctor: b.doctor?.fullName || t('defaults.doctorName') 
-      }),
-      icon: b.status === BookingStatus.CONFIRMED ? <CalendarCheckIcon weight="fill" className="text-2xl" /> : <HourglassIcon weight="fill" className="text-2xl" />,
-      iconBg: b.status === BookingStatus.CONFIRMED ? 'bg-blue-100 dark:bg-blue-500/20' : 'bg-amber-100 dark:bg-amber-500/20',
-      iconColor: b.status === BookingStatus.CONFIRMED ? 'text-blue-500' : 'text-amber-500',
-    }));
+    const bookingItems: ActivityItem[] = bookings.map((b) => {
+      const { titleKey, ...look } = BOOKING_ACTIVITY[b.status] ?? CONFIRMED;
+      return {
+        id: `booking-${b.id}`,
+        type: 'booking',
+        date: new Date(b.updatedAt || b.createdAt),
+        title: t(titleKey),
+        description: t('activity.bookingDesc', {
+          service: b.service?.name || t('defaults.serviceName'),
+          doctor: doctorName(b.doctor?.fullName) || t('defaults.doctorName'),
+        }),
+        ...look,
+      };
+    });
 
     const invoiceItems: ActivityItem[] = invoices.map(inv => ({
       id: `invoice-${inv.id}`,
@@ -74,7 +117,7 @@ export function RecentActivityList() {
       .filter(item => !isNaN(item.date.getTime()))
       .sort((a, b) => b.date.getTime() - a.date.getTime())
       .slice(0, 5);
-  }, [bookings, invoices, t, formatMoney]);
+  }, [bookings, invoices, t, formatMoney, doctorName]);
 
   const loading = loadingBookings || loadingInvoices;
 

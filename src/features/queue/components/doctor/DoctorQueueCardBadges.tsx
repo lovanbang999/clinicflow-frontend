@@ -1,24 +1,34 @@
 import { useTranslations } from 'next-intl';
 import { CalendarBlankIcon, QueueIcon } from '@phosphor-icons/react';
+import { getQueueTab } from '@/features/queue/utils/queue-tab';
+import { BookingStatus } from '@/types';
 import type { TaskStyle } from './DoctorQueueCardStyles';
 
 export function TaskBadge({
-  type,
+  tab,
+  isSpecialistExam,
+  isResultsReady,
   style,
 }: {
-  type: 'CONSULTATION' | 'EXAMINATION' | 'RESULTS_READY';
+  tab: ReturnType<typeof getQueueTab>;
+  isSpecialistExam?: boolean;
+  isResultsReady: boolean;
   style: TaskStyle;
 }) {
   const t = useTranslations('doctorWorkspace.queueView');
-  const labels = {
-    EXAMINATION: t('status.awaitingExam'),
-    RESULTS_READY: t('stats.waitingResults'),
-    CONSULTATION: t('status.awaitingConsultation'),
+
+  const getLabel = () => {
+    if (tab === BookingStatus.COMPLETED) return t('stats.completed');
+    if (tab === BookingStatus.NO_SHOW) return t('stats.noShow');
+    if (tab === 'IN_EXAM') return t('stats.inExam');
+    if (tab === 'WAITING_RESULTS') return isResultsReady ? t('status.resultsReady') : t('stats.waitingResults');
+    return isSpecialistExam ? t('status.awaitingExam') : t('status.awaitingConsultation');
   };
+
   return (
     <span className={`flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${style.labelBg}`}>
       {style.icon}
-      {labels[type]}
+      {getLabel()}
     </span>
   );
 }

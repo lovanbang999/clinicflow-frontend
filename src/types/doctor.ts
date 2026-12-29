@@ -66,7 +66,6 @@ export interface BackendUser {
   phone?: string;
   avatar?: string;
   gender?: string;
-  role: string;
   isActive: boolean;
   workingHours?: Array<{
     dayOfWeek: string;

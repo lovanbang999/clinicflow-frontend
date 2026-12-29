@@ -7,13 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 
-interface BaseNotificationPageProps {
-  role: string;
-  dashboardPath: string;
-}
-
-export function BaseNotificationPage(props: BaseNotificationPageProps) {
-  void props;
+export function BaseNotificationPage() {
   const { notifications, unreadCount, markAsRead, markAllAsRead, loading } = useNotifications();
   const t = useTranslations('common.notifications');
   const router = useRouter();

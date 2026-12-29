@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { DraftLabOrder } from './ConsultationContext';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 
 interface TabLabsProps {
   item: QueueRecord;
@@ -47,6 +48,7 @@ function DraftLabItem({
   isReadOnly?: boolean;
   t: (key: string) => string;
 }) {
+  const formatMoney = useLocaleCurrency();
   const { technicians, isLoading } = useTechnicians(draft.service.categoryId ?? undefined);
 
   return (
@@ -65,16 +67,16 @@ function DraftLabItem({
             disabled={isReadOnly}
           >
             <SelectTrigger className="h-[28px] w-auto min-w-[130px] max-w-[220px] text-[11px] bg-white border-amber-200 text-amber-800 focus:ring-amber-400 py-1 px-2.5 rounded-lg">
-              <SelectValue placeholder="Tự động phân công" />
+              <SelectValue placeholder={t('autoAssign')} />
             </SelectTrigger>
             <SelectContent position="popper" side="bottom" className="max-h-[300px]">
               <SelectItem value="unassigned" className="text-[11px]">
-                Tự động phân công
+                {t('autoAssign')}
               </SelectItem>
               {isLoading ? (
-                <div className="p-2 text-center text-[11px] text-gray-400">Đang tải...</div>
+                <div className="p-2 text-center text-[11px] text-gray-400">{t('loadingTechnicians')}</div>
               ) : technicians.length === 0 ? (
-                <div className="p-2 text-center text-[11px] text-gray-400 italic">Không có KTV chuyên môn</div>
+                <div className="p-2 text-center text-[11px] text-gray-400 italic">{t('noTechnicians')}</div>
               ) : (
                 technicians.map((tech) => (
                   <SelectItem key={tech.id} value={tech.id} className="text-[11px]">
@@ -92,7 +94,7 @@ function DraftLabItem({
           {t('draft')}
         </Badge>
         <span className="text-[12px] font-semibold text-slate-700 min-w-[60px] text-right">
-          {draft.service.price !== null ? `${Number(draft.service.price).toLocaleString('vi-VN')} đ` : '—'}
+          {draft.service.price !== null ? formatMoney(draft.service.price) : '—'}
         </span>
         {!isReadOnly && (
           <button
@@ -111,6 +113,7 @@ function DraftLabItem({
 export function TabLabs({ medicalRecord, draftLabs, setDraftLabs, onChange, isReadOnly }: TabLabsProps) {
   const tl = useTranslations('emr.lab');
   const tShared = useTranslations('emr.visit.shared');
+  const formatMoney = useLocaleCurrency();
 
   const STATUS_CONFIG = {
     PENDING: { label: tl('status.pending'), className: 'bg-amber-50 text-amber-700 border-amber-200' },
@@ -263,11 +266,11 @@ export function TabLabs({ medicalRecord, draftLabs, setDraftLabs, onChange, isRe
                       <div className="mt-1 flex items-center gap-1.5 text-[11px]">
                         {lab.assignedTechnician ? (
                           <span className="text-blue-700 font-medium bg-blue-50/60 border border-blue-100 px-1.5 py-0.5 rounded">
-                            KTV: {lab.assignedTechnician.fullName}
+                            {tl('technician')}: {lab.assignedTechnician.fullName}
                           </span>
                         ) : (
                           <span className="text-gray-400 italic bg-gray-50 border border-gray-200 px-1.5 py-0.5 rounded">
-                            Tự động phân công
+                            {tl('autoAssign')}
                           </span>
                         )}
                       </div>
@@ -277,7 +280,7 @@ export function TabLabs({ medicalRecord, draftLabs, setDraftLabs, onChange, isRe
                         {statusCfg.label}
                       </Badge>
                       <span className="text-[12px] font-semibold text-slate-700 min-w-[60px] text-right">
-                        {price !== null ? `${price.toLocaleString('vi-VN')} đ` : '—'}
+                        {price !== null ? formatMoney(price) : '—'}
                       </span>
                       {!isReadOnly && (
                         <button
@@ -311,7 +314,7 @@ export function TabLabs({ medicalRecord, draftLabs, setDraftLabs, onChange, isRe
         {!isReadOnly && (
           <div className="flex gap-2">
             <Select
-              value={selectedServiceId || undefined}
+              value={selectedServiceId}
               onValueChange={setSelectedServiceId}
               disabled={isLoading || isSubmitting || isReadOnly}
             >
@@ -326,7 +329,7 @@ export function TabLabs({ medicalRecord, draftLabs, setDraftLabs, onChange, isRe
                     </SelectLabel>
                     {servicesList.map((s) => (
                       <SelectItem key={s.id} value={s.id} className="text-[12px] px-4">
-                        {s.name} — {(s.price ?? 0).toLocaleString('vi-VN')} đ
+                        {s.name}: {formatMoney(s.price ?? 0)}
                       </SelectItem>
                     ))}
                   </SelectGroup>
@@ -349,7 +352,7 @@ export function TabLabs({ medicalRecord, draftLabs, setDraftLabs, onChange, isRe
             <span className="text-[11px] text-slate-400">{labs.length + draftLabs.length} {tl('countUnit')}</span>
             <div className="flex items-center gap-2">
               <span className="text-[12px] text-slate-500">{tl('totalFee')}</span>
-              <span className="text-[15px] font-semibold text-blue-800">{totalPrice.toLocaleString('vi-VN')} đ</span>
+              <span className="text-[15px] font-semibold text-blue-800">{formatMoney(totalPrice)}</span>
             </div>
           </div>
         )}

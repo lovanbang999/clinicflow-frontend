@@ -9,11 +9,11 @@ import { VisitCard } from '@/features/medical-records/components/history/VisitCa
 import { Skeleton } from '@/components/ui/skeleton';
 import { usePatientHistory } from '@/features/medical-records/hooks/usePatientHistory';
 
-const STATUS_FILTERS: { label: string; value: VisitStatusFilter }[] = [
-  { label: 'Tất cả', value: 'ALL' },
-  { label: 'Hoàn thành', value: 'COMPLETED' },
-  { label: 'Đang chờ', value: 'PENDING' },
-  { label: 'Đã huỷ', value: 'CANCELLED' },
+const STATUS_FILTERS: { labelKey: string; value: VisitStatusFilter }[] = [
+  { labelKey: 'all', value: 'ALL' },
+  { labelKey: 'completed', value: 'COMPLETED' },
+  { labelKey: 'pending', value: 'PENDING' },
+  { labelKey: 'cancelled', value: 'CANCELLED' },
 ];
 
 function FilterChip({ label, isActive, onClick }: { label: string; isActive: boolean; onClick: () => void }) {
@@ -65,9 +65,7 @@ export default function PatientMedicalHistoryPage() {
           <p className="text-xs sm:text-sm text-[#1392ec] font-bold uppercase tracking-wider">{tGreeting(greetingKey)}</p>
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">{t('title')}</h1>
           <p className="text-[13px] text-slate-500 font-medium mt-1">
-            {total > 0
-              ? t('subtitle', { count: total })
-              : t('noHistory')}
+            {isLoading ? null : total > 0 ? t('subtitle', { count: total }) : t('noHistory')}
           </p>
         </div>
       </div>
@@ -79,7 +77,7 @@ export default function PatientMedicalHistoryPage() {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             type="text"
-            placeholder="Tìm kiếm bác sĩ, chuyên khoa, chẩn đoán..."
+            placeholder={t('searchPlaceholder')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 text-xs md:text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 transition-all outline-none"
@@ -92,10 +90,10 @@ export default function PatientMedicalHistoryPage() {
             {tOverview('filters.statusLabel')}
           </span>
           <div className="flex flex-wrap gap-2">
-            {STATUS_FILTERS.map(({ label, value }) => (
+            {STATUS_FILTERS.map(({ labelKey, value }) => (
               <FilterChip
                 key={value}
-                label={label}
+                label={t(`filters.${labelKey}`)}
                 isActive={activeFilter === value}
                 onClick={() => setActiveFilter(value)}
               />

@@ -52,10 +52,8 @@ export default function ForgotPasswordPage() {
 
   // Render
   return (
-    <div className="relative min-h-screen overflow-hidden bg-linear-to-b from-slate-50 to-white">
+    <div className="relative min-h-screen overflow-hidden bg-slate-50">
       {/* Background blobs */}
-      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-200/50 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-indigo-200/50 blur-3xl" />
 
       {/* Language Switcher */}
       <div className="absolute top-4 right-4 z-10">

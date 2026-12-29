@@ -1,8 +1,10 @@
 import { useState, useCallback } from 'react';
 import { toast } from 'sonner';
 import { adminRoomsApi, AdminRoom, AdminRoomFilters, CreateRoomDto, UpdateRoomDto, AdminRoomPagination } from '@/features/rooms/api/admin-rooms';
+import { useTranslations } from 'next-intl';
 
 export function useAdminRooms() {
+  const t = useTranslations('adminRooms.messages');
   const [rooms, setRooms] = useState<AdminRoom[]>([]);
   const [pagination, setPagination] = useState<AdminRoomPagination | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -14,44 +16,44 @@ export function useAdminRooms() {
       setRooms(res.rooms);
       setPagination(res.pagination);
     } catch {
-      toast.error('Không thể tải danh sách phòng');
+      toast.error(t('loadFailed'));
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [t]);
 
   const createRoom = useCallback(async (dto: CreateRoomDto): Promise<AdminRoom | null> => {
     try {
       const room = await adminRoomsApi.createRoom(dto);
       return room;
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Tạo phòng thất bại';
+      const message = err instanceof Error ? err.message : t('createFailed');
       toast.error(message);
       return null;
     }
-  }, []);
+  }, [t]);
 
   const updateRoom = useCallback(async (id: string, dto: UpdateRoomDto): Promise<AdminRoom | null> => {
     try {
       const room = await adminRoomsApi.updateRoom(id, dto);
       return room;
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Cập nhật phòng thất bại';
+      const message = err instanceof Error ? err.message : t('updateFailed');
       toast.error(message);
       return null;
     }
-  }, []);
+  }, [t]);
 
   const deleteRoom = useCallback(async (id: string): Promise<boolean> => {
     try {
       await adminRoomsApi.deleteRoom(id);
       return true;
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Ngừng hoạt động phòng thất bại';
+      const message = err instanceof Error ? err.message : t('closeFailed');
       toast.error(message);
       return false;
     }
-  }, []);
+  }, [t]);
 
   return {
     rooms,

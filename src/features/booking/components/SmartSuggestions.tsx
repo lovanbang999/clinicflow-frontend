@@ -61,7 +61,7 @@ export function SmartSuggestions() {
   }
 
   return (
-    <div className="bg-linear-to-br from-indigo-50 dark:from-indigo-900/20 w-full to-blue-50/80 dark:to-blue-900/20 rounded-[16px] md:rounded-[32px] border-2 border-indigo-100/50 dark:border-indigo-500/20 p-4 sm:p-8 shadow-xl shadow-indigo-100/40 dark:shadow-none">
+    <div className="w-full bg-indigo-50 dark:bg-indigo-900/20 rounded-[16px] md:rounded-[32px] border-2 border-indigo-100/50 dark:border-indigo-500/20 p-4 sm:p-8 shadow-xl shadow-indigo-100/40 dark:shadow-none">
       <div className="flex items-center gap-4 mb-8">
         <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center shrink-0">
           <Sparkles className="w-6 h-6 text-indigo-600" strokeWidth={2.5} />

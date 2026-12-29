@@ -7,7 +7,7 @@ import { useToggleSet } from '@/hooks/useToggleSet';
 
 const { toastError, translate } = vi.hoisted(() => ({
   toastError: vi.fn(),
-  translate: (key: string) => key,
+  translate: Object.assign((key: string) => key, { has: () => true }),
 }));
 vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
 vi.mock('next-intl', () => ({ useTranslations: () => translate }));

@@ -1,4 +1,5 @@
 import { apiClient } from '@/lib/api/client';
+import { useAuthStore } from '@/lib/store/authStore';
 import { ApiResponse, User, UpdateProfileDto, ChangePasswordDto, UsersListResponse } from '@/types';
 
 export interface RegisterPatientDto {
@@ -64,9 +65,16 @@ export const usersApi = {
 },
 
   // Change password
+  /** Every session ends, so this one continues with the token that comes back. */
   changePassword: async (data: ChangePasswordDto): Promise<void> => {
-    await apiClient.patch('/users/me/password', data);
-},
+    const response = await apiClient.patch<ApiResponse<{ accessToken: string }>>(
+      '/users/me/password',
+      data,
+    );
+    if (response.data.data) {
+      useAuthStore.getState().setAccessToken(response.data.data.accessToken);
+    }
+  },
 
   // Upload avatar
   uploadAvatar: async (file: File): Promise<string> => {

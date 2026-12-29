@@ -24,6 +24,7 @@ import { cn } from '@/lib/utils';
 import { adminSchedulesApi } from '@/features/schedules/api/admin-schedules';
 import { adminRoomsApi, AdminRoom } from '@/features/rooms/api/admin-rooms';
 import { AdminScheduleSlot, AdminUpdateScheduleDto } from '@/types';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 function Field({
   label, htmlFor, required, children, className,
@@ -61,6 +62,7 @@ interface EditSlotForm {
 
 export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSlotDialogProps) {
   const t = useTranslations('adminSchedules.addSlot');
+  const doctorName = useDoctorName();
   const tSlot = useTranslations('adminSchedules.masterSchedule.slot');
 
   const [form, setForm] = useState<EditSlotForm>({
@@ -123,12 +125,12 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
         isActive: form.isActive,
       };
       await adminSchedulesApi.updateSchedule(slot.id, payload);
-      toast.success('Cập nhật lịch thành công');
+      toast.success(t('updated'));
       onOpenChange(false);
       onSuccess?.();
     } catch (err) {
       const error = err as Error;
-      toast.error(error.message || 'Cập nhật thất bại');
+      toast.error(error.message || t('updateFailed'));
     } finally {
       setIsSubmitting(false);
     }
@@ -147,7 +149,7 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
             <DialogTitle>{tSlot('edit')}</DialogTitle>
           </div>
           <p className="text-xs text-[#94a3b8] ml-12">
-            BS. {slot.doctor?.fullName} — {String(slot.date).slice(0, 10)}
+            {doctorName(slot.doctor?.fullName)}, {String(slot.date).slice(0, 10)}
           </p>
         </DialogHeader>
 
@@ -236,8 +238,8 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
           {/* Active toggle */}
           <div className="flex items-center justify-between py-3 px-4 bg-[#f8fafc] rounded-xl border border-[#e5e7eb]">
             <div>
-              <p className="text-sm font-semibold text-[#111518]">Hoạt động</p>
-              <p className="text-xs text-[#64748b] mt-0.5">Cho phép bệnh nhân đặt lịch vào slot này</p>
+              <p className="text-sm font-semibold text-[#111518]">{t('active')}</p>
+              <p className="text-xs text-[#64748b] mt-0.5">{t('activeDesc')}</p>
             </div>
             <button
               type="button"
@@ -274,7 +276,7 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
             {isSubmitting ? (
               <><span className="size-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />{t('saving')}</>
             ) : (
-              <><CalendarCheckIcon size={16} weight="fill" />Lưu thay đổi</>
+              <><CalendarCheckIcon size={16} weight="fill" />{t('save')}</>
             )}
           </button>
         </DialogFooter>

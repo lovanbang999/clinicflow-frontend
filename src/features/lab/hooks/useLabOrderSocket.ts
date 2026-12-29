@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { io, Socket } from 'socket.io-client';
-import { SOCKET_URL } from '@/lib/api/client';
+import { SOCKET_URL, socketAuth } from '@/lib/api/client';
 import { useAuthStore } from '@/lib/store/authStore';
 
 export interface NewLabOrderPayload {
@@ -17,15 +17,16 @@ export interface LabResultCompletedPayload {
 export const useLabOrderSocket = () => {
   const socketRef = useRef<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
-  const accessToken = useAuthStore((state) => state.accessToken);
+  // Only whether there is one: a renewed token must not restart the socket
+  const isSignedIn = useAuthStore((state) => state.accessToken !== null);
 
   useEffect(() => {
-    if (!accessToken) return;
+    if (!isSignedIn) return;
 
     const socket = io(`${SOCKET_URL}/lab-orders`, {
       transports: ['websocket'],
       autoConnect: true,
-      auth: { token: accessToken },
+      auth: socketAuth,
     });
 
     socket.on('connect', () => {
@@ -48,7 +49,7 @@ export const useLabOrderSocket = () => {
       socketRef.current = null;
       setIsConnected(false);
     };
-  }, [accessToken]);
+  }, [isSignedIn]);
 
   const onNewLabOrder = useCallback(
     (callback: (payload: NewLabOrderPayload) => void) => {

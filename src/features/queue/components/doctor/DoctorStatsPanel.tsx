@@ -13,12 +13,18 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslations } from 'next-intl';
 import { StatCard } from '@/components/ui/StatCard';
 
-export function DoctorStatsPanel({ avgWaitMins }: { avgWaitMins: number }) {
+interface DoctorStatsPanelProps {
+  avgWaitMins: number;
+  /** Changes when the queue does, so the counters are read again. */
+  queueVersion: string;
+}
+
+export function DoctorStatsPanel({ avgWaitMins, queueVersion }: DoctorStatsPanelProps) {
   const t = useTranslations('doctorWorkspace.queueView');
   const isHigh = avgWaitMins > 30;
-  const { data, isLoading } = useApiData(medicalRecordsApi.getDoctorStats, null);
+  const { data } = useApiData(medicalRecordsApi.getDoctorStats, null, [queueVersion]);
 
-  if (isLoading || !data) {
+  if (!data) {
     return (
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         {[1, 2, 3, 4, 5].map((i) => (

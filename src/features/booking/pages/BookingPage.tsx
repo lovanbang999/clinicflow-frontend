@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
@@ -29,6 +30,7 @@ function BookingPageContent() {
   const [searchQuery, setSearchQuery] = useState('');
 
   const t = useTranslations('booking');
+  const doctorName = useDoctorName();
 
   // Prefill logic from query parameters
   const searchParams = useSearchParams();
@@ -283,7 +285,7 @@ function BookingPageContent() {
                   {selectedDoctor && currentStep > 2 && (
                     <div className="flex flex-col min-w-0 border-l border-slate-100 dark:border-slate-800 pl-6">
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">{t('stepLabels.doctor')}</span>
-                      <span className="text-sm font-bold text-slate-700 dark:text-slate-200 truncate">{selectedDoctor.fullName}</span>
+                      <span className="text-sm font-bold text-slate-700 dark:text-slate-200 truncate">{doctorName(selectedDoctor.fullName)}</span>
                     </div>
                   )}
                 </div>
@@ -319,9 +321,6 @@ function BookingPageContent() {
                       {t('continue')}
                       <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
                     </span>
-                    {canProceed && (
-                      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 via-white/10 to-blue-600/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                    )}
                   </button>
                 )}
               </div>

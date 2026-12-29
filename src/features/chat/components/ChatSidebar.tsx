@@ -97,7 +97,7 @@ export function ChatSidebar({
             onClick={onNewChat}
             className="flex items-center gap-3 group select-none"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1392ec] to-[#0e7bcc] flex items-center justify-center flex-shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <div className="w-10 h-10 rounded-xl bg-[#0f75bd] flex items-center justify-center flex-shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105">
               <Bot className="h-5.5 w-5.5 text-white" />
             </div>
             <div>

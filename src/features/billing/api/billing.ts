@@ -177,6 +177,15 @@ export interface AddInvoiceItemDto {
   serviceId?: string;
 }
 
+export interface MedicineToBill {
+  id: string;
+  medicineId: string | null;
+  medicineName: string;
+  quantity: number;
+  unit: string | null;
+  unitPrice: number | string | null;
+}
+
 export interface ListInvoicesParams {
   status?: InvoiceStatus;
   invoiceType?: InvoiceType;
@@ -205,7 +214,9 @@ export interface WorkspaceQueueItem {
   bookingCode: string;
   totalAmount: number;
   paidAmount: number;
+  /** Unpaid invoices plus the price of orders that are on no invoice yet. */
   pendingAmount: number;
+  unbilledOrderCount: number;
   status: string;
   visitStep?: string;
   currentStepCode: string; // 'B1', 'B3', 'B8'
@@ -222,6 +233,12 @@ export interface WorkspaceKpis {
 }
 
 export const billingApi = {
+  /** What was prescribed, without the rest of the record. */
+  getMedicinesToBill: async (bookingId: string): Promise<MedicineToBill[]> => {
+    const response = await apiClient.get(`/billing/bookings/${bookingId}/medicines`);
+    return response.data.data.medicines;
+  },
+
   // Workspace APIs
   getWorkspaceQueue: async (params?: { search?: string }): Promise<WorkspaceQueueItem[]> => {
     const response = await apiClient.get<ApiResponse<WorkspaceQueueItem[]>>('/billing/workspace-queue', { params });

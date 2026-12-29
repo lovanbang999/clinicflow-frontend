@@ -26,6 +26,9 @@ import { PrintableInvoice } from '@/features/billing/components/PrintableInvoice
 import { PrintableTicket, TicketData, TicketItem } from '@/components/shared/PrintableTicket';
 import { formatLocaleCurrency, formatNumber } from '@/lib/utils/formatters';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
+import { usePermissions } from '@/lib/auth/usePermissions';
+import { getTicketRoom } from '@/features/billing/utils/ticket-room';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 interface BillingDetailWorkspaceProps {
   bookingId: string;
@@ -38,6 +41,7 @@ const sumInvoices = (invoices: Invoice[]) =>
 export function BillingDetailWorkspace({ bookingId, onRefreshQueue }: BillingDetailWorkspaceProps) {
   const router = useRouter();
   const t = useTranslations('receptionistBilling');
+  const doctorName = useDoctorName();
   const locale = useLocale();
 
   const {
@@ -57,6 +61,7 @@ export function BillingDetailWorkspace({ bookingId, onRefreshQueue }: BillingDet
   const [loadingBooking, setLoadingBooking] = useState(true);
   const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false);
+  const allowed = usePermissions();
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
   const [quickAddType, setQuickAddType] = useState<InvoiceType>(InvoiceType.CONSULTATION);
   const [creatingType, setCreatingType] = useState<InvoiceType | null>(null);
@@ -89,16 +94,12 @@ export function BillingDetailWorkspace({ bookingId, onRefreshQueue }: BillingDet
     amount: number,
     method: PaymentMethod,
     labOrderId?: string,
-    insuranceCovered?: number,
-    insuranceNumber?: string,
   ) => {
     if (!selectedInvoice) return;
     await addPayment(selectedInvoice.id, {
       amountPaid: amount,
       paymentMethod: method,
       labOrderId,
-      insuranceCovered,
-      insuranceNumber,
     });
 
     // Note: check-in is handled server-side by billing.service → addToQueue()
@@ -157,7 +158,7 @@ export function BillingDetailWorkspace({ bookingId, onRefreshQueue }: BillingDet
   const handlePrintTicket = async (invoice: Invoice) => {
     let targetInvoice = invoice;
 
-    if (!invoice.booking?.queueRecord) {
+    if (!invoice.booking?.queueRecord && allowed('visit.checkin')) {
       try {
         const checkInRes = await bookingsApi.checkIn(bookingId);
         targetInvoice = {
@@ -176,14 +177,10 @@ export function BillingDetailWorkspace({ bookingId, onRefreshQueue }: BillingDet
     const booking = targetInvoice.booking;
     const ticketItems: TicketItem[] = targetInvoice.items.map((item) => ({
       serviceName: item.itemName,
-      roomName: item.labOrder
-        ? (item.labOrder.service?.category?.code === 'CAT_XETNGHIEM' ? 'PHÒNG 02' : 
-           item.labOrder.service?.category?.code === 'CAT_CDHA' ? 'PHÒNG 03' : 
-           item.labOrder.service?.category?.name?.toUpperCase() || 'PHÒNG KỸ THUẬT')
-        : (booking?.room?.name?.toUpperCase().includes('PHÒNG KHÁM') ? 'PHÒNG 01' : 
-           booking?.room?.name?.toUpperCase() || 'PHÒNG 01'),
-      doctorName: item.visitServiceOrder?.performer?.fullName || 
-                 (item.labOrder ? '' : booking?.doctor?.fullName), // Blank for Lab if unknown, booking doctor only for consultation
+      roomName: getTicketRoom(item, booking?.room?.name, t),
+      doctorName: doctorName(
+        item.visitServiceOrder?.performer?.fullName || (item.labOrder ? '' : booking?.doctor?.fullName),
+      ), // Blank for Lab if unknown, booking doctor only for consultation
       queueNumber: item.labOrder?.queueNumber || item.visitServiceOrder?.queueNumber || targetInvoice.booking?.queueRecord?.queuePosition || 'N/A',
       suggestedOrder: item.labOrder?.suggestedOrder || item.visitServiceOrder?.suggestedOrder,
       preparationNotes: item.labOrder?.service?.preparationNotes || item.visitServiceOrder?.service?.preparationNotes,
@@ -193,7 +190,7 @@ export function BillingDetailWorkspace({ bookingId, onRefreshQueue }: BillingDet
     const data: TicketData = {
       patientName: booking?.patientProfile?.fullName || 'N/A',
       patientCode: booking?.patientProfile?.patientCode || 'N/A',
-      doctorName: booking?.doctor?.fullName,
+      doctorName: doctorName(booking?.doctor?.fullName),
       items: ticketItems,
       date: new Date(),
     };
@@ -236,7 +233,7 @@ export function BillingDetailWorkspace({ bookingId, onRefreshQueue }: BillingDet
             <div className="flex items-center gap-4 mt-1 text-sm text-slate-500 font-medium">
               <span>{t('detail.patientLabels.code')} <span className="text-slate-700 font-mono tracking-tight">{booking?.patientProfile?.patientCode}</span></span>
               <span className="w-1 h-1 rounded-full bg-slate-300" />
-              <span>{t('detail.patientLabels.doctor')} <span className="text-slate-700 font-bold">{booking?.doctor?.fullName}</span></span>
+              <span>{t('detail.patientLabels.doctor')} <span className="text-slate-700 font-bold">{doctorName(booking?.doctor?.fullName)}</span></span>
             </div>
           </div>
           <div className="flex flex-col items-end">

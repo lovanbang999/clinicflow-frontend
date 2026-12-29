@@ -4,7 +4,7 @@ import type { QueueRecord } from '@/features/queue/api/queue';
 import { type VisitResultsResponse } from '@/features/medical-records/api/medical-records';
 import { useTranslations } from 'next-intl';
 import { LabResultContent } from '@/features/lab/components/results/LabResultContent';
-import { ClockIcon } from '@phosphor-icons/react';
+import { ClockIcon, WarningIcon } from '@phosphor-icons/react';
 
 interface TabResultsProps {
   item: QueueRecord;
@@ -106,9 +106,9 @@ export function TabResults({ medicalRecord }: TabResultsProps) {
                         {item.isAbnormal && (
                           <div className="mt-3 p-2.5 bg-amber-50 border border-amber-100 rounded-lg text-amber-700 text-[12px]">
                             <span className="font-bold flex items-center gap-1 mb-1">
-                              ⚠ {tr('abnormalLabel')}
+                              <WarningIcon size={14} weight="fill" /> {tr('abnormalLabel')}
                             </span> 
-                            <p className="leading-relaxed">{item.abnormalNote || tr('noNote')}</p>
+                            {item.abnormalNote && <p className="leading-relaxed">{item.abnormalNote}</p>}
                           </div>
                         )}
                       </div>

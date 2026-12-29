@@ -54,7 +54,7 @@ export const useAdminUsers = () => {
     return execute(
       () => adminUsersApi.suspendUser(id, data),
       {
-        onSuccessMsg: data.isActive ? 'User reinstated successfully' : 'User suspended successfully',
+        onSuccessMsg: data.isActive ? 'reinstateUserSuccess' : 'suspendUserSuccess',
         errorFallbackMsg: 'updateUserStatusError'
       }
     );
@@ -67,6 +67,13 @@ export const useAdminUsers = () => {
         onSuccessMsg: 'updateUserSuccess',
         errorFallbackMsg: 'updateUserError'
       }
+    );
+  };
+
+  const resetPassword = async (id: string) => {
+    return execute(
+      () => adminUsersApi.resetPassword(id),
+      { errorFallbackMsg: 'resetPasswordError' }
     );
   };
 
@@ -91,6 +98,7 @@ export const useAdminUsers = () => {
     createUser,
     suspendUser,
     updateUser,
+    resetPassword,
     deleteUser,
   };
 };

@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { Bar, BarChart, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
@@ -8,11 +8,11 @@ import { usePatientVisitTrend } from '@/features/analytics/hooks/usePatientAnaly
 
 export function PatientVisitTrendChart() {
   const t = useTranslations('patientOverview');
+  const format = useFormatter();
   const { data, isLoading } = usePatientVisitTrend();
 
-  // Format "2026-01" → "T1"
   const formatted = data.map((d) => ({
-    month: `T${parseInt(d.month.split('-')[1], 10)}`,
+    month: format.dateTime(new Date(`${d.month}-01T00:00:00Z`), { month: 'short', timeZone: 'UTC' }),
     count: d.count,
   }));
 

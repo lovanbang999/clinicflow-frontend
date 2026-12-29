@@ -1,6 +1,7 @@
 'use client';
 
 import { BookingStatus } from '@/types';
+import { getQueueTab } from '@/features/queue/utils/queue-tab';
 import type { QueueRecord } from '@/features/queue/api/queue';
 import { getTaskStyles } from './DoctorQueueCardStyles';
 import { BookingCode, BookingTypeBadge, UrgentBadge, TaskBadge } from './DoctorQueueCardBadges';
@@ -54,9 +55,9 @@ export function DoctorQueueCard({
     <div
       className={`group bg-white rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-[#1275e2]/5 border border-[#c4c6cf]/20 relative overflow-hidden flex flex-col ${isNoShow ? 'opacity-50 pointer-events-none' : ''
         } ${isUrgent && status === BookingStatus.CHECKED_IN
-          ? 'border-[#F7C1C1] bg-gradient-to-b from-white to-[#fffafa]'
+          ? 'border-[#F7C1C1] bg-[#fffafa]'
           : ''
-        } ${isResultsReady ? 'border-[#9FE1CB] bg-gradient-to-b from-white to-[#f8fffc]' : ''}`}
+        } ${isResultsReady ? 'border-[#9FE1CB] bg-[#f8fffc]' : ''}`}
     >
       <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="flex items-start sm:items-center gap-5 flex-1 min-w-0">
@@ -68,7 +69,12 @@ export function DoctorQueueCard({
                 {name}
               </h4>
               <BookingCode code={item.booking.bookingCode} />
-              <TaskBadge type={taskType} style={style} />
+              <TaskBadge
+                tab={getQueueTab(item)}
+                isSpecialistExam={isSpecialistExam}
+                isResultsReady={isResultsReady}
+                style={style}
+              />
               <BookingTypeBadge isPreBooked={item.isPreBooked} />
               {isUrgent && status === BookingStatus.CHECKED_IN && (
                 <UrgentBadge minutes={item.estimatedWaitMinutes} />
@@ -90,7 +96,9 @@ export function DoctorQueueCard({
         </div>
 
         <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-center gap-4 shrink-0">
-          <WaitTime minutes={item.estimatedWaitMinutes} isUrgent={isUrgent} />
+          {status === BookingStatus.CHECKED_IN && (
+            <WaitTime minutes={item.estimatedWaitMinutes} isUrgent={isUrgent} />
+          )}
           <CardActions
             status={status}
             taskType={taskType}

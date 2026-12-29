@@ -50,7 +50,8 @@
     "addressPlaceholder": "Số nhà, đường, phường/xã, quận/huyện...",
     "submitCreating": "Đang tạo...",
     "submitBtn": "Xác nhận & Chọn",
-    "showing": "Hiển thị {start} - {end} của {total}"
+    "showing": "Hiển thị {start} - {end} của {total}",
+    "ageUnknown": "Chưa có ngày sinh"
   },
   "service": {
     "title": "Chọn dịch vụ",
@@ -83,7 +84,19 @@
     "submitBtn": "Xác nhận & Thu tiền",
     "submitting": "Đang xử lý...",
     "errorSelectServices": "Vui lòng chọn ít nhất 1 dịch vụ",
-    "errorSelectDutyDoctor": "Vui lòng chọn bác sĩ phụ trách ca"
+    "errorSelectDutyDoctor": "Vui lòng chọn bác sĩ phụ trách ca",
+    "performer": "Bác sĩ thực hiện",
+    "performerDesc": "Chọn bác sĩ cho từng dịch vụ chuyên khoa",
+    "noPerformer": "Chưa chọn bác sĩ",
+    "searchDoctor": "Tìm bác sĩ...",
+    "noDoctor": "Không tìm thấy bác sĩ phù hợp",
+    "general": "Đa khoa",
+    "searchDuty": "Tìm bác sĩ trực...",
+    "hasShift": "Có lịch hôm nay",
+    "nextTime": "Tiếp theo: chọn thời gian",
+    "serviceCount": "{count} dịch vụ",
+    "more": "+{count} nữa",
+    "change": "Thay đổi"
   },
   "doctor": {
     "title": "Chọn bác sĩ",
@@ -156,7 +169,10 @@
     "modeBDutyDoctorLabel": "BS phụ trách ca",
     "modeBDutyDoctorNote": "Ký hồ sơ · Nhận kết quả",
     "modeBTotalLabel": "Tổng tiền",
-    "modeBNote": "Thu tiền ngay. BN nhận phiếu STT và đến thẳng phòng xét nghiệm / chuyên khoa."
+    "modeBNote": "Thu tiền ngay. BN nhận phiếu STT và đến thẳng phòng xét nghiệm / chuyên khoa.",
+    "modeBBadge": "Đặt thẳng dịch vụ",
+    "consultationFee": "Phí khám",
+    "free": "Miễn phí"
   },
   "success": {
     "title": "Đặt lịch thành công!",
@@ -182,7 +198,9 @@
     "billingNote": "Hệ thống sẽ tự động tạo phiếu thu sau khi bác sĩ chỉ định dịch vụ chuyên khoa.",
     "pendingNote": "Vui lòng nhắc bệnh nhân kiểm tra thông tin lịch hẹn qua App hoặc SMS.",
     "goToBillingBtn": "Đến Thanh toán",
-    "directServiceNote": "Hóa đơn LAB đã được tạo. Vui lòng thu tiền để cấp số thứ tự cho bệnh nhân."
+    "directServiceNote": "Hóa đơn LAB đã được tạo. Vui lòng thu tiền để cấp số thứ tự cho bệnh nhân.",
+    "doctorAndServices": "Bác sĩ phụ trách và dịch vụ",
+    "moreServices": "+{count} dịch vụ khác"
   },
   "toasts": {
     "fillAllSteps": "Vui lòng hoàn thành đủ các bước",

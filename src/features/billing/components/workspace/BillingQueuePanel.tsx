@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 import { useTranslations } from 'next-intl';
+import { hasPaymentDue } from '@/features/billing/utils/payment-due';
 
 interface BillingQueuePanelProps {
   items: WorkspaceQueueItem[];
@@ -31,8 +32,8 @@ export function BillingQueuePanel({
 
   const filteredItems = items.filter((item) => {
     if (activeTab === 'all') return true;
-    if (activeTab === 'pending') return item.pendingAmount > 0;
-    if (activeTab === 'paid') return item.pendingAmount === 0 && item.totalAmount > 0;
+    if (activeTab === 'pending') return hasPaymentDue(item);
+    if (activeTab === 'paid') return !hasPaymentDue(item) && item.totalAmount > 0;
     if (activeTab === 'urgent') return item.isUrgent;
     return true;
   });

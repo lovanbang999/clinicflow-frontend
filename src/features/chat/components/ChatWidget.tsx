@@ -11,9 +11,11 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Send, Bot, X, MessageSquareHeart, MoreVertical, PlusCircle, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 export function ChatWidget() {
   const t = useTranslations('chat');
+  const doctorName = useDoctorName();
   const [isOpen, setIsOpen] = useState(false);
   const { messages, sendMessage, isLoading, clearChat, reportSession } = useChatStream();
   const [input, setInput] = useState('');
@@ -39,7 +41,7 @@ export function ChatWidget() {
       ? t('confirmBookingWidgetRoomSuffix', { roomName: slot.roomName })
       : '';
     const confirmMsg = `${t('confirmBookingWidget', {
-      doctorName: slot.doctorName,
+      doctorName: doctorName(slot.doctorName),
       startTime: slot.startTime,
       endTime: slot.endTime,
       date: slot.date,

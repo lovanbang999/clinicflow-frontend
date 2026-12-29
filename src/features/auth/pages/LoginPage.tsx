@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { EyeIcon, EyeOffIcon, Mail, Lock, ArrowLeft } from 'lucide-react';
@@ -20,7 +19,7 @@ import {
 import { validateEmail, validatePassword } from '@/lib/utils/validators';
 import { Spinner } from '@/components/ui/spinner';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
-import { useRouter } from 'next/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { BRAND_NAME } from '@/lib/seo/site';
 
 export default function LoginPage() {
@@ -78,10 +77,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-linear-to-b from-slate-50 to-white">
-      {/* Soft blobs */}
-      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-200/50 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-indigo-200/50 blur-3xl" />
+    <div className="relative min-h-screen overflow-hidden bg-slate-50">
 
       {/* Language Switcher - Top Right */}
       <div className="absolute top-4 right-4 z-10">
@@ -238,6 +234,12 @@ export default function LoginPage() {
                 </Link>
               </div>
             </form>
+
+            <p className="mt-3 text-center text-sm">
+              <Link href="/staff/login" className="text-slate-600 hover:underline">
+                {t('staffLink')}
+              </Link>
+            </p>
 
             {/* Footer tiny note */}
             <p className="mt-5 text-center text-xs text-slate-500">

@@ -21,6 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 
 interface TabServicesProps {
   item: QueueRecord;
@@ -34,6 +35,7 @@ interface TabServicesProps {
 export function TabServices({ item, medicalRecord, draftServices, setDraftServices, onChange, isReadOnly }: TabServicesProps) {
   const t = useTranslations('emr.visit.servicesTab');
   const tShared = useTranslations('emr.visit.shared');
+  const formatMoney = useLocaleCurrency();
   const [selectedServiceId, setSelectedServiceId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -169,7 +171,7 @@ export function TabServices({ item, medicalRecord, draftServices, setDraftServic
                         {statusCfg.label}
                       </Badge>
                       <span className="text-[12px] font-semibold text-slate-700 min-w-[60px] text-right">
-                        {(order.service.price ?? 0).toLocaleString('vi-VN')} đ
+                        {formatMoney(order.service.price ?? 0)}
                       </span>
                       {!isReadOnly && (
                         <button
@@ -225,7 +227,7 @@ export function TabServices({ item, medicalRecord, draftServices, setDraftServic
                       {t('draft')}
                     </Badge>
                     <span className="text-[12px] font-semibold text-slate-700 min-w-[60px] text-right">
-                      {(draft.service.price ?? 0).toLocaleString('vi-VN')} đ
+                      {formatMoney(draft.service.price ?? 0)}
                     </span>
                     {!isReadOnly && (
                       <button
@@ -246,7 +248,7 @@ export function TabServices({ item, medicalRecord, draftServices, setDraftServic
         {!isReadOnly && (
           <div className="flex gap-2">
             <Select
-              value={selectedServiceId || undefined}
+              value={selectedServiceId}
               onValueChange={setSelectedServiceId}
               disabled={isLoading || isSubmitting || isReadOnly}
             >
@@ -261,7 +263,7 @@ export function TabServices({ item, medicalRecord, draftServices, setDraftServic
                     </SelectLabel>
                     {servicesList.map((s) => (
                       <SelectItem key={s.id} value={s.id} className="text-[12px] px-4">
-                        {s.name} — {(s.price ?? 0).toLocaleString('vi-VN')} đ
+                        {s.name}: {formatMoney(s.price ?? 0)}
                       </SelectItem>
                     ))}
                   </SelectGroup>
@@ -284,7 +286,7 @@ export function TabServices({ item, medicalRecord, draftServices, setDraftServic
             <span className="text-[11px] text-slate-400">{orders.length + draftServices.length} {t('totalOrders')}</span>
             <div className="flex items-center gap-2">
               <span className="text-[12px] text-slate-500">{t('totalPrice')}</span>
-              <span className="text-[15px] font-semibold text-blue-800">{totalPrice.toLocaleString('vi-VN')} đ</span>
+              <span className="text-[15px] font-semibold text-blue-800">{formatMoney(totalPrice)}</span>
             </div>
           </div>
         )}

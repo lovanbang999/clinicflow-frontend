@@ -16,7 +16,7 @@ import {
   ClipboardTextIcon,
 } from '@phosphor-icons/react';
 import * as React from 'react';
-import { AdminKpiCard, TrendUpBadge, StableBadge } from '@/features/analytics/components/admin/AdminKpiCard';
+import { AdminKpiCard, TrendUpBadge } from '@/features/analytics/components/admin/AdminKpiCard';
 import { AdminRevenueTrendChart } from '@/features/analytics/components/admin/AdminRevenueTrendChart';
 import { AdminTopDoctors } from '@/features/analytics/components/admin/AdminTopDoctors';
 import { AdminTopServices } from '@/features/analytics/components/admin/AdminTopServices';
@@ -94,7 +94,6 @@ export default function AdminAnalyticsPage() {
               iconColor="text-amber-600"
               title={t('kpi.totalBookings')}
               value={(stats?.totalBookings ?? 0).toLocaleString('vi-VN')}
-              badge={<StableBadge />}
               sub={t('kpi.allTime')}
             />
             <AdminKpiCard

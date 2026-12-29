@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { type AdminMedicine } from '@/features/medicines/api/admin-medicines';
-import { formatCurrency } from '@/lib/utils/formatters';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 import { PaginationValue, TablePagination } from '@/components/shared/TablePagination';
 import { getPageRange } from '@/lib/utils/pagination';
 
@@ -77,6 +77,7 @@ export function MedicineTable({
   onViewDetail,
 }: Props) {
   const t = useTranslations('adminMedicines.table');
+  const formatCurrency = useLocaleCurrency();
 
   const { from, to } = getPageRange(page, LIMIT, total);
 

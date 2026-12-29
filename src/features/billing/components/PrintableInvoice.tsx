@@ -62,15 +62,15 @@ export function PrintableInvoice({ invoice }: { invoice: Invoice }) {
         <h1 className="text-2xl font-black text-slate-900 tracking-tight uppercase">{clinicName}</h1>
         <p className="text-[10pt] font-medium text-slate-500 uppercase tracking-widest">{t('clinicSub')}</p>
         <div className="mt-2 text-[9pt] space-y-0.5 text-slate-600">
-           <p><span className="font-semibold">Địa chỉ:</span> {clinic.address || t('address')}</p>
-           <p><span className="font-semibold">Hotline:</span> {clinicPhone} - <span className="font-semibold">Mã số thuế:</span> {clinic.taxId || t('taxId')}</p>
+           <p><span className="font-semibold">{t('addressLabel')}:</span> {clinic.address || t('address')}</p>
+           <p><span className="font-semibold">Hotline:</span> {clinicPhone} - <span className="font-semibold">{t('taxIdLabel')}:</span> {clinic.taxId || t('taxId')}</p>
         </div>
       </div>
 
       <div className="flex justify-between items-end mb-8">
         <div>
           <h2 className="text-2xl font-black uppercase tracking-tighter text-slate-900">{t('title')}</h2>
-          <p className="text-[10pt] text-slate-500 mt-1">Số: <span className="font-mono font-bold text-slate-800">{invoice.invoiceNumber}</span></p>
+          <p className="text-[10pt] text-slate-500 mt-1">{t('numberLabel')}: <span className="font-mono font-bold text-slate-800">{invoice.invoiceNumber}</span></p>
         </div>
         <div className="text-right text-[9pt] text-slate-400 italic">
           {format(new Date(invoice.createdAt), 'HH:mm - dd/MM/yyyy', { locale: dateLocale })}

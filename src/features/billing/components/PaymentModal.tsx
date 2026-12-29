@@ -1,35 +1,22 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PaymentMethod, Invoice } from '@/features/billing/api/billing';
-import { SpinnerIcon, MoneyIcon, ShieldCheckIcon, WarningCircleIcon } from '@phosphor-icons/react';
+import { SpinnerIcon, MoneyIcon } from '@phosphor-icons/react';
 import { useTranslations } from 'next-intl';
-import { cn } from '@/lib/utils';
 import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
-import { formatCurrency as formatVnd } from '@/lib/utils/formatters';
-
-interface InsuranceFields {
-  insuranceNumber: string;
-  insuranceCovered: number | '';
-}
 
 interface PaymentModalProps {
   isOpen: boolean;
   onClose: () => void;
   invoice: Invoice;
-  /**
-   * Called with full payment data — now includes optional insurance fields.
-   * Caller (useBilling) must forward insuranceCovered + insuranceNumber to API.
-   */
   onPaymentSubmitted: (
     amount: number,
     method: PaymentMethod,
     labOrderId?: string,
-    insuranceCovered?: number,
-    insuranceNumber?: string,
   ) => Promise<void>;
 }
 
@@ -40,29 +27,13 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
   const [amountGiven, setAmountGiven] = useState<number | ''>('');
   const [method, setMethod] = useState<PaymentMethod>(PaymentMethod.CASH);
   const [selectedLabOrderId, setSelectedLabOrderId] = useState<string>('');
-  const [insurance, setInsurance] = useState<InsuranceFields>({ insuranceNumber: '', insuranceCovered: '' });
   const [isSubmitting, setSubmitting] = useState(false);
 
-  const isInsuranceMethod = method === PaymentMethod.INSURANCE;
   const labItems = invoice.items?.filter(item => item.isLab && item.labOrderId) || [];
 
   const totalAmount = Number(invoice.totalAmount || 0);
   const paidAmount = Number(invoice.paidAmount || 0);
   const remainingGlobal = totalAmount - paidAmount;
-
-  // Auto-compute: if INSURANCE, total amount = insurance covered + patient co-pay
-  // The "amount" field represents the FULL invoice amount being paid in this transaction.
-  const insuranceCoveredNum = isInsuranceMethod ? (Number(insurance.insuranceCovered) || 0) : 0;
-  const patientCoPay = isInsuranceMethod && amount !== ''
-    ? Math.max(0, Number(amount) - insuranceCoveredNum)
-    : null;
-
-  // Reset insurance fields when switching away from INSURANCE method
-  useEffect(() => {
-    if (!isInsuranceMethod) {
-      setInsurance({ insuranceNumber: '', insuranceCovered: '' });
-    }
-  }, [isInsuranceMethod]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,8 +45,6 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
         Number(amount),
         method,
         selectedLabOrderId || undefined,
-        isInsuranceMethod ? insuranceCoveredNum : undefined,
-        isInsuranceMethod && insurance.insuranceNumber ? insurance.insuranceNumber : undefined,
       );
       onClose();
     } catch {
@@ -146,7 +115,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
                   <option value="">{t('selectLabService')}</option>
                   {labItems.map(item => (
                     <option key={item.id} value={item.labOrderId}>
-                      {item.itemName} — {formatCurrency(item.totalPrice)} {t('labRemaining')}
+                      {item.itemName}: {formatCurrency(item.totalPrice)}
                     </option>
                   ))}
                 </select>
@@ -164,72 +133,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
                 <option value={PaymentMethod.CASH}>{t('methods.CASH')}</option>
                 <option value={PaymentMethod.CARD}>{t('methods.CARD')}</option>
                 <option value={PaymentMethod.BANK_TRANSFER}>{t('methods.BANK_TRANSFER')}</option>
-                <option value={PaymentMethod.INSURANCE}>{t('methods.INSURANCE')}</option>
               </select>
-            </div>
-
-            {/* BHYT Insurance Section — slides in when INSURANCE is selected */}
-            <div
-              className={cn(
-                'overflow-hidden transition-all duration-300 ease-in-out',
-                isInsuranceMethod ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0 pointer-events-none',
-              )}
-            >
-              <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-4 space-y-3">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#1392ec]">
-                  <ShieldCheckIcon size={16} weight="duotone" />
-                  {t('insuranceSection')}
-                </div>
-
-                {/* Insurance card number */}
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-slate-600">{t('insuranceNumberLabel')}</label>
-                  <Input
-                    type="text"
-                    value={insurance.insuranceNumber}
-                    onChange={(e) => setInsurance(prev => ({ ...prev, insuranceNumber: e.target.value }))}
-                    placeholder={t('insuranceNumberPlaceholder')}
-                    className="h-9 text-sm"
-                  />
-                </div>
-
-                {/* Insurance covered amount */}
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-slate-600">{t('insuranceCoveredLabel')}</label>
-                  <Input
-                    type="number"
-                    min={0}
-                    step={1000}
-                    value={insurance.insuranceCovered}
-                    onChange={(e) =>
-                      setInsurance(prev => ({
-                        ...prev,
-                        insuranceCovered: e.target.value === '' ? '' : Number(e.target.value),
-                      }))
-                    }
-                    placeholder={t('insuranceCoveredPlaceholder')}
-                    className="h-9 text-sm"
-                  />
-                </div>
-
-                {/* Patient co-pay preview */}
-                {patientCoPay !== null && (
-                  <div className="flex justify-between items-center pt-1 border-t border-blue-100">
-                    <span className="text-xs text-slate-600">{t('patientCoPayLabel')}</span>
-                    <span
-                      className={cn(
-                        'text-sm font-bold',
-                        patientCoPay < 0 ? 'text-red-500' : 'text-slate-800',
-                      )}
-                    >
-                      {formatCurrency(patientCoPay)}
-                      {patientCoPay < 0 && (
-                        <WarningCircleIcon size={14} className="inline ml-1 text-red-500" weight="fill" />
-                      )}
-                    </span>
-                  </div>
-                )}
-              </div>
             </div>
 
             {/* Total amount input */}
@@ -269,7 +173,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
             {method === PaymentMethod.CASH && amount !== '' && (
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 mt-2">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">Khách đưa</label>
+                  <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">{t('cashGiven')}</label>
                   <div className="relative">
                     <Input
                       type="number"
@@ -284,9 +188,9 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
 
                 {amountGiven !== '' && Number(amountGiven) > Number(amount) && (
                   <div className="flex justify-between items-center pt-2 border-t border-slate-200">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Tiền thừa trả khách</span>
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">{t('cashChange')}</span>
                     <span className="text-lg font-black text-emerald-600 tracking-tight">
-                      {formatVnd(Number(amountGiven) - Number(amount))}
+                      {formatCurrency(Number(amountGiven) - Number(amount))}
                     </span>
                   </div>
                 )}
@@ -306,7 +210,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
             <Button
               type="submit"
               disabled={!amount || amount <= 0 || isSubmitting}
-              className="bg-[#1392ec] hover:bg-[#1180d0] text-white cursor-pointer"
+              className="bg-[#0f75bd] hover:bg-[#0c5f9a] text-white cursor-pointer"
             >
               {isSubmitting && <SpinnerIcon className="animate-spin mr-2" />}
               {isSubmitting ? t('processing') : t('submitBtn')}

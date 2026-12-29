@@ -9,11 +9,11 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import {
+  billingApi,
   InvoiceType,
   LabOrderForBilling,
   AddInvoiceItemDto,
 } from '@/features/billing/api/billing';
-import { medicalRecordsApi } from '@/features/medical-records/api/medical-records';
 import { useTranslations } from 'next-intl';
 import { servicesApi } from '@/features/services/api/services';
 import { Service } from '@/types';
@@ -76,19 +76,18 @@ export function QuickAddInvoiceModal({
       if (invoiceType !== InvoiceType.PHARMACY) {
         servicesApi.getAll({ isActive: true }).then(setServices).catch(() => {});
       } else if (bookingId) {
-        medicalRecordsApi.getVisitResults(bookingId)
-          .then((res) => {
-            if (res.prescription?.items && res.prescription.items.length > 0) {
-              const mapped = res.prescription.items.map((item, idx) => ({
+        billingApi.getMedicinesToBill(bookingId)
+          .then((medicines) =>
+            setManualItems(
+              medicines.map((item, idx) => ({
                 itemName: item.medicineName,
-                unitPrice: item.unitPrice ? Number(item.unitPrice) : 0,
+                unitPrice: Number(item.unitPrice ?? 0),
                 quantity: item.quantity,
                 sortOrder: idx,
-                medicineId: item.medicineId,
-              }));
-              setManualItems(mapped);
-            }
-          })
+                medicineId: item.medicineId ?? undefined,
+              })),
+            ),
+          )
           .catch(() => {});
       }
     }
@@ -241,7 +240,7 @@ export function QuickAddInvoiceModal({
                     <div className="flex items-center gap-3 self-end sm:self-auto flex-wrap sm:flex-nowrap">
                       {/* Price input */}
                       <div className="flex items-center gap-1.5">
-                        <Label className="text-[10px] text-slate-400 uppercase font-bold sm:hidden">Giá</Label>
+                        <Label className="text-[10px] text-slate-400 uppercase font-bold sm:hidden">{t('price')}</Label>
                         <Input
                           type="number"
                           min="0"

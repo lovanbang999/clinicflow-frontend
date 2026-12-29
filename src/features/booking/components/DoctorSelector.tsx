@@ -1,5 +1,6 @@
 'use client';
 
+import { useDoctorName } from '@/hooks/useDoctorName';
 import { useState, useEffect } from 'react';
 import { Doctor, Booking } from '@/types';
 import { doctorsApi } from '@/features/doctors/api/doctors';
@@ -20,6 +21,7 @@ export function DoctorSelector({ onSelect }: DoctorSelectorProps) {
   const [loading, setLoading] = useState(true);
   const { selectedDoctor, setSelectedDoctor, selectedService } = useBookingStore();
   const t = useTranslations('booking');
+  const doctorName = useDoctorName();
 
   const [bookedDoctorIds, setBookedDoctorIds] = useState<Set<string>>(new Set());
 
@@ -143,7 +145,7 @@ export function DoctorSelector({ onSelect }: DoctorSelectorProps) {
 
             <div className="flex-1 w-full space-y-0.5 sm:space-y-1">
               <h3 className="font-bold text-lg sm:text-xl text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">
-                {doctor.fullName}
+                {doctorName(doctor.fullName)}
               </h3>
               
               {doctor.specialties && doctor.specialties.length > 0 && (

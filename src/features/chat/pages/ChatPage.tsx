@@ -81,7 +81,7 @@ export default function ChatPage() {
             >
               <Menu className="h-5 w-5" />
             </Button>
-            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#1392ec] to-[#0e7bcc] shadow-sm flex-shrink-0">
+            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#0f75bd] shadow-sm flex-shrink-0">
               <Bot className="h-5.5 w-5.5 text-white" />
               <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full z-10 animate-pulse" />
             </div>
@@ -139,11 +139,11 @@ export default function ChatPage() {
           {messages.length === 0 && !isLoading && (
             <div className="flex flex-col gap-6 mt-12 pb-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
               <div className="flex items-center justify-center gap-4">
-                <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-slate-200 dark:to-slate-800" />
+                <div className="h-[1px] flex-1 bg-slate-200 dark:bg-slate-800" />
                 <span className="text-[11px] text-slate-400 dark:text-slate-500 font-bold tracking-[0.2em] uppercase">
                   {t('aiSuggestions', { aiName: t('aiName') })}
                 </span>
-                <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-slate-200 dark:to-slate-800" />
+                <div className="h-[1px] flex-1 bg-slate-200 dark:bg-slate-800" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
                 {QUICK_PROMPTS.map(({ icon: Icon, labelKey, promptKey }, i) => (

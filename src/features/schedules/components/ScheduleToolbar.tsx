@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { AdminScheduleSlot } from '@/types';
 import { STATUS_STYLES } from './schedule.types';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 export type { VisibleDoctor } from './schedule.types';
 
@@ -42,6 +43,7 @@ export function ScheduleToolbar({
   onAddSlot,
 }: Props) {
   const tMs = useTranslations('adminSchedules.masterSchedule');
+  const doctorName = useDoctorName();
 
   return (
     <div className="p-6 border-b border-[#e5e7eb] flex flex-wrap justify-between items-center gap-3 shrink-0">
@@ -142,7 +144,7 @@ export function ScheduleToolbar({
                 onCheckedChange={() => onFilterDoctorChange(filterDoctorId === doc.id ? 'all' : doc.id)}
                 className="cursor-pointer"
               >
-                BS. {doc.fullName}
+                {doctorName(doc.fullName)}
               </DropdownMenuCheckboxItem>
             ))}
             {filterDoctorId !== 'all' && (

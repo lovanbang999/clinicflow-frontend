@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
 interface FormSelectProps<T extends FieldValues> {
   control: Control<T>;
@@ -25,11 +26,12 @@ export function FormSelect<T extends FieldValues>({
   control,
   name,
   options,
-  placeholder = 'Chọn...',
+  placeholder,
   className,
   disabled,
   rules,
 }: FormSelectProps<T>) {
+  const t = useTranslations('common');
   return (
     <Controller
       control={control}
@@ -50,7 +52,7 @@ export function FormSelect<T extends FieldValues>({
               className
             )}
           >
-            <SelectValue placeholder={placeholder} />
+            <SelectValue placeholder={placeholder ?? t('select')} />
           </SelectTrigger>
           <SelectContent position="popper" sideOffset={4} className="rounded-xl border-slate-200 shadow-xl">
             {options.map((option) => (

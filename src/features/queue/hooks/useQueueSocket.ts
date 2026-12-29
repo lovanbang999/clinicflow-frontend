@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
-import { SOCKET_URL } from '@/lib/api/client';
+import { SOCKET_URL, socketAuth } from '@/lib/api/client';
 import { useAuthStore } from '@/lib/store/authStore';
 
 export type QueueUpdateType = 'CHECK_IN' | 'PROMOTED' | 'NO_SHOW' | 'UPDATE';
@@ -17,7 +17,8 @@ export const useQueueSocket = (
 ) => {
   const socketRef = useRef<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
-  const token = useAuthStore((state) => state.accessToken);
+  // Only whether there is one: a renewed token must not restart the socket
+  const isSignedIn = useAuthStore((state) => state.accessToken !== null);
 
   const callbackRef = useRef(onQueueUpdate);
   useEffect(() => {
@@ -25,16 +26,14 @@ export const useQueueSocket = (
   });
 
   useEffect(() => {
-    if (!token) {
+    if (!isSignedIn) {
       return;
     }
 
     const socketInstance = io(`${SOCKET_URL}/queue`, {
       transports: ['websocket'],
       autoConnect: true,
-      auth: {
-        token,
-      },
+      auth: socketAuth,
     });
 
     socketInstance.on('connect', () => {
@@ -76,7 +75,7 @@ export const useQueueSocket = (
       socketRef.current = null;
       setIsConnected(false);
     };
-  }, [token, doctorId]);
+  }, [isSignedIn, doctorId]);
 
   return {
     isConnected,

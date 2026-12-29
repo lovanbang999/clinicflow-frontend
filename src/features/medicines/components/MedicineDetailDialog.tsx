@@ -21,7 +21,7 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { type AdminMedicine } from '@/features/medicines/api/admin-medicines';
-import { formatCurrency } from '@/lib/utils/formatters';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 
 type Props = {
   open: boolean;
@@ -31,6 +31,7 @@ type Props = {
 
 export function MedicineDetailDialog({ open, onOpenChange, medicine }: Props) {
   const t = useTranslations('adminMedicines.viewMedicine');
+  const formatCurrency = useLocaleCurrency();
   const [activeTab, setActiveTab] = useState<'general' | 'clinical' | 'safety'>('general');
 
   if (!medicine) return null;
@@ -310,7 +311,7 @@ export function MedicineDetailDialog({ open, onOpenChange, medicine }: Props) {
                 <div className="py-12 text-center rounded-xl bg-slate-50 border border-dashed border-slate-200">
                   <ClipboardTextIcon size={32} className="mx-auto text-slate-300 mb-2" />
                   <p className="text-sm text-slate-400 font-medium">
-                    Chưa cập nhật thông tin chỉ định lâm sàng cho loại thuốc này.
+                    {t('noIndications')}
                   </p>
                 </div>
               )}
@@ -364,7 +365,7 @@ export function MedicineDetailDialog({ open, onOpenChange, medicine }: Props) {
                 <div className="py-12 text-center rounded-xl bg-slate-50 border border-dashed border-slate-200">
                   <WarningCircleIcon size={32} className="mx-auto text-slate-300 mb-2" />
                   <p className="text-sm text-slate-400 font-medium">
-                    Không có cảnh báo đặc biệt hoặc ghi chú thêm nào cho loại thuốc này.
+                    {t('noWarnings')}
                   </p>
                 </div>
               )}

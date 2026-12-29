@@ -19,6 +19,7 @@ import { InvoiceStatus } from '@/features/billing/api/billing';
 import { MoneyIcon } from '@phosphor-icons/react';
 import { useQueue } from '@/features/queue/hooks/useQueue';
 import { BookingStatus } from '@/types';
+import { usePermissions } from '@/lib/auth/usePermissions';
 
 interface QueueBoardProps {
   doctorId?: string;
@@ -28,6 +29,8 @@ interface QueueBoardProps {
 
 export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: QueueBoardProps) {
   const t = useTranslations('receptionistQueue.board');
+  const allowed = usePermissions();
+  const canMarkNoShow = allowed('queue.manage', 'visit.examine');
 
   const {
     queueItems,
@@ -160,7 +163,7 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
           ) : inProgressItems.length > 0 ? (
             <div className="space-y-3">
               {inProgressItems.map(item => (
-                <div key={item.id} className="bg-gradient-to-b from-emerald-50 to-white p-5 rounded-2xl border-2 border-emerald-200 shadow-sm relative overflow-hidden group">
+                <div key={item.id} className="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm relative overflow-hidden group">
                   <div className="absolute -right-6 -top-6 text-emerald-500/10 group-hover:scale-110 transition-transform duration-500">
                     <UsersIcon size={120} weight="fill" />
                   </div>
@@ -308,7 +311,7 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
                                 </button>
                               )}
 
-                              {item.booking.status === BookingStatus.CHECKED_IN && (
+                              {canMarkNoShow && item.booking.status === BookingStatus.CHECKED_IN && (
                                 <button
                                   onClick={() => handleMarkNoShow(item.booking.id)}
                                   className="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 rounded-md transition-colors cursor-pointer"

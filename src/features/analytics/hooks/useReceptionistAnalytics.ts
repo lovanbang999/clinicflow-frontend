@@ -10,7 +10,7 @@ import {
 } from '@/features/analytics/api/receptionist-analytics';
 import { useApiHandler } from '@/hooks/useApiHandler';
 
-export const useReceptionistOverview = (range?: DateRange) => {
+export const useReceptionistOverview = (range?: DateRange, enabled = true) => {
   const [data, setData] = useState<ReceptionistOverview | null>(null);
   const { execute, isLoading: loading } = useApiHandler();
 
@@ -23,15 +23,16 @@ export const useReceptionistOverview = (range?: DateRange) => {
   }, [range, execute]);
 
   useEffect(() => {
+    if (!enabled) return;
     const timer = setTimeout(() => {
       fetch();
     }, 0);
     return () => clearTimeout(timer);
-  }, [fetch]);
+  }, [fetch, enabled]);
   return { data, loading, refetch: fetch };
 };
 
-export const useReceptionistRevenueTrend = (range?: DateRange) => {
+export const useReceptionistRevenueTrend = (range?: DateRange, enabled = true) => {
   const [data, setData] = useState<RevenueTrendItem[]>([]);
   const { execute, isLoading: loading } = useApiHandler();
 
@@ -44,11 +45,12 @@ export const useReceptionistRevenueTrend = (range?: DateRange) => {
   }, [range, execute]);
 
   useEffect(() => {
+    if (!enabled) return;
     const timer = setTimeout(() => {
       fetch();
     }, 0);
     return () => clearTimeout(timer);
-  }, [fetch]);
+  }, [fetch, enabled]);
   return { data, loading, refetch: fetch };
 };
 

@@ -25,7 +25,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { formatCurrency } from '@/lib/utils/formatters';
+import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 
 export function InvoiceCard({
   invoice,
@@ -43,6 +43,7 @@ export function InvoiceCard({
   onDelete?: (invoice: Invoice) => void;
 }) {
   const t = useTranslations('receptionistBilling.bookingInvoices');
+  const formatCurrency = useLocaleCurrency();
   const locale = useLocale();
   const dateLocale = locale === 'vi' ? vi : enUS;
 
@@ -101,7 +102,7 @@ export function InvoiceCard({
       </div>
 
       {/* Items summary */}
-      {invoice.items.length > 0 && (
+      {invoice.items?.length > 0 && (
         <div className="mb-4 space-y-1">
           {invoice.items.slice(0, 3).map((item) => (
             <div key={item.id} className="flex justify-between text-sm">

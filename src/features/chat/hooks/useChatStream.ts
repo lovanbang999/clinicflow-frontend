@@ -1,6 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { API_BASE_URL } from '@/lib/api/client';
-import { useAuthStore } from '@/lib/store/authStore';
+import { API_BASE_URL, getValidAccessToken } from '@/lib/api/client';
 
 export interface SlotData {
   slotId: string;
@@ -57,7 +56,7 @@ export function useChatStream() {
     const timeoutId = setTimeout(() => controller.abort(), 55_000);
 
     try {
-      const { accessToken: token } = useAuthStore.getState();
+      const token = await getValidAccessToken();
 
       // Snapshot history: exclude the current user message and any streaming/empty bot placeholders
       const history = messagesRef.current
@@ -177,7 +176,7 @@ export function useChatStream() {
   const clearChat = useCallback(async () => {
     const currentSessionId = sessionIdRef.current;
     if (currentSessionId) {
-      const { accessToken: token } = useAuthStore.getState();
+      const token = await getValidAccessToken();
       // Fire-and-forget — don't block UI on network call
       void fetch(`${API_BASE_URL}/ai/session/${currentSessionId}/end`, {
         method: 'PATCH',
@@ -195,7 +194,7 @@ export function useChatStream() {
     const currentSessionId = sessionIdRef.current;
     if (!currentSessionId) return;
 
-    const { accessToken: token } = useAuthStore.getState();
+    const token = await getValidAccessToken();
 
     await fetch(`${API_BASE_URL}/ai/session/${currentSessionId}/report`, {
       method: 'POST',

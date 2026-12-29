@@ -18,13 +18,13 @@ export default getRequestConfig(async ({requestLocale}) => {
     // Doctor
     doctorLayout, doctorWorkspace, doctorPatients, doctorSchedule, doctorSettings,
     // Receptionist
-    receptionistLayout, receptionistOverview, receptionistCheckIn,
+    receptionistOverview, receptionistCheckIn,
     receptionistQueue, receptionistPatients, receptionistWalkinBooking,
     receptionistBilling, receptionistLabs, receptionistReports, receptionistSettings,
     // Patient
     patientOverview,
     // Shared
-    emr, technicianWorklist, chat,
+    emr, technicianWorklist, chat, staff,
   ] = await Promise.all([
     import(`../../messages/${locale}/common.json`),
     import(`../../messages/${locale}/landing.json`),
@@ -56,7 +56,6 @@ export default getRequestConfig(async ({requestLocale}) => {
     import(`../../messages/${locale}/doctor/schedule.json`),
     import(`../../messages/${locale}/doctor/settings.json`),
     // Receptionist
-    import(`../../messages/${locale}/receptionist/layout.json`),
     import(`../../messages/${locale}/receptionist/overview.json`),
     import(`../../messages/${locale}/receptionist/check-in.json`),
     import(`../../messages/${locale}/receptionist/queue.json`),
@@ -72,6 +71,7 @@ export default getRequestConfig(async ({requestLocale}) => {
     import(`../../messages/${locale}/emr/index.json`),
     import(`../../messages/${locale}/technician/worklist.json`),
     import(`../../messages/${locale}/chat.json`),
+    import(`../../messages/${locale}/staff.json`),
   ]);
 
   return {
@@ -108,7 +108,6 @@ export default getRequestConfig(async ({requestLocale}) => {
       doctorSchedule: doctorSchedule.default,
       doctorSettings: doctorSettings.default,
       // Receptionist
-      receptionistLayout: receptionistLayout.default,
       receptionistOverview: receptionistOverview.default,
       receptionistCheckIn: receptionistCheckIn.default,
       receptionistQueue: receptionistQueue.default,
@@ -123,6 +122,7 @@ export default getRequestConfig(async ({requestLocale}) => {
       // Shared
       emr: emr.default,
       technicianWorklist: technicianWorklist.default,
+      staff: staff.default,
       chat: chat.default,
     })
   };

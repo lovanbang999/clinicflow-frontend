@@ -1,9 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
 import { CircleNotchIcon } from '@phosphor-icons/react';
-import { toast } from 'sonner';
 import { useDialogTarget } from '@/hooks/useDialogTarget';
 import { useSearchPagination } from '@/hooks/useSearchPagination';
 import { useToggleSet } from '@/hooks/useToggleSet';
@@ -22,6 +20,7 @@ import type {
   BloodType,
 } from '@/features/patients/components/admin/types';
 import type { PatientRow } from '@/features/patients/components/admin/PatientTable';
+import { DoctorPatientDrawer } from '@/features/medical-records/components/DoctorPatientDrawer';
 
 /** Multi-select filters are sent to the API as comma-separated values. */
 const toQueryValue = (values: Set<string>) =>
@@ -29,9 +28,9 @@ const toQueryValue = (values: Set<string>) =>
 
 export default function AdminPatientsPage() {
   const { search, debouncedSearch, setSearch, page, setPage, resetPage } = useSearchPagination();
-  const tCommon = useTranslations('common');
 
   const quickView = useDialogTarget<PatientRow>();
+  const recordDrawer = useDialogTarget<PatientRow>();
   const editDialog = useDialogTarget<string>();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
@@ -123,9 +122,7 @@ export default function AdminPatientsPage() {
           patients={patients}
           loading={loadingList}
           onViewProfile={quickView.open}
-          onMedicalHistory={() => {
-            toast.info(tCommon('underDevelopment'));
-          }}
+          onMedicalHistory={recordDrawer.open}
           onEdit={(patient) => editDialog.open(patient.id)}
         />
 
@@ -142,6 +139,12 @@ export default function AdminPatientsPage() {
         open={quickView.isOpen}
         onClose={quickView.close}
         patient={quickView.target}
+      />
+
+      <DoctorPatientDrawer
+        patient={recordDrawer.target}
+        open={recordDrawer.isOpen}
+        onOpenChange={recordDrawer.setIsOpen}
       />
 
       <PatientAddModal

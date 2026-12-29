@@ -1,11 +1,11 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { BaseFormProps, LabFindings, LabTestValue } from './types';
+import { BaseFormProps, LabFindings } from './types';
 import {
   WarningCircleIcon,
   ClockIcon,
-  CheckCircleIcon,
+  CheckCircleIcon, HourglassIcon,
 } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 import { useResultForm } from '@/features/lab/hooks/useResultForm';
@@ -16,6 +16,7 @@ import { FormField } from './shared/FormField';
 import { UploadCard } from './shared/UploadCard';
 import { useFieldArray, useWatch } from 'react-hook-form';
 import { useEffect, useMemo } from 'react';
+import { evaluateValue } from '@/features/lab/utils/evaluate-value';
 
 const LAB_TEST_CONFIG = [
   { name: 'WBC (Bạch cầu)', unit: '×10³/µL', male: '4.0 – 10.0', female: '4.0 – 10.0', step: '0.1' },
@@ -79,23 +80,6 @@ export function TableLabForm({
     name: "results"
   });
 
-  const evaluateValue = (val: string | number | undefined, ref: string): LabTestValue['evaluation'] => {
-    if (val === undefined || val === null || val === '') return undefined;
-    const num = typeof val === 'number' ? val : parseFloat(String(val));
-    if (isNaN(num)) return undefined;
-    
-    // Tìm tất cả các số trong chuỗi ngưỡng (hỗ trợ cả số thập phân)
-    const numbers = ref.match(/[-+]?\d*\.?\d+/g);
-    if (numbers && numbers.length >= 2) {
-      const low = parseFloat(numbers[0]);
-      const high = parseFloat(numbers[1]);
-      if (num < low) return 'low';
-      if (num > high) return 'high';
-      return 'normal';
-    }
-    return undefined;
-  };
-
   // Watch for changes to update global isAbnormal status and trigger re-renders
   const watchedResults = useWatch({
     control: form.control,
@@ -103,10 +87,12 @@ export function TableLabForm({
   });
 
   const results = useMemo(() => watchedResults || [], [watchedResults]);
+  const hasValues = results.some(r => r.value !== '');
+  // Nothing entered yet is not the same as a normal result
+  const isPending = !hasValues && !isAbnormal;
 
   useEffect(() => {
     // Nothing typed in the table, so keep the saved status.
-    const hasValues = results.some(r => r.value !== '');
     const anyAbnormal = !hasValues ? initialIsAbnormal : results.some(r => {
       const evaluation = evaluateValue(r.value, r.reference);
       return evaluation === 'high' || evaluation === 'low';
@@ -115,7 +101,7 @@ export function TableLabForm({
     if (anyAbnormal !== isAbnormal) {
       setIsAbnormal(anyAbnormal);
     }
-  }, [results, isAbnormal, initialIsAbnormal, setIsAbnormal]);
+  }, [results, hasValues, isAbnormal, initialIsAbnormal, setIsAbnormal]);
 
   return (
     <form id="clinical-result-form" onSubmit={handleSubmit} className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -257,27 +243,29 @@ export function TableLabForm({
               "p-6 rounded-[28px] border flex items-center justify-between transition-all group shadow-sm",
               isAbnormal 
                 ? "bg-rose-50 border-rose-200" 
-                : "bg-emerald-50 border-emerald-200"
+                : isPending
+                  ? "bg-slate-50 border-slate-200"
+                  : "bg-emerald-50 border-emerald-200"
             )}>
               <div className="flex items-center gap-4">
                 <div className={cn(
                   "w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 duration-300 shadow-sm",
-                  isAbnormal ? "bg-rose-500 text-white shadow-rose-200" : "bg-emerald-500 text-white shadow-emerald-200"
+                  isAbnormal ? "bg-rose-500 text-white shadow-rose-200" : isPending ? "bg-slate-200 text-slate-600" : "bg-emerald-500 text-white shadow-emerald-200"
                 )}>
-                  {isAbnormal ? <WarningCircleIcon weight="fill" size={24} /> : <CheckCircleIcon weight="fill" size={24} />}
+                  {isAbnormal ? <WarningCircleIcon weight="fill" size={24} /> : isPending ? <HourglassIcon size={24} /> : <CheckCircleIcon weight="fill" size={24} />}
                 </div>
                 <div className="flex-1">
                   <p className={cn(
                     "text-xs font-black uppercase tracking-wider",
-                    isAbnormal ? "text-rose-800" : "text-emerald-800"
+                    isAbnormal ? "text-rose-800" : isPending ? "text-slate-700" : "text-emerald-800"
                   )}>
-                    {isAbnormal ? t('forms.general.tableLabSystemAbnormal') : t('forms.general.tableLabSystemNormal')}
+                    {isAbnormal ? t('forms.general.tableLabSystemAbnormal') : isPending ? t('forms.general.tableLabSystemPending') : t('forms.general.tableLabSystemNormal')}
                   </p>
                   <p className={cn(
                     "text-[10px] font-medium opacity-80 mt-0.5 uppercase tracking-widest",
-                    isAbnormal ? "text-rose-600" : "text-emerald-600"
+                    isAbnormal ? "text-rose-600" : isPending ? "text-slate-600" : "text-emerald-600"
                   )}>
-                    {isAbnormal ? t('forms.general.tableLabSystemAbnormalHint') : t('forms.general.tableLabSystemNormalHint')}
+                    {isAbnormal ? t('forms.general.tableLabSystemAbnormalHint') : isPending ? t('forms.general.tableLabSystemPendingHint') : t('forms.general.tableLabSystemNormalHint')}
                   </p>
                 </div>
               </div>

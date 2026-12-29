@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import {
   FunnelIcon,
+  PlusIcon,
   XIcon,
   MagnifyingGlassIcon,
 } from '@phosphor-icons/react';
@@ -14,21 +15,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuCheckboxItem,
 } from '@/components/ui/dropdown-menu';
-import { AddUserDialog } from './AddUserDialog';
 import { cn } from '@/lib/utils';
-import { UserRole } from '@/types';
+import { STAFF_ROLES, type StaffRole } from '@/lib/auth/permissions';
 
 type Status = 'Active' | 'Inactive';
 
-const ALL_ROLES: UserRole[] = ['ADMIN', 'RECEPTIONIST', 'TECHNICIAN'];
 const ALL_STATUSES: Status[] = ['Active', 'Inactive'];
-
-const ROLE_STYLES: Record<string, string> = {
-  DOCTOR: 'bg-blue-50 text-blue-700 border-blue-100',
-  PATIENT: 'bg-purple-50 text-purple-700 border-purple-100',
-  RECEPTIONIST: 'bg-amber-50 text-amber-700 border-amber-100',
-  ADMIN: 'bg-indigo-50 text-indigo-700 border-indigo-100',
-};
 
 const STATUS_STYLES: Record<Status, { wrapper: string; dot: string }> = {
   Active: {
@@ -41,17 +33,15 @@ const STATUS_STYLES: Record<Status, { wrapper: string; dot: string }> = {
   },
 };
 
-const toPascalCase = (str: string) => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-
 interface AdminUserFiltersProps {
   search: string;
   onSearchChange: (value: string) => void;
-  selectedRoles: Set<UserRole>;
+  selectedRoles: Set<StaffRole>;
   selectedStatuses: Set<Status>;
-  onToggleRole: (role: UserRole) => void;
+  onToggleRole: (role: StaffRole) => void;
   onToggleStatus: (status: Status) => void;
   onClearFilters: () => void;
-  onUserAdded: () => void;
+  onAdd: () => void;
 }
 
 export function AdminUserFilters({
@@ -62,9 +52,10 @@ export function AdminUserFilters({
   onToggleRole,
   onToggleStatus,
   onClearFilters,
-  onUserAdded,
+  onAdd,
 }: AdminUserFiltersProps) {
   const t = useTranslations('adminUsers');
+  const tRoles = useTranslations('staff.roles');
   const hasActiveFilters = selectedRoles.size > 0 || selectedStatuses.size > 0;
   const activeFilterCount = selectedRoles.size + selectedStatuses.size;
 
@@ -127,21 +118,14 @@ export function AdminUserFilters({
             <DropdownMenuLabel className="text-xs text-[#94a3b8] uppercase tracking-wider font-bold">
               {t('table.columns.role')}
             </DropdownMenuLabel>
-            {ALL_ROLES.map((role) => (
+            {STAFF_ROLES.map((role) => (
               <DropdownMenuCheckboxItem
                 key={role}
                 checked={selectedRoles.has(role)}
                 onCheckedChange={() => onToggleRole(role)}
                 className="cursor-pointer"
               >
-                <span
-                  className={cn(
-                    'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border',
-                    ROLE_STYLES[role],
-                  )}
-                >
-                  {t(`table.roles.${toPascalCase(role)}`)}
-                </span>
+                {tRoles(role)}
               </DropdownMenuCheckboxItem>
             ))}
 
@@ -186,7 +170,14 @@ export function AdminUserFilters({
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <AddUserDialog onUserAdded={onUserAdded} />
+        <button
+          type="button"
+          onClick={onAdd}
+          className="flex items-center gap-2 px-4 py-2 bg-[#0f75bd] text-white rounded-xl text-sm font-semibold hover:bg-[#0b5c96] transition-colors cursor-pointer"
+        >
+          <PlusIcon size={18} />
+          {t('addUser.button')}
+        </button>
       </div>
     </div>
   );
