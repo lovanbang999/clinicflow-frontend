@@ -14,7 +14,7 @@ import {
 } from '@phosphor-icons/react';
 import { useConsultation, type DraftServiceOrder, type DraftLabOrder } from './ConsultationContext';
 import { useDoctorName } from '@/hooks/useDoctorName';
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useFormat } from '@/hooks/useFormat';
 
 export function ConsultationRightPanel({ 
   isSaving, 
@@ -60,10 +60,10 @@ export function ConsultationRightPanel({
   const allResultsIn = completedOrders === ordCount && completedLabs === labCount && totalOrders > 0;
 
   return (
-    <div className="bg-white border-l border-gray-200 overflow-y-auto p-4 flex flex-col gap-5" style={{ scrollbarWidth: 'thin' }}>
+    <div className="bg-card border-l border-border overflow-y-auto p-4 flex flex-col gap-5" style={{ scrollbarWidth: 'thin' }}>
       <WorkflowStatus isPhase2={isPhase2} isFinalized={isFinalized} doctorName={item.booking.doctor?.fullName} />
 
-      <div className="h-[1px] bg-gray-100" />
+      <div className="h-[1px] bg-muted" />
 
       <OrderSummary 
         ordCount={ordCount} 
@@ -76,7 +76,7 @@ export function ConsultationRightPanel({
         allResultsIn={allResultsIn}
       />
 
-      <div className="h-[1px] bg-gray-100" />
+      <div className="h-[1px] bg-muted" />
 
       <ContextNotice 
         isFinalized={isFinalized} 
@@ -120,7 +120,7 @@ function WorkflowStatus({ isPhase2, isFinalized, doctorName }: { isPhase2: boole
   
   return (
     <div>
-      <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wide mb-3">
+      <div className="text-xs font-medium text-muted-foreground mb-3">
         {t('rightPanel.statusTitle')}
       </div>
       <div className="flex flex-col relative">
@@ -155,16 +155,16 @@ function WorkflowStatus({ isPhase2, isFinalized, doctorName }: { isPhase2: boole
 function StatusItem({ label, desc, isDone, isActive, isLast }: { label: string; desc?: string; isDone: boolean; isActive?: boolean; isLast: boolean }) {
   return (
     <div className={`flex gap-2.5 relative z-10 ${isLast ? 'pt-2' : 'pb-2 pt-2'}`}>
-      <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${isDone ? 'bg-green-50 text-green-600 border border-[#C0DD97]' : isActive ? 'bg-blue-50 text-blue-600 border border-blue-200' : 'bg-white text-slate-300 border border-slate-200'}`}>
-        {isDone ? <CheckIcon size={12} weight="bold" /> : isActive ? <div className="w-2 h-2 rounded-full bg-blue-600" /> : <div className="w-1.5 h-1.5 rounded-full bg-slate-200" />}
+      <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${isDone ? 'bg-done-soft text-done border border-done/25' : isActive ? 'bg-soft text-primary border border-primary/25' : 'bg-card text-muted-foreground border border-border'}`}>
+        {isDone ? <CheckIcon size={12} /> : isActive ? <div className="w-2 h-2 rounded-full bg-primary" /> : <div className="w-1.5 h-1.5 rounded-full bg-fill-strong" />}
       </div>
       <div>
-        <div className={`text-[12px] font-medium ${isDone ? 'text-slate-800' : isActive ? 'text-blue-700' : 'text-slate-500'}`}>
+        <div className={`text-xs font-medium ${isDone ? 'text-foreground' : isActive ? 'text-primary' : 'text-muted-foreground'}`}>
           {label}
         </div>
-        {desc && <div className={`text-[11px] ${isActive ? 'text-blue-500' : 'text-slate-500'}`}>{desc}</div>}
+        {desc && <div className={`text-xs ${isActive ? 'text-primary' : 'text-muted-foreground'}`}>{desc}</div>}
       </div>
-      {!isLast && <div className="absolute left-[9.5px] top-[22px] w-[1px] h-4 bg-gray-200" />}
+      {!isLast && <div className="absolute left-[9.5px] top-[22px] w-[1px] h-4 bg-fill-strong" />}
     </div>
   );
 }
@@ -184,19 +184,19 @@ function OrderSummary({ ordCount, ordTotal, labCount, labTotal, isPhase2, totalO
   const t = useTranslations('emr.visit');
   return (
     <div>
-      <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wide mb-3">
+      <div className="text-xs font-medium text-muted-foreground mb-3">
         {t('rightPanel.summaryTitle')}
       </div>
       <div className="flex flex-col gap-1.5 mb-2">
-        <SummaryItem icon={<StethoscopeIcon size={11} className="text-blue-500" />} label={t('rightPanel.services')} count={ordCount} total={ordTotal} />
-        <SummaryItem icon={<FlaskIcon size={11} className="text-amber-500" />} label={t('rightPanel.labs')} count={labCount} total={labTotal} />
+        <SummaryItem icon={<StethoscopeIcon size={11} className="text-primary" />} label={t('rightPanel.services')} count={ordCount} total={ordTotal} />
+        <SummaryItem icon={<FlaskIcon size={11} className="text-warn" />} label={t('rightPanel.labs')} count={labCount} total={labTotal} />
       </div>
 
       {isPhase2 && totalOrders > 0 && (
-        <div className="mt-2 text-[11px] text-slate-500 bg-slate-50 rounded-md p-2 border border-slate-100">
+        <div className="mt-2 text-xs text-muted-foreground bg-surface rounded-md p-2 border border-border">
           <div className="flex justify-between">
             <span>{t('rightPanel.vsoStatus')}</span>
-            <span className={`font-medium ${allResultsIn ? 'text-green-600' : 'text-amber-600'}`}>
+            <span className={`font-medium ${allResultsIn ? 'text-done' : 'text-warn'}`}>
               {completedCount}/{totalOrders}
             </span>
           </div>
@@ -214,15 +214,15 @@ interface SummaryItemProps {
 }
 
 function SummaryItem({ icon, label, count, total }: SummaryItemProps) {
-  const formatMoney = useLocaleCurrency();
+  const formats = useFormat();
   return (
-    <div className="flex justify-between items-center text-[12px]">
-      <span className="text-slate-500 flex items-center gap-1">
+    <div className="flex justify-between items-center text-xs">
+      <span className="text-muted-foreground flex items-center gap-1">
         {icon}
         {label} ({count})
       </span>
-      <span className="font-medium text-slate-800">
-        {total > 0 ? formatMoney(total) : '—'}
+      <span className="font-medium text-foreground">
+        {total > 0 ? formats.money(total) : '—'}
       </span>
     </div>
   );
@@ -240,7 +240,7 @@ function ContextNotice({ isFinalized, isPhase2, isLocked, hasOrders, totalOrders
   const t = useTranslations('emr.visit');
   if (isFinalized) {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-[12px] text-green-700">
+      <div className="bg-done-soft border border-done/25 rounded-lg p-3 text-xs text-done">
         <div className="font-bold mb-1 flex items-center gap-1">
           <CheckCircleIcon size={13} />
           {t('rightPanel.finalizedTitle')}
@@ -251,7 +251,7 @@ function ContextNotice({ isFinalized, isPhase2, isLocked, hasOrders, totalOrders
   }
   if (isPhase2) {
     return (
-      <div className="bg-teal-50 border border-teal-100 rounded-lg p-3 text-[12px] text-teal-700">
+      <div className="bg-soft border border-primary/25 rounded-lg p-3 text-xs text-primary">
         <div className="font-bold mb-1">{t('rightPanel.readyB7')}</div>
         {t('rightPanel.readyB7Desc')}
       </div>
@@ -259,12 +259,12 @@ function ContextNotice({ isFinalized, isPhase2, isLocked, hasOrders, totalOrders
   }
   if (isLocked) {
     return (
-      <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-[12px] text-amber-700 shadow-sm">
-        <div className="font-bold mb-1 flex items-center gap-1.5 uppercase text-[11px] tracking-wide">
+      <div className="bg-warn-soft border border-warn/25 rounded-lg p-3 text-xs text-warn shadow-sm">
+        <div className="font-medium mb-1 flex items-center gap-1.5 text-xs">
           <ClockIcon size={14} className="animate-pulse" />
           {t('rightPanel.waitingResultsTitle')}
         </div>
-        <div className="text-[11px] opacity-90 leading-relaxed">
+        <div className="text-xs opacity-90 leading-relaxed">
           {t('rightPanel.waitingResultsDesc')}
         </div>
       </div>
@@ -272,7 +272,7 @@ function ContextNotice({ isFinalized, isPhase2, isLocked, hasOrders, totalOrders
   }
   if (hasOrders) {
     return (
-      <div className="bg-teal-50 border border-teal-100 rounded-lg p-3 text-[12px] text-teal-700">
+      <div className="bg-soft border border-primary/25 rounded-lg p-3 text-xs text-primary">
         <div className="font-bold mb-1">{t('rightPanel.readyB3')}</div>
         <div className="flex items-center gap-1.5 mt-1">
           <ClockIcon size={11} />
@@ -282,7 +282,7 @@ function ContextNotice({ isFinalized, isPhase2, isLocked, hasOrders, totalOrders
     );
   }
   return (
-    <div className="bg-amber-50 border border-amber-100 rounded-lg p-3 text-[12px] text-amber-700">
+    <div className="bg-warn-soft border border-warn/25 rounded-lg p-3 text-xs text-warn">
       <div className="font-bold mb-1">{t('rightPanel.noticeTitle')}</div>
       {t('rightPanel.noticeDesc')}
     </div>
@@ -317,7 +317,7 @@ function ActionSection({
   if (isFinalized) {
     return (
       <div className="flex flex-col gap-2 mt-auto pb-2">
-        <Button onClick={onFinalize} className="w-full bg-green-600 hover:bg-green-700 text-white font-medium h-[44px]">
+        <Button onClick={onFinalize} className="w-full bg-done hover:bg-done/90 text-card font-medium h-[44px]">
           <CheckCircleIcon size={18} className="mr-2" />
           {t('rightPanel.btnFinish')}
         </Button>
@@ -327,8 +327,8 @@ function ActionSection({
 
   if (isPhase2) {
     return (
-      <div className="text-center text-[11px] text-slate-400 italic px-2 mt-auto pb-2">
-        {t('rightPanel.useTabPrefix')} <span className="font-medium text-slate-600">{t('tabLabels.prescription')}</span> {t('rightPanel.useTabSuffix')}
+      <div className="text-center text-xs text-muted-foreground italic px-2 mt-auto pb-2">
+        {t('rightPanel.useTabPrefix')} <span className="font-medium text-muted-ink">{t('tabLabels.prescription')}</span> {t('rightPanel.useTabSuffix')}
       </div>
     );
   }
@@ -339,10 +339,10 @@ function ActionSection({
          <Button
           variant="outline"
           onClick={onExitRequest}
-          className="w-full h-[44px] text-[13px] text-slate-600 border-slate-200 hover:bg-slate-50 font-medium"
+          className="w-full h-[44px] text-xs text-muted-ink border-border hover:bg-surface font-medium"
         >
           <ArrowRightIcon size={16} className="mr-2" />
-          {t('rightPanel.btnExit', { defaultMessage: 'Thoát phiên khám' })}
+          {t('rightPanel.btnExit')}
         </Button>
       </div>
     );
@@ -350,7 +350,7 @@ function ActionSection({
 
   return (
     <div className="flex flex-col gap-2 mt-auto pb-2">
-      <div className="bg-blue-50 border border-blue-100 rounded-lg p-2.5 text-[11px] text-blue-700 text-center">
+      <div className="bg-soft border border-primary/25 rounded-lg p-2.5 text-xs text-primary text-center">
         <ArrowRightIcon size={11} className="inline mr-1" />
         {hasOrders ? t('rightPanel.guideToReception') : hasDrafts ? t('rightPanel.guideSaveDraft') : t('rightPanel.noticeDesc')}
       </div>
@@ -358,7 +358,7 @@ function ActionSection({
         variant={hasDrafts ? "default" : "outline"}
         onClick={() => hasDrafts ? onOpenConfirm() : onExitRequest()}
         disabled={isSaving}
-        className={`w-full h-[38px] text-[12px] ${hasDrafts ? 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600' : 'text-slate-600 border-slate-200'}`}
+        className={`w-full h-[38px] text-xs ${hasDrafts ? 'bg-primary hover:bg-primary/90 text-primary-foreground border-primary' : 'text-muted-ink border-border'}`}
       >
         {isSaving ? t('messages.saving') : hasDrafts ? t('rightPanel.btnSaveAndFinish') : t('rightPanel.btnBackToList')}
       </Button>
@@ -377,9 +377,9 @@ interface DraftConfirmationDialogProps {
 }
 
 function DraftConfirmationDialog({ isOpen, onClose, onConfirm, draftServices, draftLabs, expectedTotal, isSaving }: DraftConfirmationDialogProps) {
+  const formats = useFormat();
   const t = useTranslations('emr.visit');
   const tl = useTranslations('emr.lab');
-  const formatMoney = useLocaleCurrency();
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[425px]">
@@ -390,15 +390,15 @@ function DraftConfirmationDialog({ isOpen, onClose, onConfirm, draftServices, dr
         <div className="py-2">
           {draftServices.length > 0 && (
             <div className="mb-4">
-              <h4 className="text-[13px] font-semibold text-slate-800 mb-1.5 flex justify-between">
+              <h4 className="text-xs font-semibold text-foreground mb-1.5 flex justify-between">
                 <span>{t('leftPanel.specialistOrders')} ({draftServices.length})</span>
               </h4>
-              <ul className="text-[12px] space-y-1.5 text-slate-600 bg-slate-50 p-2.5 rounded border border-slate-100">
+              <ul className="text-xs space-y-1.5 text-muted-ink bg-surface p-2.5 rounded border border-border">
                 {draftServices.map((d, i) => (
                   <li key={`${d.service.id}-${i}`} className="flex flex-col gap-0.5">
                     <div className="flex justify-between gap-4">
-                      <span className="truncate flex-1 text-slate-700">· {d.service.name}</span>
-                      <span className="font-medium">{formatMoney(d.service.price ?? 0)}</span>
+                      <span className="truncate flex-1 text-muted-ink">· {d.service.name}</span>
+                      <span className="font-medium">{formats.money(d.service.price ?? 0)}</span>
                     </div>
                   </li>
                 ))}
@@ -408,32 +408,32 @@ function DraftConfirmationDialog({ isOpen, onClose, onConfirm, draftServices, dr
           
           {draftLabs.length > 0 && (
             <div className="mb-4">
-              <h4 className="text-[13px] font-semibold text-slate-800 mb-1.5 flex justify-between">
+              <h4 className="text-xs font-semibold text-foreground mb-1.5 flex justify-between">
                 <span>{tl('listTitleShort')} ({draftLabs.length})</span>
               </h4>
-              <ul className="text-[12px] space-y-1.5 text-slate-600 bg-slate-50 p-2.5 rounded border border-slate-100">
+              <ul className="text-xs space-y-1.5 text-muted-ink bg-surface p-2.5 rounded border border-border">
                 {draftLabs.map((s, i) => (
                   <li key={`${s.service.id}-${i}`} className="flex justify-between gap-4">
-                    <span className="truncate flex-1 text-slate-700">· {s.service.name}</span>
-                    <span className="font-medium">{formatMoney(s.service.price ?? 0)}</span>
+                    <span className="truncate flex-1 text-muted-ink">· {s.service.name}</span>
+                    <span className="font-medium">{formats.money(s.service.price ?? 0)}</span>
                   </li>
                 ))}
               </ul>
             </div>
           )}
 
-          <div className="pt-3 border-t border-gray-100 flex justify-between items-center bg-blue-50/50 p-3 rounded-lg border border-blue-100">
-            <span className="font-bold text-[13px] text-slate-700">{t('rightPanel.confirmDialog.totalExpected')}</span>
-            <span className="font-bold text-[16px] text-blue-700">
-              {formatMoney(expectedTotal)}
+          <div className="pt-3 border-t border-border flex justify-between items-center bg-soft p-3 rounded-lg border border-primary/25">
+            <span className="font-bold text-xs text-muted-ink">{t('rightPanel.confirmDialog.totalExpected')}</span>
+            <span className="font-bold text-[16px] text-primary">
+              {formats.money(expectedTotal)}
             </span>
           </div>
         </div>
         <DialogFooter className="gap-2 mt-2">
-          <Button variant="outline" onClick={onClose} className="h-[38px] text-[13px]">
+          <Button variant="outline" onClick={onClose} className="h-[38px] text-xs">
             {t('rightPanel.confirmDialog.btnCancel')}
           </Button>
-          <Button onClick={onConfirm} disabled={isSaving} className="bg-blue-600 hover:bg-blue-700 text-white h-[38px] text-[13px]">
+          <Button onClick={onConfirm} disabled={isSaving} className="bg-primary hover:bg-primary/90 text-primary-foreground h-[38px] text-xs">
             {isSaving ? t('messages.saving') : t('rightPanel.confirmDialog.btnConfirm')}
           </Button>
         </DialogFooter>

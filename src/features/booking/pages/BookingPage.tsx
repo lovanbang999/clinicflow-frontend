@@ -13,11 +13,12 @@ import { FlowSelection } from '@/features/booking/components/FlowSelection';
 import { useBookingStore, BookingStep } from '@/features/booking/store/bookingStore';
 import { useDoctor } from '@/features/doctors/hooks/useDoctor';
 import { useService } from '@/features/services/hooks/useService';
-import { ArrowLeft, ArrowRight, Bot, Sparkles } from 'lucide-react';
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, LightbulbIcon, MagnifyingGlassIcon, RobotIcon } from '@phosphor-icons/react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 function BookingPageContent() {
+  const tIcon = useTranslations('ui.iconButtons');
   const currentStep = useBookingStore((s) => s.currentStep);
   const nextStep = useBookingStore((s) => s.nextStep);
   const previousStep = useBookingStore((s) => s.previousStep);
@@ -144,12 +145,12 @@ function BookingPageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 pb-20 md:pb-10">
+    <div className="min-h-screen bg-surface pb-20 md:pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 md:pt-12">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8 md:mb-10">
           <div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-2">
               {currentStep === 0 && t('selection.title')}
               {currentStep === 1 && t('stepTitles.service')}
               {currentStep === 2 && t('stepTitles.doctor')}
@@ -157,7 +158,7 @@ function BookingPageContent() {
               {currentStep === 4 && t('stepTitles.time')}
               {currentStep === 5 && t('stepTitles.confirmation')}
             </h1>
-            <p className="text-slate-500 dark:text-slate-400 font-medium text-xs sm:text-sm md:text-base">
+            <p className="text-muted-foreground font-medium text-xs sm:text-sm md:text-base">
               {currentStep === 0 && (
                 !bookingType
                   ? t('subtitle')
@@ -176,16 +177,14 @@ function BookingPageContent() {
           {currentStep === 1 && (
             <div className="relative group w-full md:w-80">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <svg className="h-5 w-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
+                <MagnifyingGlassIcon size={20} aria-hidden className="text-muted-foreground transition-colors group-focus-within:text-primary" />
               </div>
               <input
                 type="text"
                 placeholder={t('searchServices')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="block w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none text-sm font-medium dark:bg-slate-900 dark:text-white"
+                className="block w-full pl-11 pr-4 py-3 rounded-2xl border border-border focus:border-primary focus:ring-4 focus:ring-primary/25 transition-all outline-none text-sm font-medium"
               />
             </div>
           )}
@@ -195,23 +194,23 @@ function BookingPageContent() {
         {currentStep === 0 && (
           <Link
             href="/patient/chat"
-            className="group flex items-center gap-3 mb-6 sm:mb-8 px-4 py-3 rounded-2xl bg-[#1392ec]/5 border border-[#1392ec]/20 hover:bg-[#1392ec]/10 hover:border-[#1392ec]/35 transition-all duration-200 cursor-pointer"
+            className="group flex items-center gap-3 mb-6 sm:mb-8 px-4 py-3 rounded-2xl bg-soft border border-primary/25 hover:bg-soft hover:border-primary/25 transition-all duration-200 cursor-pointer"
           >
-            <div className="w-9 h-9 rounded-xl bg-[#1392ec]/10 group-hover:bg-[#1392ec]/20 flex items-center justify-center flex-shrink-0 transition-colors">
-              <Bot className="h-5 w-5 text-[#1392ec]" />
+            <div className="w-9 h-9 rounded-xl bg-soft group-hover:bg-soft flex items-center justify-center flex-shrink-0 transition-colors">
+              <RobotIcon className="h-5 w-5 text-primary" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <p className="text-xs font-bold text-muted-ink flex items-center gap-1.5">
                 {t('aiSuggestion.title')}
-                <Sparkles className="h-3.5 w-3.5 text-[#1392ec]" />
+                <LightbulbIcon className="h-3.5 w-3.5 text-primary" />
               </p>
-              <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 {t('aiSuggestion.desc')}
               </p>
             </div>
-            <span className="text-[12px] font-bold text-[#1392ec] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform flex-shrink-0">
+            <span className="text-xs font-bold text-primary flex items-center gap-1 group-hover:translate-x-0.5 transition-transform flex-shrink-0">
               {t('aiSuggestion.cta')}
-              <ArrowRight className="h-3 w-3" />
+              <ArrowRightIcon className="h-3 w-3" />
             </span>
           </Link>
         )}
@@ -223,22 +222,22 @@ function BookingPageContent() {
               <div className={cn(
                 "flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl transition-all duration-300 border-2",
                 currentStep === step.number
-                  ? "bg-blue-500 border-blue-500 text-white shadow-lg shadow-blue-500/20"
+                  ? "bg-primary border-primary text-primary-foreground shadow-lg "
                   : currentStep > step.number
-                    ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-100 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400"
-                    : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-600"
+                    ? "bg-done-soft border-done/25 text-done "
+                    : "bg-card border-border text-muted-foreground "
               )}>
-                <span className="text-xs sm:text-sm font-black italic uppercase tracking-tighter">
-                  {currentStep > step.number ? '✓' : `0${idx + 1}`}
+                <span className="text-xs sm:text-sm font-medium italic">
+                  {currentStep > step.number ? <CheckIcon size={16} weight="bold" aria-hidden /> : `0${idx + 1}`}
                 </span>
-                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                <span className="text-xs sm:text-xs font-medium whitespace-nowrap">
                   {step.label}
                 </span>
               </div>
               {idx < steps.length - 1 && (
                 <div className={cn(
                   "w-4 sm:w-6 md:w-8 h-0.5 mx-1.5 sm:mx-2 rounded-full",
-                  currentStep > step.number ? "bg-emerald-200 dark:bg-emerald-500/30" : "bg-slate-100 dark:bg-slate-800"
+                  currentStep > step.number ? "bg-done-soft " : "bg-muted "
                 )}></div>
               )}
             </div>
@@ -246,15 +245,15 @@ function BookingPageContent() {
         </div>
 
         {/* Content Area */}
-        <div className="mb-12 min-h-[400px] pb-32 sm:pb-40">
+        <div className="mb-12 min-h-[400px] pb-44 md:pb-40">
           {renderStepContent()}
         </div>
 
         {/* Navigation Footer - Sticky Glassmorphism */}
-        <div className="fixed bottom-0 left-0 right-0 z-40 px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 pointer-events-none">
+        <div className="fixed bottom-20 left-0 right-0 z-40 px-4 pb-3 sm:px-6 md:bottom-0 md:pb-8 lg:px-8 pointer-events-none">
           <div className="max-w-7xl mx-auto pointer-events-auto">
             <div className={cn(
-              "bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/60 dark:border-slate-800/60 rounded-[28px] sm:rounded-[32px] p-2.5 sm:p-3 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-none transition-all duration-500",
+              "bg-card backdrop-blur-xl border border-border rounded-2xl sm:rounded-2xl p-2.5 sm:p-3 shadow-float transition-all duration-500",
               "flex items-center justify-between gap-4"
             )}>
               {/* Desktop Summary - Only visible from md up */}
@@ -266,26 +265,26 @@ function BookingPageContent() {
                     "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 cursor-pointer shrink-0",
                     currentStep === 0
                       ? "invisible"
-                      : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50 "
                   )}
                 >
-                  <ArrowLeft className="w-5 h-5" />
+                  <ArrowLeftIcon className="w-5 h-5" />
                   {t('back')}
                 </button>
 
-                <div className="h-8 w-px bg-slate-200/60 dark:bg-slate-800/60 shrink-0"></div>
+                <div className="h-8 w-px bg-fill-strong/60 shrink-0"></div>
 
                 <div className="flex items-center gap-6 overflow-hidden">
                   {selectedService && (
                     <div className="flex flex-col min-w-0">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">{t('stepLabels.service')}</span>
-                      <span className="text-sm font-bold text-slate-700 dark:text-slate-200 truncate">{selectedService.name}</span>
+                      <span className="text-xs font-medium text-muted-foreground leading-none mb-1">{t('stepLabels.service')}</span>
+                      <span className="text-sm font-bold text-muted-ink truncate">{selectedService.name}</span>
                     </div>
                   )}
                   {selectedDoctor && currentStep > 2 && (
-                    <div className="flex flex-col min-w-0 border-l border-slate-100 dark:border-slate-800 pl-6">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">{t('stepLabels.doctor')}</span>
-                      <span className="text-sm font-bold text-slate-700 dark:text-slate-200 truncate">{doctorName(selectedDoctor.fullName)}</span>
+                    <div className="flex flex-col min-w-0 border-l border-border pl-6">
+                      <span className="text-xs font-medium text-muted-foreground leading-none mb-1">{t('stepLabels.doctor')}</span>
+                      <span className="text-sm font-bold text-muted-ink truncate">{doctorName(selectedDoctor.fullName)}</span>
                     </div>
                   )}
                 </div>
@@ -293,16 +292,17 @@ function BookingPageContent() {
 
               {/* Mobile Back Button */}
               <button
+                aria-label={tIcon('back')}
                 onClick={previousStep}
                 disabled={currentStep === 0}
                 className={cn(
                   "md:hidden flex items-center justify-center w-12 h-12 rounded-2xl transition-all active:scale-95 cursor-pointer shrink-0",
                   currentStep === 0
                     ? "invisible"
-                    : "text-slate-500 bg-slate-100/50 dark:bg-slate-800/50"
+                    : "text-muted-foreground bg-muted/50 "
                 )}
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeftIcon className="w-5 h-5" />
               </button>
 
               <div className="flex items-center gap-4 shrink-0">
@@ -311,15 +311,15 @@ function BookingPageContent() {
                     onClick={nextStep}
                     disabled={!canProceed}
                     className={cn(
-                      "group flex items-center gap-2 px-8 sm:px-10 py-3.5 sm:py-4 rounded-[20px] sm:rounded-2xl text-sm font-bold transition-all active:scale-95 shadow-2xl shadow-blue-500/20 cursor-pointer overflow-hidden relative",
+                      "group flex items-center gap-2 px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl sm:rounded-2xl text-sm font-bold transition-all active:scale-95 shadow-2xl cursor-pointer overflow-hidden relative",
                       !canProceed
-                        ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed shadow-none"
-                        : "bg-blue-500 hover:bg-blue-600 text-white hover:shadow-blue-500/40"
+                        ? "bg-muted text-muted-foreground cursor-not-allowed shadow-none"
+                        : "bg-primary hover:bg-primary/90 text-primary-foreground "
                     )}
                   >
                     <span className="relative z-10 flex items-center gap-2">
                       {t('continue')}
-                      <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                      <ArrowRightIcon className="w-5 h-5 transition-transform group-hover:translate-x-1" />
                     </span>
                   </button>
                 )}
@@ -335,8 +335,8 @@ function BookingPageContent() {
 export default function BookingPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1392ec]"></div>
+      <div className="min-h-screen flex items-center justify-center bg-surface">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
     }>
       <BookingPageContent />

@@ -78,8 +78,8 @@
       "avgWaitTime": "T.gian chờ TB",
       "waitingListHeader": "Danh sách chờ khám"
     },
-    "waitingTooLong": "Chờ lâu — {minutes} phút",
-    "infoNote": "Chỉ có thể <strong>Vào phòng khám</strong> với bệnh nhân đang được gọi. Các bệnh nhân đang chờ chỉ hiển thị để tham khảo — không thể chỉnh sửa.",
+    "waitingTooLong": "Chờ lâu: {minutes} phút",
+    "infoNote": "Chỉ có thể <strong>Vào phòng khám</strong> với bệnh nhân đang được gọi. Các bệnh nhân đang chờ chỉ hiển thị để tham khảo, không thể chỉnh sửa.",
     "estimatedWait": "Dự kiến chờ",
     "gender": {
       "male": "Nam",
@@ -186,7 +186,7 @@
       "emptyOrders": "Chưa có chỉ định nào được chọn."
     },
     "symptoms": {
-      "header": "B1 — Hỏi triệu chứng bệnh nhân",
+      "header": "B1: Hỏi triệu chứng bệnh nhân",
       "chiefComplaint": "Lý do khám / Triệu chứng chính",
       "chiefComplaintPlaceholder": "VD: Đau ngực tái phát 3 ngày, khó thở khi leo cầu thang...",
       "clinicalFindings": "Kết quả thăm khám lâm sàng",
@@ -199,7 +199,7 @@
       "error": "Lỗi lưu triệu chứng"
     },
     "services": {
-      "header": "B2 — Dịch vụ đã chỉ định",
+      "header": "B2: Dịch vụ đã chỉ định",
       "count": "dịch vụ",
       "empty": "Chưa có dịch vụ nào được chỉ định",
       "catalog": "Danh mục dịch vụ",
@@ -217,7 +217,7 @@
     "diagnosis": {
       "headerKtv": "Kết quả từ Kỹ thuật viên",
       "pendingBadge": "chờ hoàn thành",
-      "headerForm": "B4 — Đọc kết quả và chẩn đoán",
+      "headerForm": "B4: Đọc kết quả và chẩn đoán",
       "pendingAlert": "⏳ Vui lòng chờ kỹ thuật viên hoàn thành {count} dịch vụ trước khi nhập chẩn đoán.",
       "icdCode": "Mã ICD-10",
       "icdPlaceholder": "VD: J06.9",
@@ -235,7 +235,7 @@
       "error": "Lỗi lưu chẩn đoán"
     },
     "prescription": {
-      "header": "B5 — Kê đơn thuốc",
+      "header": "B5: Kê đơn thuốc",
       "pendingAlert": "Vui lòng hoàn tất Chẩn đoán (B4) trước khi kê đơn thuốc.",
       "medicineName": "Tên thuốc",
       "medicineNamePlaceholder": "Ibuprofen",
@@ -256,7 +256,7 @@
       "saving": "Đang lưu...",
       "save": "Hoàn tất & Kê đơn",
       "pendingWarning": "Cần hoàn tất chẩn đoán (B4) trước khi kê đơn",
-      "success": "Đã lưu đơn thuốc — lần khám hoàn tất",
+      "success": "Đã lưu đơn thuốc, lần khám hoàn tất",
       "error": "Lỗi lưu đơn thuốc"
     },
     "shared": {
@@ -267,7 +267,7 @@
         "cancelled": "Đã huỷ"
       },
       "remove": "Xoá",
-      "abnormal": "⚠ Bất thường",
+      "abnormal": "Bất thường",
       "emptyResult": "Kết quả chưa có nội dung văn bản",
       "viewFile": "Xem file kết quả"
     }
@@ -459,7 +459,6 @@
       "room": "Phòng:",
       "doctor": "Bác sĩ:",
       "queueNumber": "Số Thứ Tự Của Bạn",
-      "queueNumberSuffix": "",
       "estimatedWait": "Thời gian chờ dự kiến:",
       "waitUnit": "phút",
       "waitingCount": "Số người đang chờ trước bạn:",
@@ -474,7 +473,8 @@
       "estimatedDuration": "Ước tính",
       "completedBefore": "Hoàn tất trước",
       "thanks": "Trân trọng cảm ơn quý khách",
-      "tagline": "Phòng khám đa khoa"
+      "tagline": "Phòng khám đa khoa",
+      "generalExam": "Khám tổng quát"
     }
   },
   "patientsPerMonth": "Bệnh nhân theo tháng",
@@ -513,11 +513,14 @@
       "title": "Lượt khám theo ngày",
       "sub": "Trong tuần hiện tại",
       "trend": "Xu hướng 6 tháng",
-      "monthLabel": "T{month}"
+      "monthLabel": "T{month}",
+      "monthShort": "T{month}",
+      "visits": "Lượt khám"
     },
     "bookingStatus": {
       "title": "Phân bổ lịch hẹn",
-      "sub": "Tháng này"
+      "sub": "Tháng này",
+      "total": "tổng"
     },
     "sourceBreakdown": {
       "title": "Nguồn bệnh nhân",
@@ -535,7 +538,7 @@
     },
     "clinicalKPIs": {
       "title": "Chỉ số lâm sàng",
-      "sub": "Hiệu suất khám — 6 tháng gần nhất",
+      "sub": "Hiệu suất khám: 6 tháng gần nhất",
       "avgWaitTime": "Thời gian chờ TB",
       "avgWaitTimeHint": "Trung bình theo hàng đợi",
       "returnRate": "Tỉ lệ tái khám",
@@ -580,7 +583,9 @@
       "secDiagnoses": "3. TOP 5 CHẨN ĐOÁN PHỔ BIẾN (MÃ ICD-10)",
       "diagnosesHeaders": "Hạng,Tên bệnh,Mã bệnh (ICD-10),Số ca",
       "secServices": "4. TOP 5 DỊCH VỤ THỰC HIỆN NHIỀU NHẤT",
-      "serviceHeaders": "Hạng,Tên dịch vụ,Số ca hoàn thành"
-    }
+      "serviceHeaders": "Hạng,Tên dịch vụ,Số ca hoàn thành",
+      "fileName": "Bao_cao_thong_ke_bac_si"
+    },
+    "minutes": "{count} phút"
   }
 }

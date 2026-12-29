@@ -43,6 +43,7 @@
       "description": "Off day on {date} will be registered. There are {count} appointments that will be affected:",
       "footerNote": "Confirming will AUTOMATICALLY CANCEL the appointments above. Please contact patients afterward to reschedule.",
       "understandBtn": "Confirm & Cancel Appointments"
-    }
+    },
+    "defaultReason": "Day off"
   }
 }

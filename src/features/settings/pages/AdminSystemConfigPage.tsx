@@ -3,14 +3,7 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { 
-  Building2, 
-  CalendarClock, 
-  BellRing, 
-  ShieldAlert, 
-  LayoutDashboard,
-  Save
-} from 'lucide-react';
+import { BellRingingIcon, BuildingsIcon, CalendarDotsIcon, FloppyDiskIcon, ShieldWarningIcon, SquaresFourIcon } from '@phosphor-icons/react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAdminSettings } from '@/features/settings/hooks/useAdminSettings';
 import { BookingRulesTab } from '@/features/settings/components/BookingRulesTab';
@@ -51,44 +44,44 @@ export default function AdminSystemConfigPage() {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-6">
         <div className="space-y-1">
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-3">
-            <LayoutDashboard className="w-8 h-8 text-blue-600" />
+          <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
+            <SquaresFourIcon className="w-8 h-8 text-primary" />
             {t('title')}
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 max-w-2xl">
+          <p className="text-muted-foreground max-w-2xl">
             {t('subtitle')}
           </p>
         </div>
       </div>
 
       <Tabs defaultValue="clinic" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 lg:max-w-3xl h-auto p-1 bg-slate-100 dark:bg-slate-800/50 backdrop-blur-md rounded-2xl overflow-hidden shadow-sm">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 lg:max-w-3xl h-auto p-1 bg-muted backdrop-blur-md rounded-2xl overflow-hidden shadow-sm">
           <TabsTrigger 
             value="clinic" 
-            className="rounded-xl py-3 data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-md transition-all flex items-center gap-2 cursor-pointer"
+            className="rounded-xl py-3 data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-md transition-all flex items-center gap-2 cursor-pointer"
           >
-            <Building2 className="w-4 h-4" />
+            <BuildingsIcon className="w-4 h-4" />
             <span className="hidden sm:inline">{t('clinicProfile')}</span>
           </TabsTrigger>
           <TabsTrigger 
             value="booking" 
-            className="rounded-xl py-3 data-[state=active]:bg-white data-[state=active]:text-green-600 data-[state=active]:shadow-md transition-all flex items-center gap-2 cursor-pointer"
+            className="rounded-xl py-3 data-[state=active]:bg-card data-[state=active]:text-done data-[state=active]:shadow-md transition-all flex items-center gap-2 cursor-pointer"
           >
-            <CalendarClock className="w-4 h-4" />
+            <CalendarDotsIcon className="w-4 h-4" />
             <span className="hidden sm:inline">{t('bookingRules')}</span>
           </TabsTrigger>
           <TabsTrigger 
             value="notifications" 
-            className="rounded-xl py-3 data-[state=active]:bg-white data-[state=active]:text-orange-600 data-[state=active]:shadow-md transition-all flex items-center gap-2 cursor-pointer"
+            className="rounded-xl py-3 data-[state=active]:bg-card data-[state=active]:text-warn data-[state=active]:shadow-md transition-all flex items-center gap-2 cursor-pointer"
           >
-            <BellRing className="w-4 h-4" />
+            <BellRingingIcon className="w-4 h-4" />
             <span className="hidden sm:inline">{t('notifications')}</span>
           </TabsTrigger>
           <TabsTrigger 
             value="security" 
-            className="rounded-xl py-3 data-[state=active]:bg-white data-[state=active]:text-slate-600 data-[state=active]:shadow-md transition-all flex items-center gap-2 cursor-pointer"
+            className="rounded-xl py-3 data-[state=active]:bg-card data-[state=active]:text-muted-ink data-[state=active]:shadow-md transition-all flex items-center gap-2 cursor-pointer"
           >
-            <ShieldAlert className="w-4 h-4" />
+            <ShieldWarningIcon className="w-4 h-4" />
             <span className="hidden sm:inline">{t('security')}</span>
           </TabsTrigger>
         </TabsList>
@@ -118,13 +111,13 @@ export default function AdminSystemConfigPage() {
         </TabsContent>
 
         <TabsContent value="security" className="animate-in fade-in zoom-in-95 duration-500">
-          <SecurityTab namespace="receptionistSettings.security" />
+          <SecurityTab />
         </TabsContent>
       </Tabs>
       
       {/* Aesthetic Footer Note */}
-      <div className="flex items-center justify-center gap-2 text-xs text-slate-400 pt-4 opacity-50">
-        <Save className="w-3 h-3" />
+      <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground pt-4 opacity-50">
+        <FloppyDiskIcon className="w-3 h-3" />
         <span>{t('securityNoticeDesc')}</span>
       </div>
     </div>

@@ -45,7 +45,7 @@ export function DeleteUserDialog({
           <AlertDialogCancel disabled={loading} className='cursor-pointer'>{t('dialogs.cancel')}</AlertDialogCancel>
           <AlertDialogAction
             onClick={() => onConfirm(user.id)}
-            className="bg-red-600 hover:bg-red-700 cursor-pointer"
+            className="bg-destructive hover:bg-destructive/90 cursor-pointer"
             disabled={loading}
           >
             {t('table.actions.delete')}

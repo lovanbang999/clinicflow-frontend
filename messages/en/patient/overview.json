@@ -153,5 +153,14 @@
   "spendingTotal": "All-time total",
   "visits": "visits",
   "occurrences": "times",
-  "noData": "No data available"
+  "noData": "No data available",
+  "patientCode": "Patient ID {code}",
+  "footerNote": "© {year} {brand}. Patient portal.",
+  "short": {
+    "home": "Home",
+    "book": "Book",
+    "bookings": "Visits",
+    "history": "History",
+    "invoices": "Invoices"
+  }
 }

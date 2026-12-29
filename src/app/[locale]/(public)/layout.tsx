@@ -1,16 +1,15 @@
-import { LandingNavbar } from '@/layouts/public/Navbar';
+import { ScopedMessages } from '@/i18n/ScopedMessages';
 import { LandingFooter } from '@/layouts/public/Footer';
+import { LandingNavbar } from '@/layouts/public/Navbar';
 
-export default function PublicLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-white">
-      <LandingNavbar />
-      <main className="flex-grow">{children}</main>
-      <LandingFooter />
-    </div>
+    <ScopedMessages scope="public">
+      <div className="flex min-h-dvh flex-col bg-background">
+        <LandingNavbar />
+        <main className="flex-1">{children}</main>
+        <LandingFooter />
+      </div>
+    </ScopedMessages>
   );
 }

@@ -38,7 +38,9 @@
       "saveSuccess": "Information saved successfully",
       "saveError": "Error saving information",
       "orderSuccess": "Service configuration saved",
-      "orderError": "Error saving service orders"
+      "orderError": "Error saving service orders",
+      "fetchError": "Could not load the record. Reload the page.",
+      "resultReady": "The result of {test} is ready"
     },
     "serviceSelection": {
       "title": "Specialized Service Selection",
@@ -77,13 +79,13 @@
       "COMPLETED": "Completed"
     },
     "workflow": {
-      "b1": "B1 Reception",
-      "b2": "B2 Exam & Orders",
-      "b3": "B3 Test Payment",
-      "b4b5": "B4–B5 Execution",
-      "b7": "B7 Conclusion",
-      "b3b6": "B3-B6 Payment & Labs",
-      "b7_long": "B7 Conclusion & Rx"
+      "b1": "1. Reception",
+      "b2": "2. Exam & Orders",
+      "b3": "3. Test Payment",
+      "b4b5": "4-5. Execution",
+      "b7": "7. Conclusion",
+      "b3b6": "3-6. Payment & Labs",
+      "b7_long": "7. Conclusion & Rx"
     },
     "exitWarning": {
       "title": "Consultation In Progress",
@@ -140,35 +142,7 @@
         "overweight": "Overweight",
         "obese": "Obese"
       },
-      "quick": {
-        "chief": [
-          "Fever",
-          "Cough",
-          "Headache",
-          "Abdominal pain",
-          "Tiredness",
-          "Shortness of breath",
-          "Sore throat",
-          "Runny nose"
-        ],
-        "other": [
-          "Dizziness",
-          "Nausea",
-          "Poor appetite",
-          "Insomnia",
-          "Body aches",
-          "Rash",
-          "Constipation",
-          "Diarrhoea"
-        ],
-        "findings": [
-          "Regular heart rhythm, clear S1 S2",
-          "Lungs clear, no crackles",
-          "Abdomen soft, not distended",
-          "Throat slightly red",
-          "Tonsils not swollen"
-        ]
-      }
+      "quick": {}
     },
     "services": {
       "tooltip": "Optional step – Only add services if the patient requires laboratory tests, imaging, or procedures. If not needed, click ‘Skip this step’ to proceed to Results & Diagnosis.",
@@ -219,7 +193,7 @@
       "saveAndNext": "Save & Next",
       "technician": "Technician",
       "technicianInstruction": "You can select a specific technician or let the system auto-assign.",
-      "selectTechnicianTitle": "Select performing technician (optional — leave blank to assign automatically):",
+      "selectTechnicianTitle": "Select performing technician (optional, leave blank to assign automatically):",
       "autoAssign": "Auto-assign",
       "autoAssignDesc": "System assigns based on specialization",
       "noTechnicians": "No technicians available",
@@ -232,7 +206,7 @@
       "headerKtv": "Results from Technicians",
       "pendingBadge": "pending",
       "headerForm": "Results & Diagnosis",
-      "pendingAlert": "Please wait for technicians to complete <strong>{count} services</strong> before diagnosing.",
+      "pendingAlert": "Please wait for technicians to complete {count, plural, one {# service} other {# services}} before diagnosing.",
       "icdCode": "ICD-10 Code",
       "icdPlaceholder": "e.g. J06.9",
       "diagnosis": "Diagnosis",
@@ -241,28 +215,7 @@
       "treatmentPlaceholder": "Treatment regimen...",
       "doctorAdvice": "Advice for the patient",
       "advicePlaceholder": "The patient can read this in their record",
-      "suggestions": {
-        "diagnosis": [
-          "Acute Pharyngitis",
-          "Allergic Rhinitis",
-          "Digestive Disorder",
-          "Hypertension",
-          "Type 2 Diabetes",
-          "Body Asthenia"
-        ],
-        "treatment": [
-          "Take medicine as prescribed",
-          "Rest and light diet",
-          "Limit fatty foods",
-          "Follow-up if fever persists",
-          "Drink plenty of water"
-        ],
-        "advice": [
-          "Avoid staying up late",
-          "Keep throat warm",
-          "Gargle with salt water"
-        ]
-      },
+      "suggestions": {},
       "followUpDate": "Follow-up Date",
       "followUpNote": "Follow-up Instructions",
       "followUpNotePlaceholder": "Follow-up notes...",
@@ -331,7 +284,7 @@
       "saving": "Saving...",
       "save": "Complete & Prescribe",
       "pendingWarning": "Diagnosis must be completed first",
-      "success": "Prescription saved — visit completed",
+      "success": "Prescription saved: visit completed",
       "error": "Error saving prescription",
       "stickyTitle": "Step 4/4 - Prescription",
       "back": "Back",
@@ -352,7 +305,7 @@
       "pending": "Pending",
       "printBtn": "Print Result Report",
       "finishBtn": "Finish Consultation",
-      "stickyTitle": "Final Step — Visit Summary",
+      "stickyTitle": "Final Step: Visit Summary",
       "sections": {
         "symptoms": "Symptoms & Vitals",
         "labResults": "Laboratory Results",
@@ -408,7 +361,8 @@
         "specialistService": "Specialist service",
         "resultAndAdvice": "Result and advice",
         "abnormal": "Abnormal finding"
-      }
+      },
+      "unknownService": "Other service"
     },
     "historyTabButton": "Visit History",
     "rightPanel": {
@@ -439,7 +393,7 @@
       "useTabPrefix": "Use the",
       "useTabSuffix": "tab to save prescription and end the visit.",
       "vsoStatus": "Results available:",
-      "btnFinish": "Complete — Back to home",
+      "btnFinish": "Complete: Back to home",
       "btnSaveAndFinish": "Save Orders & Finish",
       "btnBackToList": "Back to list",
       "performedBy": "Specialist:",
@@ -465,7 +419,7 @@
       "phoneNumber": "Phone Number",
       "bookingCode": "Booking Code",
       "unknownPatient": "Unknown Patient",
-      "queueStt": "Queue STT #{position}",
+      "queueStt": "Queue no. {position}",
       "bloodType": "Blood Type",
       "height": "Height",
       "weight": "Weight",
@@ -517,16 +471,16 @@
         "removeError": "Can only remove orders in Awaiting Payment status"
       },
       "title": "Specialist Service Orders",
-      "group2": "Group 2 — Performed by Specialist",
+      "group2": "Group 2: Performed by Specialist",
       "description": "This service will be performed by a specialist at the specialty clinic after the patient pays the fee at the reception desk.",
       "emptyList": "No specialist orders yet.",
       "draft": "Unsaved",
       "discard": "Discard",
       "totalOrders": "specialist order(s)",
       "totalPrice": "Total Price:",
-      "cantRemove": "Cannot remove — already paid or in progress",
+      "cantRemove": "Cannot remove: already paid or in progress",
       "removeOrder": "Remove order",
-      "placeholder": "— Select specialist service —",
+      "placeholder": "Select specialist service",
       "addBtn": "Add",
       "selectDoctor": "-- Select performing doctor --",
       "performedBy": "Performed by:",
@@ -544,7 +498,6 @@
       "wipFeature": "This feature will be deployed in a future version"
     },
     "prescriptionTab": {
-      "unitPill": "pill",
       "systemMedicine": "System Medicine",
       "manualMedicine": "Manual Entry",
       "errors": {
@@ -589,7 +542,12 @@
       "searching": "Searching...",
       "strength": "Strength",
       "form": "Form",
-      "unitLabel": "Unit"
+      "unitLabel": "Unit",
+      "route": "Route",
+      "frequency": "How often",
+      "timing": "When",
+      "typed": "Other, type it",
+      "notStated": "Not stated"
     },
     "resultsTab": {
       "emptyList": "No laboratory data available.",
@@ -612,7 +570,8 @@
         "findings": "Findings",
         "description": "Description",
         "conclusion": "Conclusion"
-      }
+      },
+      "imageAlt": "Result image {number}"
     },
     "specialist": {
       "recordResultTitle": "Record Specialist Examination Results",
@@ -662,10 +621,10 @@
           "title": "Ophthalmology",
           "subtitle": "Eye exam, vision, IOP, fundus",
           "visualAcuity": "Visual Acuity",
-          "vaRightNone": "Right Eye — uncorrected",
-          "vaRightGlass": "Right Eye — corrected",
-          "vaLeftNone": "Left Eye — uncorrected",
-          "vaLeftGlass": "Left Eye — corrected",
+          "vaRightNone": "Right Eye: uncorrected",
+          "vaRightGlass": "Right Eye: corrected",
+          "vaLeftNone": "Left Eye: uncorrected",
+          "vaLeftGlass": "Left Eye: corrected",
           "iop": "IOP (mmHg)",
           "iopRight": "Right Eye IOP",
           "iopLeft": "Left Eye IOP",
@@ -681,10 +640,10 @@
           "title": "Dentistry & Maxillofacial",
           "subtitle": "Dental exam, tooth chart, diagnosis & treatment",
           "toothChart": "Tooth Chart (click to mark problematic teeth)",
-          "upperRight": "Upper — Right",
-          "upperLeft": "Upper — Left",
-          "lowerRight": "Lower — Right",
-          "lowerLeft": "Lower — Left",
+          "upperRight": "Upper: Right",
+          "upperLeft": "Upper: Left",
+          "lowerRight": "Lower: Right",
+          "lowerLeft": "Lower: Left",
           "gumStatus": "Gum Status",
           "bite": "Bite / Occlusion",
           "oralHygiene": "Oral Hygiene",
@@ -695,7 +654,8 @@
           "periodontitis": "Periodontitis",
           "hygieneGood": "Good",
           "hygieneAvg": "Average",
-          "hygienePoor": "Poor"
+          "hygienePoor": "Poor",
+          "noteExample": "Example: tooth 36, dentine caries grade II"
         },
         "ENT": {
           "title": "Otolaryngology (ENT)",
@@ -721,7 +681,8 @@
           "severeLoss": "Severe Loss",
           "deviated": "Deviated",
           "mucous": "Mucous",
-          "bloody": "Bloody"
+          "bloody": "Bloody",
+          "clear": "Clear"
         },
         "CARDIOLOGY": {
           "title": "Cardiology",
@@ -750,11 +711,6 @@
           "murmurSystolic": "Systolic Murmur",
           "murmurDiastolic": "Diastolic Murmur",
           "arrhythmic": "Arrhythmic",
-          "heartSuggestions": [
-            "Normal S1, S2",
-            "Systolic Murmur",
-            "Diastolic Murmur"
-          ],
           "pulseWeak": "Weak",
           "edemaMild": "Mild Edema",
           "edemaPitting": "Pitting Edema"
@@ -769,7 +725,14 @@
           "size": "Size (cm)",
           "quantity": "Quantity",
           "itchPain": "Itch / Pain",
-          "hairNail": "Hair & Nails"
+          "hairNail": "Hair & Nails",
+          "types": {
+            "macule": "Macule",
+            "papule": "Papule",
+            "plaque": "Plaque",
+            "vesicle": "Vesicle"
+          },
+          "distributionExample": "Example: head, face, right arm"
         },
         "GYNECOLOGY": {
           "title": "Obstetrics & Gynecology",
@@ -842,17 +805,7 @@
           "biopsy": "Biopsy Findings",
           "wallSoft": "Soft",
           "wallDistended": "Distended",
-          "wallTender": "Tender",
-          "liverSuggestions": [
-            "Not palpable",
-            "1cm below costal margin",
-            "2cm below costal margin"
-          ],
-          "spleenSuggestions": [
-            "Not palpable",
-            "Grade I",
-            "Grade II"
-          ]
+          "wallTender": "Tender"
         },
         "ENDOCRINOLOGY": {
           "title": "Endocrinology",
@@ -943,7 +896,7 @@
       "labOrders": "Lab Orders ({count})",
       "labDone": "Result Ready",
       "labPending": "Pending",
-      "abnormal": "⚠ Abnormal",
+      "abnormal": "Abnormal",
       "viewImage": "View Image",
       "viewFile": "View File",
       "diagnosis": "Diagnosis",
@@ -991,7 +944,8 @@
       "nationalId": "National ID",
       "allergyPrefix": "ALLERGY: ",
       "historyListTitle": "Visit History",
-      "visitCountPostFix": "visits"
+      "visitCountPostFix": "visits",
+      "days": "{count, plural, one {# day} other {# days}}"
     },
     "summary": {
       "vitals": "Vital signs",
@@ -1053,14 +1007,14 @@
     },
     "deleteAction": "Cancel order",
     "listTitleShort": "Lab & Imaging Orders",
-    "group1": "Group 1 — Performed by Technician",
+    "group1": "Group 1: Performed by Technician",
     "fallbackCategory": "Other Services",
     "add": "Add",
     "draft": "Unsaved",
     "discard": "Discard",
     "countUnit": "test(s)",
     "totalFee": "Total Fee:",
-    "cantDelete": "Cannot delete — already paid or in progress",
+    "cantDelete": "Cannot delete: already paid or in progress",
     "toasts": {
       "deleteSuccess": "Lab order removed",
       "deleteError": "Can only remove unpaid orders"
@@ -1170,5 +1124,142 @@
     "recentVisits": "Recent Visits",
     "noRecentVisits": "No recent visits",
     "dr": "Dr."
+  },
+  "recorded": {
+    "normal": "Normal",
+    "otherAbnormal": "Other abnormality",
+    "none": "None",
+    "liver": "Liver, size (cm)",
+    "gallbladder": "Gallbladder",
+    "bileDuct": "Bile duct",
+    "pancreas": "Pancreas",
+    "spleen": "Spleen",
+    "rightKidney": "Right kidney",
+    "leftKidney": "Left kidney",
+    "ascites": "Fluid in the abdomen",
+    "lungs": "Lungs",
+    "pleura": "Pleura",
+    "heartShadow": "Heart shadow (CTR)",
+    "mediastinum": "Mediastinum",
+    "diaphragm": "Diaphragm",
+    "bones": "Bones and spine",
+    "lungClear": "Clear, normal",
+    "lungRight": "Opacity in the right lung",
+    "lungLeft": "Opacity in the left lung",
+    "emphysema": "Emphysema",
+    "effusionRight": "Fluid on the right",
+    "effusionLeft": "Fluid on the left",
+    "pleuraThick": "Thickened",
+    "ctrNormal": "Normal, below 0.5",
+    "ctrBorderline": "Slightly large, 0.5 to 0.6",
+    "ctrLarge": "Large, above 0.6",
+    "imageGood": "Good",
+    "imageAcceptable": "Acceptable",
+    "imageRedo": "Take the image again",
+    "wbc": "WBC (white blood cells)",
+    "rbc": "RBC (red blood cells)",
+    "hgb": "HGB (haemoglobin)",
+    "plt": "PLT (platelets)",
+    "egd": "EGD: oesophagus, stomach and duodenum",
+    "stomachOnly": "Stomach only",
+    "colonoscopy": "Colonoscopy",
+    "prepGood": "Good, clear view",
+    "prepFair": "Fair",
+    "prepPoor": "Poor, repeat the endoscopy",
+    "reflux": "Reflux oesophagitis (GERD)",
+    "barrett": "Barrett's oesophagus",
+    "oesophagusNarrow": "Narrowed oesophagus",
+    "congestion": "Diffuse congestion",
+    "stomachUlcer": "Stomach ulcer",
+    "atrophy": "Mucosal atrophy",
+    "polyp": "Polyp",
+    "bleeding": "Bleeding",
+    "duodenalUlcer": "Duodenal ulcer",
+    "duodenitis": "Duodenitis",
+    "stomachNormal": "Normal stomach",
+    "gastritisHpPositive": "Gastritis, H. pylori positive",
+    "gastritisHpNegative": "Gastritis, H. pylori negative",
+    "stomachCancer": "Stomach carcinoma",
+    "stomachPolyp": "Stomach polyp",
+    "noFollowUp": "Not needed",
+    "month1": "1 month",
+    "month3": "3 months",
+    "month6": "6 months",
+    "testNotDone": "Not done",
+    "testNegative": "Negative (-)",
+    "testPositive": "Positive (+)",
+    "biopsyNone": "No biopsy",
+    "biopsyDone": "Biopsy taken, sent to pathology",
+    "axisIntermediate": "Intermediate",
+    "axisLeft": "Left",
+    "axisRight": "Right",
+    "axisUnknown": "Undetermined",
+    "sinusRhythm": "Regular sinus rhythm",
+    "sinusSlow": "Sinus bradycardia",
+    "sinusFast": "Sinus tachycardia",
+    "atrialFibrillation": "Atrial fibrillation",
+    "extrasystole": "Extrasystole",
+    "stRaised": "ST elevation",
+    "stLowered": "ST depression",
+    "tNegative": "Negative T wave",
+    "gold1": "GOLD 1: mild",
+    "gold2": "GOLD 2: moderate",
+    "gold3": "GOLD 3: severe",
+    "gold4": "GOLD 4: very severe",
+    "fever": "Fever",
+    "cough": "Cough",
+    "headache": "Headache",
+    "abdominalPain": "Abdominal pain",
+    "tiredness": "Tiredness",
+    "shortnessOfBreath": "Shortness of breath",
+    "soreThroat": "Sore throat",
+    "runnyNose": "Runny nose",
+    "dizziness": "Dizziness",
+    "nausea": "Nausea",
+    "poorAppetite": "Poor appetite",
+    "insomnia": "Insomnia",
+    "bodyAches": "Body aches",
+    "rash": "Rash",
+    "constipation": "Constipation",
+    "diarrhoea": "Diarrhoea",
+    "regularHeartRhythmClearS1S2": "Regular heart rhythm, clear S1 S2",
+    "lungsClearNoCrackles": "Lungs clear, no crackles",
+    "abdomenSoftNotDistended": "Abdomen soft, not distended",
+    "throatSlightlyRed": "Throat slightly red",
+    "tonsilsNotSwollen": "Tonsils not swollen",
+    "acutePharyngitis": "Acute Pharyngitis",
+    "allergicRhinitis": "Allergic Rhinitis",
+    "digestiveDisorder": "Digestive Disorder",
+    "hypertension": "Hypertension",
+    "type2Diabetes": "Type 2 Diabetes",
+    "bodyAsthenia": "Body Asthenia",
+    "takeMedicineAsPrescribed": "Take medicine as prescribed",
+    "restAndLightDiet": "Rest and light diet",
+    "limitFattyFoods": "Limit fatty foods",
+    "followupIfFeverPersists": "Follow-up if fever persists",
+    "drinkPlentyOfWater": "Drink plenty of water",
+    "avoidStayingUpLate": "Avoid staying up late",
+    "keepThroatWarm": "Keep throat warm",
+    "gargleWithSaltWater": "Gargle with salt water",
+    "normalS1S2": "Normal S1, S2",
+    "systolicMurmur": "Systolic Murmur",
+    "diastolicMurmur": "Diastolic Murmur",
+    "notPalpable": "Not palpable",
+    "_1cmBelowCostalMargin": "1cm below costal margin",
+    "_2cmBelowCostalMargin": "2cm below costal margin",
+    "gradeI": "Grade I",
+    "gradeIi": "Grade II",
+    "stable": "Stable",
+    "needsFollowUp": "Needs follow up",
+    "referToAHospital": "Refer to a hospital",
+    "erythema": "Erythema",
+    "darkened": "Darkened",
+    "white": "White",
+    "red": "Red",
+    "knee": "Knee",
+    "lowerBack": "Lower back",
+    "wrist": "Wrist",
+    "shoulder": "Shoulder",
+    "pill": "pill"
   }
 }

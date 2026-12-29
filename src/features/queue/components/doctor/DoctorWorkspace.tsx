@@ -7,6 +7,7 @@ import { useQueue } from '@/features/queue/hooks/useQueue';
 import { BookingStatus } from '@/types';
 import { medicalRecordsApi } from '@/features/medical-records/api/medical-records';
 import { bookingsApi } from '@/features/booking/api/bookings';
+import { ConnectionNotice } from '@/components/ui/connection-notice';
 
 interface DoctorWorkspaceProps {
   doctorId: string;
@@ -20,7 +21,7 @@ export function DoctorWorkspace({
   roomLabel,
 }: DoctorWorkspaceProps) {
   const router = useRouter();
-  const { queueItems, isLoading, callPatient, isConnected } = useQueue(doctorId);
+  const { queueItems, isLoading, callPatient, isConnected, isLost, fetchQueueData } = useQueue(doctorId);
 
   const items = useMemo(() => (Array.isArray(queueItems) ? queueItems : []), [queueItems]);
 
@@ -79,7 +80,8 @@ export function DoctorWorkspace({
   }, [items]);
 
   return (
-    <div className="flex flex-col flex-1 h-full min-w-0 overflow-hidden bg-[#edf1f8] shadow-inner relative z-10">
+    <div className="flex flex-col flex-1 h-full min-w-0 overflow-hidden bg-muted shadow-inner relative z-10">
+      <ConnectionNotice isLost={isLost} onReload={() => void fetchQueueData()} />
       <DoctorQueueView
         queueItems={items}
         isLoading={isLoading}

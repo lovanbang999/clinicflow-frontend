@@ -6,14 +6,21 @@ import {
   AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import {
-  startOfWeek, endOfWeek, startOfDay, endOfDay,
-  eachDayOfInterval, format, addWeeks, subWeeks, addDays, subDays, isToday,
+  startOfWeek,
+  endOfWeek,
+  startOfDay,
+  endOfDay,
+  eachDayOfInterval,
+  addWeeks,
+  subWeeks,
+  addDays,
+  subDays,
+  isToday,
 } from 'date-fns';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
-import { vi } from 'date-fns/locale';
 import { AdminScheduleSlot } from '@/types';
 import { useAdminSchedules } from '@/features/schedules/hooks/useAdminSchedules';
 import { AddSlotDialog } from './AddSlotDialog';
@@ -21,10 +28,12 @@ import { EditSlotDialog } from './EditSlotDialog';
 import { ScheduleToolbar } from './ScheduleToolbar';
 import { ScheduleWeekTable } from './ScheduleWeekTable';
 import { ScheduleDayGantt } from './ScheduleDayGantt';
+import { useCalendarFormat } from '@/hooks/useFormat';
 
 type ViewMode = 'week' | 'day';
 
 export function MasterSchedule() {
+  const formats = useCalendarFormat();
   const tMs = useTranslations('adminSchedules.masterSchedule');
 
   // State
@@ -75,8 +84,8 @@ export function MasterSchedule() {
     : weekDays.some((d) => isToday(d));
 
   const dateLabel = viewMode === 'day'
-    ? format(currentDate, 'EEEE, dd MMM yyyy', { locale: vi })
-    : `${format(startOfWeek(currentDate, { weekStartsOn: 1 }), 'dd/MM', { locale: vi })} — ${format(endOfWeek(currentDate, { weekStartsOn: 1 }), 'dd/MM/yyyy', { locale: vi })}`;
+    ? formats.longDate(currentDate)
+    : `${formats.dayMonth(startOfWeek(currentDate, { weekStartsOn: 1 }))} - ${formats.date(endOfWeek(currentDate, { weekStartsOn: 1 }))}`;
 
   // Derived data
   const doctors = useMemo(() => {
@@ -112,7 +121,7 @@ export function MasterSchedule() {
   // Render
   return (
     <>
-      <Card className="rounded-2xl border-[#e5e7eb] shadow-sm overflow-hidden flex flex-col p-0 gap-0">
+      <Card className="rounded-2xl border-border shadow-sm overflow-hidden flex flex-col p-0 gap-0">
         <ScheduleToolbar
           viewMode={viewMode}
           onViewModeChange={setViewMode}
@@ -172,7 +181,7 @@ export function MasterSchedule() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{tMs('slot.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-red-500 hover:bg-red-600 text-white">
+            <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90 text-card">
               {tMs('slot.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>

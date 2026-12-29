@@ -7,12 +7,13 @@ import { getTaskStyles } from './DoctorQueueCardStyles';
 import { BookingCode, BookingTypeBadge, UrgentBadge, TaskBadge } from './DoctorQueueCardBadges';
 import { Avatar, PatientDetails, ClinicalTags, WaitTime } from './DoctorQueueCardDetails';
 import { CardActions } from './DoctorQueueCardActions';
+import type { Locale } from 'next-intl';
 
 interface DoctorQueueCardProps {
   item: QueueRecord;
   onCall: (id: string) => void;
   onEnterExam: (id: string) => void;
-  onPrint?: (id: string) => void;
+  onPrint?: (language: Locale) => void;
   isCallDisabled?: boolean;
 }
 
@@ -34,7 +35,7 @@ export function DoctorQueueCard({
 }: DoctorQueueCardProps) {
   const status = item.booking.status;
   const patient = item.booking.patientProfile;
-  const name = patient?.fullName ?? 'N/A';
+  const name = patient?.fullName ?? '—';
 
   // Task Type Detection
   const isSpecialistExam = item.isVisitServiceOrder;
@@ -53,11 +54,11 @@ export function DoctorQueueCard({
 
   return (
     <div
-      className={`group bg-white rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-[#1275e2]/5 border border-[#c4c6cf]/20 relative overflow-hidden flex flex-col ${isNoShow ? 'opacity-50 pointer-events-none' : ''
+      className={`group bg-card rounded-xl transition-all duration-300 hover:shadow-xl  border border-input relative overflow-hidden flex flex-col ${isNoShow ? 'opacity-50 pointer-events-none' : ''
         } ${isUrgent && status === BookingStatus.CHECKED_IN
-          ? 'border-[#F7C1C1] bg-[#fffafa]'
+          ? 'border-destructive/25 bg-surface'
           : ''
-        } ${isResultsReady ? 'border-[#9FE1CB] bg-[#f8fffc]' : ''}`}
+        } ${isResultsReady ? 'border-done/25 bg-surface' : ''}`}
     >
       <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="flex items-start sm:items-center gap-5 flex-1 min-w-0">
@@ -65,7 +66,7 @@ export function DoctorQueueCard({
 
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-1.5">
-              <h4 className={`font-bold text-lg text-[#191c20] ${isNoShow ? 'line-through' : ''}`}>
+              <h4 className={`font-bold text-lg text-foreground ${isNoShow ? 'line-through' : ''}`}>
                 {name}
               </h4>
               <BookingCode code={item.booking.bookingCode} />
@@ -104,7 +105,7 @@ export function DoctorQueueCard({
             taskType={taskType}
             onCall={() => onCall(item.booking.id)}
             onEnterExam={() => onEnterExam(item.booking.id)}
-            onPrint={() => onPrint?.(item.booking.id)}
+            onPrint={onPrint}
             isCallDisabled={isCallDisabled}
             style={style}
           />

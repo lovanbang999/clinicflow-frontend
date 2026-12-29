@@ -83,7 +83,8 @@
     "updated": "Đã cập nhật lịch",
     "updateFailed": "Không cập nhật được lịch",
     "active": "Hoạt động",
-    "activeDesc": "Bệnh nhân đặt được vào khung giờ này"
+    "activeDesc": "Bệnh nhân đặt được vào khung giờ này",
+    "created": "Đã thêm ca làm việc"
   },
   "leaveRequests": {
     "title": "Yêu cầu nghỉ phép chờ duyệt",

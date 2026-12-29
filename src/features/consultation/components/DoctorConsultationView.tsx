@@ -60,7 +60,7 @@ function ConsultationLayout({ onExit, onSuccess }: { onExit: () => void; onSucce
   }, [medicalRecord?.visitStep, draftServices.length, draftLabs.length, onExit]);
 
   return (
-    <div className="flex flex-col h-screen max-h-screen bg-[#f5f5f3] overflow-hidden text-[13px]">
+    <div className="flex flex-col h-screen max-h-screen bg-muted overflow-hidden text-xs">
       <ConsultationHeader onExitRequest={handleExitRequest} />
 
       <div className="grid grid-cols-[280px_1fr_320px] flex-1 overflow-hidden">
@@ -85,7 +85,7 @@ function ConsultationLayout({ onExit, onSuccess }: { onExit: () => void; onSucce
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t('exitWarning.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={onExit} className="bg-red-600 hover:bg-red-700 text-white">
+            <AlertDialogAction onClick={onExit} className="bg-destructive hover:bg-destructive/90 text-card">
               {t('exitWarning.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>

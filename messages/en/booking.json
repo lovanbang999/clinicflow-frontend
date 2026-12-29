@@ -171,7 +171,11 @@
     "personal": "Unexpected personal business",
     "improved": "Health has improved, no longer needed",
     "doctor": "Wish to change to a different doctor",
-    "reschedule": "Plan to reschedule for another time"
+    "reschedule": "Plan to reschedule for another time",
+    "busy": "Something came up",
+    "better": "I feel better",
+    "otherTime": "I want another time",
+    "otherPlace": "I was seen somewhere else"
   },
   "cancelWarning": "Cancelled appointments cannot be restored.",
   "queuePosition": "Queue",

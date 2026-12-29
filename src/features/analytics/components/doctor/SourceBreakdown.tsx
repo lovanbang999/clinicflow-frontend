@@ -11,14 +11,14 @@ export function SourceBreakdown({ period }: { period: Period }) {
   const src = data?.sourceBreakdown ?? { online: 0, walkIn: 0, phone: 0 };
   const total = src.online + src.walkIn + src.phone || 1;
   const rows = [
-    { label: t('analytics.sourceBreakdown.online') || 'Đặt trước (Online)', value: src.online, color: COLORS.BLUE },
-    { label: t('analytics.sourceBreakdown.walkIn') || 'Vãng lai (Walk-in)', value: src.walkIn, color: COLORS.TEAL },
-    { label: t('analytics.sourceBreakdown.phone') || 'Qua điện thoại',    value: src.phone,  color: COLORS.AMBER },
+    { label: t('analytics.sourceBreakdown.online'), value: src.online, color: COLORS.BLUE },
+    { label: t('analytics.sourceBreakdown.walkIn'), value: src.walkIn, color: COLORS.TEAL },
+    { label: t('analytics.sourceBreakdown.phone'),    value: src.phone,  color: COLORS.AMBER },
   ];
 
   return (
     <CardShell>
-      <CardTitle title={t('analytics.sourceBreakdown.title') || 'Nguồn bệnh nhân'} sub={t('analytics.sourceBreakdown.sub') || 'Kênh tiếp cận'} />
+      <CardTitle title={t('analytics.sourceBreakdown.title')} sub={t('analytics.sourceBreakdown.sub')} />
       {isLoading ? (
         <Skeleton className="h-28 w-full rounded-xl" />
       ) : (
@@ -27,25 +27,25 @@ export function SourceBreakdown({ period }: { period: Period }) {
             const pct = Math.round((r.value / total) * 100);
             return (
               <div key={i}>
-                <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-[#64748b]">{r.label}</span>
-                  <span className="font-semibold text-[#111518]">{pct}%</span>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-muted-foreground">{r.label}</span>
+                  <span className="font-semibold text-foreground">{pct}%</span>
                 </div>
-                <div className="h-1.5 bg-[#f1f5f9] rounded-full">
+                <div className="h-1.5 bg-muted rounded-full">
                   <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: r.color }} />
                 </div>
               </div>
             );
           })}
-          <div className="pt-2 border-t border-[#e5e7eb] flex gap-4">
+          <div className="pt-2 border-t border-border flex gap-4">
             {[
-              { l: t('analytics.sourceBreakdown.onlineShort') || 'Đặt trước', v: src.online },
-              { l: t('analytics.sourceBreakdown.walkInShort') || 'Vãng lai', v: src.walkIn },
-              { l: t('analytics.sourceBreakdown.phoneShort') || 'Điện thoại', v: src.phone }
+              { l: t('analytics.sourceBreakdown.onlineShort'), v: src.online },
+              { l: t('analytics.sourceBreakdown.walkInShort'), v: src.walkIn },
+              { l: t('analytics.sourceBreakdown.phoneShort'), v: src.phone }
             ].map((x, i) => (
               <div key={i}>
-                <div className="text-base font-bold text-[#111518]">{x.v}</div>
-                <div className="text-[10px] text-[#64748b]">{x.l}</div>
+                <div className="text-base font-bold text-foreground">{x.v}</div>
+                <div className="text-xs text-muted-foreground">{x.l}</div>
               </div>
             ))}
           </div>

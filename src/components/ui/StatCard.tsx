@@ -14,17 +14,17 @@ interface StatCardProps {
  * Reusable stat card component for dashboard panels.
  * Eliminates DRY violations in DoctorStatsPanel and similar grids.
  */
-export function StatCard({ icon, iconBg, label, value, borderClass = 'border-gray-100' }: StatCardProps) {
+export function StatCard({ icon, iconBg, label, value, borderClass = '' }: StatCardProps) {
   return (
     <div
-      className={`bg-white rounded-xl border ${borderClass} p-4 shadow-sm flex items-center gap-3 transition-transform hover:translate-y-[-2px] hover:shadow-md cursor-default`}
+      className={`flex items-center gap-3 rounded-2xl bg-card p-4 shadow-card ${borderClass}`}
     >
       <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${iconBg}`}>
         {icon}
       </div>
       <div>
-        <p className="text-xl font-bold text-gray-900 leading-none">{value}</p>
-        <p className="text-xs font-semibold text-gray-500 mt-1">{label}</p>
+        <p className="text-xl font-bold leading-none">{value}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{label}</p>
       </div>
     </div>
   );

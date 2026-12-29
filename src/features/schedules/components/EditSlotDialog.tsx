@@ -25,6 +25,7 @@ import { adminSchedulesApi } from '@/features/schedules/api/admin-schedules';
 import { adminRoomsApi, AdminRoom } from '@/features/rooms/api/admin-rooms';
 import { AdminScheduleSlot, AdminUpdateScheduleDto } from '@/types';
 import { useDoctorName } from '@/hooks/useDoctorName';
+import { useErrorText } from '@/hooks/useErrorText';
 
 function Field({
   label, htmlFor, required, children, className,
@@ -33,8 +34,8 @@ function Field({
 }) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <Label htmlFor={htmlFor} className="text-xs font-bold text-[#64748b] uppercase tracking-wider">
-        {label}{required && <span className="text-red-500 ml-0.5">*</span>}
+      <Label htmlFor={htmlFor} className="text-xs font-medium text-muted-foreground">
+        {label}{required && <span className="text-destructive ml-0.5">*</span>}
       </Label>
       {children}
     </div>
@@ -61,6 +62,7 @@ interface EditSlotForm {
 }
 
 export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSlotDialogProps) {
+  const { errorText } = useErrorText();
   const t = useTranslations('adminSchedules.addSlot');
   const doctorName = useDoctorName();
   const tSlot = useTranslations('adminSchedules.masterSchedule.slot');
@@ -129,8 +131,7 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
       onOpenChange(false);
       onSuccess?.();
     } catch (err) {
-      const error = err as Error;
-      toast.error(error.message || t('updateFailed'));
+      toast.error(errorText(err));
     } finally {
       setIsSubmitting(false);
     }
@@ -143,12 +144,12 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
       <DialogContent className="w-full max-w-xl p-0">
         <DialogHeader className="px-6 pt-6 pb-0">
           <div className="flex items-center gap-3 mb-1">
-            <div className="size-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <div className="size-9 rounded-xl bg-warn-soft text-warn flex items-center justify-center shrink-0">
               <PencilSimpleIcon size={20} weight="fill" />
             </div>
             <DialogTitle>{tSlot('edit')}</DialogTitle>
           </div>
-          <p className="text-xs text-[#94a3b8] ml-12">
+          <p className="text-xs text-muted-foreground ml-12">
             {doctorName(slot.doctor?.fullName)}, {String(slot.date).slice(0, 10)}
           </p>
         </DialogHeader>
@@ -162,9 +163,9 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
                 type="time"
                 value={form.startTime}
                 onChange={(e) => set('startTime', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.startTime && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.startTime && 'border-destructive')}
               />
-              {errors.startTime && <p className="text-xs text-red-500">{errors.startTime}</p>}
+              {errors.startTime && <p className="text-xs text-destructive">{errors.startTime}</p>}
             </Field>
             <Field label={t('endTime')} htmlFor="edit-end" required>
               <Input
@@ -172,9 +173,9 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
                 type="time"
                 value={form.endTime}
                 onChange={(e) => set('endTime', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.endTime && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.endTime && 'border-destructive')}
               />
-              {errors.endTime && <p className="text-xs text-red-500">{errors.endTime}</p>}
+              {errors.endTime && <p className="text-xs text-destructive">{errors.endTime}</p>}
             </Field>
           </div>
 
@@ -187,13 +188,13 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
                 min="1"
                 value={form.maxPatients}
                 onChange={(e) => set('maxPatients', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.maxPatients && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.maxPatients && 'border-destructive')}
               />
-              {errors.maxPatients && <p className="text-xs text-red-500">{errors.maxPatients}</p>}
+              {errors.maxPatients && <p className="text-xs text-destructive">{errors.maxPatients}</p>}
             </Field>
             <Field label={t('room')} htmlFor="edit-room">
               <Select value={form.roomId} onValueChange={(v) => set('roomId', v)}>
-                <SelectTrigger id="edit-room" className="w-full h-10 rounded-xl border-[#e2e8f0]">
+                <SelectTrigger id="edit-room" className="w-full h-10 rounded-xl border-border">
                   <SelectValue placeholder={t('roomPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent position="popper" align="end">
@@ -210,7 +211,7 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
           {/* Type */}
           <Field label={t('type')} htmlFor="edit-type">
             <Select value={form.type} onValueChange={(v) => set('type', v)}>
-              <SelectTrigger id="edit-type" className="h-10 rounded-xl border-[#e2e8f0]">
+              <SelectTrigger id="edit-type" className="h-10 rounded-xl border-border">
                 <SelectValue placeholder={t('typePlaceholder')} />
               </SelectTrigger>
               <SelectContent>
@@ -231,15 +232,15 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
               placeholder={t('notesPlaceholder')}
               value={form.notes}
               onChange={(e) => set('notes', e.target.value)}
-              className="w-full resize-none rounded-xl border border-[#e2e8f0] px-3 py-2 text-sm text-[#111518] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#1392ec] focus:ring-2 focus:ring-[#1392ec]/20 transition"
+              className="w-full resize-none rounded-xl border border-border px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 transition"
             />
           </Field>
 
           {/* Active toggle */}
-          <div className="flex items-center justify-between py-3 px-4 bg-[#f8fafc] rounded-xl border border-[#e5e7eb]">
+          <div className="flex items-center justify-between py-3 px-4 bg-surface rounded-xl border border-border">
             <div>
-              <p className="text-sm font-semibold text-[#111518]">{t('active')}</p>
-              <p className="text-xs text-[#64748b] mt-0.5">{t('activeDesc')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('active')}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{t('activeDesc')}</p>
             </div>
             <button
               type="button"
@@ -248,12 +249,12 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
               onClick={() => set('isActive', !form.isActive)}
               className={cn(
                 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200',
-                form.isActive ? 'bg-[#1392ec]' : 'bg-[#e2e8f0]',
+                form.isActive ? 'bg-primary' : 'bg-fill-strong',
               )}
             >
               <span
                 className={cn(
-                  'pointer-events-none inline-block size-5 rounded-full bg-white shadow-sm ring-0 transition-transform duration-200',
+                  'pointer-events-none inline-block size-5 rounded-full bg-card shadow-sm ring-0 transition-transform duration-200',
                   form.isActive ? 'translate-x-5' : 'translate-x-0',
                 )}
               />
@@ -261,20 +262,20 @@ export function EditSlotDialog({ slot, isOpen, onOpenChange, onSuccess }: EditSl
           </div>
         </div>
 
-        <DialogFooter className="px-6 py-4 border-t border-[#f0f3f4]">
+        <DialogFooter className="px-6 py-4 border-t border-border">
           <button
             onClick={() => onOpenChange(false)}
-            className="px-5 py-2 rounded-xl text-sm font-semibold text-[#64748b] border border-[#e5e7eb] hover:bg-gray-50 transition-all cursor-pointer"
+            className="px-5 py-2 rounded-xl text-sm font-semibold text-muted-foreground border border-border hover:bg-surface transition-all cursor-pointer"
           >
             {t('cancel')}
           </button>
           <button
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex items-center gap-2 px-5 py-2 bg-[#1392ec] text-white rounded-xl text-sm font-semibold hover:bg-[#1180d0] transition-all shadow-sm disabled:opacity-60 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-sm disabled:opacity-60 cursor-pointer"
           >
             {isSubmitting ? (
-              <><span className="size-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />{t('saving')}</>
+              <><span className="size-4 rounded-full border-2 border-card/30 border-t-card animate-spin" />{t('saving')}</>
             ) : (
               <><CalendarCheckIcon size={16} weight="fill" />{t('save')}</>
             )}

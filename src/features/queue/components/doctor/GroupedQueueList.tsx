@@ -3,13 +3,14 @@
 import { useTranslations } from 'next-intl';
 import type { QueueRecord } from '@/features/queue/api/queue';
 import { DoctorQueueCard } from './DoctorQueueCard';
+import type { Locale } from 'next-intl';
 
 interface GroupedQueueListProps {
   items: QueueRecord[];
   inExamCount: number;
   onCall: (id: string) => void;
   onEnterExam: (id: string) => void;
-  onPrint: (item: QueueRecord) => void;
+  onPrint: (item: QueueRecord, language: Locale) => void;
 }
 
 export function GroupedQueueList({
@@ -31,15 +32,15 @@ export function GroupedQueueList({
           item={item}
           onCall={onCall}
           onEnterExam={onEnterExam}
-          onPrint={() => onPrint(item)}
+          onPrint={(language) => onPrint(item, language)}
         />
       ))}
       <div className="flex items-center gap-4 py-2">
-        <div className="h-px flex-1 bg-[#e2e2e9]" />
-        <span className="text-[10px] font-bold text-[#44474e]/40 uppercase tracking-widest">
+        <div className="h-px flex-1 bg-fill-strong" />
+        <span className="text-xs font-medium text-muted-ink">
           {t('statsPanel.waitingListHeader')}
         </span>
-        <div className="h-px flex-1 bg-[#e2e2e9]" />
+        <div className="h-px flex-1 bg-fill-strong" />
       </div>
       {otherWaiting.map((item, index) => (
         <DoctorQueueCard
@@ -47,7 +48,7 @@ export function GroupedQueueList({
           item={item}
           onCall={onCall}
           onEnterExam={onEnterExam}
-          onPrint={() => onPrint(item)}
+          onPrint={(language) => onPrint(item, language)}
           isCallDisabled={inExamCount > 0 || index > 0}
         />
       ))}

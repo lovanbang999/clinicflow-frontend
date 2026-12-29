@@ -1,7 +1,7 @@
-import { Invoice, InvoiceStatus } from '@/features/billing/api/billing';
+import type { useTranslations } from 'next-intl';
+import { Invoice, InvoiceStatus, type PaymentMethod } from '@/features/billing/api/billing';
 import type { PrintedClinicProfile } from '@/features/settings/api/settings';
-import { format } from 'date-fns';
-import { formatCurrency } from '@/lib/utils/formatters';
+import type { Formats } from '@/lib/format';
 
 const escapeHtml = (value: unknown): string =>
   String(value ?? '')
@@ -11,7 +11,9 @@ const escapeHtml = (value: unknown): string =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-export const printInvoice = (inv: Invoice, t: (key: string) => string, clinic: PrintedClinicProfile) => {
+type Translate = ReturnType<typeof useTranslations<'patientOverview'>>;
+
+export const printInvoice = (inv: Invoice, t: Translate, clinic: PrintedClinicProfile, formats: Formats) => {
   const printWindow = window.open('', '_blank', 'width=800,height=900');
   if (!printWindow) return;
   printWindow.opener = null;
@@ -21,19 +23,19 @@ export const printInvoice = (inv: Invoice, t: (key: string) => string, clinic: P
       (item) => `
     <tr>
       <td style="padding: 10px 8px; border-bottom: 1px dashed #e2e8f0; font-size: 13px;">${escapeHtml(item.itemName)}</td>
-      <td style="padding: 10px 8px; border-bottom: 1px dashed #e2e8f0; text-align: right; font-size: 13px; font-family: monospace;">${escapeHtml(formatCurrency(item.unitPrice))}</td>
+      <td style="padding: 10px 8px; border-bottom: 1px dashed #e2e8f0; text-align: right; font-size: 13px; font-family: monospace;">${escapeHtml(formats.money(item.unitPrice))}</td>
       <td style="padding: 10px 8px; border-bottom: 1px dashed #e2e8f0; text-align: center; font-size: 13px; font-family: monospace;">${escapeHtml(item.quantity)}</td>
-      <td style="padding: 10px 8px; border-bottom: 1px dashed #e2e8f0; text-align: right; font-weight: bold; font-size: 13px; font-family: monospace;">${escapeHtml(formatCurrency(item.totalPrice))}</td>
+      <td style="padding: 10px 8px; border-bottom: 1px dashed #e2e8f0; text-align: right; font-weight: bold; font-size: 13px; font-family: monospace;">${escapeHtml(formats.money(item.totalPrice))}</td>
     </tr>
   `
     )
     .join('');
 
-  const formattedDate = format(new Date(inv.createdAt), 'dd/MM/yyyy HH:mm');
-  const formattedPaidDate = inv.paidAt ? format(new Date(inv.paidAt), 'dd/MM/yyyy HH:mm') : '';
+  const formattedDate = formats.dateTime(inv.createdAt);
+  const formattedPaidDate = inv.paidAt ? formats.dateTime(inv.paidAt) : '';
 
   const methodLabel = inv.payments?.[0]?.paymentMethod
-    ? t(`receipt.${inv.payments[0].paymentMethod.toLowerCase()}`)
+    ? t(`receipt.${inv.payments[0].paymentMethod.toLowerCase() as Lowercase<PaymentMethod>}`)
     : '';
 
   const paidAmount = inv.status === InvoiceStatus.PAID
@@ -123,19 +125,19 @@ export const printInvoice = (inv: Invoice, t: (key: string) => string, clinic: P
         <div class="summary-table">
           <div class="summary-row">
             <span>${escapeHtml(t('receipt.subtotal'))}:</span>
-            <span style="font-family: monospace;">${escapeHtml(formatCurrency(inv.subtotal))}</span>
+            <span style="font-family: monospace;">${escapeHtml(formats.money(inv.subtotal))}</span>
           </div>
           <div class="summary-row">
             <span>${escapeHtml(t('receipt.insuranceCovered'))}:</span>
-            <span style="font-family: monospace;">${escapeHtml(formatCurrency(inv.insuranceAmount))}</span>
+            <span style="font-family: monospace;">${escapeHtml(formats.money(inv.insuranceAmount))}</span>
           </div>
           <div class="summary-row">
             <span>${escapeHtml(t('receipt.coPayment'))}:</span>
-            <span style="font-family: monospace;">${escapeHtml(formatCurrency(inv.patientCoPayment))}</span>
+            <span style="font-family: monospace;">${escapeHtml(formats.money(inv.patientCoPayment))}</span>
           </div>
           <div class="summary-row summary-total">
             <span>${escapeHtml(t('receipt.paidAmount'))}:</span>
-            <span style="font-family: monospace;">${escapeHtml(formatCurrency(paidAmount))}</span>
+            <span style="font-family: monospace;">${escapeHtml(formats.money(paidAmount))}</span>
           </div>
           ${
             inv.status === InvoiceStatus.PAID

@@ -60,7 +60,7 @@ export const useDoctorSchedule = () => {
         setWorkingHours((prev) => prev.filter((wh) => wh.dayOfWeek !== dayOfWeek));
       },
       {
-        onSuccessMsg: 'Đã xóa lịch làm việc ngày ' + dayOfWeek,
+        onSuccessMsg: 'deleteScheduleSuccess',
         errorFallbackMsg: 'deleteScheduleWorkError'
       }
     );

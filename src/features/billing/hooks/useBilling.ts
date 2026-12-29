@@ -6,23 +6,6 @@ import { useTranslations } from 'next-intl';
 import { useApiHandler } from '@/hooks/useApiHandler';
 import { Invoice, PaginationData, LabOrderForBilling, ListInvoicesParams, billingApi, CreateInvoiceDto, AddPaymentDto, AddInvoiceItemDto, WorkspaceQueueItem, WorkspaceKpis } from '@/features/billing/api/billing';
 
-export interface ApiError extends Error {
-  messageCode?: string;
-}
-
-export const getErrorKey = (messageCode?: string, defaultKey = 'generic') => {
-  if (!messageCode) return defaultKey;
-  
-  const parts = messageCode.toLowerCase().split('.');
-  if (parts.length >= 2) {
-    if (parts.length > 2) {
-      return `${parts[0]}.${parts[1]}.${parts[2]}`;
-    }
-    return `${parts[0]}.${parts[1]}`;
-  }
-  return defaultKey;
-};
-
 export const useBilling = () => {
   const t = useTranslations('receptionistBilling.messages');
 

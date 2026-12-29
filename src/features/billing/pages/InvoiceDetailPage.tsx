@@ -12,8 +12,6 @@ import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useBilling } from '@/features/billing/hooks/useBilling';
 import { InvoiceStatus, PaymentMethod } from '@/features/billing/api/billing';
-import { format } from 'date-fns';
-import { vi, enUS } from 'date-fns/locale';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -22,7 +20,7 @@ import { InvoiceServiceList } from '@/features/billing/components/InvoiceService
 import { InvoicePaymentHistory } from '@/features/billing/components/InvoicePaymentHistory';
 import { InvoiceSummary } from '@/features/billing/components/InvoiceSummary';
 import { InvoicePatientInfo } from '@/features/billing/components/InvoicePatientInfo';
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useTicketPrint, TicketData, TicketItem } from '@/features/billing/hooks/useTicketPrint'; 
 import { PrintableTicket } from '@/components/shared/PrintableTicket';
 import { PrintableInvoice } from '@/features/billing/components/PrintableInvoice';
@@ -30,16 +28,17 @@ import { InvoiceStatusBadge } from '@/features/billing/components/InvoiceStatusB
 import { useLabOrderSocket } from '@/features/lab/hooks/useLabOrderSocket';
 import { toast } from 'sonner';
 import { getTicketRoom } from '@/features/billing/utils/ticket-room';
+import { useFormat } from '@/hooks/useFormat';
 
 export default function InvoiceDetailPage() {
+  const tIcon = useTranslations('ui.iconButtons');
+  const formats = useFormat();
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
   const t = useTranslations('receptionistBilling');
   const tTypes = useTranslations('receptionistBilling.bookingInvoices.types');
   const doctorName = useDoctorName();
-  const locale = useLocale();
-  const dateLocale = locale === 'vi' ? vi : enUS;
 
   const { currentInvoice, loadingInvoice, fetchInvoiceById, addPayment, addItemToInvoice, removeItemFromInvoice } = useBilling();
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false);
@@ -97,11 +96,11 @@ export default function InvoiceDetailPage() {
 
   // Map InvoiceType to icon + label
   const invoiceTypeContent: Record<string, { label: string; icon: React.ReactNode; color: string }> = {
-    CONSULTATION: { label: tTypes('CONSULTATION'), icon: <StethoscopeIcon size={14} weight="bold" />, color: 'text-blue-600 bg-blue-50' },
-    SERVICE: { label: tTypes('SERVICE'), icon: <TestTubeIcon size={14} weight="bold" />, color: 'text-violet-600 bg-violet-50' },
-    PHARMACY: { label: tTypes('PHARMACY'), icon: <PillIcon size={14} weight="bold" />, color: 'text-emerald-600 bg-emerald-50' },
+    CONSULTATION: { label: tTypes('CONSULTATION'), icon: <StethoscopeIcon size={14} />, color: 'text-primary bg-soft' },
+    SERVICE: { label: tTypes('SERVICE'), icon: <TestTubeIcon size={14} />, color: 'text-lab bg-lab-soft' },
+    PHARMACY: { label: tTypes('PHARMACY'), icon: <PillIcon size={14} />, color: 'text-done bg-done-soft' },
   };
-  const typeInfo = invoiceTypeContent[currentInvoice.invoiceType] ?? { label: currentInvoice.invoiceType, icon: null, color: 'text-slate-600 bg-slate-50' };
+  const typeInfo = invoiceTypeContent[currentInvoice.invoiceType] ?? { label: currentInvoice.invoiceType, icon: null, color: 'text-muted-ink bg-surface' };
 
   return (
     <>
@@ -110,19 +109,20 @@ export default function InvoiceDetailPage() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button
+              aria-label={tIcon('previous')}
               onClick={() => router.push('/receptionist/billing')}
-              className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors cursor-pointer"
+              className="p-2 hover:bg-muted rounded-full transition-colors cursor-pointer"
             >
-              <CaretLeftIcon size={20} className="text-slate-600" />
+              <CaretLeftIcon size={20} className="text-muted-ink" />
             </button>
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
-                {t('detail.title')} <span className="text-[#1392ec] cursor-pointer">#{currentInvoice.invoiceNumber}</span>
+              <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-foreground">
+                {t('detail.title')} <span className="text-primary cursor-pointer">#{currentInvoice.invoiceNumber}</span>
               </h1>
-              <div className="text-sm text-slate-500 mt-1 flex items-center gap-2">
+              <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2">
                 {t('detail.status')} <InvoiceStatusBadge status={currentInvoice.status} />
-                <span className="text-slate-300">|</span>
-                {t('detail.createdAt')} {format(new Date(currentInvoice.createdAt), 'HH:mm - dd/MM/yyyy', { locale: dateLocale })}
+                <span className="text-muted-foreground">|</span>
+                {t('detail.createdAt')} {formats.dateTime(currentInvoice.createdAt)}
               </div>
             </div>
           </div>
@@ -153,7 +153,7 @@ export default function InvoiceDetailPage() {
                     <Button
                       disabled
                       title={t('detail.notFinishedTooltip')}
-                      className="bg-slate-200 text-slate-500 cursor-not-allowed opacity-80 border-0"
+                      className="bg-fill-strong text-muted-foreground cursor-not-allowed opacity-80 border-0"
                     >
                       {t('detail.statusNotFinished')}
                     </Button>
@@ -163,7 +163,7 @@ export default function InvoiceDetailPage() {
                 return (
                   <Button
                     onClick={() => setPaymentModalOpen(true)}
-                    className="bg-[#1392ec] hover:bg-[#1392ec]/90 text-white cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer"
                   >
                     {t('detail.payBtn')}
                   </Button>
@@ -175,7 +175,7 @@ export default function InvoiceDetailPage() {
               <div className="flex gap-2">
                 <Button
                   variant="outline"
-                  className="hidden sm:flex border-slate-200 text-slate-600 hover:text-slate-900 cursor-pointer"
+                  className="hidden sm:flex border-border text-muted-ink hover:text-foreground cursor-pointer"
                   onClick={() => window.print()}
                 >
                   <PrinterIcon size={18} className="mr-2" /> {t('detail.printBtn')}
@@ -184,21 +184,21 @@ export default function InvoiceDetailPage() {
                 {currentInvoice.invoiceType !== 'CONSULTATION' && (
                   <Button
                     variant="outline"
-                    className="border-[#1392ec] text-[#1392ec] hover:bg-[#1392ec]/10 cursor-pointer"
+                    className="border-primary text-primary hover:bg-soft cursor-pointer"
                     onClick={() => {
                       const booking = currentInvoice.booking;
                       const ticketItems: TicketItem[] = currentInvoice.items.map((item) => ({
                         serviceName: item.itemName,
                         roomName: getTicketRoom(item, booking?.room?.name, t),
-                        queueNumber: item.labOrder?.queueNumber || item.visitServiceOrder?.queueNumber || 'N/A',
+                        queueNumber: item.labOrder?.queueNumber || item.visitServiceOrder?.queueNumber || '—',
                         suggestedOrder: item.labOrder?.suggestedOrder || item.visitServiceOrder?.suggestedOrder,
                         preparationNotes: item.labOrder?.service?.preparationNotes || item.visitServiceOrder?.service?.preparationNotes,
                         type: item.labOrder ? 'LAB' : 'CONSULTATION',
                       }));
 
                       const data: TicketData = {
-                        patientName: booking?.patientProfile?.fullName || 'N/A',
-                        patientCode: booking?.patientProfile?.patientCode || 'N/A',
+                        patientName: booking?.patientProfile?.fullName || '—',
+                        patientCode: booking?.patientProfile?.patientCode || '—',
                         doctorName: doctorName(booking?.doctor?.fullName) || undefined,
                         items: ticketItems,
                         date: new Date(),

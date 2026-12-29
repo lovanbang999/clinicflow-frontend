@@ -32,7 +32,7 @@ function renderForm(
   return render(
     <Form
       orderId="order-1"
-      order={{ id: 'order-1', service: { name: serviceName } } as BaseFormProps['order']}
+      order={{ id: 'order-1', service: { name: serviceName, labFormType: serviceName === 'Spirometry' ? 'SPIROMETRY' : undefined } } as BaseFormProps['order']}
       isCompleted={false}
       initialResultText=""
       initialFileUrl=""

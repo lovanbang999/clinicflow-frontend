@@ -9,11 +9,11 @@ export default function DoctorAnalyticsPage() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-          {t('analyticsTitle') || 'Thống kê'}
+        <h1 className="text-2xl font-bold text-foreground">
+          {t('analyticsTitle')}
         </h1>
-        <p className="text-slate-500 text-sm mt-1">
-          {t('analyticsDesc') || 'Thống kê hoạt động khám bệnh của bạn'}
+        <p className="text-muted-foreground text-sm mt-1">
+          {t('analyticsDesc')}
         </p>
       </div>
 

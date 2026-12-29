@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { API_BASE_URL, getValidAccessToken } from '@/lib/api/client';
 
@@ -31,6 +32,7 @@ export interface ChatMessage {
 }
 
 export function useChatStream() {
+  const t = useTranslations('chat.errors');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -153,9 +155,7 @@ export function useChatStream() {
       }
     } catch (e) {
       const isTimeout = e instanceof DOMException && e.name === 'AbortError';
-      const fallback = isTimeout
-        ? 'Phản hồi quá lâu. Vui lòng thử lại hoặc đặt câu hỏi ngắn gọn hơn.'
-        : 'Xin lỗi, đã có lỗi xảy ra. Vui lòng thử lại.';
+      const fallback = t(isTimeout ? 'tooSlow' : 'failed');
       console.error('Chat stream error', e);
       setMessages((prev) =>
         prev.map((m) =>
@@ -168,7 +168,7 @@ export function useChatStream() {
       clearTimeout(timeoutId);
       setIsLoading(false);
     }
-  }, []);
+  }, [t]);
 
   /**
    * Clear current chat — calls PATCH /ai/session/:id/end then resets local state.

@@ -1,103 +1,65 @@
-import { useState, useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { ApiError } from '@/types';
-import { getErrorKey } from '@/lib/utils/error-helper';
+import { useErrorText } from './useErrorText';
+
+type ApiTranslator = ReturnType<typeof useTranslations<'common.api'>>;
 
 export interface ApiActionOptions<T> {
+  /** A key of `common.api`, or a text that is already translated. */
   onSuccessMsg?: string;
+  /** What could not be done. The reason follows below it. */
   errorFallbackMsg?: string;
   showSuccessToast?: boolean;
   showErrorToast?: boolean;
   onSuccess?: (data: T) => void;
-  onError?: (error: ApiError | Error) => void;
+  /** Without this the error is thrown again. */
+  onError?: (error: Error) => void;
 }
 
-/**
- * A generic hook to wrap API calls with loading states, automated error translations,
- * and unified toast notifications.
- */
+const asText = (t: ApiTranslator, message: string) => {
+  const key = message as Parameters<ApiTranslator>[0];
+  return /^\w+$/.test(message) && t.has(key) ? t(key) : message;
+};
+
+/** Runs API calls with a loading state, and says how they went. */
 export function useApiHandler() {
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<ApiError | Error | null>(null);
-  const tErrors = useTranslations('errors');
-  const tApi = useTranslations('common.api');
+  const [error, setError] = useState<Error | null>(null);
+  const { errorText } = useErrorText();
+  const t = useTranslations('common.api');
 
-  const execute = useCallback(async <T,>(
-    action: () => Promise<T>,
-    options?: ApiActionOptions<T>
-  ): Promise<T | undefined> => {
-    try {
-      void Promise.resolve().then(() => {
-        setError(null);
-        setIsLoading(true);
-      });
-      
-      const result = await action();
-      
-      if (options?.showSuccessToast !== false && options?.onSuccessMsg) {
-        // Only attempt translation if it looks like a translation key (no spaces/special chars)
-        const isKey = /^[a-zA-Z0-9_.-]+$/.test(options.onSuccessMsg);
-        let message = options.onSuccessMsg;
-        
-        if (isKey) {
-          try {
-            const translated = tApi(options.onSuccessMsg);
-            message = translated === `common.api.${options.onSuccessMsg}` 
-              ? options.onSuccessMsg 
-              : translated;
-          } catch {
-            // Fallback if next-intl throws
-          }
-        }
-        toast.success(message);
-      }
-      
-      if (options?.onSuccess) {
-        options.onSuccess(result);
-      }
-      
-      return result;
-    } catch (err) {
-      const apiError = err as ApiError;
-      setError(apiError);
-      
-      if (options?.showErrorToast !== false) {
-        const errorKey = getErrorKey(apiError.messageCode, 'generic');
-        const errorMessage = tErrors(tErrors.has(errorKey) ? errorKey : 'generic');
-
-        // Translate fallback message if provided
-        let fallbackMsg = tErrors('generic');
-        if (options?.errorFallbackMsg) {
-          const isKey = /^[a-zA-Z0-9_.-]+$/.test(options.errorFallbackMsg);
-          fallbackMsg = options.errorFallbackMsg;
-          
-          if (isKey) {
-            try {
-              const translated = tApi(options.errorFallbackMsg);
-              if (translated !== `common.api.${options.errorFallbackMsg}`) {
-                fallbackMsg = translated;
-              }
-            } catch {
-               // Fallback
-            }
-          }
-        }
-
-        toast.error(fallbackMsg, {
-          description: errorMessage,
+  const execute = useCallback(
+    async <T,>(action: () => Promise<T>, options: ApiActionOptions<T> = {}): Promise<T | undefined> => {
+      try {
+        // Callers may be effects, where the state must not change right away
+        void Promise.resolve().then(() => {
+          setError(null);
+          setIsLoading(true);
         });
+        const result = await action();
+        if (options.showSuccessToast !== false && options.onSuccessMsg) {
+          toast.success(asText(t, options.onSuccessMsg));
+        }
+        options.onSuccess?.(result);
+        return result;
+      } catch (caught) {
+        const failure = caught as Error;
+        setError(failure);
+        if (options.showErrorToast !== false) {
+          const reason = errorText(failure);
+          if (options.errorFallbackMsg) {
+            toast.error(asText(t, options.errorFallbackMsg), { description: reason });
+          } else toast.error(reason);
+        }
+        if (!options.onError) throw failure;
+        options.onError(failure);
+      } finally {
+        setIsLoading(false);
       }
-
-      if (options?.onError) {
-        options.onError(apiError);
-      } else {
-        throw apiError;
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  }, [tErrors, tApi]);
+    },
+    [errorText, t],
+  );
 
   return { execute, isLoading, error };
 }

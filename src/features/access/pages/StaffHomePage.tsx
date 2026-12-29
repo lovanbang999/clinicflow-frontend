@@ -14,10 +14,10 @@ export default function StaffHomePage() {
 
   return (
     <div className="mx-auto max-w-5xl p-6 sm:p-8">
-      <h1 className="text-2xl font-bold tracking-tight text-[#111518]">
+      <h1 className="text-2xl font-bold tracking-tight text-foreground">
         {t('home.greeting', { name: user.fullName })}
       </h1>
-      <p className="mt-1.5 text-sm text-slate-600">
+      <p className="mt-1.5 text-sm text-muted-ink">
         {t(pages.length > 1 ? 'home.intro' : 'home.limited')}
       </p>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -25,9 +25,9 @@ export default function StaffHomePage() {
           <li key={href}>
             <Link
               href={href}
-              className="flex items-center gap-3 rounded-2xl border border-[#e5e7eb] bg-white p-4 text-sm font-semibold text-[#111518] transition-colors hover:border-[#1392ec] hover:text-[#0f75bd]"
+              className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
             >
-              <PageIcon size={24} className="shrink-0 text-[#1392ec]" />
+              <PageIcon size={24} className="shrink-0 text-primary" />
               {t(`nav.${key}`)}
             </Link>
           </li>

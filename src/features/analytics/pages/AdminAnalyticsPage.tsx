@@ -27,9 +27,10 @@ import { AdminAppointmentStatusChart } from '@/features/analytics/components/adm
 import { Skeleton } from '@/components/ui/skeleton';
 import { DateRange } from 'react-day-picker';
 import { startOfMonth, endOfMonth } from 'date-fns';
-import { formatCompactCurrency } from '@/lib/utils/formatters';
+import { useFormat } from '@/hooks/useFormat';
 
 export default function AdminAnalyticsPage() {
+  const formats = useFormat();
   const t = useTranslations('adminAnalytics');
 
   // Default to current month
@@ -55,12 +56,12 @@ export default function AdminAnalyticsPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="size-9 rounded-xl bg-[#1392ec]/10 text-[#1392ec] flex items-center justify-center">
-            <ClipboardTextIcon size={20} weight="duotone" />
+          <div className="size-9 rounded-xl bg-soft text-primary flex items-center justify-center">
+            <ClipboardTextIcon size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900">{t('title')}</h1>
-            <p className="text-xs text-slate-500 mt-0.5">{t('subtitle')}</p>
+            <h1 className="text-xl font-bold text-foreground">{t('title')}</h1>
+            <p className="text-xs text-muted-foreground mt-0.5">{t('subtitle')}</p>
           </div>
         </div>
 
@@ -71,7 +72,7 @@ export default function AdminAnalyticsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {loadingStats ? (
           [1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <div key={i} className="bg-card rounded-2xl border border-border p-5 space-y-3">
               <Skeleton className="h-10 w-10 rounded-xl" />
               <Skeleton className="h-4 w-3/4" />
               <Skeleton className="h-7 w-1/2" />
@@ -81,25 +82,25 @@ export default function AdminAnalyticsPage() {
           <>
             <AdminKpiCard
               icon={UsersIcon}
-              iconBg="bg-blue-50"
-              iconColor="text-[#1392ec]"
+              iconBg="bg-soft"
+              iconColor="text-primary"
               title={t('kpi.totalUsers')}
-              value={(stats?.totalUsers ?? 0).toLocaleString('vi-VN')}
+              value={formats.number(stats?.totalUsers ?? 0)}
               badge={<TrendUpBadge value={`+${stats?.trends.newPatientsThisMonth ?? 0}`} />}
               sub={t('kpi.doctorsCount', { count: stats?.totalDoctors ?? 0 })}
             />
             <AdminKpiCard
               icon={CalendarBlankIcon}
-              iconBg="bg-amber-50"
-              iconColor="text-amber-600"
+              iconBg="bg-warn-soft"
+              iconColor="text-warn"
               title={t('kpi.totalBookings')}
-              value={(stats?.totalBookings ?? 0).toLocaleString('vi-VN')}
+              value={formats.number(stats?.totalBookings ?? 0)}
               sub={t('kpi.allTime')}
             />
             <AdminKpiCard
               icon={CheckCircleIcon}
-              iconBg="bg-cyan-50"
-              iconColor="text-cyan-600"
+              iconBg="bg-soft"
+              iconColor="text-primary"
               title={t('kpi.growthRate')}
               value={`${stats?.trends.revenueGrowthPct ?? 0}%`}
               badge={<TrendUpBadge value={t('kpi.revenueGrowth')} />}
@@ -107,12 +108,12 @@ export default function AdminAnalyticsPage() {
             />
             <AdminKpiCard
               icon={CurrencyCircleDollarIcon}
-              iconBg="bg-emerald-50"
-              iconColor="text-emerald-600"
+              iconBg="bg-done-soft"
+              iconColor="text-done"
               title={t('kpi.totalRevenue')}
-              value={formatCompactCurrency(stats?.totalRevenue ?? 0)}
+              value={formats.shortMoney(stats?.totalRevenue ?? 0)}
               badge={<TrendUpBadge value={`+${stats?.trends.revenueGrowthPct ?? 0}%`} />}
-              sub={t('kpi.thisMonth', { amount: formatCompactCurrency(stats?.trends.currentMonthRevenue ?? 0) })}
+              sub={t('kpi.thisMonth', { amount: formats.shortMoney(stats?.trends.currentMonthRevenue ?? 0) })}
             />
           </>
         )}
@@ -157,7 +158,7 @@ export default function AdminAnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="min-w-0 h-full">
           {loadingTopDoctors ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 h-full">
+            <div className="bg-card rounded-2xl border border-border p-5 space-y-3 h-full">
               {[1, 2, 3].map((i) => <Skeleton key={i} className="h-12 w-full rounded-xl" />)}
             </div>
           ) : (
@@ -167,7 +168,7 @@ export default function AdminAnalyticsPage() {
 
         <div className="min-w-0 h-full">
           {loadingTopServices ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 h-full">
+            <div className="bg-card rounded-2xl border border-border p-5 space-y-3 h-full">
               {[1, 2, 3].map((i) => <Skeleton key={i} className="h-12 w-full rounded-xl" />)}
             </div>
           ) : (

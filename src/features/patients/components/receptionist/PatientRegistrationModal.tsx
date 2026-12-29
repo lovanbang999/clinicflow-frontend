@@ -16,6 +16,7 @@ import {
 import { RegisterPatientDto, CreateGuestPatientDto } from '@/features/users/api/users';
 import { cn } from '@/lib/utils';
 import { usePermissions } from '@/lib/auth/usePermissions';
+import { useErrorText } from '@/hooks/useErrorText';
 
 type PatientRegistrationModalProps = {
   open: boolean;
@@ -36,6 +37,7 @@ export function PatientRegistrationModal({
   const canEditHealth = usePermissions()('patient.health.edit');
   const [activeTab, setActiveTab] = useState<'standard' | 'guest'>(initialTab);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { fieldErrors } = useErrorText();
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -112,7 +114,7 @@ export function PatientRegistrationModal({
       }
       handleClose();
     } catch (error) {
-      void error;
+      setErrors((current) => ({ ...current, ...fieldErrors(error) }));
     } finally {
       setIsSubmitting(false);
     }
@@ -136,28 +138,28 @@ export function PatientRegistrationModal({
   return (
     <Dialog open={open} onOpenChange={(val) => !val && handleClose()}>
       <DialogContent className="max-w-xl p-0 overflow-hidden">
-        <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-100">
+        <DialogHeader className="px-6 pt-6 pb-4 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="size-10 rounded-xl bg-[#1392ec]/10 text-[#1392ec] flex items-center justify-center">
+            <div className="size-10 rounded-xl bg-soft text-primary flex items-center justify-center">
               <UserPlusIcon size={24} weight="fill" />
             </div>
             <div>
-              <DialogTitle className="text-xl font-bold text-[#111518]">{t('title')}</DialogTitle>
-              <p className="text-sm text-[#64748b]">{t('subtitle')}</p>
+              <DialogTitle className="text-xl font-bold text-foreground">{t('title')}</DialogTitle>
+              <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
             </div>
           </div>
         </DialogHeader>
 
         <div className="px-6 py-4">
           {/* Tabs */}
-          <div className="flex p-1 bg-[#f6f7f8] rounded-xl mb-6">
+          <div className="flex p-1 bg-surface rounded-xl mb-6">
             <button
               onClick={() => setActiveTab('guest')}
               className={cn(
                 'flex-1 py-2 text-sm font-bold rounded-lg transition-all',
                 activeTab === 'guest'
-                  ? 'bg-white text-[#1392ec] shadow-sm'
-                  : 'text-[#64748b] hover:text-[#111518]'
+                  ? 'bg-card text-primary shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
               )}
             >
               {t('tabs.guest')}
@@ -167,8 +169,8 @@ export function PatientRegistrationModal({
               className={cn(
                 'flex-1 py-2 text-sm font-bold rounded-lg transition-all',
                 activeTab === 'standard'
-                  ? 'bg-white text-[#1392ec] shadow-sm'
-                  : 'text-[#64748b] hover:text-[#111518]'
+                  ? 'bg-card text-primary shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
               )}
             >
               {t('tabs.standard')}
@@ -178,7 +180,7 @@ export function PatientRegistrationModal({
           <form id="registration-form" onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2">
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {t('form.fullName')}
                 </label>
                 <input
@@ -186,16 +188,16 @@ export function PatientRegistrationModal({
                   value={formData.fullName}
                   onChange={handleChange}
                   className={cn(
-                    "w-full px-4 py-2.5 bg-white border rounded-xl text-sm focus:ring-2 outline-none transition-all",
-                    errors.fullName ? "border-red-500 focus:ring-red-500/20" : "border-[#e5e7eb] focus:ring-[#1392ec]/20 focus:border-[#1392ec]"
+                    "w-full px-4 py-2.5 bg-card border rounded-xl text-sm focus:ring-2 outline-none transition-all",
+                    errors.fullName ? "border-destructive focus:ring-destructive/25" : "border-border focus:ring-primary/25 focus:border-primary"
                   )}
                   placeholder={t('form.placeholders.fullName')}
                 />
-                {errors.fullName && <p className="text-xs text-red-500 mt-1">{errors.fullName}</p>}
+                {errors.fullName && <p className="text-xs text-destructive mt-1">{errors.fullName}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {t('form.phone')}
                 </label>
                 <input
@@ -203,16 +205,16 @@ export function PatientRegistrationModal({
                   value={formData.phone}
                   onChange={handleChange}
                   className={cn(
-                    "w-full px-4 py-2.5 bg-white border rounded-xl text-sm focus:ring-2 outline-none transition-all",
-                    errors.phone ? "border-red-500 focus:ring-red-500/20" : "border-[#e5e7eb] focus:ring-[#1392ec]/20 focus:border-[#1392ec]"
+                    "w-full px-4 py-2.5 bg-card border rounded-xl text-sm focus:ring-2 outline-none transition-all",
+                    errors.phone ? "border-destructive focus:ring-destructive/25" : "border-border focus:ring-primary/25 focus:border-primary"
                   )}
                   placeholder={t('form.placeholders.phone')}
                 />
-                {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
+                {errors.phone && <p className="text-xs text-destructive mt-1">{errors.phone}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {t('form.email')} {activeTab === 'standard' && '(*)'}
                 </label>
                 <input
@@ -220,16 +222,16 @@ export function PatientRegistrationModal({
                   value={formData.email}
                   onChange={handleChange}
                   className={cn(
-                    "w-full px-4 py-2.5 bg-white border rounded-xl text-sm focus:ring-2 outline-none transition-all",
-                    errors.email ? "border-red-500 focus:ring-red-500/20" : "border-[#e5e7eb] focus:ring-[#1392ec]/20 focus:border-[#1392ec]"
+                    "w-full px-4 py-2.5 bg-card border rounded-xl text-sm focus:ring-2 outline-none transition-all",
+                    errors.email ? "border-destructive focus:ring-destructive/25" : "border-border focus:ring-primary/25 focus:border-primary"
                   )}
                   placeholder={t('form.placeholders.email')}
                 />
-                {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
+                {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {t('form.dob')} {activeTab === 'standard' && '(*)'}
                 </label>
                 <input
@@ -238,15 +240,15 @@ export function PatientRegistrationModal({
                   value={formData.dateOfBirth}
                   onChange={handleChange}
                   className={cn(
-                    "w-full px-4 py-2.5 bg-white border rounded-xl text-sm focus:ring-2 outline-none transition-all",
-                    errors.dateOfBirth ? "border-red-500 focus:ring-red-500/20" : "border-[#e5e7eb] focus:ring-[#1392ec]/20 focus:border-[#1392ec]"
+                    "w-full px-4 py-2.5 bg-card border rounded-xl text-sm focus:ring-2 outline-none transition-all",
+                    errors.dateOfBirth ? "border-destructive focus:ring-destructive/25" : "border-border focus:ring-primary/25 focus:border-primary"
                   )}
                 />
-                {errors.dateOfBirth && <p className="text-xs text-red-500 mt-1">{errors.dateOfBirth}</p>}
+                {errors.dateOfBirth && <p className="text-xs text-destructive mt-1">{errors.dateOfBirth}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {t('form.gender')} {activeTab === 'standard' && '(*)'}
                 </label>
                 <select
@@ -254,8 +256,8 @@ export function PatientRegistrationModal({
                   value={formData.gender}
                   onChange={handleChange}
                   className={cn(
-                    "w-full px-4 py-2.5 bg-white border rounded-xl text-sm focus:ring-2 outline-none transition-all",
-                    errors.gender ? "border-red-500 focus:ring-red-500/20" : "border-[#e5e7eb] focus:ring-[#1392ec]/20 focus:border-[#1392ec]"
+                    "w-full px-4 py-2.5 bg-card border rounded-xl text-sm focus:ring-2 outline-none transition-all",
+                    errors.gender ? "border-destructive focus:ring-destructive/25" : "border-border focus:ring-primary/25 focus:border-primary"
                   )}
                 >
                   <option value="">{t('form.genderOptions.select')}</option>
@@ -263,45 +265,45 @@ export function PatientRegistrationModal({
                   <option value="FEMALE">{t('form.genderOptions.female')}</option>
                   <option value="OTHER">{t('form.genderOptions.other')}</option>
                 </select>
-                {errors.gender && <p className="text-xs text-red-500 mt-1">{errors.gender}</p>}
+                {errors.gender && <p className="text-xs text-destructive mt-1">{errors.gender}</p>}
               </div>
 
               <div className="col-span-2">
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {t('form.address')}
                 </label>
                 <input
                   name="address"
                   value={formData.address}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+                  className="w-full px-4 py-2.5 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
                   placeholder={t('form.placeholders.address')}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {t('form.nationalId')}
                 </label>
                 <input
                   name="nationalId"
                   value={formData.nationalId}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+                  className="w-full px-4 py-2.5 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
                   placeholder={t('form.placeholders.nationalId')}
                 />
               </div>
 
               {canEditHealth && (
               <div>
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {t('form.bloodType')}
                 </label>
                 <select
                   name="bloodType"
                   value={formData.bloodType}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+                  className="w-full px-4 py-2.5 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
                 >
                   <option value="">{t('form.bloodTypeOptions.unknown')}</option>
                   <option value="A+">A+</option>
@@ -319,10 +321,10 @@ export function PatientRegistrationModal({
           </form>
         </div>
 
-        <DialogFooter className="px-6 py-4 border-t border-slate-100 bg-[#f8fafc]">
+        <DialogFooter className="px-6 py-4 border-t border-border bg-surface">
           <button
             onClick={handleClose}
-            className="px-6 py-2.5 text-sm font-bold text-[#64748b] hover:bg-[#e5e7eb]/50 rounded-xl transition-all cursor-pointer"
+            className="px-6 py-2.5 text-sm font-bold text-muted-foreground hover:bg-fill-strong/50 rounded-xl transition-all cursor-pointer"
           >
             {t('actions.cancel')}
           </button>
@@ -330,11 +332,11 @@ export function PatientRegistrationModal({
             form="registration-form"
             type="submit"
             disabled={isSubmitting}
-            className="flex items-center gap-2 px-8 py-2.5 bg-[#1392ec] text-white text-sm font-bold rounded-xl hover:bg-[#1180d0] transition-all shadow-lg shadow-[#1392ec]/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="flex items-center gap-2 px-8 py-2.5 bg-primary text-primary-foreground text-sm font-bold rounded-xl hover:bg-primary/90 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {isSubmitting ? (
               <>
-                <CircleNotchIcon className="animate-spin" size={18} weight="bold" />
+                <CircleNotchIcon className="animate-spin" size={18} />
                 {t('actions.registering')}
               </>
             ) : (

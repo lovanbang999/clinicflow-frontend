@@ -15,6 +15,7 @@ import { User } from '@/types';
 import { SuspendUserDialog } from './SuspendUserDialog';
 import { DeleteUserDialog } from './DeleteUserDialog';
 import { getLeadingInitials } from '@/lib/utils/helpers';
+import { useFormat } from '@/hooks/useFormat';
 
 type Status = 'Active' | 'Inactive';
 type SortKey = 'fullName' | 'createdAt';
@@ -22,12 +23,12 @@ type SortDir = 'asc' | 'desc';
 
 const STATUS_STYLES: Record<Status, { wrapper: string; dot: string }> = {
   Active: {
-    wrapper: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-    dot: 'bg-emerald-500',
+    wrapper: 'bg-done-soft text-done border-done/25',
+    dot: 'bg-done',
   },
   Inactive: {
-    wrapper: 'bg-red-50 text-red-700 border-red-100',
-    dot: 'bg-red-500',
+    wrapper: 'bg-destructive-soft text-destructive border-destructive/25',
+    dot: 'bg-destructive',
   },
 };
 
@@ -41,8 +42,8 @@ interface AdminUserTableProps {
 }
 
 function SortIcon({ col, sortKey, sortDir }: { col: SortKey; sortKey: SortKey; sortDir: SortDir }) {
-  if (col !== sortKey) return <CaretUpDownIcon size={13} className="text-slate-400" />;
-  return sortDir === 'asc' ? <CaretUpIcon size={13} className="text-[#1392ec]" weight="bold" /> : <CaretDownIcon size={13} className="text-[#1392ec]" weight="bold" />;
+  if (col !== sortKey) return <CaretUpDownIcon size={13} className="text-muted-foreground" />;
+  return sortDir === 'asc' ? <CaretUpIcon size={13} className="text-primary" /> : <CaretDownIcon size={13} className="text-primary" />;
 }
 
 export function AdminUserTable({
@@ -54,7 +55,8 @@ export function AdminUserTable({
   onDelete,
 }: AdminUserTableProps) {
   const t = useTranslations('adminUsers');
-  const tRoles = useTranslations('staff.roles');
+  const formats = useFormat();
+  const tRoles = useTranslations('domain.roles');
   const tPassword = useTranslations('staff.temporaryPassword');
   const [suspendConfirmUser, setSuspendConfirmUser] = useState<User | null>(null);
   const [deleteConfirmUser, setDeleteConfirmUser] = useState<User | null>(null);
@@ -86,43 +88,43 @@ export function AdminUserTable({
     <div className="overflow-x-auto flex-1">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="bg-[#f8fafc] border-b border-[#e5e7eb]">
+          <tr className="bg-surface border-b border-border">
             {/* Sortable: user (fullName) */}
             <th
               onClick={() => handleSort('fullName')}
-              className="py-4 px-6 text-xs font-bold text-[#64748b] uppercase tracking-wider cursor-pointer hover:text-[#1392ec] select-none"
+              className="py-4 px-6 text-xs font-medium text-muted-foreground cursor-pointer hover:text-primary select-none"
             >
               <span className="flex items-center gap-1.5">
                 {t('table.columns.user')}
                 <SortIcon col="fullName" sortKey={sortKey} sortDir={sortDir} />
               </span>
             </th>
-            <th className="py-4 px-6 text-xs font-bold text-[#64748b] uppercase tracking-wider">
+            <th className="py-4 px-6 text-xs font-medium text-muted-foreground">
               {t('table.columns.role')}
             </th>
             {/* Status - not sortable */}
-            <th className="py-4 px-6 text-xs font-bold text-[#64748b] uppercase tracking-wider">
+            <th className="py-4 px-6 text-xs font-medium text-muted-foreground">
               {t('table.columns.status')}
             </th>
             {/* Sortable: joinedDate */}
             <th
               onClick={() => handleSort('createdAt')}
-              className="py-4 px-6 text-xs font-bold text-[#64748b] uppercase tracking-wider cursor-pointer hover:text-[#1392ec] select-none"
+              className="py-4 px-6 text-xs font-medium text-muted-foreground cursor-pointer hover:text-primary select-none"
             >
               <span className="flex items-center gap-1.5">
                 {t('table.columns.joinedDate')}
                 <SortIcon col="createdAt" sortKey={sortKey} sortDir={sortDir} />
               </span>
             </th>
-            <th className="py-4 px-6 text-xs font-bold text-[#64748b] uppercase tracking-wider text-right">
+            <th className="py-4 px-6 text-xs font-medium text-muted-foreground text-right">
               {t('table.columns.action')}
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#e5e7eb]">
+        <tbody className="divide-y divide-border">
           {sortedUsers.length === 0 && !loadingList ? (
             <tr>
-              <td colSpan={5} className="py-16 text-center text-[#94a3b8] text-sm">
+              <td colSpan={5} className="py-16 text-center text-muted-foreground text-sm">
                 {t('table.empty')}
               </td>
             </tr>
@@ -133,26 +135,26 @@ export function AdminUserTable({
               return (
                 <tr
                   key={u.id}
-                  className="hover:bg-gray-50 transition-colors group"
+                  className="hover:bg-surface transition-colors group"
                 >
                   {/* User */}
                   <td className="py-4 px-6">
                     <div className="flex items-center gap-4">
                       {u.avatar ? (
                         <div
-                          className="size-10 rounded-full bg-cover bg-center border border-[#e5e7eb] shrink-0"
+                          className="size-10 rounded-full bg-cover bg-center border border-border shrink-0"
                           style={{ backgroundImage: `url("${u.avatar}")` }}
                         />
                       ) : (
                         <div
-                          className="size-10 rounded-full flex items-center justify-center font-bold text-sm border shrink-0 bg-blue-100 text-blue-600 border-blue-200"
+                          className="size-10 rounded-full flex items-center justify-center font-bold text-sm border shrink-0 bg-soft text-primary border-primary/25"
                         >
                           {getLeadingInitials(u.fullName)}
                         </div>
                       )}
                       <div>
-                        <p className="text-sm font-bold text-[#111518]">{u.fullName}</p>
-                        <p className="text-[13px] text-[#64748b]">{u.username ?? u.email}</p>
+                        <p className="text-sm font-bold text-foreground">{u.fullName}</p>
+                        <p className="text-xs text-muted-foreground">{u.username ?? u.email}</p>
                       </div>
                     </div>
                   </td>
@@ -163,7 +165,7 @@ export function AdminUserTable({
                       {u.roles.map((role) => (
                         <span
                           key={role}
-                          className="rounded-full border border-[#e5e7eb] bg-slate-50 px-2.5 py-1 text-[13px] text-slate-700"
+                          className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-muted-ink"
                         >
                           {tRoles(role)}
                         </span>
@@ -183,12 +185,8 @@ export function AdminUserTable({
 
                   {/* Joined Date */}
                   <td className="py-4 px-6">
-                    <p className="text-sm font-medium text-[#64748b]">
-                      {new Date(u.createdAt).toLocaleDateString(undefined, {
-                        year: 'numeric',
-                        month: 'short',
-                        day: '2-digit',
-                      })}
+                    <p className="text-sm font-medium text-muted-foreground">
+                      {formats.date(u.createdAt)}
                     </p>
                   </td>
 
@@ -199,7 +197,7 @@ export function AdminUserTable({
                         onClick={() => onEdit(u)}
                         title={t('table.actions.edit')}
                         aria-label={t('table.actions.edit')}
-                        className="p-1.5 hover:bg-blue-50 text-[#64748b] hover:text-blue-600 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 hover:bg-soft text-muted-foreground hover:text-primary rounded-lg transition-colors cursor-pointer"
                       >
                         <PencilSimpleIcon size={18} />
                       </button>
@@ -207,22 +205,22 @@ export function AdminUserTable({
                         onClick={() => onResetPassword(u)}
                         title={tPassword('reset')}
                         aria-label={tPassword('reset')}
-                        className="p-1.5 hover:bg-blue-50 text-[#64748b] hover:text-blue-600 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 hover:bg-soft text-muted-foreground hover:text-primary rounded-lg transition-colors cursor-pointer"
                       >
                         <KeyIcon size={18} />
                       </button>
                       <button
                         onClick={() => setSuspendConfirmUser(u)}
                         title={u.isActive ? t('table.actions.suspend') : t('table.actions.reinstate')}
-                        className="p-1.5 hover:bg-amber-50 text-[#64748b] hover:text-amber-600 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 hover:bg-warn-soft text-muted-foreground hover:text-warn rounded-lg transition-colors cursor-pointer"
                       >
-                        <ProhibitIcon size={18} className={!u.isActive ? 'text-amber-600' : ''} />
+                        <ProhibitIcon size={18} className={!u.isActive ? 'text-warn' : ''} />
                       </button>
                       <button
                         onClick={() => setDeleteConfirmUser(u)}
                         title={t('table.actions.delete')}
                         aria-label={t('table.actions.delete')}
-                        className="p-1.5 hover:bg-red-50 text-[#64748b] hover:text-red-600 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 hover:bg-destructive-soft text-muted-foreground hover:text-destructive rounded-lg transition-colors cursor-pointer"
                       >
                         <TrashIcon size={18} />
                       </button>

@@ -34,10 +34,10 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({ data, onSave
   };
 
   return (
-    <Card className="border-none shadow-sm bg-slate-50/50 dark:bg-slate-900/50 backdrop-blur-sm">
+    <Card className="border-none shadow-sm bg-surface/50 backdrop-blur-sm">
       <CardHeader>
         <CardTitle className="text-xl font-bold flex items-center gap-2">
-          <span className="w-2 h-8 bg-orange-500 rounded-full" />
+          <span className="w-2 h-8 bg-warn rounded-full" />
           {t('notifications')}
         </CardTitle>
         <CardDescription>
@@ -49,22 +49,22 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({ data, onSave
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Delivery Channels */}
             <div className="space-y-4 col-span-full">
-              <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('deliveryChannels')}</h3>
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">{t('deliveryChannels')}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex items-center justify-between p-4 rounded-lg border bg-white dark:bg-slate-800">
+                <div className="flex items-center justify-between p-4 rounded-lg border bg-card">
                   <div className="space-y-0.5">
                     <Label className="text-base font-medium">{t('emailNotif')}</Label>
-                    <p className="text-sm text-slate-500">{t('emailNotifDesc')}</p>
+                    <p className="text-sm text-muted-foreground">{t('emailNotifDesc')}</p>
                   </div>
                   <Switch
                     checked={formData.enableEmailReminders}
                     onCheckedChange={(val: boolean) => handleSwitchChange('enableEmailReminders', val)}
                   />
                 </div>
-                <div className="flex items-center justify-between p-4 rounded-lg border bg-white dark:bg-slate-800 opacity-60">
+                <div className="flex items-center justify-between p-4 rounded-lg border bg-card opacity-60">
                   <div className="space-y-0.5">
                     <Label className="text-base font-medium">{t('smsNotif')}</Label>
-                    <p className="text-sm text-slate-500">{t('smsNotifUpcoming')}</p>
+                    <p className="text-sm text-muted-foreground">{t('smsNotifUpcoming')}</p>
                   </div>
                   <Switch
                     disabled
@@ -78,7 +78,7 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({ data, onSave
 
             {/* Reminder Schedule */}
             <div className="space-y-4 col-span-full">
-              <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('reminderSchedule')}</h3>
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">{t('reminderSchedule')}</h3>
               <div className="space-y-2">
                 <Label htmlFor="reminderSchedule">{t('reminderHours')}</Label>
                 <Input
@@ -87,9 +87,9 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({ data, onSave
                   value={formData.reminderSchedule || ''}
                   onChange={handleChange}
                   placeholder="24, 2, 1"
-                  className="bg-white dark:bg-slate-800"
+                  className="bg-card"
                 />
-                <p className="text-xs text-slate-500 italic">
+                <p className="text-xs text-muted-foreground italic">
                   * {t('reminderHint')}
                 </p>
               </div>
@@ -100,10 +100,10 @@ export const NotificationsTab: React.FC<NotificationsTabProps> = ({ data, onSave
             <Button
               type="submit"
               disabled={loading}
-              className="bg-orange-600 hover:bg-orange-700 text-white min-w-[120px]"
+              className="bg-warn hover:bg-warn/90 text-card min-w-[120px]"
             >
               {loading ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-card/30 border-t-card rounded-full animate-spin" />
               ) : (
                 t('saveChanges')
               )}

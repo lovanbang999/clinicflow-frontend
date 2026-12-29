@@ -22,22 +22,22 @@ type StatCard = {
 };
 
 const BADGE_STYLES: Record<BadgeVariant, string> = {
-  positive: 'text-emerald-700 bg-emerald-50',
-  neutral:  'text-[#64748b] bg-[#f1f5f9]',
-  highlight: 'text-[#1392ec] bg-[#1392ec]/10',
+  positive: 'text-done bg-done-soft',
+  neutral:  'text-muted-foreground bg-muted',
+  highlight: 'text-primary bg-soft',
 };
 
 // Skeleton card
 function SkeletonCard() {
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#e5e7eb] flex flex-col justify-between animate-pulse">
+    <div className="bg-card p-6 rounded-2xl shadow-sm border border-border flex flex-col justify-between animate-pulse">
       <div className="flex justify-between items-start">
-        <div className="size-10 rounded-lg bg-[#f1f5f9]" />
-        <div className="h-5 w-16 rounded-full bg-[#f1f5f9]" />
+        <div className="size-10 rounded-lg bg-muted" />
+        <div className="h-5 w-16 rounded-full bg-muted" />
       </div>
       <div className="mt-4 space-y-2">
-        <div className="h-3.5 w-24 rounded bg-[#f1f5f9]" />
-        <div className="h-7 w-14 rounded bg-[#e5e7eb]" />
+        <div className="h-3.5 w-24 rounded bg-muted" />
+        <div className="h-7 w-14 rounded bg-fill-strong" />
       </div>
     </div>
   );
@@ -68,7 +68,7 @@ export function DoctorStatCards({ stats, isLoading }: Props) {
       label: t('stats.totalDoctors'),
       value: stats?.totalDoctors ?? '—',
       icon: UsersThreeIcon,
-      iconBg: 'bg-blue-50 text-[#1392ec]',
+      iconBg: 'bg-soft text-primary',
       badge: {
         text: stats?.newThisMonth != null ? `+${stats.newThisMonth}` : '—',
         variant: 'positive',
@@ -78,7 +78,7 @@ export function DoctorStatCards({ stats, isLoading }: Props) {
       label: t('stats.activeNow'),
       value: stats?.activeDoctors ?? '—',
       icon: CheckCircleIcon,
-      iconBg: 'bg-emerald-50 text-emerald-600',
+      iconBg: 'bg-done-soft text-done',
       badge: { text: t('stats.stable'), variant: 'neutral' },
     },
     {
@@ -86,14 +86,14 @@ export function DoctorStatCards({ stats, isLoading }: Props) {
       // onLeaveDoctors may not exist in older API; fall back to 0
       value: (stats as (DoctorStatsResponse & { onLeaveDoctors?: number }) | undefined)?.onLeaveDoctors ?? 0,
       icon: IslandIcon,
-      iconBg: 'bg-orange-50 text-orange-600',
+      iconBg: 'bg-warn-soft text-warn',
       badge: { text: t('stats.scheduled'), variant: 'neutral' },
     },
     {
       label: t('stats.newApplications'),
       value: stats?.newThisMonth ?? '—',
       icon: UserPlusIcon,
-      iconBg: 'bg-purple-50 text-purple-600',
+      iconBg: 'bg-lab-soft text-lab',
       badge: { text: t('stats.new'), variant: 'highlight' },
     },
   ];
@@ -105,7 +105,7 @@ export function DoctorStatCards({ stats, isLoading }: Props) {
         return (
           <div
             key={card.label}
-            className="bg-white p-6 rounded-2xl shadow-sm border border-[#e5e7eb] flex flex-col justify-between transition-shadow hover:shadow-md"
+            className="bg-card p-6 rounded-2xl shadow-sm border border-border flex flex-col justify-between transition-shadow hover:shadow-md"
           >
             <div className="flex justify-between items-start">
               <div className={`size-10 rounded-lg flex items-center justify-center ${card.iconBg}`}>
@@ -118,8 +118,8 @@ export function DoctorStatCards({ stats, isLoading }: Props) {
               </span>
             </div>
             <div className="mt-4">
-              <p className="text-[#64748b] text-sm font-medium">{card.label}</p>
-              <h3 className="text-2xl font-bold text-[#111518] mt-1">{card.value}</h3>
+              <p className="text-muted-foreground text-sm font-medium">{card.label}</p>
+              <h3 className="text-2xl font-bold text-foreground mt-1">{card.value}</h3>
             </div>
           </div>
         );

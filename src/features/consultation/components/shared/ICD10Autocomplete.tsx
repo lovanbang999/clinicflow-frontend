@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { medicalRecordsApi } from '@/features/medical-records/api/medical-records';
-import { useTranslations } from 'next-intl';
+import { medicalRecordsApi, type ICD10Record } from '@/features/medical-records/api/medical-records';
+import { useLocale, useTranslations } from 'next-intl';
 
 // Inline hook implementation to avoid extra dependencies
 function useOnClickOutside<T extends HTMLElement>(ref: React.RefObject<T | null>, handler: (event: MouseEvent | TouchEvent) => void) {
@@ -25,7 +25,7 @@ function useOnClickOutside<T extends HTMLElement>(ref: React.RefObject<T | null>
 interface ICD10AutocompleteProps {
   value: string;
   onChange: (value: string) => void;
-  onSelect: (item: { code: string; name: string }) => void;
+  onSelect: (item: ICD10Record) => void;
   placeholder?: string;
   className?: string;
   disabled?: boolean;
@@ -33,8 +33,9 @@ interface ICD10AutocompleteProps {
 
 export function ICD10Autocomplete({ value, onChange, onSelect, placeholder, className, disabled }: ICD10AutocompleteProps) {
   const t = useTranslations('common');
+  const locale = useLocale();
   const [query, setQuery] = useState(value);
-  const [results, setResults] = useState<{ code: string; name: string }[]>([]);
+  const [results, setResults] = useState<ICD10Record[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   
@@ -70,7 +71,7 @@ export function ICD10Autocomplete({ value, onChange, onSelect, placeholder, clas
     return () => clearTimeout(timer);
   }, [query]);
 
-  const handleSelect = (item: { code: string; name: string }) => {
+  const handleSelect = (item: ICD10Record) => {
     setQuery(item.code);
     setIsOpen(false);
     onSelect(item);
@@ -93,23 +94,23 @@ export function ICD10Autocomplete({ value, onChange, onSelect, placeholder, clas
       />
       
       {isOpen && results.length > 0 && (
-        <div className="absolute z-50 mt-1 w-[350px] bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+        <div className="absolute z-50 mt-1 w-[350px] bg-card border border-border rounded-lg shadow-lg max-h-60 overflow-y-auto">
           {results.map((item) => (
             <div
               key={item.code}
-              className="px-3 py-2 hover:bg-blue-50 cursor-pointer border-b border-gray-50 last:border-0"
+              className="px-3 py-2 hover:bg-soft cursor-pointer border-b border-border last:border-0"
               onClick={() => handleSelect(item)}
             >
-              <div className="text-[13px] font-medium text-slate-800">{item.code}</div>
-              <div className="text-[11px] text-slate-500 truncate">{item.name}</div>
+              <div className="text-xs font-medium text-foreground">{item.code}</div>
+              <div className="text-xs text-muted-foreground truncate">{locale === 'vi' ? item.name : item.nameEn || item.name}</div>
             </div>
           ))}
         </div>
       )}
       
       {isOpen && isLoading && query.length >= 2 && results.length === 0 && (
-        <div className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg px-3 py-2">
-          <div className="text-[11px] text-slate-500 text-center animate-pulse">{t('searching')}</div>
+        <div className="absolute z-50 mt-1 w-full bg-card border border-border rounded-lg shadow-lg px-3 py-2">
+          <div className="text-xs text-muted-foreground text-center animate-pulse">{t('searching')}</div>
         </div>
       )}
     </div>

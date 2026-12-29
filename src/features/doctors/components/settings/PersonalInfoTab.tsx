@@ -29,11 +29,11 @@ export function PersonalInfoTab({
   const t = useTranslations('doctorSettings.personal');
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-      <h2 className="text-sm font-bold text-slate-700 uppercase tracking-wider">{t('title')}</h2>
+    <div className="bg-card rounded-2xl border border-border shadow-sm p-6 space-y-4">
+      <h2 className="text-sm font-bold text-muted-ink uppercase tracking-wider">{t('title')}</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="text-xs font-semibold text-slate-500 mb-1.5 block">{t('fullName')}</label>
+          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('fullName')}</label>
           <Input
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
@@ -41,7 +41,7 @@ export function PersonalInfoTab({
           />
         </div>
         <div>
-          <label className="text-xs font-semibold text-slate-500 mb-1.5 block">{t('phone')}</label>
+          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('phone')}</label>
           <Input
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -50,11 +50,11 @@ export function PersonalInfoTab({
           />
         </div>
         <div>
-          <label className="text-xs font-semibold text-slate-500 mb-1.5 block">{t('email')}</label>
+          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('email')}</label>
           <Input
             value={email}
             disabled
-            className="h-10 rounded-xl bg-slate-50 text-slate-400"
+            className="h-10 rounded-xl bg-surface text-muted-foreground"
           />
         </div>
       </div>
@@ -62,9 +62,9 @@ export function PersonalInfoTab({
         <Button
           onClick={onSave}
           disabled={savingProfile || isLoading}
-          className="bg-[#1392ec] hover:bg-[#1180d0] text-white cursor-pointer gap-2 rounded-xl"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer gap-2 rounded-xl"
         >
-          <FloppyDiskIcon size={16} weight="bold" />
+          <FloppyDiskIcon size={16} />
           {savingProfile ? t('saving') : t('saveBtn')}
         </Button>
       </div>

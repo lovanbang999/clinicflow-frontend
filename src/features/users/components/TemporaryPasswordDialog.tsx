@@ -46,15 +46,15 @@ export function TemporaryPasswordDialog({ issued, onClose }: TemporaryPasswordDi
           <AlertDialogTitle>{t('title', { name: issued?.fullName ?? '' })}</AlertDialogTitle>
           <AlertDialogDescription>{t('description')}</AlertDialogDescription>
         </AlertDialogHeader>
-        <dl className="space-y-3 rounded-xl border border-[#e5e7eb] p-4">
+        <dl className="space-y-3 rounded-xl border border-border p-4">
           <div>
-            <dt className="text-[13px] text-slate-500">{t('username')}</dt>
-            <dd className="font-mono text-base text-[#111518]">{issued?.username}</dd>
+            <dt className="text-xs text-muted-foreground">{t('username')}</dt>
+            <dd className="font-mono text-base text-foreground">{issued?.username}</dd>
           </div>
           <div className="flex items-end justify-between gap-4">
             <div>
-              <dt className="text-[13px] text-slate-500">{t('password')}</dt>
-              <dd className="select-all font-mono text-lg font-semibold text-[#111518]">
+              <dt className="text-xs text-muted-foreground">{t('password')}</dt>
+              <dd className="select-all font-mono text-lg font-semibold text-foreground">
                 {issued?.password}
               </dd>
             </div>
@@ -66,7 +66,7 @@ export function TemporaryPasswordDialog({ issued, onClose }: TemporaryPasswordDi
         </dl>
         <AlertDialogFooter>
           <AlertDialogAction
-            className="cursor-pointer bg-[#0f75bd] hover:bg-[#0b5c96]"
+            className="cursor-pointer bg-primary hover:bg-primary/90"
             onClick={() => {
               setIsCopied(false);
               onClose();

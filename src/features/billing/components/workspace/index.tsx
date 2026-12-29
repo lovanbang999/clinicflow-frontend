@@ -8,6 +8,8 @@ import { BillingDetailWorkspace } from './BillingDetailWorkspace';
 import { useLabOrderSocket } from '@/features/lab/hooks/useLabOrderSocket';
 import { ReceiptIcon } from '@phosphor-icons/react';
 import { useTranslations } from 'next-intl';
+import { useLiveData } from '@/hooks/useLiveData';
+import { ConnectionNotice } from '@/components/ui/connection-notice';
 
 interface BillingWorkspaceProps {
   preSelectedBookingId?: string | null;
@@ -54,7 +56,8 @@ export function BillingWorkspace({ preSelectedBookingId }: BillingWorkspaceProps
   }, [searchQuery, fetchWorkspaceQueue]);
 
   // WebSocket sync
-  const { onBillingRefresh } = useLabOrderSocket();
+  const { onBillingRefresh, isConnected } = useLabOrderSocket();
+  const { isLost } = useLiveData(isConnected, () => void handleRefresh());
   useEffect(() => {
     if (!onBillingRefresh) return;
     return onBillingRefresh(() => {
@@ -66,10 +69,11 @@ export function BillingWorkspace({ preSelectedBookingId }: BillingWorkspaceProps
 
   return (
     <div className="flex flex-col h-[calc(100vh-140px)]">
+      <ConnectionNotice isLost={isLost} onReload={() => void handleRefresh()} />
       {/* Top metrics always visible */}
       <BillingKpiStrip kpis={workspaceKpis} isLoading={loadingKpis} />
 
-      <div className="flex-1 flex overflow-hidden bg-white border border-slate-100 rounded-3xl shadow-sm">
+      <div className="flex-1 flex overflow-hidden bg-card border border-border rounded-3xl shadow-sm">
         {/* Left Queue Panel (Fixed width) */}
         <div className="w-[380px] h-full shrink-0">
           <BillingQueuePanel
@@ -82,18 +86,18 @@ export function BillingWorkspace({ preSelectedBookingId }: BillingWorkspaceProps
         </div>
 
         {/* Right Detail Panel (Flexible) */}
-        <div className="flex-1 h-full bg-white relative overflow-hidden">
+        <div className="flex-1 h-full bg-card relative overflow-hidden">
           {selectedBookingId && selectedItem ? (
             <BillingDetailWorkspace 
               bookingId={selectedBookingId}
               onRefreshQueue={handleRefresh}
             />
           ) : (
-            <div className="flex flex-col items-center justify-center h-full text-slate-400 bg-slate-50/30">
-              <div className="w-20 h-20 rounded-3xl bg-white shadow-xl shadow-slate-200/50 flex items-center justify-center mb-6">
-                <ReceiptIcon size={40} weight="duotone" className="text-slate-200" />
+            <div className="flex flex-col items-center justify-center h-full text-muted-foreground bg-surface/30">
+              <div className="w-20 h-20 rounded-3xl bg-card shadow-xl flex items-center justify-center mb-6">
+                <ReceiptIcon size={40} className="text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-bold text-slate-800">{t('workspace.title')}</h3>
+              <h3 className="text-lg font-bold text-foreground">{t('workspace.title')}</h3>
               <p className="max-w-xs text-center text-sm font-medium mt-2 leading-relaxed">
                 {t('workspace.placeholder')}
               </p>

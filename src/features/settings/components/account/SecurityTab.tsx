@@ -8,15 +8,10 @@ import { Button } from '@/components/ui/button';
 import { useTranslations } from 'next-intl';
 import { useProfile } from '@/features/auth/hooks/useProfile';
 import { toast } from 'sonner';
-import { ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ShieldCheckIcon, ShieldWarningIcon } from '@phosphor-icons/react';
 
-interface SecurityTabProps {
-  /** Translation namespace that holds this tab's labels. */
-  namespace: string;
-}
-
-export function SecurityTab({ namespace }: SecurityTabProps) {
-  const t = useTranslations(namespace);
+export function SecurityTab() {
+  const t = useTranslations('receptionistSettings.security');
   const { isLoading, changePassword } = useProfile();
   
   const [formData, setFormData] = useState({
@@ -59,14 +54,14 @@ export function SecurityTab({ namespace }: SecurityTabProps) {
   };
 
   return (
-    <Card className="border-none shadow-sm bg-white dark:bg-slate-900 overflow-hidden relative">
+    <Card className="border-none shadow-sm bg-card overflow-hidden relative">
       <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none">
-         <ShieldAlert className="w-64 h-64 -mr-16 -mt-16 rotate-12" />
+         <ShieldWarningIcon className="w-64 h-64 -mr-16 -mt-16 rotate-12" />
       </div>
 
       <CardHeader className="relative z-10">
         <CardTitle className="text-xl font-bold flex items-center gap-2">
-          <span className="w-2 h-8 bg-emerald-500 rounded-full" />
+          <span className="w-2 h-8 bg-done rounded-full" />
           {t('title')}
         </CardTitle>
         <CardDescription>
@@ -86,7 +81,7 @@ export function SecurityTab({ namespace }: SecurityTabProps) {
                 value={formData.currentPassword}
                 onChange={handleChange}
                 placeholder="••••••••"
-                className="bg-slate-50 dark:bg-slate-800"
+                className="bg-surface"
                 required
               />
             </div>
@@ -100,7 +95,7 @@ export function SecurityTab({ namespace }: SecurityTabProps) {
                 value={formData.newPassword}
                 onChange={handleChange}
                 placeholder="••••••••"
-                className="bg-slate-50 dark:bg-slate-800 focus-visible:ring-emerald-500"
+                className="bg-surface focus-visible:ring-done"
                 required
               />
             </div>
@@ -114,7 +109,7 @@ export function SecurityTab({ namespace }: SecurityTabProps) {
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 placeholder="••••••••"
-                className="bg-slate-50 dark:bg-slate-800 focus-visible:ring-emerald-500"
+                className="bg-surface focus-visible:ring-done"
                 required
               />
             </div>
@@ -124,16 +119,16 @@ export function SecurityTab({ namespace }: SecurityTabProps) {
             <Button
               type="submit"
               disabled={isLoading || !formData.currentPassword || !formData.newPassword || !formData.confirmPassword}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white min-w-[160px] rounded-xl h-11"
+              className="bg-done hover:bg-done/90 text-card min-w-[160px] rounded-xl h-11"
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-card/30 border-t-card rounded-full animate-spin" />
                   {t('savingBtn')}
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4" />
+                  <ShieldCheckIcon className="w-4 h-4" />
                   {t('saveBtn')}
                 </div>
               )}

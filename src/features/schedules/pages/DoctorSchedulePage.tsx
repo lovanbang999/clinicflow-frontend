@@ -22,7 +22,7 @@ export default function DoctorSchedulePage() {
 
   if (!user) {
     return (
-      <div className="flex items-center justify-center h-48 text-slate-400 text-sm">
+      <div className="flex items-center justify-center h-48 text-muted-foreground text-sm">
         {t('loading')}
       </div>
     );
@@ -33,14 +33,14 @@ export default function DoctorSchedulePage() {
       <div className="mx-auto p-6 space-y-6">
       {/* Page header */}
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t('title')}</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           {t('description')}
         </p>
       </div>
 
       {/* Tab bar */}
-      <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-fit">
+      <div className="flex items-center gap-1 bg-muted p-1 rounded-xl w-fit">
         {tabs.map(({ key, label, icon: Icon }) => (
           <button
             key={key}
@@ -48,11 +48,11 @@ export default function DoctorSchedulePage() {
             className={cn(
               'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer',
               activeTab === key
-                ? 'bg-white dark:bg-slate-900 text-[#1392ec] shadow-sm'
-                : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300',
+                ? 'bg-card text-primary shadow-sm'
+                : 'text-muted-foreground hover:text-muted-ink ',
             )}
           >
-            <Icon size={15} weight={activeTab === key ? 'duotone' : 'regular'} />
+            <Icon size={15} weight={activeTab === key ? 'fill' : 'regular'} />
             {label}
           </button>
         ))}

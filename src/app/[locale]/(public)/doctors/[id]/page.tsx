@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import type { Locale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { DoctorProfilePageContent } from '@/features/doctors/components/directory/DoctorProfilePageContent';
 import { createPageMetadata } from '@/lib/seo/metadata';
 
 type Props = {
-  params: Promise<{ locale: string; id: string }>;
+  params: Promise<{ locale: Locale; id: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

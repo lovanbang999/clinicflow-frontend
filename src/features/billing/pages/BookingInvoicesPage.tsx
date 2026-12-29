@@ -29,16 +29,19 @@ import { QuickAddInvoiceModal } from '@/features/billing/components/QuickAddInvo
 import { AddInvoiceItemDto } from '@/features/billing/api/billing';
 import { useTranslations } from 'next-intl';
 import { InvoiceCard } from '@/features/billing/components/InvoiceCard';
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 import { usePermissions } from '@/lib/auth/usePermissions';
+import { useFormat } from '@/hooks/useFormat';
+import { useTestName } from '@/hooks/useTestName';
 
 // Main Page
 
 export default function BookingInvoicesPage() {
+  const tIcon = useTranslations('ui.iconButtons');
+  const testName = useTestName();
+  const formats = useFormat();
   const allowed = usePermissions();
   const t = useTranslations('receptionistBilling.bookingInvoices');
-  const formatCurrency = useLocaleCurrency();
   const params = useParams();
   const router = useRouter();
   const bookingId = params.bookingId as string;
@@ -180,9 +183,9 @@ export default function BookingInvoicesPage() {
   };
 
   const INVOICE_TYPES = [
-    { type: InvoiceType.CONSULTATION, label: t('types.CONSULTATION'), icon: <StethoscopeIcon size={16} weight="bold" />, btnColor: 'bg-blue-600 hover:bg-blue-700 text-white' },
-    { type: InvoiceType.SERVICE, label: t('types.SERVICE'), icon: <TestTubeIcon size={16} weight="bold" />, btnColor: 'bg-violet-600 hover:bg-violet-700 text-white' },
-    { type: InvoiceType.PHARMACY, label: t('types.PHARMACY'), icon: <PillIcon size={16} weight="bold" />, btnColor: 'bg-emerald-600 hover:bg-emerald-700 text-white' },
+    { type: InvoiceType.CONSULTATION, label: t('types.CONSULTATION'), icon: <StethoscopeIcon size={16} />, btnColor: 'bg-primary hover:bg-primary/90 text-primary-foreground' },
+    { type: InvoiceType.SERVICE, label: t('types.SERVICE'), icon: <TestTubeIcon size={16} />, btnColor: 'bg-lab hover:bg-lab/90 text-card' },
+    { type: InvoiceType.PHARMACY, label: t('types.PHARMACY'), icon: <PillIcon size={16} />, btnColor: 'bg-done hover:bg-done/90 text-card' },
   ];
 
   // Summary stats
@@ -204,31 +207,32 @@ export default function BookingInvoicesPage() {
   return (
     <div className="mx-auto py-4 px-8 space-y-6">
       {/* Header */}
-      <div className="flex items-center gap-4 border-b border-slate-200 pb-4">
+      <div className="flex items-center gap-4 border-b border-border pb-4">
         <button
+          aria-label={tIcon('previous')}
           onClick={() => router.back()}
-          className="p-2 hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
+          className="p-2 hover:bg-muted rounded-full transition-colors cursor-pointer"
         >
-          <CaretLeftIcon size={20} className="text-slate-600" />
+          <CaretLeftIcon size={20} className="text-muted-ink" />
         </button>
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-800">
-            <ReceiptIcon size={28} weight="duotone" className="text-[#1392ec]" />
+          <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-foreground">
+            <ReceiptIcon size={28} className="text-primary" />
             {loadingBooking ? <Skeleton className="h-8 w-48" /> : (booking?.patientProfile?.fullName || t('patientVisitHub'))}
           </h1>
-          <p className="text-sm text-slate-500 mt-0.5 font-medium">
-            {t('bookingCode')}: <span className="font-mono text-slate-700 tracking-wide">{loadingBooking ? '...' : (booking?.bookingCode || bookingId)}</span>
+          <p className="text-sm text-muted-foreground mt-0.5 font-medium">
+            {t('bookingCode')}: <span className="font-mono text-muted-ink tracking-wide">{loadingBooking ? '...' : (booking?.bookingCode || bookingId)}</span>
           </p>
         </div>
       </div>
 
       {/* AWAITING_RESULTS Banner — patient is at the lab */}
       {booking?.status === BookingStatus.AWAITING_RESULTS && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 flex items-center gap-3">
-          <FlaskIcon size={24} weight="fill" className="text-amber-600 shrink-0" />
+        <div className="rounded-xl border border-warn/25 bg-warn-soft p-4 flex items-center gap-3">
+          <FlaskIcon size={24} weight="fill" className="text-warn shrink-0" />
           <div>
-            <p className="font-semibold text-amber-800 text-sm">{t('atLabTitle')}</p>
-            <p className="text-xs text-amber-600 mt-0.5">{t('atLabDesc')}</p>
+            <p className="font-semibold text-warn text-sm">{t('atLabTitle')}</p>
+            <p className="text-xs text-warn mt-0.5">{t('atLabDesc')}</p>
           </div>
         </div>
       )}
@@ -242,13 +246,13 @@ export default function BookingInvoicesPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* LEFT COLUMN: Service Details (62%) */}
         <div className="lg:col-span-8 space-y-6">
-          <h2 className="text-base font-bold text-slate-800 flex items-center gap-2">
-            <span className="w-1.5 h-5 bg-[#1392ec] rounded-full"></span> {t('serviceDetailTitle')}
+          <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+            <span className="w-1.5 h-5 bg-primary rounded-full"></span> {t('serviceDetailTitle')}
           </h2>
 
           {/* Consultation Section */}
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-muted-ink uppercase tracking-wider flex items-center gap-2">
               <StethoscopeIcon size={18} /> {t('consultationSection')}
             </h3>
             {consultationInvoices.length > 0 ? (
@@ -256,9 +260,9 @@ export default function BookingInvoicesPage() {
                 <InvoiceCard key={inv.id} invoice={inv} onPay={handlePay} onView={(inv) => router.push(`/receptionist/billing/${inv.id}`)} onPrintInvoice={handlePrintInvoice} onPrintTicket={handlePrintTicket} onDelete={(inv) => deleteInvoice(inv.id, bookingId)} />
               ))
             ) : (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex items-center justify-between">
-                <span className="text-slate-500 text-sm">{t('emptyConsultation')}</span>
-                <Button size="sm" onClick={() => handleCreateInvoice(InvoiceType.CONSULTATION)} disabled={processingPayment || creatingType !== null} className="bg-blue-600 hover:bg-blue-700 text-white cursor-pointer h-8 text-xs">
+              <div className="rounded-xl border border-border bg-surface p-4 flex items-center justify-between">
+                <span className="text-muted-foreground text-sm">{t('emptyConsultation')}</span>
+                <Button size="sm" onClick={() => handleCreateInvoice(InvoiceType.CONSULTATION)} disabled={processingPayment || creatingType !== null} className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer h-8 text-xs">
                   {creatingType === InvoiceType.CONSULTATION ? '⏳' : <PlusIcon size={14} className="mr-1" />} {t('createConsultationInvoice')}
                 </Button>
               </div>
@@ -267,28 +271,28 @@ export default function BookingInvoicesPage() {
 
           {/* Laboratory Section */}
           <div className="space-y-3 pt-2">
-            <h3 className="text-sm font-semibold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-muted-ink uppercase tracking-wider flex items-center gap-2">
               <TestTubeIcon size={18} /> {t('labSection')}
             </h3>
             
             {hasPendingLabs && (
-              <div className="rounded-xl border-l-4 border-l-amber-400 border border-y-amber-200 border-r-amber-200 bg-amber-50/50 p-4">
+              <div className="rounded-xl border-l-4 border-l-warn border border-y-warn/25 border-r-warn/25 bg-warn-soft p-4">
                 <div className="flex items-start gap-3">
-                  <WarningCircleIcon size={20} weight="fill" className="text-amber-500 mt-0.5 shrink-0" />
+                  <WarningCircleIcon size={20} weight="fill" className="text-warn mt-0.5 shrink-0" />
                   <div className="flex-1">
-                    <p className="font-semibold text-amber-800 text-sm">
+                    <p className="font-semibold text-warn text-sm">
                       {t('pendingLabAlert', { count: pendingLabOrders.length })}
                     </p>
                     <ul className="mt-1.5 mb-3 space-y-1">
                       {pendingLabOrders.map((order) => (
-                        <li key={order.id} className="text-xs text-amber-700 flex items-center gap-2 bg-amber-100/50 w-fit px-2 py-1 rounded-md">
-                          <TestTubeIcon size={12} weight="bold" />
-                          {order.testName}
+                        <li key={order.id} className="text-xs text-warn flex items-center gap-2 bg-warn-soft w-fit px-2 py-1 rounded-md">
+                          <TestTubeIcon size={12} />
+                          {testName(order)}
                         </li>
                       ))}
                     </ul>
-                    <Button size="sm" onClick={() => handleCreateInvoice(InvoiceType.SERVICE)} disabled={processingPayment || creatingType !== null} className="bg-amber-500 hover:bg-amber-600 text-white cursor-pointer h-8 text-xs w-full sm:w-auto shadow-sm">
-                      {creatingType === InvoiceType.SERVICE ? '⏳' : <TestTubeIcon size={14} weight="bold" className="mr-1.5" />} {t('createLabInvoice')}
+                    <Button size="sm" onClick={() => handleCreateInvoice(InvoiceType.SERVICE)} disabled={processingPayment || creatingType !== null} className="bg-warn hover:bg-warn/90 text-card cursor-pointer h-8 text-xs w-full sm:w-auto shadow-sm">
+                      {creatingType === InvoiceType.SERVICE ? '⏳' : <TestTubeIcon size={14} className="mr-1.5" />} {t('createLabInvoice')}
                     </Button>
                   </div>
                 </div>
@@ -300,15 +304,15 @@ export default function BookingInvoicesPage() {
                 <InvoiceCard key={inv.id} invoice={inv} onPay={handlePay} onView={(inv) => router.push(`/receptionist/billing/${inv.id}`)} onPrintInvoice={handlePrintInvoice} onPrintTicket={handlePrintTicket} onDelete={(inv) => deleteInvoice(inv.id, bookingId)} />
               ))
             ) : (!hasPendingLabs && (
-              <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-4 text-center">
-                <span className="text-slate-400 text-sm font-medium">{t('emptyLab')}</span>
+              <div className="rounded-xl border border-border bg-surface/50 p-4 text-center">
+                <span className="text-muted-foreground text-sm font-medium">{t('emptyLab')}</span>
               </div>
             ))}
           </div>
 
           {/* Pharmacy Section */}
           <div className="space-y-3 pt-2">
-            <h3 className="text-sm font-semibold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-muted-ink uppercase tracking-wider flex items-center gap-2">
               <PillIcon size={18} /> {t('pharmacySection')}
             </h3>
             {pharmacyInvoices.length > 0 ? (
@@ -317,17 +321,17 @@ export default function BookingInvoicesPage() {
               ))
             ) : booking?.status === BookingStatus.COMPLETED ? (
               // B8 (v5.0): Only show pharmacy create button after doctor marks COMPLETED
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
+              <div className="rounded-xl border border-done/25 bg-done-soft p-4">
                 <div className="flex items-start gap-3">
-                  <PillIcon size={20} weight="fill" className="text-emerald-600 mt-0.5 shrink-0" />
+                  <PillIcon size={20} weight="fill" className="text-done mt-0.5 shrink-0" />
                   <div className="flex-1">
-                    <p className="font-semibold text-emerald-800 text-sm">{t('buyMedicineTitle')}</p>
-                    <p className="text-xs text-emerald-600 mt-1 mb-3">{t('buyMedicineDesc')}</p>
+                    <p className="font-semibold text-done text-sm">{t('buyMedicineTitle')}</p>
+                    <p className="text-xs text-done mt-1 mb-3">{t('buyMedicineDesc')}</p>
                     <Button
                       size="sm"
                       onClick={() => handleCreateInvoice(InvoiceType.PHARMACY)}
                       disabled={processingPayment || creatingType !== null}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer h-8 text-xs"
+                      className="bg-done hover:bg-done/90 text-card cursor-pointer h-8 text-xs"
                     >
                       {creatingType === InvoiceType.PHARMACY ? '⏳' : <PlusIcon size={14} className="mr-1" />}
                       {t('createPharmacyInvoice')}
@@ -336,8 +340,8 @@ export default function BookingInvoicesPage() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-4 text-center">
-                <span className="text-slate-400 text-sm font-medium">{t('medicineLater')}</span>
+              <div className="rounded-xl border border-border bg-surface/50 p-4 text-center">
+                <span className="text-muted-foreground text-sm font-medium">{t('medicineLater')}</span>
               </div>
             )}
           </div>
@@ -346,45 +350,45 @@ export default function BookingInvoicesPage() {
         {/* RIGHT COLUMN: Payment Summary Hub (38%) */}
         <div className="lg:col-span-4">
           <div className="sticky top-6 space-y-4">
-            <Card className="rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              <div className="p-5 bg-slate-50/80 border-b border-slate-100">
-                <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                  <ReceiptIcon size={20} weight="fill" className="text-slate-400" /> {t('cartTitle')}
+            <Card className="rounded-2xl border border-border shadow-sm overflow-hidden">
+              <div className="p-5 bg-surface/80 border-b border-border">
+                <h3 className="font-bold text-foreground flex items-center gap-2">
+                  <ReceiptIcon size={20} weight="fill" className="text-muted-foreground" /> {t('cartTitle')}
                 </h3>
               </div>
               
               <div className="p-5 space-y-4">
-                <div className="flex justify-between items-center pb-3 border-b border-slate-100">
-                  <span className="text-slate-500 text-sm">{t('grandTotal')} ({totalInvoices})</span>
-                  <span className="font-semibold text-slate-800">{formatCurrency(grandTotal)}</span>
+                <div className="flex justify-between items-center pb-3 border-b border-border">
+                  <span className="text-muted-foreground text-sm">{t('grandTotal')} ({totalInvoices})</span>
+                  <span className="font-semibold text-foreground">{formats.money(grandTotal)}</span>
                 </div>
                 
-                <div className="flex justify-between items-center pb-3 border-b border-slate-100">
-                  <span className="text-slate-500 text-sm flex items-center gap-1.5">
-                    <CheckCircleIcon size={16} weight="fill" className="text-emerald-500" /> {t('paidAmountLabel')} ({paidCount})
+                <div className="flex justify-between items-center pb-3 border-b border-border">
+                  <span className="text-muted-foreground text-sm flex items-center gap-1.5">
+                    <CheckCircleIcon size={16} weight="fill" className="text-done" /> {t('paidAmountLabel')} ({paidCount})
                   </span>
-                  <span className="font-semibold text-emerald-600">{formatCurrency(paidTotal)}</span>
+                  <span className="font-semibold text-done">{formats.money(paidTotal)}</span>
                 </div>
 
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-700 font-medium flex items-center gap-1.5">
-                    <ClockIcon size={16} weight="fill" className="text-amber-500" /> {t('debtAmountLabel')} ({pendingCount})
+                  <span className="text-muted-ink font-medium flex items-center gap-1.5">
+                    <ClockIcon size={16} weight="fill" className="text-warn" /> {t('debtAmountLabel')} ({pendingCount})
                   </span>
-                  <span className="text-xl font-bold text-amber-600">{formatCurrency(unpaidTotal)}</span>
+                  <span className="text-xl font-bold text-warn">{formats.money(unpaidTotal)}</span>
                 </div>
               </div>
 
               {pendingCount > 0 && (
                 <div className="p-5 pt-0">
-                  <div className="rounded-xl bg-amber-50 p-3 mb-4">
-                    <p className="text-xs text-amber-700 font-medium">{t('debtWarning', { count: pendingCount })}</p>
+                  <div className="rounded-xl bg-warn-soft p-3 mb-4">
+                    <p className="text-xs text-warn font-medium">{t('debtWarning', { count: pendingCount })}</p>
                   </div>
                 </div>
               )}
             </Card>
 
-            <Card className="rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-              <p className="text-sm font-semibold text-slate-700">{t('quickAddService')}</p>
+            <Card className="rounded-2xl border border-border shadow-sm p-5 space-y-4">
+              <p className="text-sm font-semibold text-muted-ink">{t('quickAddService')}</p>
               <div className="flex flex-col gap-2">
                 {INVOICE_TYPES.map((cfg) => {
                   const alreadyHas = existingTypes.has(cfg.type);
@@ -394,11 +398,11 @@ export default function BookingInvoicesPage() {
                       variant={alreadyHas ? 'outline' : 'default'}
                       disabled={processingPayment || creatingType !== null}
                       onClick={() => handleCreateInvoice(cfg.type)}
-                      className={`cursor-pointer justify-start h-10 gap-2 text-sm w-full ${!alreadyHas ? cfg.btnColor : 'text-slate-600'}`}
+                      className={`cursor-pointer justify-start h-10 gap-2 text-sm w-full ${!alreadyHas ? cfg.btnColor : 'text-muted-ink'}`}
                     >
                       {creatingType === cfg.type ? <span className="animate-spin w-4 text-center">⏳</span> : cfg.icon}
                       {cfg.label}
-                      {alreadyHas && <Badge variant="secondary" className="ml-auto text-[10px] h-4 px-1">{t('alreadyCreated')}</Badge>}
+                      {alreadyHas && <Badge variant="secondary" className="ml-auto text-xs h-4 px-1">{t('alreadyCreated')}</Badge>}
                     </Button>
                   );
                 })}

@@ -21,13 +21,14 @@ import { SuspendDoctorDialog } from '@/features/doctors/components/admin/Suspend
 import { useDialogTarget } from '@/hooks/useDialogTarget';
 import { useSearchPagination } from '@/hooks/useSearchPagination';
 import { useToggleSet } from '@/hooks/useToggleSet';
+import { MissingTranslations } from '@/features/catalogue/components/MissingTranslations';
 
 const LIMIT = 10;
 
 // Helper: map BackendUser → local Doctor shape for DoctorTable (mock-compatible)
 function toLocalDoctor(u: BackendUser): Doctor {
   const p = u.doctorProfile;
-  const specialty = (p?.specialties?.[0] ?? 'Cardiology') as Specialty;
+  const specialty = (p?.specialties?.[0] ?? '') as Specialty;
   const status: DoctorStatus = u.isActive ? 'Active' : 'Inactive';
   // Check if room name exists in profile (Prisma populated type might have room object)
   const roomName = p?.room?.name || null;
@@ -157,6 +158,8 @@ export default function AdminDoctorsPage() {
 
   return (
     <div className="p-8 space-y-8">
+      <MissingTranslations types={['doctor']} />
+
       {/* Stat Cards */}
       <DoctorStatCards stats={stats} isLoading={loadingStats} />
 

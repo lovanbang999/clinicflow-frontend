@@ -71,8 +71,8 @@ export default function DoctorExamPage() {
 
   if (isLoading) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#f8f9ff]">
-        <SpinnerIcon size={40} className="animate-spin text-[#1275e2]" />
+      <div className="flex h-full items-center justify-center bg-surface">
+        <SpinnerIcon size={40} className="animate-spin text-primary" />
       </div>
     );
   }
@@ -80,7 +80,7 @@ export default function DoctorExamPage() {
   if (!record || !vso) return null;
 
   return (
-    <div className="flex flex-col h-full bg-[#edf1f8] relative z-10 w-full overflow-hidden shadow-inner hidden-scrollbar">
+    <div className="flex flex-col h-full bg-muted relative z-10 w-full overflow-hidden shadow-inner hidden-scrollbar">
       <SpecialistExaminationView
         item={record}
         vso={vso}

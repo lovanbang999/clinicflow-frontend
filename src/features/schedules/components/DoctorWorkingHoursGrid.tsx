@@ -256,15 +256,15 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
       {/* Header Row */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <ClockIcon size={20} weight="duotone" className="text-[#1392ec]" />
+          <ClockIcon size={20} className="text-primary" />
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">{t('title')}</h2>
-            <p className="text-xs text-slate-500">{t('subtitle')}</p>
+            <h2 className="text-base font-bold text-foreground">{t('title')}</h2>
+            <p className="text-xs text-muted-foreground">{t('subtitle')}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           {dirtyCount > 0 && (
-            <Badge variant="outline" className="border-amber-400 text-amber-600 bg-amber-50 text-xs gap-1">
+            <Badge variant="outline" className="border-warn text-warn bg-warn-soft text-xs gap-1">
               <WarningIcon size={12} /> {dirtyCount} {t('unsavedDays')}
             </Badge>
           )}
@@ -272,9 +272,9 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
             size="sm"
             onClick={handleSaveAll}
             disabled={savingHours || dirtyCount === 0}
-            className="h-8 px-3 bg-[#1392ec] hover:bg-[#1180d0] text-white rounded-lg text-xs font-bold cursor-pointer"
+            className="h-8 px-3 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg text-xs font-bold cursor-pointer"
           >
-            <FloppyDiskIcon size={14} weight="bold" className="mr-1" />
+            <FloppyDiskIcon size={14} className="mr-1" />
             {t('saveAll')}
           </Button>
         </div>
@@ -288,19 +288,19 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="rounded-xl border border-border overflow-hidden">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
-                <th className="px-4 py-3 text-left font-semibold text-slate-600 dark:text-slate-300 w-32">{t('headers.day')}</th>
-                <th className="px-4 py-3 text-center font-semibold text-slate-600 dark:text-slate-300 w-20">{t('headers.status')}</th>
-                <th className="px-4 py-3 text-left font-semibold text-slate-600 dark:text-slate-300 w-72">{t('headers.workingHours')}</th>
-                <th className="px-4 py-3 text-left font-semibold text-slate-600 dark:text-slate-300 w-80">{t('headers.breakTime')}</th>
-                <th className="px-4 py-3 text-left font-semibold text-slate-600 dark:text-slate-300 w-28">{t('headers.duration')}</th>
-                <th className="px-4 py-3 text-center font-semibold text-slate-600 dark:text-slate-300 w-24">{t('headers.actions')}</th>
+              <tr className="bg-surface border-b border-border">
+                <th className="px-4 py-3 text-left font-semibold text-muted-ink w-32">{t('headers.day')}</th>
+                <th className="px-4 py-3 text-center font-semibold text-muted-ink w-20">{t('headers.status')}</th>
+                <th className="px-4 py-3 text-left font-semibold text-muted-ink w-72">{t('headers.workingHours')}</th>
+                <th className="px-4 py-3 text-left font-semibold text-muted-ink w-80">{t('headers.breakTime')}</th>
+                <th className="px-4 py-3 text-left font-semibold text-muted-ink w-28">{t('headers.duration')}</th>
+                <th className="px-4 py-3 text-center font-semibold text-muted-ink w-24">{t('headers.actions')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-700/60">
+            <tbody className="divide-y divide-border">
               {DAYS_OF_WEEK.map(({ key }) => {
                 const c = config[key];
                 const isValid = strToMinutes(c.startTime) < strToMinutes(c.endTime);
@@ -333,9 +333,9 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
                     className={cn(
                       'transition-colors',
                       c.enabled
-                        ? 'bg-blue-50/40 dark:bg-blue-950/10'
-                        : 'bg-white dark:bg-slate-900/40',
-                      c.dirty && 'outline outline-1 outline-amber-300/70',
+                        ? 'bg-soft '
+                        : 'bg-card ',
+                      c.dirty && 'outline outline-1 outline-warn/25',
                     )}
                   >
                     {/* Day */}
@@ -345,13 +345,13 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
                           className={cn(
                             'inline-flex items-center justify-center w-8 h-8 rounded-lg text-xs font-bold shrink-0',
                             c.enabled
-                              ? 'bg-[#1392ec] text-white'
-                              : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500',
+                              ? 'bg-primary text-primary-foreground'
+                              : 'bg-muted text-muted-foreground ',
                           )}
                         >
                           {short}
                         </span>
-                        <span className={cn('font-semibold', c.enabled ? 'text-slate-800 dark:text-slate-100' : 'text-slate-400')}>
+                        <span className={cn('font-semibold', c.enabled ? 'text-foreground ' : 'text-muted-foreground')}>
                           {label}
                         </span>
                       </div>
@@ -363,13 +363,13 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
                         onClick={() => toggleDay(key)}
                         className={cn(
                           'relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none cursor-pointer',
-                          c.enabled ? 'bg-[#1392ec]' : 'bg-slate-200 dark:bg-slate-700',
+                          c.enabled ? 'bg-primary' : 'bg-fill-strong ',
                         )}
                         aria-label={c.enabled ? t('turnOffDay') : t('turnOnDay')}
                       >
                         <span
                           className={cn(
-                            'inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform',
+                            'inline-block h-3.5 w-3.5 transform rounded-full bg-card shadow transition-transform',
                             c.enabled ? 'translate-x-4' : 'translate-x-1',
                           )}
                         />
@@ -385,19 +385,19 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
                           disabled={!c.enabled}
                           onChange={(e) => updateTime(key, 'startTime', e.target.value)}
                           className={cn(
-                            'h-9 w-28 rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 text-sm px-2 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1392ec]/30',
+                            'h-9 w-28 rounded-lg border border-border bg-card text-sm px-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/25',
                             !c.enabled && 'opacity-30 cursor-not-allowed',
                             c.enabled && 'cursor-pointer',
                           )}
                         />
-                        <span className="text-slate-400 text-xs">{t('to')}</span>
+                        <span className="text-muted-foreground text-xs">{t('to')}</span>
                         <input
                           type="time"
                           value={c.endTime}
                           disabled={!c.enabled}
                           onChange={(e) => updateTime(key, 'endTime', e.target.value)}
                           className={cn(
-                            'h-9 w-28 rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 text-sm px-2 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1392ec]/30',
+                            'h-9 w-28 rounded-lg border border-border bg-card text-sm px-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/25',
                             !c.enabled && 'opacity-30 cursor-not-allowed',
                             c.enabled && 'cursor-pointer',
                           )}
@@ -413,7 +413,7 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
                           disabled={!c.enabled}
                           onChange={(e) => changeBreakType(key, e.target.value as 'none' | 'lunch_90' | 'lunch_30' | 'custom')}
                           className={cn(
-                            'h-9 w-60 rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 text-sm px-2 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1392ec]/30',
+                            'h-9 w-60 rounded-lg border border-border bg-card text-sm px-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/25',
                             !c.enabled && 'opacity-30 cursor-not-allowed',
                             c.enabled && 'cursor-pointer',
                           )}
@@ -430,14 +430,14 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
                               type="time"
                               value={c.breakStartTime || ''}
                               onChange={(e) => updateBreak(key, 'breakStartTime', e.target.value)}
-                              className="h-8 w-24 rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 text-xs px-2 focus:outline-none focus:ring-2 focus:ring-[#1392ec]/30 text-slate-800 dark:text-slate-100"
+                              className="h-8 w-24 rounded-lg border border-border bg-card text-xs px-2 focus:outline-none focus:ring-2 focus:ring-primary/25 text-foreground"
                             />
-                            <span className="text-xs text-slate-400">{t('to')}</span>
+                            <span className="text-xs text-muted-foreground">{t('to')}</span>
                             <input
                               type="time"
                               value={c.breakEndTime || ''}
                               onChange={(e) => updateBreak(key, 'breakEndTime', e.target.value)}
-                              className="h-8 w-24 rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 text-xs px-2 focus:outline-none focus:ring-2 focus:ring-[#1392ec]/30 text-slate-800 dark:text-slate-100"
+                              className="h-8 w-24 rounded-lg border border-border bg-card text-xs px-2 focus:outline-none focus:ring-2 focus:ring-primary/25 text-foreground"
                             />
                           </div>
                         )}
@@ -452,8 +452,8 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
                           className={cn(
                             'text-xs',
                             isValid
-                              ? 'border-emerald-300 text-emerald-600 bg-emerald-50'
-                              : 'border-red-300 text-red-500 bg-red-50',
+                              ? 'border-done/25 text-done bg-done-soft'
+                              : 'border-destructive/25 text-destructive bg-destructive-soft',
                           )}
                         >
                           <ClockIcon size={11} className="mr-1" />
@@ -471,24 +471,24 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
                             variant="ghost"
                             onClick={() => handleSave(key)}
                             disabled={savingHours}
-                            className="h-8 w-8 p-0 text-[#1392ec] hover:bg-[#1392ec]/10 rounded-lg cursor-pointer"
+                            className="h-8 w-8 p-0 text-primary hover:bg-soft rounded-lg cursor-pointer"
                             title={t('saveThisDay')}
                           >
-                            <FloppyDiskIcon size={15} weight="bold" />
+                            <FloppyDiskIcon size={15} />
                           </Button>
                         )}
                         {!c.dirty && c.enabled && (
-                          <CheckCircleIcon size={18} weight="fill" className="text-emerald-500" />
+                          <CheckCircleIcon size={18} weight="fill" className="text-done" />
                         )}
                         {c.enabled && !c.dirty && (
                           <Button
                             size="sm"
                             variant="ghost"
                             onClick={() => toggleDay(key)}
-                            className="h-8 w-8 p-0 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg cursor-pointer"
+                            className="h-8 w-8 p-0 text-muted-foreground hover:text-destructive hover:bg-destructive-soft rounded-lg cursor-pointer"
                             title={t('deleteThisDay')}
                           >
-                            <TrashIcon size={14} weight="bold" />
+                            <TrashIcon size={14} />
                           </Button>
                         )}
                       </div>
@@ -502,18 +502,18 @@ export function DoctorWorkingHoursGrid({ doctorId }: Props) {
       )}
 
       {/* Summary Footer */}
-      <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-4 py-3">
-        <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-          <CheckCircleIcon size={16} weight="duotone" className="text-emerald-500" />
+      <div className="flex items-center justify-between rounded-xl border border-border bg-surface px-4 py-3">
+        <div className="flex items-center gap-2 text-sm text-muted-ink">
+          <CheckCircleIcon size={16} className="text-done" />
           <span>
             <strong>{DAYS_OF_WEEK.filter(({ key }) => config[key].enabled).length}</strong> {t('daysPerWeek')}
           </span>
-          <span className="mx-1 text-slate-300">|</span>
-          <ClockIcon size={14} className="text-[#1392ec]" />
+          <span className="mx-1 text-muted-foreground">|</span>
+          <ClockIcon size={14} className="text-primary" />
           <span>{t('total')} <strong>{minutesToStr(weeklyHours)}</strong>{t('perWeek')}</span>
         </div>
         {dirtyCount > 0 && (
-          <span className="text-xs text-amber-600 font-medium">{t('rememberToSave')}</span>
+          <span className="text-xs text-warn font-medium">{t('rememberToSave')}</span>
         )}
       </div>
     </div>

@@ -10,6 +10,8 @@ import {
 import { cn } from '@/lib/utils';
 import { useResultForm } from '@/features/lab/hooks/useResultForm';
 import { parseResultText } from '@/features/lab/utils/parse-result-text';
+import { RECORDED } from '@/features/lab/recorded-texts';
+import { useRecordedTexts } from '@/features/lab/hooks/useRecordedTexts';
 import { FormSection } from './shared/FormSection';
 import { FormSelect } from './shared/FormSelect';
 import { FormField } from './shared/FormField';
@@ -31,7 +33,7 @@ const DEFAULT_FINDINGS: EndoscopyFinding = {
   lesionSize: '',
   description: '',
   conclusion: '',
-  followUpMonths: 'Không cần',
+  followUpMonths: RECORDED.noFollowUp,
 };
 
 export function EndoscopyForm({
@@ -43,6 +45,7 @@ export function EndoscopyForm({
   onSave,
 }: BaseFormProps) {
   const t = useTranslations('technicianWorklist');
+  const { options } = useRecordedTexts();
   
   const {
     form,
@@ -72,12 +75,12 @@ export function EndoscopyForm({
   return (
     <form id="clinical-result-form" onSubmit={handleSubmit} className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Header Info */}
-      <div className="bg-orange-50/50 border border-orange-100 rounded-2xl p-4 flex items-center gap-4 text-orange-800">
-        <div className="w-10 h-10 rounded-xl bg-white border border-orange-100 flex items-center justify-center text-orange-600">
-          <ClockIcon weight="bold" size={20} />
+      <div className="bg-warn-soft border border-warn/25 rounded-2xl p-4 flex items-center gap-4 text-warn">
+        <div className="w-10 h-10 rounded-xl bg-card border border-warn/25 flex items-center justify-center text-warn">
+          <ClockIcon size={20} />
         </div>
         <div className="text-sm">
-          <strong>{t('forms.general.endoscopyTypeDesc').split(' — ')[0]}</strong> — {t('forms.general.endoscopyTypeDesc').split(' — ')[1]}
+          {t('forms.general.endoscopyTypeDesc')}
         </div>
       </div>
 
@@ -85,20 +88,20 @@ export function EndoscopyForm({
         <div className="w-full space-y-6">
           <EndoscopyAssessment form={form} disabled={isCompleted} />
           
-          <div className="bg-white rounded-[32px] border border-slate-200 p-8 space-y-4">
+          <div className="bg-card rounded-2xl border border-border p-8 space-y-4">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-1.5 h-5 bg-orange-200 rounded-full" />
-              <h3 className="text-sm font-bold text-slate-800 uppercase tracking-tight">{t('forms.general.endoscopyDetailTitle')}</h3>
+              <div className="w-1.5 h-5 bg-warn-soft rounded-full" />
+              <h3 className="text-sm font-bold text-foreground uppercase tracking-tight">{t('forms.general.endoscopyDetailTitle')}</h3>
             </div>
             <EndoscopyLesionFields form={form} disabled={isCompleted} />
             <EndoscopyTestFields form={form} disabled={isCompleted} />
           </div>
 
-          <FormSection title={t('forms.general.endoscopySectionTitle')} accentColor="bg-blue-500">
+          <FormSection title={t('forms.general.endoscopySectionTitle')} accentColor="bg-primary">
             <div className="space-y-3">
-              <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">{t('forms.general.endoscopyDescLabel')}</label>
+              <label className="text-xs font-medium text-muted-foreground pl-1">{t('forms.general.endoscopyDescLabel')}</label>
               <textarea 
-                className="w-full min-h-[120px] bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium focus:bg-white focus:border-blue-400 outline-none transition-all placeholder:text-slate-400"
+                className="w-full min-h-[120px] bg-surface border border-border rounded-2xl p-4 text-sm font-medium focus:bg-card focus:border-primary outline-none transition-all placeholder:text-muted-foreground"
                 placeholder={t('forms.general.endoscopyPlaceholderDesc')}
                 {...form.register('description')}
                 disabled={isCompleted}
@@ -117,29 +120,17 @@ export function EndoscopyForm({
                   disabled={isCompleted}
                   rules={{ required: t('forms.general.endoscopyRequiredConclusion') }}
                   placeholder={t('forms.general.endoscopyPlaceholderConclusion')}
-                  options={[
-                    { label: t('forms.general.endoscopyDEFAULT_conclusion_0'), value: 'Dạ dày bình thường' },
-                    { label: t('forms.general.endoscopyDEFAULT_conclusion_1'), value: 'Viêm dạ dày Hp (+)' },
-                    { label: t('forms.general.endoscopyDEFAULT_conclusion_2'), value: 'Viêm dạ dày Hp (-)' },
-                    { label: t('forms.general.endoscopyDEFAULT_conclusion_3'), value: 'Loét dạ dày' },
-                    { label: t('forms.general.endoscopyDEFAULT_conclusion_4'), value: 'Ung thư biểu mô dạ dày' },
-                    { label: t('forms.general.endoscopyDEFAULT_conclusion_5'), value: 'Polyp dạ dày' },
-                  ]}
+                  options={options('stomachNormal', 'gastritisHpPositive', 'gastritisHpNegative', 'stomachUlcer', 'stomachCancer', 'stomachPolyp')}
                 />
               </FormField>
               <div className="space-y-3">
-                <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">{t('forms.general.endoscopyFollowupLabel')}</label>
+                <label className="text-xs font-medium text-muted-foreground pl-1">{t('forms.general.endoscopyFollowupLabel')}</label>
                 <FormSelect
                   control={form.control}
                   name="followUpMonths"
                   disabled={isCompleted}
                   placeholder={t('forms.general.endoscopyPlaceholderFollowup')}
-                  options={[
-                    { label: t('forms.general.endoscopyDEFAULT_followUpMonths_0'), value: 'Không cần' },
-                    { label: t('forms.general.endoscopyDEFAULT_followUpMonths_1'), value: '1 tháng' },
-                    { label: t('forms.general.endoscopyDEFAULT_followUpMonths_2'), value: '3 tháng' },
-                    { label: t('forms.general.endoscopyDEFAULT_followUpMonths_3'), value: '6 tháng' },
-                  ]}
+                  options={options('noFollowUp', 'month1', 'month3', 'month6')}
                 />
               </div>
             </div>
@@ -147,7 +138,7 @@ export function EndoscopyForm({
         </div>
 
         <div className="w-full space-y-6">
-          <FormSection title={t('forms.general.uploadSectionTitle')} accentColor="bg-slate-400">
+          <FormSection title={t('forms.general.uploadSectionTitle')} accentColor="bg-avatar">
             <UploadCard 
               onFileSelect={handleFileUpload}
               onFileDelete={handleFileDelete}
@@ -161,30 +152,30 @@ export function EndoscopyForm({
 
             <div 
               className={cn(
-                "p-6 rounded-[28px] border flex items-center justify-between transition-all group",
+                "p-6 rounded-2xl border flex items-center justify-between transition-all group",
                 isAbnormal 
-                  ? "bg-rose-50 border-rose-200 shadow-sm shadow-rose-100" 
-                  : "bg-emerald-50 border-emerald-200 shadow-sm shadow-emerald-100"
+                  ? "bg-destructive-soft border-destructive/25 shadow-sm " 
+                  : "bg-done-soft border-done/25 shadow-sm "
               )}
               onClick={() => !isCompleted && setIsAbnormal(!isAbnormal)}
             >
               <div className="flex items-center gap-4">
                 <div className={cn(
-                  "w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 duration-300",
-                  isAbnormal ? "bg-rose-500 text-white shadow-lg shadow-rose-200" : "bg-emerald-500 text-white shadow-lg shadow-emerald-200"
+                  "w-12 h-12 rounded-2xl flex items-center justify-center transition-transform  duration-300",
+                  isAbnormal ? "bg-destructive text-card shadow-lg " : "bg-done text-card shadow-lg "
                 )}>
-                  {isAbnormal ? <WarningCircleIcon weight="fill" size={24} /> : <CheckIcon weight="bold" size={24} />}
+                  {isAbnormal ? <WarningCircleIcon weight="fill" size={24} /> : <CheckIcon size={24} />}
                 </div>
                 <div>
                   <p className={cn(
-                    "text-xs font-black uppercase tracking-wider",
-                    isAbnormal ? "text-rose-800" : "text-emerald-800"
+                    "text-xs font-medium",
+                    isAbnormal ? "text-destructive" : "text-done"
                   )}>
                     {isAbnormal ? t('forms.general.endoscopyAbnormalStatus') : t('forms.general.endoscopyNormalStatus')}
                   </p>
                   <p className={cn(
-                    "text-[10px] font-medium opacity-80 mt-0.5 uppercase tracking-widest",
-                    isAbnormal ? "text-rose-600" : "text-emerald-600"
+                    "text-xs font-medium opacity-80 mt-0.5",
+                    isAbnormal ? "text-destructive" : "text-done"
                   )}>
                     {isAbnormal ? t('forms.general.abnormalToggleNormal') : t('forms.general.abnormalToggleAbnormal')}
                   </p>
@@ -195,10 +186,10 @@ export function EndoscopyForm({
               <div className="flex items-center">
                 <div className={cn(
                   "w-14 h-8 rounded-full relative transition-all duration-300 flex items-center px-1",
-                  isAbnormal ? "bg-rose-500" : "bg-slate-200"
+                  isAbnormal ? "bg-destructive" : "bg-fill-strong"
                 )}>
                   <div className={cn(
-                    "w-6 h-6 bg-white rounded-full shadow-md transition-all duration-300 transform",
+                    "w-6 h-6 bg-card rounded-full shadow-md transition-all duration-300 transform",
                     isAbnormal ? "translate-x-6" : "translate-x-0"
                   )} />
                 </div>
@@ -207,10 +198,10 @@ export function EndoscopyForm({
 
             {isAbnormal && (
               <div className="space-y-3 animate-in fade-in slide-in-from-top-2">
-                <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">{t('forms.general.endoscopyAbnormalNotes')}</label>
+                <label className="text-xs font-medium text-muted-foreground pl-1">{t('forms.general.endoscopyAbnormalNotes')}</label>
                 <input 
                   type="text" 
-                  className="w-full bg-slate-50 border border-rose-200 rounded-xl px-4 py-3 text-sm font-bold focus:bg-white focus:border-rose-400 outline-none transition-all"
+                  className="w-full bg-surface border border-destructive/25 rounded-xl px-4 py-3 text-sm font-bold focus:bg-card focus:border-destructive outline-none transition-all"
                   placeholder={t('forms.general.endoscopyPlaceholderAbnormalNotes')}
                   {...form.register('abnormalNote' as keyof EndoscopyFinding)}
                   disabled={isCompleted}

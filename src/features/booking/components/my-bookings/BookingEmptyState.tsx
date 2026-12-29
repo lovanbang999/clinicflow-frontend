@@ -14,21 +14,21 @@ export function BookingEmptyState({ activeTab }: BookingEmptyStateProps) {
 
   return (
     <div className="flex flex-col items-center justify-center py-20 px-6 text-center">
-      <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
-        <CalendarBlankIcon size={32} className="text-slate-300" weight="bold" />
+      <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-4">
+        <CalendarBlankIcon size={32} className="text-muted-foreground" />
       </div>
-      <h3 className="text-base font-semibold text-slate-700 mb-1">
+      <h3 className="text-base font-semibold text-muted-ink mb-1">
         {t('noBookingsFound')}
       </h3>
-      <p className="text-sm text-slate-400 max-w-[260px]">
+      <p className="text-sm text-muted-foreground max-w-[260px]">
         {t('noBookingsDescription')}
       </p>
       {activeTab === 'upcoming' && (
         <button
           onClick={() => router.push('/patient/book')}
-          className="mt-5 inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#1570EF] text-white text-sm font-semibold rounded-xl hover:bg-[#0F5ED4] transition-colors cursor-pointer"
+          className="mt-5 inline-flex items-center gap-1.5 px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl hover:bg-primary/90 transition-colors cursor-pointer"
         >
-          <PlusIcon size={16} weight="bold" />
+          <PlusIcon size={16} />
           {t('bookNewAppointment')}
         </button>
       )}

@@ -14,6 +14,7 @@ export function GeneralForm({
   initialAbnormalNote,
   onSave,
 }: BaseFormProps) {
+  const tTerm = useTranslations('ui.terms');
   const t = useTranslations('technicianWorklist');
 
   interface GeneralFormData {
@@ -50,15 +51,15 @@ export function GeneralForm({
   return (
     <form id="clinical-result-form" onSubmit={handleSubmit} className="space-y-8 pb-8 animate-in fade-in duration-500">
       {/* Text Result Area */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-slate-50/80 border-b border-slate-100 px-6 py-4 flex items-center justify-between">
+      <div className="bg-card rounded-3xl border border-border shadow-sm overflow-hidden">
+        <div className="bg-surface/80 border-b border-border px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-500 shadow-sm">
-              <FileTextIcon size={20} weight="bold" />
+            <div className="w-10 h-10 rounded-2xl bg-muted flex items-center justify-center text-muted-foreground shadow-sm">
+              <FileTextIcon size={20} />
             </div>
             <div>
-              <h3 className="text-sm font-black text-slate-800 uppercase tracking-tight">{t('forms.general.generalSectionTitle')}</h3>
-              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">Clinical Findings & Narrative</p>
+              <h3 className="text-sm font-bold text-foreground uppercase tracking-tight">{t('forms.general.generalSectionTitle')}</h3>
+              <p className="text-xs text-muted-foreground font-medium mt-0.5">{tTerm('findings')}</p>
             </div>
           </div>
         </div>
@@ -71,8 +72,8 @@ export function GeneralForm({
             <textarea
               readOnly={isCompleted}
               className={cn(
-                "w-full min-h-[300px] p-6 rounded-2xl bg-slate-50 border border-transparent focus:bg-white focus:border-blue-400 outline-none transition-all resize-none text-slate-800 font-medium text-base shadow-inner disabled:cursor-not-allowed",
-                form.formState.errors.resultText && "border-rose-300 bg-rose-50/10"
+                "w-full min-h-[300px] p-6 rounded-2xl bg-surface border border-transparent focus:bg-card focus:border-primary outline-none transition-all resize-none text-foreground font-medium text-base shadow-inner disabled:cursor-not-allowed",
+                form.formState.errors.resultText && "border-destructive/25 bg-destructive-soft"
               )}
               placeholder={t('forms.general.generalPlaceholderDesc')}
               {...form.register('resultText', { required: t('forms.general.generalRequiredDesc') })}
@@ -96,33 +97,33 @@ export function GeneralForm({
         />
 
         <div className="space-y-4">
-          <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest leading-none">{t('forms.general.generalSectionClassification')}</h4>
+          <h4 className="text-xs font-medium text-muted-foreground leading-none">{t('forms.general.generalSectionClassification')}</h4>
           <div 
             className={cn(
-              "p-6 rounded-[28px] border flex items-center justify-between transition-all group cursor-pointer shadow-sm",
+              "p-6 rounded-2xl border flex items-center justify-between transition-all group cursor-pointer shadow-sm",
               isAbnormal 
-                ? "bg-rose-50 border-rose-200 shadow-rose-100 shadow-sm" 
-                : "bg-emerald-50 border-emerald-200 shadow-emerald-100 shadow-sm"
+                ? "bg-destructive-soft border-destructive/25 shadow-sm" 
+                : "bg-done-soft border-done/25 shadow-sm"
             )}
             onClick={() => !isCompleted && setIsAbnormal(!isAbnormal)}
           >
             <div className="flex items-center gap-4">
               <div className={cn(
-                "w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 duration-300 shadow-sm",
-                isAbnormal ? "bg-rose-500 text-white shadow-lg shadow-rose-200" : "bg-emerald-500 text-white shadow-lg shadow-emerald-200"
+                "w-12 h-12 rounded-2xl flex items-center justify-center transition-transform  duration-300 shadow-sm",
+                isAbnormal ? "bg-destructive text-card shadow-lg " : "bg-done text-card shadow-lg "
               )}>
-                {isAbnormal ? <WarningCircleIcon weight="fill" size={24} /> : <CheckIcon weight="bold" size={24} />}
+                {isAbnormal ? <WarningCircleIcon weight="fill" size={24} /> : <CheckIcon size={24} />}
               </div>
               <div>
                 <p className={cn(
-                  "text-xs font-black uppercase tracking-wider",
-                  isAbnormal ? "text-rose-800" : "text-emerald-800"
+                  "text-xs font-medium",
+                  isAbnormal ? "text-destructive" : "text-done"
                 )}>
                   {isAbnormal ? t('forms.general.generalAbnormalStatus') : t('forms.general.generalNormalStatus')}
                 </p>
                 <p className={cn(
-                  "text-[10px] font-medium opacity-80 mt-0.5 uppercase tracking-widest",
-                  isAbnormal ? "text-rose-600" : "text-emerald-600"
+                  "text-xs font-medium opacity-80 mt-0.5",
+                  isAbnormal ? "text-destructive" : "text-done"
                 )}>
                   {isAbnormal ? t('forms.general.abnormalToggleNormal') : t('forms.general.abnormalToggleAbnormal')}
                 </p>
@@ -134,10 +135,10 @@ export function GeneralForm({
               <div className="flex items-center">
                 <div className={cn(
                   "w-14 h-8 rounded-full relative transition-all duration-300 flex items-center px-1 shadow-inner",
-                  isAbnormal ? "bg-rose-500" : "bg-slate-200"
+                  isAbnormal ? "bg-destructive" : "bg-fill-strong"
                 )}>
                   <div className={cn(
-                    "w-6 h-6 bg-white rounded-full shadow-md transition-all duration-300 transform",
+                    "w-6 h-6 bg-card rounded-full shadow-md transition-all duration-300 transform",
                     isAbnormal ? "translate-x-6" : "translate-x-0"
                   )} />
                 </div>
@@ -156,8 +157,8 @@ export function GeneralForm({
                   type="text"
                   readOnly={isCompleted}
                   className={cn(
-                    "w-full px-5 py-3 rounded-2xl border border-rose-200 focus:border-rose-500 outline-none text-sm font-bold text-rose-900 bg-white shadow-sm transition-all",
-                    form.formState.errors.abnormalNote && "border-rose-500 bg-rose-50/10"
+                    "w-full px-5 py-3 rounded-2xl border border-destructive/25 focus:border-destructive outline-none text-sm font-bold text-destructive bg-card shadow-sm transition-all",
+                    form.formState.errors.abnormalNote && "border-destructive bg-destructive-soft"
                   )}
                   placeholder={t('forms.general.generalPlaceholderClinicalNotes')}
                   {...form.register('abnormalNote', { required: isAbnormal ? t('forms.general.generalRequiredAbnormalNote') : false })}

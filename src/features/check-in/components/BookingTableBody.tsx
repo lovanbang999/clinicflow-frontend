@@ -1,11 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { format } from 'date-fns';
 import { Booking } from '@/types';
 import { StatusBadge } from './StatusBadge';
 import { BookingActions } from './BookingActions';
 import { CalendarBlankIcon } from '@phosphor-icons/react';
+import { useFormat } from '@/hooks/useFormat';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 interface BookingRowProps {
   booking: Booking;
@@ -17,6 +18,8 @@ interface BookingRowProps {
 
 export function BookingRow({ booking, onConfirm, onCancel, onReschedule, onCheckIn }: BookingRowProps) {
   // Generate avatar initials from full name
+  const doctorName = useDoctorName();
+  const formats = useFormat();
   const initials = (booking.patientProfile?.fullName ?? '??')
     .split(' ')
     .slice(-2)
@@ -25,10 +28,10 @@ export function BookingRow({ booking, onConfirm, onCancel, onReschedule, onCheck
     .toUpperCase();
 
   return (
-    <tr className="hover:bg-slate-50/50 transition-colors">
+    <tr className="hover:bg-surface/50 transition-colors">
       {/* Booking ID */}
       <td className="px-6 py-4 whitespace-nowrap">
-        <p className="text-sm font-semibold text-slate-900">
+        <p className="text-sm font-semibold text-foreground">
           #{booking.bookingCode ?? booking.id.slice(0, 6).toUpperCase()}
         </p>
       </td>
@@ -36,12 +39,12 @@ export function BookingRow({ booking, onConfirm, onCancel, onReschedule, onCheck
       {/* Patient */}
       <td className="px-6 py-4">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-[#1570EF]/10 text-[#1570EF] flex items-center justify-center font-bold text-xs uppercase shrink-0">
+          <div className="w-8 h-8 rounded-full bg-soft text-primary flex items-center justify-center font-medium text-xs shrink-0">
             {initials}
           </div>
           <div className="flex flex-col">
-            <p className="text-sm font-semibold text-slate-900">{booking.patientProfile?.fullName}</p>
-            <p className="text-xs text-slate-500">ID: {booking.patientProfile?.patientCode}</p>
+            <p className="text-sm font-semibold text-foreground">{booking.patientProfile?.fullName}</p>
+            <p className="text-xs text-muted-foreground">{booking.patientProfile?.patientCode}</p>
           </div>
         </div>
       </td>
@@ -49,21 +52,21 @@ export function BookingRow({ booking, onConfirm, onCancel, onReschedule, onCheck
       {/* Doctor */}
       <td className="px-6 py-4">
         <div className="flex flex-col">
-          <p className="text-sm font-medium text-slate-700">{booking.doctor?.fullName}</p>
-          <p className="text-xs text-slate-400">{booking.service?.name}</p>
+          <p className="text-sm font-medium text-muted-ink">{doctorName(booking.doctor?.fullName)}</p>
+          <p className="text-xs text-muted-foreground">{booking.service?.name}</p>
         </div>
       </td>
 
       {/* Service */}
       <td className="px-6 py-4">
-        <p className="text-sm text-slate-600">{booking.service?.name}</p>
+        <p className="text-sm text-muted-ink">{booking.service?.name}</p>
       </td>
 
       {/* Time */}
       <td className="px-6 py-4 whitespace-nowrap">
-        <p className="text-sm font-semibold text-slate-900">{booking.startTime}</p>
-        <p className="text-[11px] text-slate-500">
-          {format(new Date(booking.bookingDate), 'MMM dd, yyyy')}
+        <p className="text-sm font-semibold text-foreground">{booking.startTime}</p>
+        <p className="text-xs text-muted-foreground">
+          {formats.date(booking.bookingDate)}
         </p>
       </td>
 
@@ -100,9 +103,9 @@ export function BookingTableBody({ bookings, onConfirm, onCancel, onReschedule, 
   if (!bookings || bookings.length === 0) {
     return (
       <tr>
-        <td colSpan={7} className="px-6 py-16 text-center text-slate-500">
+        <td colSpan={7} className="px-6 py-16 text-center text-muted-foreground">
           <div className="flex flex-col items-center justify-center gap-2">
-            <CalendarBlankIcon size={32} className="text-slate-300" />
+            <CalendarBlankIcon size={32} className="text-muted-foreground" />
             <p>{t('noData')}</p>
           </div>
         </td>

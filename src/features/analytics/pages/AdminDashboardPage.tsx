@@ -11,11 +11,12 @@ import { AdminRecentActivity } from '@/features/analytics/components/admin/Admin
 import { AdminRevenueTrendChart } from '@/features/analytics/components/admin/AdminRevenueTrendChart';
 import { AdminTopDoctors } from '@/features/analytics/components/admin/AdminTopDoctors';
 import { AdminTopServices } from '@/features/analytics/components/admin/AdminTopServices';
-import { CurrencyCircleDollarIcon } from '@phosphor-icons/react';
-import { UsersIcon, CalendarCheckIcon } from 'lucide-react';
+import { CalendarCheckIcon, CurrencyCircleDollarIcon, UsersIcon } from '@phosphor-icons/react';
+import { useFormat } from '@/hooks/useFormat';
 
 export default function AdminDashboardPage() {
   const t = useTranslations('adminOverview');
+  const formats = useFormat();
 
   // Each section loads its own data independently
   const { data: stats, loading: statsLoading } = useAdminStats();
@@ -23,27 +24,14 @@ export default function AdminDashboardPage() {
   const { data: topServices, loading: topServicesLoading } = useAdminTopServices();
 
 
-  const fmt = (n: number) => new Intl.NumberFormat('en-US').format(n);
-  
-  const fmtRev = (n: number) => {
-    if (n >= 1_000_000) {
-      const millions = n / 1_000_000;
-      return `${millions % 1 === 0 ? millions.toFixed(0) : millions.toFixed(1)}M ₫`;
-    }
-    if (n >= 1_000) {
-      return `${Math.round(n / 1_000)}K ₫`;
-    }
-    return `${n} ₫`;
-  };
-
   // KPI Cards data
   const kpis = [
     {
       icon: UsersIcon,
-      iconBg: 'bg-blue-50',
-      iconColor: 'text-[#1392ec]',
+      iconBg: 'bg-soft',
+      iconColor: 'text-primary',
       title: t('kpi.totalPatients'),
-      value: stats ? fmt(stats.totalUsers) : '0',
+      value: stats ? formats.number(stats.totalUsers) : '0',
       badge: stats ? (
         ((current, last) => {
           if (last === 0) return <StableBadge />;
@@ -57,10 +45,10 @@ export default function AdminDashboardPage() {
     },
     {
       icon: CalendarCheckIcon,
-      iconBg: 'bg-cyan-50',
-      iconColor: 'text-cyan-600',
+      iconBg: 'bg-soft',
+      iconColor: 'text-primary',
       title: t('kpi.totalBookings'),
-      value: stats ? fmt(stats.totalBookings) : '0',
+      value: stats ? formats.number(stats.totalBookings) : '0',
       badge: stats ? (
         ((current, last) => {
           if (last === 0) return <StableBadge />;
@@ -74,10 +62,10 @@ export default function AdminDashboardPage() {
     },
     {
       icon: CurrencyCircleDollarIcon,
-      iconBg: 'bg-amber-50',
-      iconColor: 'text-amber-600',
+      iconBg: 'bg-warn-soft',
+      iconColor: 'text-warn',
       title: t('kpi.monthlyRevenue'),
-      value: stats ? fmtRev(stats.trends.currentMonthRevenue) : '0 ₫',
+      value: stats ? formats.shortMoney(stats.trends.currentMonthRevenue) : formats.shortMoney(0),
       badge: stats ? (
         stats.trends.revenueGrowthPct > 0 
           ? <TrendUpBadge value={`${stats.trends.revenueGrowthPct}%`} /> 
@@ -98,21 +86,21 @@ export default function AdminDashboardPage() {
         {/* Row 1: KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="bg-white rounded-2xl p-6 border border-[#e5e7eb] animate-pulse h-32" />
+            <div key={i} className="bg-card rounded-2xl p-6 border border-border animate-pulse h-32" />
           ))}
         </div>
 
         {/* Row 2: Revenue Chart + Booking Overview */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="lg:col-span-2 bg-white rounded-2xl p-6 border border-[#e5e7eb] animate-pulse h-80" />
-          <div className="bg-white rounded-2xl p-6 border border-[#e5e7eb] animate-pulse h-80" />
+          <div className="lg:col-span-2 bg-card rounded-2xl p-6 border border-border animate-pulse h-80" />
+          <div className="bg-card rounded-2xl p-6 border border-border animate-pulse h-80" />
         </div>
 
         {/* Row 3: Admin Monthly Stats + Top Doctors + Recent Activity */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="bg-white rounded-2xl p-6 border border-[#e5e7eb] animate-pulse h-85" />
-          <div className="bg-white rounded-2xl p-6 border border-[#e5e7eb] animate-pulse h-85" />
-          <div className="bg-white rounded-2xl p-6 border border-[#e5e7eb] animate-pulse h-85" />
+          <div className="bg-card rounded-2xl p-6 border border-border animate-pulse h-85" />
+          <div className="bg-card rounded-2xl p-6 border border-border animate-pulse h-85" />
+          <div className="bg-card rounded-2xl p-6 border border-border animate-pulse h-85" />
         </div>
       </div>
     );
@@ -125,7 +113,7 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {statsLoading
           ? Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="bg-white rounded-2xl p-6 border border-[#e5e7eb] animate-pulse h-28" />
+            <div key={i} className="bg-card rounded-2xl p-6 border border-border animate-pulse h-28" />
           ))
           : kpis.map((k) => <AdminKpiCard key={k.title} {...k} />)
         }
@@ -140,13 +128,13 @@ export default function AdminDashboardPage() {
       {/* Row 3: Top Doctors + Top Services + Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {topDoctorsLoading ? (
-          <div className="bg-white rounded-2xl p-6 border border-[#e5e7eb] animate-pulse h-64" />
+          <div className="bg-card rounded-2xl p-6 border border-border animate-pulse h-64" />
         ) : (
           <AdminTopDoctors doctors={topDoctors} />
         )}
 
         {topServicesLoading ? (
-          <div className="bg-white rounded-2xl p-6 border border-[#e5e7eb] animate-pulse h-64" />
+          <div className="bg-card rounded-2xl p-6 border border-border animate-pulse h-64" />
         ) : (
           <AdminTopServices services={topServices} />
         )}

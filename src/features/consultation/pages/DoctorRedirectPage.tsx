@@ -40,10 +40,10 @@ export default function DoctorRedirectPage() {
   }, [determineRoute]);
 
   return (
-    <div className="flex h-full items-center justify-center bg-[#f8f9ff]">
+    <div className="flex h-full items-center justify-center bg-surface">
       <div className="flex flex-col items-center gap-4">
-        <SpinnerIcon size={40} className="animate-spin text-[#1275e2]" />
-        <p className="text-sm text-slate-500 font-medium">{t('redirecting')}</p>
+        <SpinnerIcon size={40} className="animate-spin text-primary" />
+        <p className="text-sm text-muted-foreground font-medium">{t('redirecting')}</p>
       </div>
     </div>
   );

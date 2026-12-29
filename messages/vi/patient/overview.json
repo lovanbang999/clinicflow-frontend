@@ -153,5 +153,14 @@
   "spendingTotal": "Tổng tích lũy",
   "visits": "lần khám",
   "occurrences": "lần",
-  "noData": "Chưa có dữ liệu"
+  "noData": "Chưa có dữ liệu",
+  "patientCode": "Mã bệnh nhân {code}",
+  "footerNote": "© {year} {brand}. Cổng thông tin cho bệnh nhân.",
+  "short": {
+    "home": "Tổng quan",
+    "book": "Đặt lịch",
+    "bookings": "Lịch hẹn",
+    "history": "Lịch sử",
+    "invoices": "Hóa đơn"
+  }
 }

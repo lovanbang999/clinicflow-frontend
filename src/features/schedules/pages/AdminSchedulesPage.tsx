@@ -13,7 +13,7 @@ export default function AdminSchedulesPage() {
       <ScheduleStats />
       
       <Tabs defaultValue="schedules" className="w-full space-y-6">
-        <TabsList className="bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl h-11 border border-slate-200/50 dark:border-slate-700/50">
+        <TabsList className="bg-muted/80 p-1 rounded-xl h-11 border border-border">
           <TabsTrigger value="schedules" className="rounded-lg px-6 text-xs font-bold cursor-pointer">
             {t('schedules')}
           </TabsTrigger>

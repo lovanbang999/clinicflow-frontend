@@ -20,14 +20,14 @@ interface ServiceStats {
 
 function SkeletonCard() {
   return (
-    <div className="bg-white p-6 rounded-2xl border border-[#e5e7eb] shadow-sm animate-pulse">
+    <div className="bg-card p-6 rounded-2xl border border-border shadow-sm animate-pulse">
       <div className="flex justify-between items-start mb-4">
-        <div className="size-10 rounded-lg bg-[#f1f5f9]" />
-        <div className="h-5 w-12 rounded-full bg-[#f1f5f9]" />
+        <div className="size-10 rounded-lg bg-muted" />
+        <div className="h-5 w-12 rounded-full bg-muted" />
       </div>
       <div className="space-y-2">
-        <div className="h-3 w-24 rounded bg-[#f1f5f9]" />
-        <div className="h-7 w-14 rounded bg-[#e5e7eb]" />
+        <div className="h-3 w-24 rounded bg-muted" />
+        <div className="h-7 w-14 rounded bg-fill-strong" />
       </div>
     </div>
   );
@@ -59,16 +59,16 @@ export function ServiceStatCards({ stats, isLoading }: Props) {
       label: t('totalServices'),
       value: stats ? String(stats.totalServices) : '—',
       icon: ArchiveIcon,
-      bg: 'bg-blue-50 text-[#1392ec]',
+      bg: 'bg-soft text-primary',
       badge: null,
     },
     {
       label: t('mostBooked'),
       value: stats?.mostBooked?.name ?? '—',
       icon: TrendUpIcon,
-      bg: 'bg-emerald-50 text-emerald-600',
+      bg: 'bg-done-soft text-done',
       badge: stats?.mostBooked ? (
-        <span className="flex items-center gap-1 text-[#078838] bg-[#078838]/10 px-2 py-0.5 rounded-full text-xs font-bold">
+        <span className="flex items-center gap-1 text-done bg-done-soft px-2 py-0.5 rounded-full text-xs font-bold">
           {t('topBadge')}
         </span>
       ) : null,
@@ -77,9 +77,9 @@ export function ServiceStatCards({ stats, isLoading }: Props) {
       label: t('activeServices'),
       value: stats ? String(stats.activeServices) : '—',
       icon: CheckCircleIcon,
-      bg: 'bg-purple-50 text-purple-600',
+      bg: 'bg-lab-soft text-lab',
       badge: stats && stats.totalServices > 0 ? (
-        <span className="flex items-center gap-1 text-[#078838] bg-[#078838]/10 px-2 py-0.5 rounded-full text-xs font-bold">
+        <span className="flex items-center gap-1 text-done bg-done-soft px-2 py-0.5 rounded-full text-xs font-bold">
           {activePct}%
         </span>
       ) : null,
@@ -88,7 +88,7 @@ export function ServiceStatCards({ stats, isLoading }: Props) {
       label: t('categories'),
       value: stats ? String(stats.newThisMonth) : '—',
       icon: CalendarPlusIcon,
-      bg: 'bg-amber-50 text-amber-600',
+      bg: 'bg-warn-soft text-warn',
       badge: null,
     },
   ];
@@ -100,7 +100,7 @@ export function ServiceStatCards({ stats, isLoading }: Props) {
         return (
           <div
             key={card.label}
-            className="bg-white p-6 rounded-2xl shadow-sm border border-[#e5e7eb] flex flex-col justify-between hover:shadow-md transition-shadow"
+            className="bg-card p-6 rounded-2xl shadow-sm border border-border flex flex-col justify-between hover:shadow-md transition-shadow"
           >
             <div className="flex justify-between items-start">
               <div className={cn('size-10 rounded-lg flex items-center justify-center', card.bg)}>
@@ -109,8 +109,8 @@ export function ServiceStatCards({ stats, isLoading }: Props) {
               {card.badge}
             </div>
             <div className="mt-4">
-              <p className="text-[#64748b] text-sm font-medium">{card.label}</p>
-              <h3 className="text-2xl font-bold text-[#111518] mt-1 truncate">{card.value}</h3>
+              <p className="text-muted-foreground text-sm font-medium">{card.label}</p>
+              <h3 className="text-2xl font-bold text-foreground mt-1 truncate">{card.value}</h3>
             </div>
           </div>
         );

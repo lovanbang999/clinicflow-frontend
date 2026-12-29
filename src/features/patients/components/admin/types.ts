@@ -10,24 +10,24 @@ export const ALL_BLOOD_TYPES: BloodType[] = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-
 
 // Style maps
 export const GENDER_STYLES: Record<PatientGender, string> = {
-  MALE:   'bg-blue-50  text-blue-700  border-blue-100',
-  FEMALE: 'bg-pink-50  text-pink-700  border-pink-100',
-  OTHER:  'bg-gray-50  text-gray-700  border-gray-200',
+  MALE:   'bg-soft text-primary border-primary/25',
+  FEMALE: 'bg-destructive-soft text-destructive border-destructive/25',
+  OTHER:  'bg-surface text-muted-ink border-border',
 };
 
 export const STATUS_STYLES: Record<PatientStatus, { wrapper: string; dot: string }> = {
-  active:   { wrapper: 'bg-emerald-50 text-emerald-700 border-emerald-100', dot: 'bg-emerald-500' },
-  inactive: { wrapper: 'bg-gray-100   text-gray-600    border-gray-200',    dot: 'bg-gray-500'    },
-  pending:  { wrapper: 'bg-amber-50   text-amber-700   border-amber-100',   dot: 'bg-amber-500'   },
+  active:   { wrapper: 'bg-done-soft text-done border-done/25', dot: 'bg-done' },
+  inactive: { wrapper: 'bg-muted text-muted-ink border-border',    dot: 'bg-avatar'    },
+  pending:  { wrapper: 'bg-warn-soft text-warn border-warn/25',   dot: 'bg-warn'   },
 };
 
 export const BLOOD_TYPE_STYLES: Record<BloodType, string> = {
-  'A+':  'bg-red-50    text-red-700    border-red-100',
-  'A-':  'bg-red-50    text-red-600    border-red-100',
-  'B+':  'bg-orange-50 text-orange-700 border-orange-100',
-  'B-':  'bg-orange-50 text-orange-600 border-orange-100',
-  'AB+': 'bg-purple-50 text-purple-700 border-purple-100',
-  'AB-': 'bg-purple-50 text-purple-600 border-purple-100',
-  'O+':  'bg-teal-50   text-teal-700   border-teal-100',
-  'O-':  'bg-teal-50   text-teal-600   border-teal-100',
+  'A+':  'bg-destructive-soft text-destructive border-destructive/25',
+  'A-':  'bg-destructive-soft text-destructive border-destructive/25',
+  'B+':  'bg-warn-soft text-warn border-warn/25',
+  'B-':  'bg-warn-soft text-warn border-warn/25',
+  'AB+': 'bg-lab-soft text-lab border-lab/25',
+  'AB-': 'bg-lab-soft text-lab border-lab/25',
+  'O+':  'bg-soft text-primary border-primary/25',
+  'O-':  'bg-soft text-primary border-primary/25',
 };

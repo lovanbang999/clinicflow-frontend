@@ -83,7 +83,8 @@
     "updated": "Schedule updated",
     "updateFailed": "Could not update the schedule",
     "active": "Active",
-    "activeDesc": "Patients can book this time"
+    "activeDesc": "Patients can book this time",
+    "created": "Shift added"
   },
   "leaveRequests": {
     "title": "Pending Leave Requests",

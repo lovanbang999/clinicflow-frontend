@@ -11,7 +11,8 @@ import { accessApi, type EmergencyAccess, type EmergencyPatient } from '@/featur
 import { DoctorPatientDrawer } from '@/features/medical-records/components/DoctorPatientDrawer';
 import { useApiHandler } from '@/hooks/useApiHandler';
 import { ApiError } from '@/lib/api/client';
-import { formatDate } from '@/lib/utils/formatters';
+import { useErrorText } from '@/hooks/useErrorText';
+import { useFormat } from '@/hooks/useFormat';
 
 const MIN_QUERY = 6;
 const MIN_REASON = 5;
@@ -19,7 +20,9 @@ const MIN_REASON = 5;
 type OpenRecord = Pick<EmergencyPatient, 'id' | 'fullName' | 'patientCode'>;
 
 export default function EmergencyAccessPage() {
+  const formats = useFormat();
   const t = useTranslations('staff.emergency');
+  const { errorText } = useErrorText();
   const { execute, isLoading } = useApiHandler();
   const [query, setQuery] = useState('');
   const [reason, setReason] = useState('');
@@ -56,7 +59,7 @@ export default function EmergencyAccessPage() {
         setSearchError(
           error instanceof ApiError && error.statusCode === 404
             ? t('notFound')
-            : error.message,
+            : errorText(error),
         ),
     });
   };
@@ -82,11 +85,11 @@ export default function EmergencyAccessPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-6 sm:p-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#111518]">{t('title')}</h1>
-        <p className="mt-1.5 text-sm text-slate-600">{t('subtitle')}</p>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">{t('title')}</h1>
+        <p className="mt-1.5 text-sm text-muted-ink">{t('subtitle')}</p>
       </div>
 
-      <section className="rounded-2xl border border-[#e5e7eb] bg-white p-6">
+      <section className="rounded-2xl border border-border bg-card p-6">
         <form onSubmit={handleSearch} noValidate className="space-y-2">
           <Label htmlFor="emergency-query">{t('searchLabel')}</Label>
           <div className="flex gap-3">
@@ -106,25 +109,25 @@ export default function EmergencyAccessPage() {
           <p
             id="emergency-query-help"
             role={searchError ? 'alert' : undefined}
-            className={searchError ? 'text-sm text-red-600' : 'text-sm text-slate-500'}
+            className={searchError ? 'text-sm text-destructive' : 'text-sm text-muted-foreground'}
           >
             {searchError ?? t('searchHint')}
           </p>
         </form>
 
         {patient && (
-          <div className="mt-6 border-t border-[#e5e7eb] pt-6">
-            <p className="text-base font-bold text-[#111518]">{patient.fullName}</p>
-            <p className="mt-0.5 text-sm text-slate-600">
-              {[patient.patientCode, patient.dateOfBirth && formatDate(patient.dateOfBirth)]
+          <div className="mt-6 border-t border-border pt-6">
+            <p className="text-base font-bold text-foreground">{patient.fullName}</p>
+            <p className="mt-0.5 text-sm text-muted-ink">
+              {[patient.patientCode, patient.dateOfBirth && formats.date(patient.dateOfBirth)]
                 .filter(Boolean)
                 .join(', ')}
             </p>
 
             {patient.canOpen ? (
               <div className="mt-4 space-y-4">
-                <p className="text-sm text-slate-600">{t('canOpen')}</p>
-                <Button onClick={() => setRecord(patient)} className="bg-[#0f75bd] hover:bg-[#0b5c96]">
+                <p className="text-sm text-muted-ink">{t('canOpen')}</p>
+                <Button onClick={() => setRecord(patient)} className="bg-primary hover:bg-primary/90">
                   {t('viewRecord')}
                 </Button>
               </div>
@@ -142,13 +145,13 @@ export default function EmergencyAccessPage() {
                     aria-describedby={reasonError ? 'emergency-reason-error' : undefined}
                   />
                   {reasonError && (
-                    <p id="emergency-reason-error" className="text-sm text-red-600">
+                    <p id="emergency-reason-error" className="text-sm text-destructive">
                       {reasonError}
                     </p>
                   )}
                 </div>
-                <p className="text-sm text-slate-600">{t('notice')}</p>
-                <Button type="submit" disabled={isLoading} className="bg-red-600 hover:bg-red-700">
+                <p className="text-sm text-muted-ink">{t('notice')}</p>
+                <Button type="submit" disabled={isLoading} className="bg-destructive hover:bg-destructive/90">
                   <FirstAidIcon weight="fill" />
                   {isLoading ? t('opening') : t('open')}
                 </Button>
@@ -159,19 +162,19 @@ export default function EmergencyAccessPage() {
       </section>
 
       <section>
-        <h2 className="text-base font-bold text-[#111518]">{t('active')}</h2>
+        <h2 className="text-base font-bold text-foreground">{t('active')}</h2>
         {active.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-600">{t('activeEmpty')}</p>
+          <p className="mt-2 text-sm text-muted-ink">{t('activeEmpty')}</p>
         ) : (
-          <ul className="mt-3 divide-y divide-[#e5e7eb] rounded-2xl border border-[#e5e7eb] bg-white">
+          <ul className="mt-3 divide-y divide-border rounded-2xl border border-border bg-card">
             {active.map((access) => (
               <li key={access.id} className="flex items-center justify-between gap-4 p-4">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#111518]">
+                  <p className="truncate text-sm font-semibold text-foreground">
                     {access.patientProfile.fullName} ({access.patientProfile.patientCode})
                   </p>
-                  <p className="text-[13px] text-slate-500">
-                    {t('until', { time: formatDate(access.expiresAt, 'HH:mm') })}
+                  <p className="text-xs text-muted-foreground">
+                    {t('until', { time: formats.time(access.expiresAt) })}
                   </p>
                 </div>
                 <Button

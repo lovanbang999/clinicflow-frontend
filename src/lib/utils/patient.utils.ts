@@ -1,3 +1,5 @@
+import { getClinicDateString } from './clinic-date';
+
 /**
  * Patient utility functions — shared across printable and display components.
  * Centralizes age/gender calculations to prevent DRY violations.
@@ -36,4 +38,25 @@ export function formatGender(
  */
 export function formatPatientCode(patientCode?: string): string {
   return patientCode ?? '--';
+}
+
+const MONTHS_UNTIL = 72;
+
+/** Age in years, or in months below 72 months, where doses depend on it. */
+export function ageOf(
+  dateOfBirth?: string | null,
+  now = new Date(),
+): { unit: 'years' | 'months'; count: number } | null {
+  if (!dateOfBirth) return null;
+  const birth = new Date(dateOfBirth);
+  if (Number.isNaN(birth.getTime())) return null;
+  const [year, month, day] = getClinicDateString(now).split('-').map(Number);
+  const months =
+    (year - birth.getUTCFullYear()) * 12 +
+    (month - 1 - birth.getUTCMonth()) -
+    (day < birth.getUTCDate() ? 1 : 0);
+  if (months < 0) return null;
+  return months < MONTHS_UNTIL
+    ? { unit: 'months', count: months }
+    : { unit: 'years', count: Math.floor(months / 12) };
 }

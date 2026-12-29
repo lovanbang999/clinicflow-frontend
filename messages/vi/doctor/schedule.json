@@ -43,6 +43,7 @@
       "description": "Ngày nghỉ {date} sẽ được đăng ký. Có {count} lịch hẹn sẽ bị ảnh hưởng:",
       "footerNote": "Sau khi xác nhận, các lịch hẹn trên sẽ được HỦY TỰ ĐỘNG. Hãy liên hệ lại bệnh nhân sau để sắp xếp lại.",
       "understandBtn": "Xác nhận nghỉ và hủy lịch hẹn"
-    }
+    },
+    "defaultReason": "Nghỉ phép"
   }
 }

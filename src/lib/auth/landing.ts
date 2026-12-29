@@ -1,5 +1,8 @@
 import { canOpenPage, staffHome } from '@/lib/auth/staff-pages';
+import { routing } from '@/i18n/routing';
 import type { User } from '@/types/user';
+
+const LOCALE_PREFIX = new RegExp(`^/(${routing.locales.join('|')})(?=[/?]|$)`);
 
 export const homeOf = (user: User) =>
   user.accountType === 'STAFF' ? staffHome(user) : '/patient';
@@ -14,7 +17,7 @@ export function landingPath(user: User, callbackUrl?: string | null): string {
   const home = homeOf(user);
   if (!callbackUrl?.startsWith('/') || /^\/\/|\\/.test(callbackUrl)) return home;
 
-  const target = callbackUrl.replace(/^\/(vi|en)(?=[/?]|$)/, '') || '/';
+  const target = callbackUrl.replace(LOCALE_PREFIX, '') || '/';
   const path = target.split(/[?#]/)[0];
   const isTheirs =
     user.accountType === 'STAFF'

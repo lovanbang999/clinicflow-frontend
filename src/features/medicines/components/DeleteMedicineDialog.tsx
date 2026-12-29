@@ -41,34 +41,34 @@ export function DeleteMedicineDialog({ medicine, open, onOpenChange, onConfirm }
       <DialogContent className="w-full max-w-md p-0">
         <DialogHeader className="px-6 pt-6 pb-0">
           <div className="flex items-center gap-3">
-            <div className="size-9 rounded-xl bg-red-50 text-red-500 flex items-center justify-center shrink-0">
+            <div className="size-9 rounded-xl bg-destructive-soft text-destructive flex items-center justify-center shrink-0">
               <WarningIcon size={20} weight="fill" />
             </div>
-            <DialogTitle className="text-red-600">{t('title')}</DialogTitle>
+            <DialogTitle className="text-destructive">{t('title')}</DialogTitle>
           </div>
         </DialogHeader>
 
         <div className="px-6 py-5">
-          <p className="text-sm text-[#64748b]">
+          <p className="text-sm text-muted-foreground">
             {t('message', { name: medicine?.genericName ?? '' })}
           </p>
-          <p className="text-xs text-[#94a3b8] mt-2">{t('warning')}</p>
+          <p className="text-xs text-muted-foreground mt-2">{t('warning')}</p>
         </div>
 
-        <DialogFooter className="px-6 py-4 border-t border-[#f0f3f4]">
+        <DialogFooter className="px-6 py-4 border-t border-border">
           <button
             onClick={() => onOpenChange(false)}
-            className="px-5 py-2 rounded-xl text-sm font-semibold text-[#64748b] border border-[#e5e7eb] hover:bg-gray-50 transition-all cursor-pointer bg-white"
+            className="px-5 py-2 rounded-xl text-sm font-semibold text-muted-foreground border border-border hover:bg-surface transition-all cursor-pointer bg-card"
           >
             {t('cancel')}
           </button>
           <button
             onClick={handleConfirm}
             disabled={deleting}
-            className="flex items-center gap-2 px-5 py-2 bg-red-500 text-white rounded-xl text-sm font-semibold hover:bg-red-600 transition-all shadow-sm disabled:opacity-60 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2 bg-destructive text-card rounded-xl text-sm font-semibold hover:bg-destructive/90 transition-all shadow-sm disabled:opacity-60 cursor-pointer"
           >
             {deleting ? (
-              <><span className="size-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />{t('deleting')}</>
+              <><span className="size-4 rounded-full border-2 border-card/30 border-t-card animate-spin" />{t('deleting')}</>
             ) : (
               <><TrashIcon size={16} weight="fill" />{t('confirm')}</>
             )}

@@ -1,0 +1,135 @@
+{
+  "close": "Close",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "loading": "Loading",
+  "search": "Search",
+  "clearSearch": "Clear search",
+  "noMatch": "Nothing found for \"{query}\".",
+  "actions": "Actions",
+  "states": {
+    "emptyTitle": "Nothing here yet",
+    "errorTitle": "Could not load the data",
+    "errorHint": "Check the connection, then try again.",
+    "retry": "Try again"
+  },
+  "connection": {
+    "lost": "Live updates are off. This may be out of date. Reconnecting.",
+    "reload": "Reload now"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Same as device"
+  },
+  "money": {
+    "unit": "dong"
+  },
+  "birthDate": {
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "invalid": "This date of birth does not exist."
+  },
+  "pages": {
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "calendar": {
+    "choose": "Choose a date"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This address does not exist or has moved.",
+    "home": "Go to the first page"
+  },
+  "crash": {
+    "title": "Something went wrong on this page",
+    "description": "Try again. If it keeps happening, reload the page."
+  },
+  "menu": {
+    "open": "Open the menu",
+    "main": "Main menu",
+    "account": "Account"
+  },
+  "notifications": {
+    "open": "Notifications",
+    "openUnread": "Notifications, {count} unread",
+    "unread": "Unread"
+  },
+  "iconButtons": {
+    "close": "Close",
+    "remove": "Remove",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "Back",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "changePhoto": "Change photo",
+    "reload": "Reload",
+    "bookAgain": "Book again",
+    "send": "Send",
+    "increase": "Increase",
+    "decrease": "Decrease",
+    "newChat": "New chat",
+    "more": "More",
+    "openChat": "Open the assistant"
+  },
+  "terms": {
+    "number": "No.",
+    "hotline": "Hotline",
+    "doctorPhoto": "Photo of the doctor",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "photo": "Profile photo",
+    "loading": "Loading",
+    "findings": "Findings",
+    "preview": "Preview",
+    "nonContact": "Non-contact",
+    "retinopathy": "Diabetic retinopathy",
+    "macular": "Macular degeneration",
+    "haemorrhage": "Haemorrhage",
+    "heartRate": "Pulse",
+    "bloodPressure": "Blood pressure",
+    "temperature": "Temperature",
+    "plan": "Plan",
+    "dose": "Dose",
+    "frequency": "Frequency",
+    "attention": "Needs attention",
+    "clearStatus": "Clear the status filter",
+    "active": "Active",
+    "inactive": "Not in use",
+    "clinicPhoto": "Inside the clinic",
+    "loadPatientFailed": "The patient record could not be loaded",
+    "taxCodeExample": "Example: 0101234567",
+    "addressExample": "Example: 123 Xa Dan, Dong Da, Hanoi",
+    "code": "Code",
+    "phone": "Phone",
+    "printedOn": "Printed on",
+    "recordId": "ID"
+  },
+  "translations": {
+    "hint": "If this is empty, people see the Vietnamese text.",
+    "missing": "{count, plural, one {# entry has} other {# entries have}} no translation yet and shows in Vietnamese.",
+    "open": "Translate",
+    "title": "Entries without a translation",
+    "save": "{count, plural, =0 {Save} one {Save # entry} other {Save # entries}}",
+    "types": {
+      "service": "Service",
+      "category": "Service group",
+      "room": "Room",
+      "doctor": "About the doctor",
+      "medicine": "Medicine"
+    },
+    "notSaved": "The entry is saved, but its translation is not"
+  },
+  "print": {
+    "official": "Official copy, in Vietnamese",
+    "translation": "Translation for reference"
+  }
+}

@@ -105,6 +105,9 @@ export interface Booking {
           medicineName: string;
           dosage: string;
           frequency: string;
+          routeCode?: string | null;
+          frequencyCode?: string | null;
+          timingCode?: string | null;
           durationDays?: number;
           quantity: number;
           unit: string;

@@ -128,9 +128,10 @@
     }
   },
   "queueItem": {
-    "paid": "ĐÃ THU",
-    "awaiting": "CHỜ THU",
-    "notCreated": "CHƯA TẠO",
+    "steps": { "B1": "Phí khám", "B3": "Phí dịch vụ", "B8": "Xong" },
+    "paid": "Đã thu",
+    "awaiting": "Chờ thu",
+    "notCreated": "Chưa tạo hóa đơn",
     "pendingAmount": "Cần thu",
     "createdAt": "Kê lệnh",
     "doctorPrefix": "BS."

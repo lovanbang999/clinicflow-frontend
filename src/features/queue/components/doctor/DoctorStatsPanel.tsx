@@ -28,7 +28,7 @@ export function DoctorStatsPanel({ avgWaitMins, queueVersion }: DoctorStatsPanel
     return (
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         {[1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm flex items-center gap-3">
+          <div key={i} className="bg-card rounded-xl border border-border p-4 shadow-sm flex items-center gap-3">
             <Skeleton className="w-10 h-10 rounded-lg shrink-0" />
             <div className="flex-1">
               <Skeleton className="h-6 w-12 mb-1" />
@@ -46,38 +46,38 @@ export function DoctorStatsPanel({ avgWaitMins, queueVersion }: DoctorStatsPanel
     <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
       <StatCard
         icon={<HourglassHighIcon size={20} weight="fill" />}
-        iconBg="bg-blue-50 text-blue-600"
+        iconBg="bg-soft text-primary"
         label={t('statsPanel.waiting')}
         value={pendingActive}
       />
       <StatCard
         icon={<UserCheckIcon size={20} weight="fill" />}
-        iconBg="bg-green-50 text-green-600"
+        iconBg="bg-done-soft text-done"
         label={t('statsPanel.completedToday')}
         value={patientsSeenToday}
       />
       <StatCard
         icon={<WarningCircleIcon size={20} weight="fill" />}
-        iconBg="bg-red-50 text-red-600"
+        iconBg="bg-destructive-soft text-destructive"
         label={t('statsPanel.abnormalResults')}
         value={abnormalResultsToday}
       />
       <StatCard
         icon={<UsersIcon size={20} weight="fill" />}
-        iconBg="bg-indigo-50 text-indigo-600"
+        iconBg="bg-lab-soft text-lab"
         label={t('statsPanel.totalPatients')}
         value={totalPatientsSeen}
       />
       <StatCard
         icon={<TimerIcon size={20} weight="fill" />}
-        iconBg={isHigh ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600'}
+        iconBg={isHigh ? 'bg-destructive-soft text-destructive' : 'bg-soft text-primary'}
         label={t('statsPanel.avgWaitTime')}
         value={
-          <span className={isHigh ? 'text-red-600' : 'text-gray-900'}>
+          <span className={isHigh ? 'text-destructive' : 'text-foreground'}>
             {avgWaitMins} {t('minutes')}
           </span>
         }
-        borderClass={isHigh ? 'border-red-100' : 'border-gray-100'}
+        borderClass={isHigh ? 'border-destructive/25' : 'border-border'}
       />
     </div>
   );

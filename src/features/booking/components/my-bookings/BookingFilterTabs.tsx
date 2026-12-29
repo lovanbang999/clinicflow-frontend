@@ -11,7 +11,7 @@ interface BookingFilterTabsProps {
   counts: Record<FilterTab, number>;
 }
 
-const TABS: { key: FilterTab; labelKey: string }[] = [
+const TABS: { key: FilterTab; labelKey: FilterTab }[] = [
   { key: 'all',       labelKey: 'all' },
   { key: 'upcoming',  labelKey: 'upcoming' },
   { key: 'completed', labelKey: 'completed' },
@@ -31,14 +31,14 @@ export function BookingFilterTabs({ activeTab, onTabChange, counts }: BookingFil
             onClick={() => onTabChange(key)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all active:scale-[0.97] cursor-pointer ${
               isActive
-                ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-755'
+                ? 'bg-primary border-primary text-primary-foreground shadow-sm'
+                : 'bg-card text-muted-ink border-border hover:bg-surface '
             }`}
           >
             {t(labelKey)}
             {counts[key] > 0 && (
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold leading-none ${
-                isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+              <span className={`text-xs px-1.5 py-0.5 rounded-md font-bold leading-none ${
+                isActive ? 'bg-card/20 text-primary-foreground' : 'bg-muted text-muted-foreground '
               }`}>
                 {counts[key]}
               </span>

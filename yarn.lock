@@ -4357,16 +4357,6 @@ lru-cache@^5.1.1:
   dependencies:
     yallist "^3.0.2"
 
-lucide-react@^0.576.0:
-  version "0.576.0"
-  resolved "https://registry.npmjs.org/lucide-react/-/lucide-react-0.576.0.tgz"
-  integrity sha512-koNxU14BXrxUfZQ9cUaP0ES1uyPZKYDjk31FQZB6dQ/x+tXk979sVAn9ppZ/pVeJJyOxVM8j1E+8QEuSc02Vug==
-
-lucide@^0.562.0:
-  version "0.562.0"
-  resolved "https://registry.npmjs.org/lucide/-/lucide-0.562.0.tgz"
-  integrity sha512-k1Fb8ZMnRQovWRlea7Jr0b9UKA29IM7/cu79+mJrhVohvA2YC/Ti3Sk+G+h/SIu3IlrKT4RAbWMHUBBQd1O6XA==
-
 lz-string@^1.5.0:
   version "1.5.0"
   resolved "https://registry.yarnpkg.com/lz-string/-/lz-string-1.5.0.tgz#c1ab50f77887b712621201ba9fd4e3a6ed099941"

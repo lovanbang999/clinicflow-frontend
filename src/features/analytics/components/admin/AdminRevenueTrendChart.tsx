@@ -22,11 +22,12 @@ import {
 } from '@/components/ui/select';
 import { useState, useRef } from 'react';
 import html2canvas from 'html2canvas';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { DownloadIcon, UserIcon } from '@phosphor-icons/react';
 import { useAdminRevenueChart } from '@/features/analytics/hooks/useAdminDashboard';
 import { RevenueChartItem } from '@/features/analytics/api/dashboard';
 import { getExportDateStamp } from '@/lib/utils/download';
+import { useFormat } from '@/hooks/useFormat';
 
 interface AdminRevenueTrendChartProps {
   data?: RevenueChartItem[];
@@ -38,21 +39,9 @@ interface AdminRevenueTrendChartProps {
 const chartConfig = {
   revenue: {
     label: 'Revenue',
-    color: '#1392ec',
+    color: 'var(--primary)',
   },
 } satisfies ChartConfig;
-
-// "YYYY-MM-01" as the name of its month
-function formatMonth(dateStr: string, locale: string): string {
-  const d = new Date(dateStr + 'T00:00:00');
-  return d.toLocaleDateString(locale, { month: 'short' });
-}
-
-// "YYYY-MM-DD" as day and month
-function formatDay(dateStr: string, locale: string): string {
-  const d = new Date(dateStr + 'T00:00:00');
-  return d.toLocaleDateString(locale, { month: 'numeric', day: 'numeric' });
-}
 
 export function AdminRevenueTrendChart({ 
   data: externalData, 
@@ -60,11 +49,11 @@ export function AdminRevenueTrendChart({
   isExternalRange = false,
   chartHeight = 'h-[200px]' 
 }: AdminRevenueTrendChartProps) {
+  const formats = useFormat();
   const [range, setRange] = useState<'week' | 'month' | 'quarter'>('month');
   const [isExporting, setIsExporting] = useState(false);
   const chartRef = useRef<HTMLDivElement>(null);
   const t = useTranslations('adminOverview.chart');
-  const dateLocale = useLocale() === 'vi' ? 'vi-VN' : 'en-GB';
 
   // If external data is NOT provided, use internal hook
   const { data: internalData, loading: internalLoading } = useAdminRevenueChart(
@@ -77,7 +66,7 @@ export function AdminRevenueTrendChart({
   const loading = externalLoading !== undefined ? externalLoading : internalLoading;
 
   const chartData = (data ?? []).map((point) => ({
-    label: !isExternalRange && range === 'quarter' ? formatMonth(point.date, dateLocale) : formatDay(point.date, dateLocale),
+    label: !isExternalRange && range === 'quarter' ? formats.monthYear(point.date) : formats.dayMonth(point.date),
     revenue: point.revenue,
   }));
 
@@ -86,7 +75,7 @@ export function AdminRevenueTrendChart({
     try {
       setIsExporting(true);
       const canvas = await html2canvas(chartRef.current, {
-        backgroundColor: '#ffffff',
+        backgroundColor: getComputedStyle(chartRef.current).getPropertyValue('--card').trim(),
         scale: 2,
         logging: false,
         useCORS: true,
@@ -135,19 +124,19 @@ export function AdminRevenueTrendChart({
   };
 
   return (
-    <div className="lg:col-span-2 bg-white rounded-2xl p-6 border border-[#e5e7eb] shadow-sm h-full flex flex-col min-w-0 overflow-hidden">
+    <div className="lg:col-span-2 bg-card rounded-2xl p-6 border border-border shadow-sm h-full flex flex-col min-w-0 overflow-hidden">
       {/* Header */}
       <div className="flex justify-between items-start mb-6">
         <div>
-          <h3 className="text-base font-bold text-[#111518]">{t('revenueTrend')}</h3>
-          <p className="text-[#94a3b8] text-xs font-medium mt-0.5">{t('clinicalEarnings')}</p>
+          <h3 className="text-base font-bold text-foreground">{t('revenueTrend')}</h3>
+          <p className="text-muted-foreground text-xs font-medium mt-0.5">{t('clinicalEarnings')}</p>
         </div>
         <div className="flex items-center gap-3">
           {!isExternalRange && (
             <Select value={range} onValueChange={(v) => setRange(v as 'week' | 'month' | 'quarter')}>
               <SelectTrigger
                 size="sm"
-                className="w-[140px] text-xs font-semibold text-[#64748b] border-[#e5e7eb] bg-[#f8fafc] rounded-lg"
+                className="w-[140px] text-xs font-semibold text-muted-foreground border-border bg-surface rounded-lg"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -161,10 +150,10 @@ export function AdminRevenueTrendChart({
           <button
             onClick={handleExport}
             disabled={isExporting || loading}
-            className="flex items-center justify-center gap-2 h-9 px-3 rounded-lg border border-[#e5e7eb] bg-white text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center justify-center gap-2 h-9 px-3 rounded-lg border border-border bg-card text-muted-ink hover:bg-surface transition-colors cursor-pointer text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             title={t('export-hint')}
           >
-            <DownloadIcon size={16} weight="bold" />
+            <DownloadIcon size={16} />
             <span className="hidden sm:inline">{isExporting ? '...' : t('export')}</span>
           </button>
         </div>
@@ -172,17 +161,17 @@ export function AdminRevenueTrendChart({
 
       {loading ? (
         <div className="h-[200px] flex items-center justify-center">
-          <div className="size-6 border-2 border-[#1392ec] border-t-transparent rounded-full animate-spin" />
+          <div className="size-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
       ) : chartData.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-10 text-center">
-          <div className="size-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
-            <UserIcon weight="fill" className="text-slate-300 text-2xl" />
+          <div className="size-12 rounded-full bg-surface flex items-center justify-center mb-3">
+            <UserIcon weight="fill" className="text-muted-foreground text-2xl" />
           </div>
-          <p className="text-sm text-slate-400">{t('noActivity')}</p>
+          <p className="text-sm text-muted-foreground">{t('noActivity')}</p>
         </div>
       ) : (
-        <div ref={chartRef} className="pt-2 bg-white pb-2 pr-4 flex-1 min-w-0">
+        <div ref={chartRef} className="pt-2 bg-card pb-2 pr-4 flex-1 min-w-0">
           <ChartContainer config={chartConfig} className={`w-full ${chartHeight}`}>
           <AreaChart
             data={chartData}
@@ -190,7 +179,7 @@ export function AdminRevenueTrendChart({
           >
             <CartesianGrid
               vertical={false}
-              stroke="#f1f5f9"
+              stroke="var(--muted)"
               strokeDasharray="0"
             />
 
@@ -198,14 +187,14 @@ export function AdminRevenueTrendChart({
               dataKey="label"
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 11, fill: '#64748b', fontWeight: 600 }}
+              tick={{ fontSize: 11, fill: 'var(--muted-foreground)', fontWeight: 600 }}
               dy={6}
             />
 
             <YAxis
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: '#64748b', fontWeight: 600 }}
+              tick={{ fontSize: 10, fill: 'var(--muted-foreground)', fontWeight: 600 }}
               tickFormatter={(v: number) =>
                 v >= 1_000_000
                   ? `${(v / 1_000_000).toFixed(1)}M`
@@ -217,13 +206,13 @@ export function AdminRevenueTrendChart({
             />
 
             <ChartTooltip
-              cursor={{ stroke: '#1392ec', strokeWidth: 1, strokeDasharray: '4 2' }}
+              cursor={{ stroke: 'var(--primary)', strokeWidth: 1, strokeDasharray: '4 2' }}
               content={
                 <ChartTooltipContent
                   formatter={(value) =>
-                    `${Number(value).toLocaleString('vi-VN')} ₫`
+                    formats.money(Number(value))
                   }
-                  labelClassName="font-semibold text-[#111518]"
+                  labelClassName="font-semibold text-foreground"
                 />
               }
             />
@@ -231,14 +220,14 @@ export function AdminRevenueTrendChart({
             <Area
               type="monotone"
               dataKey="revenue"
-              stroke="#1392ec"
+              stroke="var(--primary)"
               strokeWidth={2.5}
-              fill="#1392ec"
+              fill="var(--primary)"
               fillOpacity={0.1}
               dot={false}
               activeDot={{
                 r: 5,
-                fill: '#1392ec',
+                fill: 'var(--primary)',
                 stroke: 'white',
                 strokeWidth: 2,
               }}

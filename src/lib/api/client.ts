@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 import { useAuthStore } from '@/lib/store/authStore';
+import { PSEUDO_LOCALE, routing } from '@/i18n/routing';
 import { isTokenExpired, tokenUserId } from '@/lib/auth/access-token';
 
 export const API_BASE_URL =
@@ -11,16 +12,14 @@ export class ApiError extends Error {
   messageCode?: string;
   errorCode?: string;
   errorMessage?: string;
+  params?: Record<string, string | number>;
+  /** What is wrong with each field of the form. */
+  errors?: { field: string; code: string; params?: Record<string, string | number> }[];
   data?: unknown;
 
   constructor(payload: Record<string, unknown>) {
-    const msg =
-      typeof payload.message === 'string'
-        ? payload.message
-        : typeof payload.errorMessage === 'string'
-          ? payload.errorMessage
-          : 'Request failed';
-    super(msg);
+    // For the console. People read the text of `messageCode` in their language
+    super(String(payload.messageCode ?? payload.errorMessage ?? 'Request failed'));
     this.name = 'ApiError';
     Object.assign(this, payload);
   }
@@ -39,11 +38,17 @@ const AUTH_BYPASS_PATHS = [
   '/auth/reset-password',
 ];
 
+/** The language on screen, which is also the one the backend should answer in. */
+function currentLanguage() {
+  const { lang } = document.documentElement;
+  return lang === PSEUDO_LOCALE ? 'en' : lang || routing.defaultLocale;
+}
+
 /** Sends somebody without a session to the sign-in page of their kind. */
 function goToLogin(isStaff: boolean) {
   if (typeof window === 'undefined') return;
   const [, segment, ...rest] = window.location.pathname.split('/');
-  const locale = segment === 'en' ? 'en' : 'vi';
+  const locale = routing.locales.find((known) => known === segment) ?? routing.defaultLocale;
   const page = isStaff ? 'staff/login' : 'login';
   const back = `/${rest.join('/')}${window.location.search}`;
   window.location.href = `/${locale}/${page}?callbackUrl=${encodeURIComponent(back)}`;
@@ -112,6 +117,9 @@ export const apiClient: AxiosInstance = axios.create({
 apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const { accessToken } = useAuthStore.getState();
   if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
+  if (typeof document !== 'undefined' && !config.headers.has('Accept-Language')) {
+    config.headers.set('Accept-Language', currentLanguage());
+  }
   return config;
 });
 

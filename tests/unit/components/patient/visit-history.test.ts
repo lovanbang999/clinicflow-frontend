@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { createFormats } from '@/lib/format';
 import type { PatientHistoryItem } from '@/features/medical-records/types/history.types';
 import {
   filterVisits,
-  formatVisitDate,
   getVisitLabResults,
   groupVisitsByMonth,
 } from '@/features/medical-records/utils/visit-history.utils';
@@ -36,9 +36,9 @@ describe('visit history helpers', () => {
   });
 
   it('groups by localized month and skips invalid dates', () => {
-    const groups = groupVisitsByMonth([...visits, visit('bad', { createdAt: 'x' })], 'vi');
-    expect(Object.keys(groups)).toEqual(['Tháng 3 · 2026', 'Tháng 2 · 2026']);
-    expect(ids(groups['Tháng 3 · 2026'])).toEqual(['done', 'cancelled']);
+    const groups = groupVisitsByMonth([...visits, visit('bad', { createdAt: 'x' })], createFormats('vi'));
+    expect(Object.keys(groups)).toEqual(['tháng 3 năm 2026', 'tháng 2 năm 2026']);
+    expect(ids(groups['tháng 3 năm 2026'])).toEqual(['done', 'cancelled']);
   });
 
   it('prefers lab orders over service orders', () => {
@@ -53,11 +53,5 @@ describe('visit history helpers', () => {
       { id: 's', testName: 'X-quang', isAbnormal: false },
     ]);
     expect(getVisitLabResults(visit('c'))).toEqual([]);
-  });
-
-  it('formats dates with a placeholder for missing values', () => {
-    expect(formatVisitDate('2026-03-10T09:30:00', 'vi')).toBe('10/03/2026 · 09:30');
-    expect(formatVisitDate(undefined, 'vi')).toBe('—');
-    expect(formatVisitDate('x', 'en')).toBe('—');
   });
 });

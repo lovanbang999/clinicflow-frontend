@@ -7,6 +7,7 @@ import {
   CalendarCheckIcon,
 } from '@phosphor-icons/react';
 import { ReceptionistPatientStats } from '@/features/users/api/users';
+import { useFormat } from '@/hooks/useFormat';
 
 type StatsCardProps = {
   label: string;
@@ -17,14 +18,14 @@ type StatsCardProps = {
 
 function StatsCard({ label, value, icon, iconBg }: StatsCardProps) {
   return (
-    <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-sm p-6">
+    <div className="bg-card rounded-2xl border border-border shadow-sm p-6">
       <div className="flex items-center justify-between mb-4">
-        <span className="text-[#64748b] text-sm font-medium">{label}</span>
+        <span className="text-muted-foreground text-sm font-medium">{label}</span>
         <div className={`size-10 rounded-xl flex items-center justify-center ${iconBg}`}>
           {icon}
         </div>
       </div>
-      <h3 className="text-2xl font-bold text-[#111518]">{value}</h3>
+      <h3 className="text-2xl font-bold text-foreground">{value}</h3>
     </div>
   );
 }
@@ -36,9 +37,10 @@ type PatientStatsCardsProps = {
 
 export function PatientStatsCards({ stats, loading }: PatientStatsCardsProps) {
   const t = useTranslations('receptionistPatients');
+  const formats = useFormat();
 
   const fmt = (n?: number | null) =>
-    n != null ? new Intl.NumberFormat('en-US').format(n) : '--';
+    n != null ? formats.number(n) : '--';
 
   if (loading) {
     return (
@@ -46,13 +48,13 @@ export function PatientStatsCards({ stats, loading }: PatientStatsCardsProps) {
         {Array.from({ length: 3 }).map((_, i) => (
           <div
             key={i}
-            className="bg-white rounded-2xl border border-[#e5e7eb] shadow-sm p-6 animate-pulse"
+            className="bg-card rounded-2xl border border-border shadow-sm p-6 animate-pulse"
           >
             <div className="flex items-center justify-between mb-4">
-              <div className="h-4 bg-slate-200 rounded w-32" />
-              <div className="size-10 bg-slate-200 rounded-xl" />
+              <div className="h-4 bg-fill-strong rounded w-32" />
+              <div className="size-10 bg-fill-strong rounded-xl" />
             </div>
-            <div className="h-8 bg-slate-200 rounded w-24" />
+            <div className="h-8 bg-fill-strong rounded w-24" />
           </div>
         ))}
       </div>
@@ -63,19 +65,19 @@ export function PatientStatsCards({ stats, loading }: PatientStatsCardsProps) {
     {
       label: t('stats.totalPatients'),
       value: fmt(stats?.totalPatients),
-      iconBg: 'bg-[#1392ec]/10 text-[#1392ec]',
+      iconBg: 'bg-soft text-primary',
       icon: <UsersThreeIcon size={22} weight="fill" />,
     },
     {
       label: t('stats.newToday'),
       value: fmt(stats?.newToday),
-      iconBg: 'bg-emerald-50 text-emerald-600',
+      iconBg: 'bg-done-soft text-done',
       icon: <UserPlusIcon size={22} weight="fill" />,
     },
     {
       label: t('stats.activeAppointments'),
       value: fmt(stats?.activeAppointments),
-      iconBg: 'bg-amber-50 text-amber-600',
+      iconBg: 'bg-warn-soft text-warn',
       icon: <CalendarCheckIcon size={22} weight="fill" />,
     },
   ];

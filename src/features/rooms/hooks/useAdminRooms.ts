@@ -2,8 +2,10 @@ import { useState, useCallback } from 'react';
 import { toast } from 'sonner';
 import { adminRoomsApi, AdminRoom, AdminRoomFilters, CreateRoomDto, UpdateRoomDto, AdminRoomPagination } from '@/features/rooms/api/admin-rooms';
 import { useTranslations } from 'next-intl';
+import { useErrorText } from '@/hooks/useErrorText';
 
 export function useAdminRooms() {
+  const { errorText } = useErrorText();
   const t = useTranslations('adminRooms.messages');
   const [rooms, setRooms] = useState<AdminRoom[]>([]);
   const [pagination, setPagination] = useState<AdminRoomPagination | null>(null);
@@ -27,33 +29,30 @@ export function useAdminRooms() {
       const room = await adminRoomsApi.createRoom(dto);
       return room;
     } catch (err) {
-      const message = err instanceof Error ? err.message : t('createFailed');
-      toast.error(message);
+      toast.error(t('createFailed'), { description: errorText(err) });
       return null;
     }
-  }, [t]);
+  }, [t, errorText]);
 
   const updateRoom = useCallback(async (id: string, dto: UpdateRoomDto): Promise<AdminRoom | null> => {
     try {
       const room = await adminRoomsApi.updateRoom(id, dto);
       return room;
     } catch (err) {
-      const message = err instanceof Error ? err.message : t('updateFailed');
-      toast.error(message);
+      toast.error(t('updateFailed'), { description: errorText(err) });
       return null;
     }
-  }, [t]);
+  }, [t, errorText]);
 
   const deleteRoom = useCallback(async (id: string): Promise<boolean> => {
     try {
       await adminRoomsApi.deleteRoom(id);
       return true;
     } catch (err) {
-      const message = err instanceof Error ? err.message : t('closeFailed');
-      toast.error(message);
+      toast.error(t('closeFailed'), { description: errorText(err) });
       return false;
     }
-  }, [t]);
+  }, [t, errorText]);
 
   return {
     rooms,

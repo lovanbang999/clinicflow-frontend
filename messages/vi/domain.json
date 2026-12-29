@@ -1,0 +1,207 @@
+{
+  "roles": {
+    "RECEPTIONIST": "Lễ tân",
+    "CASHIER": "Thu ngân",
+    "NURSE": "Điều dưỡng",
+    "DOCTOR": "Bác sĩ",
+    "TECHNICIAN": "Kỹ thuật viên",
+    "PHARMACIST": "Dược sĩ",
+    "CLINICAL_LEAD": "Phụ trách chuyên môn",
+    "OWNER": "Chủ phòng khám"
+  },
+  "gender": {
+    "MALE": "Nam",
+    "FEMALE": "Nữ",
+    "OTHER": "Khác"
+  },
+  "age": {
+    "years": "{count} tuổi",
+    "months": "{count} tháng"
+  },
+  "patient": {
+    "born": "sinh {date}",
+    "code": "Mã {code}"
+  },
+  "allergy": {
+    "notAsked": "Chưa hỏi dị ứng",
+    "none": "Không dị ứng",
+    "known": "Dị ứng: {list}"
+  },
+  "station": {
+    "RECEPTION": "Tiếp đón",
+    "CASHIER": "Thu ngân",
+    "VITALS": "Đo sinh hiệu",
+    "DOCTOR": "Phòng khám",
+    "LAB": "Cận lâm sàng",
+    "PHARMACY": "Nhà thuốc"
+  },
+  "visitStep": {
+    "CHECK_IN": "Tiếp đón",
+    "PAYMENT": "Thu phí khám",
+    "VITALS": "Sinh hiệu",
+    "CONSULTATION": "Khám",
+    "DIAGNOSTICS": "Cận lâm sàng",
+    "CONCLUSION": "Kết luận",
+    "PHARMACY": "Thuốc và ra về"
+  },
+  "status": {
+    "booking": {
+      "PENDING": "Chờ xác nhận",
+      "CONFIRMED": "Đã hẹn",
+      "CHECKED_IN": "Chờ khám",
+      "QUEUED": "Trong hàng chờ",
+      "IN_PROGRESS": "Đang khám",
+      "AWAITING_RESULTS": "Chờ kết quả",
+      "COMPLETED": "Đã xong",
+      "CANCELLED": "Đã hủy lịch",
+      "NO_SHOW": "Không đến"
+    },
+    "order": {
+      "PENDING": "Chờ thu phí",
+      "PAID": "Chờ làm",
+      "IN_PROGRESS": "Đang làm",
+      "COMPLETED": "Đã có kết quả",
+      "CANCELLED": "Đã rút"
+    },
+    "invoice": {
+      "DRAFT": "Bản nháp",
+      "OPEN": "Đang mở",
+      "ISSUED": "Chờ thu",
+      "PAID": "Đã thu",
+      "CANCELLED": "Đã hủy",
+      "REFUNDED": "Đã hoàn tiền"
+    },
+    "leave": {
+      "PENDING": "Chờ duyệt",
+      "APPROVED": "Đã duyệt",
+      "REJECTED": "Không duyệt"
+    },
+    "visit": {
+      "PAYMENT": "Chờ thu phí khám",
+      "VITALS": "Chờ đo sinh hiệu",
+      "WAITING": "Chờ khám",
+      "IN_CONSULTATION": "Đang khám",
+      "DIAGNOSTICS": "Làm cận lâm sàng",
+      "CONCLUSION": "Chờ kết luận",
+      "PHARMACY": "Thuốc và ra về",
+      "DONE": "Đã xong",
+      "LEFT": "Bỏ về"
+    }
+  },
+  "priority": {
+    "NORMAL": "Thường",
+    "URGENT": "Ưu tiên",
+    "EMERGENCY": "Khẩn"
+  },
+  "payment": {
+    "CASH": "Tiền mặt",
+    "BANK_TRANSFER": "Chuyển khoản",
+    "CARD": "Thẻ",
+    "INSURANCE": "Bảo hiểm"
+  },
+  "wait": {
+    "minutes": "{count} phút",
+    "near": "Sắp quá lâu",
+    "late": "Chờ quá lâu"
+  },
+  "reference": {
+    "high": "Cao",
+    "low": "Thấp",
+    "normal": "Bình thường",
+    "range": "Tham chiếu {low} - {high}",
+    "atMost": "Tham chiếu tối đa {high}",
+    "atLeast": "Tham chiếu từ {low}"
+  },
+  "print": {
+    "translation": "Bản dịch để tham khảo",
+    "notOfficial": "Bản chính bằng tiếng Việt. Bản dịch này không có chữ ký và không dùng thay bản chính.",
+    "page": "In"
+  },
+  "queue": {
+    "title": "Mời vào khám",
+    "nowServing": "Đang mời",
+    "next": "Tiếp theo",
+    "none": "Chưa có ai chờ"
+  },
+  "prescription": {
+    "route": {
+      "ORAL": "Uống",
+      "SUBLINGUAL": "Ngậm dưới lưỡi",
+      "TOPICAL": "Bôi ngoài da",
+      "INHALED": "Hít",
+      "EYE_DROPS": "Nhỏ mắt",
+      "EAR_DROPS": "Nhỏ tai",
+      "NASAL": "Nhỏ hoặc xịt mũi",
+      "RECTAL": "Đặt hậu môn",
+      "VAGINAL": "Đặt âm đạo",
+      "IM": "Tiêm bắp",
+      "IV": "Tiêm tĩnh mạch",
+      "SC": "Tiêm dưới da"
+    },
+    "frequency": {
+      "ONCE_DAILY": "Ngày 1 lần",
+      "TWICE_DAILY": "Ngày 2 lần",
+      "THREE_DAILY": "Ngày 3 lần",
+      "FOUR_DAILY": "Ngày 4 lần",
+      "EVERY_4H": "Mỗi 4 giờ",
+      "EVERY_6H": "Mỗi 6 giờ",
+      "EVERY_8H": "Mỗi 8 giờ",
+      "EVERY_12H": "Mỗi 12 giờ",
+      "ONCE_WEEKLY": "Tuần 1 lần",
+      "AS_NEEDED": "Khi cần"
+    },
+    "timing": {
+      "MORNING": "Buổi sáng",
+      "NOON": "Buổi trưa",
+      "EVENING": "Buổi tối",
+      "BEDTIME": "Trước khi ngủ",
+      "BEFORE_MEAL": "Trước ăn",
+      "WITH_MEAL": "Trong bữa ăn",
+      "AFTER_MEAL": "Sau ăn"
+    }
+  },
+  "specialty": {
+    "cardiology": "Tim mạch",
+    "neurology": "Thần kinh",
+    "pediatrics": "Nhi khoa",
+    "orthopedics": "Chấn thương chỉnh hình",
+    "emergency": "Cấp cứu",
+    "dermatology": "Da liễu",
+    "oncology": "Ung bướu",
+    "psychiatry": "Tâm thần",
+    "dentistry": "Nha khoa",
+    "respiratory": "Hô hấp",
+    "rehabilitation": "Phục hồi chức năng",
+    "nutrition": "Dinh dưỡng",
+    "nha-khoa": "Nha khoa",
+    "nhan-khoa": "Nhãn khoa",
+    "da-lieu": "Da liễu",
+    "ho-hap": "Hô hấp",
+    "phuc-hoi-chuc-nang": "Phục hồi chức năng",
+    "dinh-duong": "Dinh dưỡng",
+    "noi-khoa": "Nội khoa",
+    "ngoai-khoa": "Ngoại khoa",
+    "nhi-khoa": "Nhi khoa",
+    "tai-mui-hong": "Tai Mũi Họng",
+    "san-phu-khoa": "Sản phụ khoa",
+    "chan-doan-hinh-anh": "Chẩn đoán hình ảnh",
+    "xet-nghiem": "Xét nghiệm",
+    "chan-thuong-chinh-hinh": "Chấn thương chỉnh hình",
+    "co-xuong-khop": "Cơ xương khớp",
+    "tham-my": "Thẩm mỹ",
+    "di-ung": "Dị ứng",
+    "mien-dich-lam-sang": "Miễn dịch lâm sàng",
+    "kham-suc-khoe-tong-quat": "Khám sức khỏe tổng quát",
+    "tim-mach": "Tim mạch",
+    "noi-tiet": "Nội tiết",
+    "tieu-duong": "Tiểu đường",
+    "tam-ly-lam-sang": "Tâm lý lâm sàng",
+    "suc-khoe-tam-than": "Sức khỏe tâm thần",
+    "than-kinh": "Thần kinh",
+    "tieu-hoa": "Tiêu hóa",
+    "gan-mat": "Gan mật",
+    "cap-cuu": "Cấp cứu",
+    "ung-buou": "Ung bướu",
+    "tam-than": "Tâm thần"
+  }
+}

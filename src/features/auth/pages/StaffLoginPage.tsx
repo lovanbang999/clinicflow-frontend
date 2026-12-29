@@ -14,13 +14,15 @@ import { Link } from '@/i18n/navigation';
 import { ApiError } from '@/lib/api/client';
 import { markActivity } from '@/lib/auth/idle';
 
-const ERROR_KEYS: Record<string, string> = {
+type Failure = 'wrong' | 'locked' | 'inactive' | 'tooMany' | 'failed';
+
+const ERROR_KEYS: Record<string, Failure> = {
   'AUTH.LOGIN.INVALID_CREDENTIALS': 'wrong',
   'AUTH.LOGIN.LOCKED': 'locked',
   'AUTH.LOGIN.ACCOUNT_INACTIVE': 'inactive',
 };
 
-function errorKey(error: unknown): string {
+function errorKey(error: unknown): Failure {
   if (!(error instanceof ApiError)) return 'failed';
   if (error.statusCode === 429) return 'tooMany';
   return ERROR_KEYS[error.messageCode ?? ''] ?? 'failed';
@@ -34,7 +36,7 @@ export default function StaffLoginPage() {
   const [password, setPassword] = useState('');
   const [isChecked, setIsChecked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [failure, setFailure] = useState<string | null>(null);
+  const [failure, setFailure] = useState<Failure | null>(null);
 
   const usernameError = isChecked && !username.trim() ? t('usernameRequired') : undefined;
   const passwordError = isChecked && !password ? t('passwordRequired') : undefined;
@@ -59,7 +61,7 @@ export default function StaffLoginPage() {
   return (
     <AuthFrame title={t('title')} subtitle={t('subtitle')}>
       {isAfterIdle && !failure && (
-        <p role="status" className="mb-5 rounded-xl bg-[#1392ec]/10 px-4 py-3 text-sm text-[#0b5c96]">
+        <p role="status" className="mb-5 rounded-xl bg-soft px-4 py-3 text-sm text-primary">
           {t('idle')}
         </p>
       )}
@@ -80,7 +82,7 @@ export default function StaffLoginPage() {
             className="h-11 rounded-xl"
           />
           {usernameError && (
-            <p id="username-error" className="text-sm text-red-600">
+            <p id="username-error" className="text-sm text-destructive">
               {usernameError}
             </p>
           )}
@@ -98,7 +100,7 @@ export default function StaffLoginPage() {
         />
 
         {failure && (
-          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p role="alert" className="rounded-xl bg-destructive-soft px-4 py-3 text-sm text-destructive">
             {t(failure)}
           </p>
         )}
@@ -106,15 +108,15 @@ export default function StaffLoginPage() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="h-11 w-full rounded-xl bg-[#0f75bd] text-base hover:bg-[#0b5c96]"
+          className="h-11 w-full rounded-xl bg-primary text-base hover:bg-primary/90"
         >
           {isSubmitting && <Spinner />}
           {isSubmitting ? t('submitting') : t('submit')}
         </Button>
       </form>
 
-      <p className="mt-6 text-sm text-slate-600">{t('forgot')}</p>
-      <Link href="/login" className="mt-2 inline-block text-sm font-medium text-[#0f75bd] hover:underline">
+      <p className="mt-6 text-sm text-muted-ink">{t('forgot')}</p>
+      <Link href="/login" className="mt-2 inline-block text-sm font-medium text-primary hover:underline">
         {t('patientLink')}
       </Link>
     </AuthFrame>

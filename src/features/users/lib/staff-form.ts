@@ -13,7 +13,7 @@ export interface StaffFormValues {
 }
 
 /** Values are keys under `staff.form.errors`. */
-export type StaffFormErrors = Partial<Record<keyof StaffFormValues, string>>;
+export type StaffFormErrors = Partial<Record<keyof StaffFormValues, keyof StaffFormValues | 'licenseInFuture'>>;
 
 export const EMPTY_STAFF_FORM: StaffFormValues = {
   fullName: '',

@@ -84,31 +84,31 @@ export function ImageLightbox({ url, alt = 'Image', isOpen, onClose }: ImageLigh
       <div className="absolute top-0 left-0 right-0 p-5 flex items-center justify-between z-10">
         <button
           onClick={onClose}
-          className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md"
+          className="p-2.5 bg-card/10 hover:bg-card/25 text-primary-foreground rounded-full transition-colors backdrop-blur-md"
           title={t('close')} aria-label={t('close')}
         >
-          <XIcon size={24} weight="bold" />
+          <XIcon size={24} />
         </button>
         <div className="flex items-center gap-2">
-          <button onClick={handleZoomOut} className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md" title={t('imageViewer.zoomOut')} aria-label={t('imageViewer.zoomOut')}>
-            <MagnifyingGlassMinusIcon size={22} weight="bold" />
+          <button onClick={handleZoomOut} className="p-2.5 bg-card/10 hover:bg-card/25 text-primary-foreground rounded-full transition-colors backdrop-blur-md" title={t('imageViewer.zoomOut')} aria-label={t('imageViewer.zoomOut')}>
+            <MagnifyingGlassMinusIcon size={22} />
           </button>
-          <span className="text-white text-[15px] font-medium w-14 text-center select-none shadow-sm">
+          <span className="text-primary-foreground text-[15px] font-medium w-14 text-center select-none shadow-sm">
             {Math.round(scale * 100)}%
           </span>
-          <button onClick={handleZoomIn} className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md" title={t('imageViewer.zoomIn')} aria-label={t('imageViewer.zoomIn')}>
-            <MagnifyingGlassPlusIcon size={22} weight="bold" />
+          <button onClick={handleZoomIn} className="p-2.5 bg-card/10 hover:bg-card/25 text-primary-foreground rounded-full transition-colors backdrop-blur-md" title={t('imageViewer.zoomIn')} aria-label={t('imageViewer.zoomIn')}>
+            <MagnifyingGlassPlusIcon size={22} />
           </button>
-          <div className="w-[1.5px] h-6 bg-white/20 mx-2 rounded-full" />
+          <div className="w-[1.5px] h-6 bg-card/20 mx-2 rounded-full" />
           <a
             href={url}
             download
             target="_blank"
             rel="noreferrer"
-            className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md"
+            className="p-2.5 bg-card/10 hover:bg-card/25 text-primary-foreground rounded-full transition-colors backdrop-blur-md"
             title={t('imageViewer.download')} aria-label={t('imageViewer.download')}
           >
-            <DownloadSimpleIcon size={22} weight="bold" />
+            <DownloadSimpleIcon size={22} />
           </a>
         </div>
       </div>
@@ -130,7 +130,7 @@ export function ImageLightbox({ url, alt = 'Image', isOpen, onClose }: ImageLigh
           alt={alt}
           width={1920}
           height={1080}
-          className="max-w-none max-h-none shadow-[0_0_60px_-15px_rgba(0,0,0,0.5)] transition-transform ease-out pointer-events-none rounded-sm"
+          className="max-w-none max-h-none shadow-float transition-transform ease-out pointer-events-none rounded-sm"
           style={{
             transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
             transitionDuration: isDragging ? '0ms' : '200ms',

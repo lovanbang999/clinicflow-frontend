@@ -119,7 +119,7 @@
     "deleting": "Đang xóa..."
   },
   "iconPicker": {
-    "searchPlaceholder": "Tìm kiếm biểu tượng...",
-    "noResults": "Không tìm thấy biểu tượng nào"
+    "choose": "Chọn biểu tượng",
+    "change": "Đổi biểu tượng"
   }
 }

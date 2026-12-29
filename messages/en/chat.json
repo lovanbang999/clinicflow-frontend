@@ -35,14 +35,13 @@
   "outcomeAbandoned": "Ended",
   "outcomeReported": "Reported",
   "exploreNow": "Explore now",
-  "aiSuggestions": "{aiName} — Suggested starters",
+  "aiSuggestions": "{aiName}: Suggested starters",
   "confirmBookingPrefix": "I would like to book this appointment:",
   "confirmBookingDoctor": "Doctor: {doctorName}",
   "confirmBookingDateTime": "Date: {date} | Time: {startTime} - {endTime}",
   "confirmBookingRoom": "Room: {roomName}",
   "confirmBookingWidget": "I confirm booking with {doctorName} at {startTime} - {endTime} on {date}{roomSuffix}.",
   "confirmBookingWidgetRoomSuffix": ", room {roomName}",
-  "timeFormatString": "dd/MM/yyyy 'at' HH:mm",
   "openHistory": "Open history",
   "quickPrompt1Label": "Symptoms & Specialty",
   "quickPrompt1Prompt": "I have a headache and dizziness, which specialty should I see?",
@@ -55,5 +54,9 @@
   "quickPrompt5Label": "General Health Check",
   "quickPrompt5Prompt": "I want to book a routine general health checkup",
   "quickPrompt6Label": "Inquire Appointment Fee",
-  "quickPrompt6Prompt": "How much does a medical checkup cost at the clinic?"
+  "quickPrompt6Prompt": "How much does a medical checkup cost at the clinic?",
+  "errors": {
+    "tooSlow": "The answer took too long. Try again, or ask a shorter question.",
+    "failed": "The assistant could not answer. Try again."
+  }
 }

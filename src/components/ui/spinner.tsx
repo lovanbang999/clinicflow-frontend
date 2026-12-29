@@ -1,16 +1,10 @@
-import { Loader2Icon } from "lucide-react"
+import { CircleNotchIcon } from '@phosphor-icons/react';
 
 import { cn } from "@/lib/utils"
 
+/** The words beside it, or `aria-busy` on what is loading, say that people have to wait. */
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
-  return (
-    <Loader2Icon
-      role="status"
-      aria-label="Loading"
-      className={cn("size-4 animate-spin", className)}
-      {...props}
-    />
-  )
+  return <CircleNotchIcon aria-hidden className={cn("size-4 animate-spin", className)} {...props} />
 }
 
 export { Spinner }

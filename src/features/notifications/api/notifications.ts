@@ -10,6 +10,8 @@ export interface InAppNotification {
     | 'INVOICE_ISSUED'
     | 'SYSTEM'
     | 'ADMIN_ACTIVITY';
+  /** Which message this is. Old notifications have none. */
+  code?: string | null;
   title: string;
   content: string;
   isRead: boolean;

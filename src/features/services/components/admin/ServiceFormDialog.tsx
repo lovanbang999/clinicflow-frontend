@@ -25,6 +25,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { officialText } from '@/features/catalogue/api/translations';
+import { useCatalogueTexts } from '@/features/catalogue/hooks/useCatalogueTexts';
+import { TranslationFields } from '@/features/catalogue/components/TranslationFields';
 
 // Toggle switch
 function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
@@ -36,12 +39,12 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
       onClick={() => onChange(!checked)}
       className={cn(
         'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200',
-        checked ? 'bg-[#1392ec]' : 'bg-[#e2e8f0]',
+        checked ? 'bg-primary' : 'bg-fill-strong',
       )}
     >
       <span
         className={cn(
-          'pointer-events-none inline-block size-5 rounded-full bg-white shadow-sm ring-0 transition-transform duration-200',
+          'pointer-events-none inline-block size-5 rounded-full bg-card shadow-sm ring-0 transition-transform duration-200',
           checked ? 'translate-x-5' : 'translate-x-0',
         )}
       />
@@ -57,11 +60,11 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={htmlFor} className="text-xs font-bold text-[#64748b] uppercase tracking-wider">
-        {label}{required && <span className="text-red-500 ml-0.5">*</span>}
+      <Label htmlFor={htmlFor} className="text-xs font-medium text-muted-foreground">
+        {label}{required && <span className="text-destructive ml-0.5">*</span>}
       </Label>
       {children}
-      {error && <p className="text-xs text-red-500">{error}</p>}
+      {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   );
 }
@@ -72,11 +75,12 @@ type Props = {
   /** null = Add mode, Service = Edit mode */
   service: Service | null;
   /** Receives the validated DTO — caller handles the actual API call */
-  onCreate: (dto: AdminCreateServiceDto) => Promise<void>;
-  onUpdate: (id: string, dto: AdminUpdateServiceDto) => Promise<void>;
+  onCreate: (dto: AdminCreateServiceDto) => Promise<{ id: string } | undefined>;
+  onUpdate: (id: string, dto: AdminUpdateServiceDto) => Promise<{ id: string } | undefined>;
+  onSaved: () => void;
 };
 
-export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpdate }: Props) {
+export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpdate, onSaved }: Props) {
   const isEdit = service !== null;
   const tAdd = useTranslations('adminServices.addService');
   const tEdit = useTranslations('adminServices.editService');
@@ -85,29 +89,32 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
   const [form, setForm] = useState<ServiceForm>(DEFAULT_SERVICE_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof ServiceForm, string>>>({});
   const [submitting, setSubmitting] = useState(false);
+  const texts = useCatalogueTexts('service');
+  const { load: loadTexts } = texts;
 
   // Populate form when open / service changes
   useEffect(() => {
     if (open) {
       if (service) {
         setForm({
-          name: service.name,
-          description: service.description ?? '',
+          name: officialText(service, 'name'),
+          description: officialText(service, 'description'),
           iconUrl: service.iconUrl ?? '',
           price: String(service.price),
           durationMinutes: String(service.durationMinutes),
           maxSlotsPerHour: String(service.maxSlotsPerHour),
           categoryId: service.category?.id ?? '',
-          preparationNotes: service.preparationNotes ?? '',
+          preparationNotes: officialText(service, 'preparationNotes'),
           tags: (service.tags || []).join(', '),
           isActive: service.isActive,
         });
       } else {
         setForm(DEFAULT_SERVICE_FORM);
       }
+      loadTexts(service);
       setErrors({});
     }
-  }, [open, service]);
+  }, [open, service, loadTexts]);
 
   const { categories, fetchCategories } = useAdminCategories();
   
@@ -151,11 +158,10 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
         isActive: form.isActive,
       };
 
-      if (isEdit) {
-        await onUpdate(service!.id, payload);
-      } else {
-        await onCreate(payload);
-      }
+      const saved = isEdit ? await onUpdate(service.id, payload) : await onCreate(payload);
+      if (!saved) return;
+      await texts.save(saved.id);
+      onSaved();
       onOpenChange(false);
     } catch {
       // toast already shown by hook
@@ -169,13 +175,13 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
       <DialogContent className="w-full max-w-lg p-0">
         <DialogHeader className="px-6 pt-6 pb-0">
           <div className="flex items-center gap-3 mb-1">
-            <div className="size-9 rounded-xl bg-[#1392ec]/10 text-[#1392ec] flex items-center justify-center shrink-0">
-              {isEdit ? <PencilSimpleIcon size={20} weight="fill" /> : <PlusIcon size={20} weight="bold" />}
+            <div className="size-9 rounded-xl bg-soft text-primary flex items-center justify-center shrink-0">
+              {isEdit ? <PencilSimpleIcon size={20} weight="fill" /> : <PlusIcon size={20} />}
             </div>
             <DialogTitle>{t('title')}</DialogTitle>
           </div>
-          {!isEdit && <p className="text-xs text-[#94a3b8] ml-12">{tAdd('subtitle')}</p>}
-          {isEdit && <p className="text-xs text-[#94a3b8] ml-12">{service?.name}</p>}
+          {!isEdit && <p className="text-xs text-muted-foreground ml-12">{tAdd('subtitle')}</p>}
+          {isEdit && <p className="text-xs text-muted-foreground ml-12">{service.name}</p>}
         </DialogHeader>
 
         <div className="px-6 py-5 space-y-4 max-h-[70vh] overflow-y-auto">
@@ -186,7 +192,7 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
               placeholder={t('namePlaceholder')}
               value={form.name}
               onChange={(e) => set('name', e.target.value)}
-              className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.name && 'border-red-400')}
+              className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.name && 'border-destructive')}
             />
           </Field>
 
@@ -196,12 +202,11 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
               <IconPicker
                 value={form.iconUrl}
                 onChange={(v: string) => set('iconUrl', v)}
-                placeholder={t('iconPlaceholder')}
               />
             </Field>
             <Field label={t('category')} htmlFor="svc-category">
               <Select value={form.categoryId} onValueChange={(v) => set('categoryId', v)}>
-                <SelectTrigger id="svc-category" className="h-10 rounded-xl border-[#e2e8f0]">
+                <SelectTrigger id="svc-category" className="h-10 rounded-xl border-border">
                   <SelectValue placeholder={t('categoryPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -221,7 +226,7 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
               placeholder={t('descriptionPlaceholder')}
               value={form.description}
               onChange={(e) => set('description', e.target.value)}
-              className="resize-none rounded-xl border-[#e2e8f0] focus-visible:ring-[#1392ec]/20"
+              className="resize-none rounded-xl border-border focus-visible:ring-primary/25"
             />
           </Field>
 
@@ -233,9 +238,18 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
               placeholder={t('preparationNotesPlaceholder')}
               value={form.preparationNotes}
               onChange={(e) => set('preparationNotes', e.target.value)}
-              className="resize-none rounded-xl border-[#e2e8f0] focus-visible:ring-[#1392ec]/20"
+              className="resize-none rounded-xl border-border focus-visible:ring-primary/25"
             />
           </Field>
+
+          <TranslationFields
+            texts={texts}
+            fields={[
+              { name: 'name', label: t('name') },
+              { name: 'description', label: t('description'), isLong: true },
+              { name: 'preparationNotes', label: t('preparationNotes'), isLong: true },
+            ]}
+          />
 
           {/* Price + Duration */}
           <div className="grid grid-cols-2 gap-4">
@@ -247,7 +261,7 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
                 placeholder={t('pricePlaceholder')}
                 value={form.price}
                 onChange={(e) => set('price', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.price && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.price && 'border-destructive')}
               />
             </Field>
             <Field label={t('duration')} htmlFor="svc-dur" required error={errors.durationMinutes}>
@@ -259,7 +273,7 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
                 placeholder={t('durationPlaceholder')}
                 value={form.durationMinutes}
                 onChange={(e) => set('durationMinutes', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.durationMinutes && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.durationMinutes && 'border-destructive')}
               />
             </Field>
           </div>
@@ -275,7 +289,7 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
                 placeholder={t('maxSlotsPlaceholder')}
                 value={form.maxSlotsPerHour}
                 onChange={(e) => set('maxSlotsPerHour', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.maxSlotsPerHour && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.maxSlotsPerHour && 'border-destructive')}
               />
             </Field>
             <Field label={t('tags')} htmlFor="svc-tags">
@@ -284,35 +298,35 @@ export function ServiceFormDialog({ open, onOpenChange, service, onCreate, onUpd
                 placeholder={t('tagsPlaceholder')}
                 value={form.tags}
                 onChange={(e) => set('tags', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]"
+                className="h-10 rounded-xl border-border focus-visible:border-primary"
               />
             </Field>
           </div>
 
           {/* Active toggle */}
-          <div className="flex items-center justify-between py-3 px-4 bg-[#f8fafc] rounded-xl border border-[#e5e7eb]">
+          <div className="flex items-center justify-between py-3 px-4 bg-surface rounded-xl border border-border">
             <div>
-              <p className="text-sm font-semibold text-[#111518]">{t('status')}</p>
-              <p className="text-xs text-[#64748b] mt-0.5">{t('statusDesc')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('status')}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{t('statusDesc')}</p>
             </div>
             <Toggle checked={form.isActive} onChange={(v) => set('isActive', v)} />
           </div>
         </div>
 
-        <DialogFooter className="px-6 py-4 border-t border-[#f0f3f4]">
+        <DialogFooter className="px-6 py-4 border-t border-border">
           <button
             onClick={() => onOpenChange(false)}
-            className="px-5 py-2 rounded-xl text-sm font-semibold text-[#64748b] border border-[#e5e7eb] hover:bg-gray-50 transition-all cursor-pointer"
+            className="px-5 py-2 rounded-xl text-sm font-semibold text-muted-foreground border border-border hover:bg-surface transition-all cursor-pointer"
           >
             {t('cancel')}
           </button>
           <button
             onClick={handleSubmit}
             disabled={submitting}
-            className="flex items-center gap-2 px-5 py-2 bg-[#1392ec] text-white rounded-xl text-sm font-semibold hover:bg-[#1180d0] transition-all shadow-sm disabled:opacity-60 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-sm disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
-              <><span className="size-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />{t('saving')}</>
+              <><span className="size-4 rounded-full border-2 border-card/30 border-t-card animate-spin" />{t('saving')}</>
             ) : (
               <><UserIcon size={16} weight="fill" />{t('save')}</>
             )}

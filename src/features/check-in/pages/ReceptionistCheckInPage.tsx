@@ -192,7 +192,7 @@ export default function ReceptionistCheckInPage() {
     if (!bookingToReschedule) return;
     setIsRescheduling(true);
     try {
-      const cancelReason = `Đổi lịch thay bởi lễ tân${data.notes ? `: ${data.notes}` : ''}`;
+      const cancelReason = [t('rescheduleModal.cancelReason'), data.notes].filter(Boolean).join(': ');
       // 1. Cancel the old booking
       const cancelSuccess = await cancelBooking(bookingToReschedule.id, cancelReason);
       if (!cancelSuccess) {
@@ -241,9 +241,9 @@ export default function ReceptionistCheckInPage() {
     if (result) {
       toast.success(
         <div className="flex flex-col gap-1">
-          <p className="font-semibold text-emerald-800">{t('checkInSuccess')}</p>
-          <p className="text-sm">STT: <span className="font-bold">{result.queue?.queuePosition}</span></p>
-          <p className="text-sm">{t('estimatedWait', { minutes: result.queue?.estimatedWaitMinutes })}</p>
+          <p className="font-semibold text-done">{t('checkInSuccess')}</p>
+          <p className="text-sm font-bold">{t('queueNumber', { number: result.queue?.queuePosition ?? '' })}</p>
+          <p className="text-sm">{t('estimatedWait', { minutes: result.queue?.estimatedWaitMinutes ?? 0 })}</p>
         </div>
       );
       loadBookings();
@@ -254,7 +254,7 @@ export default function ReceptionistCheckInPage() {
   void handleDirectCheckIn;
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-slate-50/50">
+    <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-surface/50">
 
       {/* Content Area */}
       <div className="flex-1 overflow-y-auto w-full p-8">

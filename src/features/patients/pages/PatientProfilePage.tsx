@@ -38,8 +38,8 @@ export default function PatientProfilePage() {
     return (
       <div className="flex h-[60vh] items-center justify-center">
         <div className="text-center">
-          <CircleNotchIcon className="mx-auto h-8 w-8 animate-spin text-blue-600 mb-4" />
-          <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">{t('loadingInfo')}</p>
+          <CircleNotchIcon className="mx-auto h-8 w-8 animate-spin text-primary mb-4" />
+          <p className="text-sm font-semibold text-muted-ink">{t('loadingInfo')}</p>
         </div>
       </div>
     );
@@ -47,24 +47,24 @@ export default function PatientProfilePage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-2 md:py-6">
-      <h1 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+      <h1 className="text-xl md:text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
         {t('title')}
       </h1>
 
       <Tabs defaultValue="personal" className="w-full space-y-6">
-        <TabsList className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1.5 rounded-xl h-auto sm:h-11">
-          <TabsTrigger value="personal" className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-1 sm:px-4 py-2.5 sm:py-2 rounded-lg text-[10px] sm:text-sm transition-all duration-200 cursor-pointer w-full text-center leading-tight">
-            <UserIcon weight="bold" className="text-base" />
+        <TabsList className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex gap-1 bg-muted/80 p-1.5 rounded-xl h-auto! sm:h-11!">
+          <TabsTrigger value="personal" className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 h-auto whitespace-normal px-1 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm transition-all duration-200 cursor-pointer w-full text-center leading-tight">
+            <UserIcon className="text-base" />
             <span>{t('accountInfo')}</span>
           </TabsTrigger>
 
-          <TabsTrigger value="medical" className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-1 sm:px-4 py-2.5 sm:py-2 rounded-lg text-[10px] sm:text-sm transition-all duration-200 cursor-pointer w-full text-center leading-tight">
-            <HeartbeatIcon weight="bold" className="text-base" />
+          <TabsTrigger value="medical" className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 h-auto whitespace-normal px-1 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm transition-all duration-200 cursor-pointer w-full text-center leading-tight">
+            <HeartbeatIcon className="text-base" />
             <span>{t('medicalInfo')}</span>
           </TabsTrigger>
 
-          <TabsTrigger value="password" className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-1 sm:px-4 py-2.5 sm:py-2 rounded-lg text-[10px] sm:text-sm transition-all duration-200 cursor-pointer w-full text-center leading-tight">
-            <KeyIcon weight="bold" className="text-base" />
+          <TabsTrigger value="password" className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 h-auto whitespace-normal px-1 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm transition-all duration-200 cursor-pointer w-full text-center leading-tight">
+            <KeyIcon className="text-base" />
             <span>{t('changePassword')}</span>
           </TabsTrigger>
         </TabsList>

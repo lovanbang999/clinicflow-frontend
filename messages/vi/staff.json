@@ -5,16 +5,6 @@
   "logout": "Đăng xuất",
   "loadError": "Chưa tải được dữ liệu.",
   "retry": "Thử lại",
-  "roles": {
-    "RECEPTIONIST": "Lễ tân",
-    "CASHIER": "Thu ngân",
-    "NURSE": "Điều dưỡng",
-    "DOCTOR": "Bác sĩ",
-    "TECHNICIAN": "Kỹ thuật viên",
-    "PHARMACIST": "Dược sĩ",
-    "CLINICAL_LEAD": "Phụ trách chuyên môn",
-    "OWNER": "Chủ phòng khám"
-  },
   "roleHints": {
     "RECEPTIONIST": "Lịch hẹn, tiếp nhận, thông tin liên hệ. Không thấy bệnh án.",
     "CASHIER": "Hóa đơn và thu tiền. Không thấy bệnh án.",
@@ -205,5 +195,18 @@
     "resetTitle": "Cấp mật khẩu mới cho {name}?",
     "resetDescription": "Mật khẩu cũ không dùng được nữa và người này bị đăng xuất khỏi mọi thiết bị.",
     "cancel": "Hủy"
+  },
+  "groups": {
+    "counter": "Quầy",
+    "clinical": "Chuyên môn",
+    "management": "Quản lý",
+    "personal": "Cá nhân"
+  },
+  "quickSearch": {
+    "label": "Tìm màn hình, bệnh nhân",
+    "pagesOnly": "Tìm màn hình",
+    "shortcut": "Ctrl K",
+    "patient": "Bệnh nhân",
+    "page": "Màn hình"
   }
 }

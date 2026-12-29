@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useTranslations } from 'next-intl';
 import type { Service } from '@/features/services/components/admin/types';
 import { DEFAULT_PAGE_SIZE } from '@/lib/utils/pagination';
+import { MissingTranslations } from '@/features/catalogue/components/MissingTranslations';
 
 type FilterActive = 'all' | 'active' | 'inactive';
 
@@ -94,17 +95,6 @@ export default function AdminServicesPage() {
     fetchStats();
   }, [fetchServices, buildFilters, fetchStats]);
 
-  // Form dialog callbacks
-  const handleCreate = async (dto: Parameters<typeof createService>[0]) => {
-    await createService(dto);
-    refresh();
-  };
-
-  const handleUpdate = async (id: string, dto: Parameters<typeof updateService>[1]) => {
-    await updateService(id, dto);
-    refresh();
-  };
-
   // Delete dialog callback
   const handleDeleteConfirm = async (id: string) => {
     await deleteService(id);
@@ -113,10 +103,12 @@ export default function AdminServicesPage() {
 
   return (
     <div className="p-8 space-y-6">
+      <MissingTranslations types={['service', 'category']} onSaved={refresh} />
+
       <Tabs defaultValue="services" className="w-full">
-        <TabsList className="grid w-[320px] grid-cols-2 bg-slate-100 p-1 rounded-xl">
-          <TabsTrigger value="services" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 cursor-pointer">{t('tabs.services')}</TabsTrigger>
-          <TabsTrigger value="categories" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-slate-900 cursor-pointer">{t('tabs.categories')}</TabsTrigger>
+        <TabsList className="grid w-[320px] grid-cols-2 bg-muted p-1 rounded-xl">
+          <TabsTrigger value="services" className="rounded-lg data-[state=active]:bg-card data-[state=active]:text-foreground cursor-pointer">{t('tabs.services')}</TabsTrigger>
+          <TabsTrigger value="categories" className="rounded-lg data-[state=active]:bg-card data-[state=active]:text-foreground cursor-pointer">{t('tabs.categories')}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="services" className="space-y-6 mt-6 focus-visible:outline-none">
@@ -159,8 +151,9 @@ export default function AdminServicesPage() {
           }
         }}
         service={editService}
-        onCreate={handleCreate}
-        onUpdate={handleUpdate}
+        onCreate={createService}
+        onUpdate={updateService}
+        onSaved={refresh}
       />
 
       {/* Delete confirmation */}

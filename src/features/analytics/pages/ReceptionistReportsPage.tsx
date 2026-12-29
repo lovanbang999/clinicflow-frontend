@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import {
   CurrencyCircleDollarIcon,
   UsersIcon,
@@ -30,14 +30,14 @@ import { AdminTopServices } from '@/features/analytics/components/admin/AdminTop
 import { DateRangePicker } from '@/components/shared/DateRangePicker';
 import { Skeleton } from '@/components/ui/skeleton';
 import { downloadCsv, getExportDateStamp, toCsvRow } from '@/lib/utils/download';
-import { formatCompactCurrency } from '@/lib/utils/formatters';
 import { usePermissions } from '@/lib/auth/usePermissions';
+import { useFormat } from '@/hooks/useFormat';
 
 const IN_CLINIC_STATUSES = ['CHECKED_IN', 'IN_PROGRESS', 'AWAITING_RESULTS'];
 
 export default function ReceptionistReportsPage() {
+  const formats = useFormat();
   const t = useTranslations('receptionistReports');
-  const dateLocale = useLocale() === 'vi' ? 'vi-VN' : 'en-GB';
   // The front desk sees the visits, the money is for the cashier
   const canSeeMoney = usePermissions()('report.cashdesk');
 
@@ -97,16 +97,16 @@ export default function ReceptionistReportsPage() {
 
     const rows = [
       [t('csvReport.header'), ''],
-      [t('csvReport.period'), `${dateRange?.from ? new Date(dateRange.from).toLocaleDateString(dateLocale) : ''} - ${dateRange?.to ? new Date(dateRange.to).toLocaleDateString(dateLocale) : ''}`],
-      [t('csvReport.totalRevenue'), `${overview.totalRevenue || 0} VND`],
+      [t('csvReport.period'), `${dateRange?.from ? formats.date(dateRange.from) : ''} - ${dateRange?.to ? formats.date(dateRange.to) : ''}`],
+      [t('csvReport.totalRevenue'), overview.totalRevenue || 0],
       [t('csvReport.checkIns'), overview.checkIns || 0],
       [t('csvReport.newPatients'), overview.newPatients || 0],
       [t('csvReport.pendingInvoices'), overview.pendingInvoices || 0],
       ['', ''],
       [t('csvReport.revenueByCategory'), ''],
-      [t('csvReport.consultation'), `${overview.revenueByCategory?.CONSULTATION || 0} VND`],
-      [t('csvReport.service'), `${overview.revenueByCategory?.SERVICE || 0} VND`],
-      [t('csvReport.pharmacy'), `${overview.revenueByCategory?.PHARMACY || 0} VND`],
+      [t('csvReport.consultation'), overview.revenueByCategory?.CONSULTATION || 0],
+      [t('csvReport.service'), overview.revenueByCategory?.SERVICE || 0],
+      [t('csvReport.pharmacy'), overview.revenueByCategory?.PHARMACY || 0],
       ['', ''],
       [t('csvReport.revenueByPaymentMethod'), ''],
     ];
@@ -120,7 +120,7 @@ export default function ReceptionistReportsPage() {
     rows.push([t('csvReport.serviceName'), t('csvReport.bookings'), t('csvReport.estRevenue')]);
     
     operational?.topServices?.forEach((s) => {
-      rows.push([s.name, s.count, `${s.revenue || 0} VND`]);
+      rows.push([s.name, s.count, s.revenue || 0]);
     });
 
     downloadCsv(
@@ -136,7 +136,7 @@ export default function ReceptionistReportsPage() {
   };
 
   return (
-    <div className="px-8 py-6 space-y-6 mx-auto bg-[#fdfdfd] min-h-screen relative">
+    <div className="px-8 py-6 space-y-6 mx-auto bg-surface min-h-screen relative">
       
       {/* Print Styles */}
       <style jsx global>{`
@@ -182,35 +182,35 @@ export default function ReceptionistReportsPage() {
 
       {/* Hidden print header */}
       <div className="hidden print-header text-center">
-        <h2 className="text-2xl font-bold text-slate-900">{t('print.clinicName')}</h2>
-        <p className="text-xs text-slate-500 mt-1">{t('print.systemName')}</p>
-        <p className="text-sm font-semibold text-slate-800 mt-4 uppercase">{t('print.reportTitle')}</p>
-        <p className="text-xs text-slate-500 mt-1">
-          {t('print.period')} {dateRange?.from ? new Date(dateRange.from).toLocaleDateString(dateLocale) : ''} - {dateRange?.to ? new Date(dateRange.to).toLocaleDateString(dateLocale) : ''}
+        <h2 className="text-2xl font-bold text-foreground">{t('print.clinicName')}</h2>
+        <p className="text-xs text-muted-foreground mt-1">{t('print.systemName')}</p>
+        <p className="text-sm font-semibold text-foreground mt-4 uppercase">{t('print.reportTitle')}</p>
+        <p className="text-xs text-muted-foreground mt-1">
+          {t('print.period')} {dateRange?.from ? formats.date(dateRange.from) : ''} - {dateRange?.to ? formats.date(dateRange.to) : ''}
         </p>
       </div>
 
       {/* Page Header (Hidden on Print) */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
         <div className="flex items-center gap-3">
-          <div className="size-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 shadow-sm">
-            <ChartLineUpIcon size={24} weight="duotone" />
+          <div className="size-10 rounded-xl bg-soft text-primary flex items-center justify-center border border-primary/25 shadow-sm">
+            <ChartLineUpIcon size={24} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900 leading-tight">{t('title')}</h1>
-            <p className="text-xs text-slate-500 font-medium">{t('subtitle')}</p>
+            <h1 className="text-xl font-bold text-foreground leading-tight">{t('title')}</h1>
+            <p className="text-xs text-muted-foreground font-medium">{t('subtitle')}</p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           {/* Quick Period Selectors */}
-          <div className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/50">
+          <div className="flex items-center gap-1 bg-muted/80 p-1 rounded-xl border border-border">
             <button
               onClick={() => handlePeriodChange('today')}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 activePeriod === 'today'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-ink hover:text-foreground hover:bg-surface'
               }`}
             >
               {t('periods.today')}
@@ -219,8 +219,8 @@ export default function ReceptionistReportsPage() {
               onClick={() => handlePeriodChange('week')}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 activePeriod === 'week'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-ink hover:text-foreground hover:bg-surface'
               }`}
             >
               {t('periods.week')}
@@ -229,8 +229,8 @@ export default function ReceptionistReportsPage() {
               onClick={() => handlePeriodChange('month')}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 activePeriod === 'month'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-ink hover:text-foreground hover:bg-surface'
               }`}
             >
               {t('periods.month')}
@@ -249,26 +249,26 @@ export default function ReceptionistReportsPage() {
           {canSeeMoney && <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setExportDropdownOpen(!exportDropdownOpen)}
-              className="flex items-center gap-2 h-10 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors font-bold text-xs shadow-sm cursor-pointer"
+              className="flex items-center gap-2 h-10 px-4 rounded-xl border border-border bg-card text-muted-ink hover:bg-surface transition-colors font-bold text-xs shadow-sm cursor-pointer"
             >
               <span>{t('export.button')}</span>
-              <CaretDownIcon size={14} weight="bold" />
+              <CaretDownIcon size={14} />
             </button>
 
             {exportDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-slate-100 bg-white shadow-xl py-1.5 z-50 animate-in fade-in-50 slide-in-from-top-1">
+              <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-border bg-card shadow-xl py-1.5 z-50 animate-in fade-in-50 slide-in-from-top-1">
                 <button
                   onClick={handleExportCSV}
-                  className="w-full text-left px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer"
+                  className="w-full text-left px-4 py-2 text-xs font-bold text-muted-ink hover:bg-surface flex items-center gap-2.5 cursor-pointer"
                 >
-                  <FileCsvIcon size={16} weight="duotone" className="text-emerald-600" />
+                  <FileCsvIcon size={16} className="text-done" />
                   <span>{t('export.csv')}</span>
                 </button>
                 <button
                   onClick={handlePrintPDF}
-                  className="w-full text-left px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer"
+                  className="w-full text-left px-4 py-2 text-xs font-bold text-muted-ink hover:bg-surface flex items-center gap-2.5 cursor-pointer"
                 >
-                  <PrinterIcon size={16} weight="duotone" className="text-blue-600" />
+                  <PrinterIcon size={16} className="text-primary" />
                   <span>{t('export.pdf')}</span>
                 </button>
               </div>
@@ -281,7 +281,7 @@ export default function ReceptionistReportsPage() {
       {canSeeMoney && <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {loadingOverview ? (
           [1, 2, 3, 4].map((i) => (
-             <div key={i} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+             <div key={i} className="bg-card rounded-2xl border border-border p-5 space-y-3">
               <Skeleton className="h-10 w-10 rounded-xl" />
               <Skeleton className="h-4 w-3/4" />
               <Skeleton className="h-7 w-1/2" />
@@ -291,34 +291,34 @@ export default function ReceptionistReportsPage() {
           <>
             <AdminKpiCard
               icon={CurrencyCircleDollarIcon}
-              iconBg="bg-blue-50"
-              iconColor="text-blue-600"
+              iconBg="bg-soft"
+              iconColor="text-primary"
               title={t('kpis.revenue')}
-              value={formatCompactCurrency(overview?.totalRevenue || 0)}
+              value={formats.shortMoney(overview?.totalRevenue || 0)}
               sub={t('kpis.revenueSub')}
             />
             <AdminKpiCard
               icon={CheckCircleIcon}
-              iconBg="bg-emerald-50"
-              iconColor="text-emerald-600"
+              iconBg="bg-done-soft"
+              iconColor="text-done"
               title={t('kpis.checkIns')}
-              value={(overview?.checkIns || 0).toLocaleString()}
+              value={formats.number(overview?.checkIns || 0)}
               sub={t('kpis.checkInsSub')}
             />
             <AdminKpiCard
               icon={UsersIcon}
-              iconBg="bg-amber-50"
-              iconColor="text-amber-600"
+              iconBg="bg-warn-soft"
+              iconColor="text-warn"
               title={t('kpis.newPatients')}
-              value={(overview?.newPatients || 0).toLocaleString()}
+              value={formats.number(overview?.newPatients || 0)}
               sub={t('kpis.newPatientsSub')}
             />
             <AdminKpiCard
               icon={ReceiptIcon}
-              iconBg="bg-rose-50"
-              iconColor="text-rose-600"
+              iconBg="bg-destructive-soft"
+              iconColor="text-destructive"
               title={t('kpis.pendingInvoices')}
-              value={(overview?.pendingInvoices || 0).toLocaleString()}
+              value={formats.number(overview?.pendingInvoices || 0)}
               sub={t('kpis.pendingInvoicesSub')}
             />
           </>
@@ -376,10 +376,10 @@ export default function ReceptionistReportsPage() {
          
          {canSeeMoney && <>
          {/* Revenue Categories Section */}
-         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+         <div className="bg-card rounded-2xl border border-border p-6 shadow-sm flex flex-col justify-between">
             <div>
-              <h3 className="text-base font-bold text-slate-900 mb-1">{t('categories.title')}</h3>
-              <p className="text-xs text-slate-500 mb-6 font-medium">{t('categories.subtitle')}</p>
+              <h3 className="text-base font-bold text-foreground mb-1">{t('categories.title')}</h3>
+              <p className="text-xs text-muted-foreground mb-6 font-medium">{t('categories.subtitle')}</p>
               
               {loadingOverview ? (
                 <div className="space-y-6">
@@ -391,24 +391,24 @@ export default function ReceptionistReportsPage() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="size-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
-                          <StethoscopeIcon size={18} weight="duotone" />
+                        <div className="size-9 rounded-xl bg-soft border border-primary/25 flex items-center justify-center text-primary">
+                          <StethoscopeIcon size={18} />
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-slate-800">{t('categories.consultation')}</p>
-                          <p className="text-[10px] text-slate-500 font-medium">{t('categories.consultationSub')}</p>
+                          <p className="text-sm font-bold text-foreground">{t('categories.consultation')}</p>
+                          <p className="text-xs text-muted-foreground font-medium">{t('categories.consultationSub')}</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm font-bold text-slate-900">{formatCompactCurrency(overview?.revenueByCategory?.CONSULTATION || 0)}</p>
-                        <p className="text-[10px] text-slate-500 font-semibold">
+                        <p className="text-sm font-bold text-foreground">{formats.shortMoney(overview?.revenueByCategory?.CONSULTATION || 0)}</p>
+                        <p className="text-xs text-muted-foreground font-semibold">
                           {Math.round(((overview?.revenueByCategory?.CONSULTATION || 0) / (overview?.totalRevenue || 1)) * 100)}%
                         </p>
                       </div>
                     </div>
-                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-blue-500 rounded-full transition-all duration-500" 
+                        className="h-full bg-primary rounded-full transition-all duration-500" 
                         style={{ width: `${Math.min(100, Math.round(((overview?.revenueByCategory?.CONSULTATION || 0) / (overview?.totalRevenue || 1)) * 100))}%` }} 
                       />
                     </div>
@@ -418,24 +418,24 @@ export default function ReceptionistReportsPage() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="size-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
-                          <FlaskIcon size={18} weight="duotone" />
+                        <div className="size-9 rounded-xl bg-done-soft border border-done/25 flex items-center justify-center text-done">
+                          <FlaskIcon size={18} />
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-slate-800">{t('categories.service')}</p>
-                          <p className="text-[10px] text-slate-500 font-medium">{t('categories.serviceSub')}</p>
+                          <p className="text-sm font-bold text-foreground">{t('categories.service')}</p>
+                          <p className="text-xs text-muted-foreground font-medium">{t('categories.serviceSub')}</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm font-bold text-slate-900">{formatCompactCurrency(overview?.revenueByCategory?.SERVICE || 0)}</p>
-                        <p className="text-[10px] text-slate-500 font-semibold">
+                        <p className="text-sm font-bold text-foreground">{formats.shortMoney(overview?.revenueByCategory?.SERVICE || 0)}</p>
+                        <p className="text-xs text-muted-foreground font-semibold">
                           {Math.round(((overview?.revenueByCategory?.SERVICE || 0) / (overview?.totalRevenue || 1)) * 100)}%
                         </p>
                       </div>
                     </div>
-                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-emerald-500 rounded-full transition-all duration-500" 
+                        className="h-full bg-done rounded-full transition-all duration-500" 
                         style={{ width: `${Math.min(100, Math.round(((overview?.revenueByCategory?.SERVICE || 0) / (overview?.totalRevenue || 1)) * 100))}%` }} 
                       />
                     </div>
@@ -445,24 +445,24 @@ export default function ReceptionistReportsPage() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="size-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600">
-                          <PillIcon size={18} weight="duotone" />
+                        <div className="size-9 rounded-xl bg-destructive-soft border border-destructive/25 flex items-center justify-center text-destructive">
+                          <PillIcon size={18} />
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-slate-800">{t('categories.pharmacy')}</p>
-                          <p className="text-[10px] text-slate-500 font-medium">{t('categories.pharmacySub')}</p>
+                          <p className="text-sm font-bold text-foreground">{t('categories.pharmacy')}</p>
+                          <p className="text-xs text-muted-foreground font-medium">{t('categories.pharmacySub')}</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm font-bold text-slate-900">{formatCompactCurrency(overview?.revenueByCategory?.PHARMACY || 0)}</p>
-                        <p className="text-[10px] text-slate-500 font-semibold">
+                        <p className="text-sm font-bold text-foreground">{formats.shortMoney(overview?.revenueByCategory?.PHARMACY || 0)}</p>
+                        <p className="text-xs text-muted-foreground font-semibold">
                           {Math.round(((overview?.revenueByCategory?.PHARMACY || 0) / (overview?.totalRevenue || 1)) * 100)}%
                         </p>
                       </div>
                     </div>
-                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-rose-500 rounded-full transition-all duration-500" 
+                        className="h-full bg-destructive rounded-full transition-all duration-500" 
                         style={{ width: `${Math.min(100, Math.round(((overview?.revenueByCategory?.PHARMACY || 0) / (overview?.totalRevenue || 1)) * 100))}%` }} 
                       />
                     </div>
@@ -473,9 +473,9 @@ export default function ReceptionistReportsPage() {
          </div>
 
          {/* Payment Methods Section */}
-         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <h3 className="text-base font-bold text-slate-900 mb-1">{t('charts.paymentMethods')}</h3>
-            <p className="text-xs text-slate-500 mb-6 font-medium">{t('charts.paymentMethodsSub')}</p>
+         <div className="bg-card rounded-2xl border border-border p-6 shadow-sm">
+            <h3 className="text-base font-bold text-foreground mb-1">{t('charts.paymentMethods')}</h3>
+            <p className="text-xs text-muted-foreground mb-6 font-medium">{t('charts.paymentMethodsSub')}</p>
             
             {loadingOps ? (
               <div className="space-y-4">
@@ -484,23 +484,23 @@ export default function ReceptionistReportsPage() {
             ) : (
               <div className="space-y-4">
                 {operational?.paymentMethods?.map((pm, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-colors">
+                  <div key={idx} className="flex items-center justify-between p-4 rounded-xl border border-border bg-surface/50 hover:bg-surface transition-colors">
                     <div className="flex items-center gap-3">
-                       <div className="size-8 rounded-lg bg-white border border-slate-100 flex items-center justify-center text-slate-600 font-bold text-[10px]">
+                       <div className="size-8 rounded-lg bg-card border border-border flex items-center justify-center text-muted-ink font-bold text-xs">
                           {pm.label.split('_')[0]}
                        </div>
                        <div>
-                          <p className="text-sm font-bold text-slate-800">{pm.label}</p>
-                          <p className="text-[10px] text-slate-500 font-medium">{pm.count} {t('charts.transactions')}</p>
+                          <p className="text-sm font-bold text-foreground">{pm.label}</p>
+                          <p className="text-xs text-muted-foreground font-medium">{pm.count} {t('charts.transactions')}</p>
                        </div>
                     </div>
                     <div className="text-right">
-                       <p className="text-sm font-bold text-slate-900">{formatCompactCurrency(pm.value)}</p>
+                       <p className="text-sm font-bold text-foreground">{formats.shortMoney(pm.value)}</p>
                     </div>
                   </div>
                 ))}
                 {(!operational?.paymentMethods || operational.paymentMethods.length === 0) && (
-                   <div className="py-12 text-center text-slate-400 text-sm">{t('charts.noTransactions')}</div>
+                   <div className="py-12 text-center text-muted-foreground text-sm">{t('charts.noTransactions')}</div>
                 )}
               </div>
             )}
@@ -511,7 +511,7 @@ export default function ReceptionistReportsPage() {
          {/* Top Services Section */}
          <div className="h-full">
             {loadingOps ? (
-               <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm h-full">
+               <div className="bg-card rounded-2xl border border-border p-6 shadow-sm h-full">
                  <Skeleton className="h-6 w-32 mb-4" />
                  <div className="space-y-4">
                    {[1, 2, 3].map(i => <Skeleton key={i} className="h-12 w-full rounded-xl" />)}

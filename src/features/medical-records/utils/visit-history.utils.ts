@@ -1,5 +1,5 @@
-import { format, isValid } from 'date-fns';
-import { vi } from 'date-fns/locale';
+import { isValid } from 'date-fns';
+import type { Formats } from '@/lib/format';
 import type { PatientHistoryItem, VisitLabResult, VisitStatusFilter } from '../types/history.types';
 
 /** Lab orders take priority; older visits only have service orders. */
@@ -8,6 +8,7 @@ export function getVisitLabResults(visit: PatientHistoryItem): VisitLabResult[] 
     return visit.labOrders.map((order) => ({
       id: order.id,
       testName: order.testName || order.service?.name,
+      service: order.service,
       status: order.status,
       resultText: order.result?.resultText,
       resultFileUrl: order.result?.resultFileUrl,
@@ -18,7 +19,7 @@ export function getVisitLabResults(visit: PatientHistoryItem): VisitLabResult[] 
 
   return (visit.visitServiceOrders ?? []).map((order) => ({
     id: order.id,
-    testName: order.service?.name || 'Xét nghiệm / Thăm khám',
+    testName: order.service?.name ?? '',
     status: order.status,
     resultText: order.resultText,
     resultFileUrl: order.resultFileUrl,
@@ -61,24 +62,14 @@ export function filterVisits(
 /** Group visits under a localized month heading, keeping their order. */
 export function groupVisitsByMonth(
   visits: PatientHistoryItem[],
-  locale: string,
+  formats: Formats,
 ): Record<string, PatientHistoryItem[]> {
   const groups: Record<string, PatientHistoryItem[]> = {};
   for (const visit of visits) {
     const date = new Date(visit.createdAt);
     if (!isValid(date)) continue;
-    const month =
-      locale === 'vi'
-        ? `Tháng ${format(date, 'M')} · ${format(date, 'yyyy')}`
-        : format(date, 'MMMM yyyy');
+    const month = formats.monthYear(date);
     (groups[month] ??= []).push(visit);
   }
   return groups;
-}
-
-export function formatVisitDate(value: string | null | undefined, locale: string): string {
-  if (!value) return '—';
-  const date = new Date(value);
-  if (!isValid(date)) return '—';
-  return format(date, 'dd/MM/yyyy · HH:mm', { locale: locale === 'vi' ? vi : undefined });
 }

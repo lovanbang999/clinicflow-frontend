@@ -52,7 +52,7 @@ export function StaffIdentityFields({ values, errors, onChange }: StaffIdentityF
               className="h-10 rounded-xl"
             />
             {(error || hint) && (
-              <p id={`${id}-help`} className={error ? 'text-[13px] text-red-600' : 'text-[13px] text-slate-500'}>
+              <p id={`${id}-help`} className={error ? 'text-xs text-destructive' : 'text-xs text-muted-foreground'}>
                 {error ? t(`errors.${error}`) : hint}
               </p>
             )}

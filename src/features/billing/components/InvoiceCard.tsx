@@ -1,6 +1,4 @@
-import { format } from 'date-fns';
-import { vi, enUS } from 'date-fns/locale';
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Invoice, InvoiceType, InvoiceStatus } from '@/features/billing/api/billing';
 import { Button } from '@/components/ui/button';
 import { InvoiceStatusBadge } from '@/features/billing/components/InvoiceStatusBadge';
@@ -25,7 +23,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useFormat } from '@/hooks/useFormat';
 
 export function InvoiceCard({
   invoice,
@@ -42,10 +40,8 @@ export function InvoiceCard({
   onPrintTicket: (invoice: Invoice) => void;
   onDelete?: (invoice: Invoice) => void;
 }) {
+  const formats = useFormat();
   const t = useTranslations('receptionistBilling.bookingInvoices');
-  const formatCurrency = useLocaleCurrency();
-  const locale = useLocale();
-  const dateLocale = locale === 'vi' ? vi : enUS;
 
   const INVOICE_TYPE_CONFIG: Record<
     InvoiceType,
@@ -53,18 +49,18 @@ export function InvoiceCard({
   > = {
     [InvoiceType.CONSULTATION]: {
       label: t('types.CONSULTATION'),
-      icon: <StethoscopeIcon size={16} weight="bold" />,
-      color: 'text-blue-700 bg-blue-50 border-blue-200',
+      icon: <StethoscopeIcon size={16} />,
+      color: 'text-primary bg-soft border-primary/25',
     },
     [InvoiceType.SERVICE]: {
       label: t('types.SERVICE'),
-      icon: <TestTubeIcon size={16} weight="bold" />,
-      color: 'text-violet-700 bg-violet-50 border-violet-200',
+      icon: <TestTubeIcon size={16} />,
+      color: 'text-lab bg-lab-soft border-lab/25',
     },
     [InvoiceType.PHARMACY]: {
       label: t('types.PHARMACY'),
-      icon: <PillIcon size={16} weight="bold" />,
-      color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+      icon: <PillIcon size={16} />,
+      color: 'text-done bg-done-soft border-done/25',
     },
   };
 
@@ -76,10 +72,10 @@ export function InvoiceCard({
     <div
       className={`rounded-xl border-2 p-5 transition-all ${
         isPaid
-          ? 'border-emerald-200 bg-emerald-50/30'
+          ? 'border-done/25 bg-done-soft'
           : isCancelled
-          ? 'border-slate-100 bg-slate-50/50 opacity-60'
-          : 'border-slate-200 bg-white hover:border-[#1392ec]/40 hover:shadow-md'
+          ? 'border-border bg-surface/50 opacity-60'
+          : 'border-border bg-card hover:border-primary/25 hover:shadow-md'
       }`}
     >
       {/* Header row */}
@@ -92,9 +88,9 @@ export function InvoiceCard({
             {typeConfig?.label ?? invoice.invoiceType}
           </span>
           <div>
-            <p className="font-bold text-slate-800 text-sm">{invoice.invoiceNumber}</p>
-            <p className="text-xs text-slate-400">
-              {format(new Date(invoice.createdAt), 'HH:mm - dd/MM/yyyy', { locale: dateLocale })}
+            <p className="font-bold text-foreground text-sm">{invoice.invoiceNumber}</p>
+            <p className="text-xs text-muted-foreground">
+              {formats.dateTime(invoice.createdAt)}
             </p>
           </div>
         </div>
@@ -106,12 +102,12 @@ export function InvoiceCard({
         <div className="mb-4 space-y-1">
           {invoice.items.slice(0, 3).map((item) => (
             <div key={item.id} className="flex justify-between text-sm">
-              <span className="text-slate-600 truncate max-w-[70%]">{item.itemName}</span>
-              <span className="text-slate-700 font-medium">{formatCurrency(Number(item.totalPrice))}</span>
+              <span className="text-muted-ink truncate max-w-[70%]">{item.itemName}</span>
+              <span className="text-muted-ink font-medium">{formats.money(Number(item.totalPrice))}</span>
             </div>
           ))}
           {invoice.items.length > 3 && (
-            <p className="text-xs text-slate-400 italic">
+            <p className="text-xs text-muted-foreground italic">
               {t('otherServices', { count: invoice.items.length - 3 })}
             </p>
           )}
@@ -119,26 +115,26 @@ export function InvoiceCard({
       )}
 
       {/* Total + actions */}
-      <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+      <div className="flex items-center justify-between pt-3 border-t border-border">
         <div>
-          <p className="text-xs text-slate-500">{t('totalAmount')}</p>
-          <p className="text-lg font-bold text-[#1392ec]">{formatCurrency(Number(invoice.totalAmount))}</p>
+          <p className="text-xs text-muted-foreground">{t('totalAmount')}</p>
+          <p className="text-lg font-bold text-primary">{formats.money(Number(invoice.totalAmount))}</p>
         </div>
 
         <div className="flex gap-2">
           <button
             onClick={() => onView(invoice)}
-            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer transition-colors"
+            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-muted text-muted-ink hover:bg-fill-strong cursor-pointer transition-colors"
             title={t('viewDetails')}
           >
-            <EyeIcon size={16} weight="bold" />
+            <EyeIcon size={16} />
           </button>
 
           {!isPaid && !isCancelled && (
             <Button
               size="sm"
               onClick={() => onPay(invoice)}
-              className="bg-[#1392ec] hover:bg-[#1180d0] text-white cursor-pointer h-8 px-3 text-xs"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer h-8 px-3 text-xs"
             >
               {t('pay')}
             </Button>
@@ -150,9 +146,9 @@ export function InvoiceCard({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 cursor-pointer h-8 px-3 text-xs gap-1.5"
+                  className="border-border text-muted-foreground hover:text-destructive hover:border-destructive/25 hover:bg-destructive-soft cursor-pointer h-8 px-3 text-xs gap-1.5"
                 >
-                  <ArrowUDownLeftIcon size={14} weight="bold" />
+                  <ArrowUDownLeftIcon size={14} />
                   {t('undo')}
                 </Button>
               </AlertDialogTrigger>
@@ -164,12 +160,12 @@ export function InvoiceCard({
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel className="cursor-pointer">{t('cancel') || 'Hủy'}</AlertDialogCancel>
+                  <AlertDialogCancel className="cursor-pointer">{t('cancel')}</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={() => onDelete(invoice)}
-                    className="bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
+                    className="bg-destructive hover:bg-destructive/90 text-card cursor-pointer"
                   >
-                    {t('confirm') || 'Xác nhận'}
+                    {t('confirm')}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
@@ -177,8 +173,8 @@ export function InvoiceCard({
           )}
 
           {isPaid && (
-            <div className="flex items-center gap-2 border-l border-slate-200 pl-2">
-              <span className="inline-flex items-center gap-1 text-xs text-emerald-600 font-semibold mr-1">
+            <div className="flex items-center gap-2 border-l border-border pl-2">
+              <span className="inline-flex items-center gap-1 text-xs text-done font-semibold mr-1">
                 <CheckCircleIcon size={16} weight="fill" />
                 {t('paid')}
               </span>
@@ -186,7 +182,7 @@ export function InvoiceCard({
                 size="sm"
                 variant="outline"
                 onClick={() => onPrintInvoice(invoice)}
-                className="h-8 px-2 text-xs border-slate-300 text-slate-700 hover:bg-slate-50 gap-1.5 cursor-pointer"
+                className="h-8 px-2 text-xs border-input text-muted-ink hover:bg-surface gap-1.5 cursor-pointer"
               >
                 <PrinterIcon size={14} />
                 {t('printInvoice')}
@@ -196,7 +192,7 @@ export function InvoiceCard({
                   size="sm"
                   variant="outline"
                   onClick={() => onPrintTicket(invoice)}
-                  className="h-8 px-2 text-xs border-amber-300 text-amber-700 bg-amber-50 hover:bg-amber-100 gap-1.5 cursor-pointer"
+                  className="h-8 px-2 text-xs border-warn/25 text-warn bg-warn-soft hover:bg-warn-soft gap-1.5 cursor-pointer"
                 >
                   <TicketIcon size={14} />
                   {t('printTicket')}

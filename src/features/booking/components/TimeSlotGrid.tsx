@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { Clock, Loader2, Sun, Sunset } from 'lucide-react';
+import { CircleNotchIcon, ClockIcon, SunHorizonIcon, SunIcon } from '@phosphor-icons/react';
 import { useBookingStore } from '@/features/booking/store/bookingStore';
 import { schedulesApi } from '@/features/schedules/api/schedules';
 import { usersApi } from '@/features/users/api/users';
@@ -124,26 +124,26 @@ export function TimeSlotGrid({ onSelect }: TimeSlotGridProps) {
 
   if (!selectedDate || !selectedDoctor) {
     return (
-      <div className="w-full max-w-4xl mx-auto text-center py-20 bg-slate-50 dark:bg-slate-800/50 rounded-[32px] border-2 border-dashed border-slate-200 dark:border-slate-700">
-        <Clock className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-4" strokeWidth={1.5} />
-        <p className="text-slate-500 dark:text-slate-400 font-medium text-lg">{t('selectDateAndDoctor')}</p>
+      <div className="w-full max-w-4xl mx-auto text-center py-20 bg-surface rounded-2xl border-2 border-dashed border-border">
+        <ClockIcon className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+        <p className="text-muted-foreground font-medium text-lg">{t('selectDateAndDoctor')}</p>
       </div>
     );
   }
 
   if (loading) {
     return (
-      <div className="w-full max-w-4xl mx-auto flex items-center justify-center py-24 bg-white dark:bg-slate-900/50 rounded-[32px] border-2 border-slate-100/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
-        <Loader2 className="w-10 h-10 animate-spin text-blue-500" />
+      <div className="w-full max-w-4xl mx-auto flex items-center justify-center py-24 bg-card rounded-2xl border-2 border-border shadow-xl">
+        <CircleNotchIcon className="w-10 h-10 animate-spin text-primary" />
       </div>
     );
   }
 
   if (timeSlots.length === 0) {
     return (
-      <div className="w-full max-w-4xl mx-auto text-center py-20 bg-slate-50 dark:bg-slate-800/50 rounded-[32px] border-2 border-dashed border-slate-200 dark:border-slate-700">
-        <Clock className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-4" strokeWidth={1.5} />
-        <p className="text-slate-500 dark:text-slate-400 font-medium text-lg">{t('noTimeSlotsAvailable')}</p>
+      <div className="w-full max-w-4xl mx-auto text-center py-20 bg-surface rounded-2xl border-2 border-dashed border-border">
+        <ClockIcon className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+        <p className="text-muted-foreground font-medium text-lg">{t('noTimeSlotsAvailable')}</p>
       </div>
     );
   }
@@ -164,15 +164,15 @@ export function TimeSlotGrid({ onSelect }: TimeSlotGridProps) {
       <div className="flex items-center gap-3 mb-6">
         <div className={cn(
           "w-10 h-10 rounded-xl flex items-center justify-center shrink-0",
-          isMorning ? "bg-amber-50 dark:bg-amber-500/10" : "bg-indigo-50 dark:bg-indigo-500/10"
+          isMorning ? "bg-warn-soft " : "bg-lab-soft "
         )}>
           {isMorning ? (
-            <Sun className="w-5 h-5 text-amber-500" strokeWidth={2.5} />
+            <SunIcon className="w-5 h-5 text-warn" />
           ) : (
-            <Sunset className="w-5 h-5 text-indigo-500" strokeWidth={2.5} />
+            <SunHorizonIcon className="w-5 h-5 text-lab" />
           )}
         </div>
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+        <h3 className="text-lg font-bold text-foreground">
           {title}
         </h3>
       </div>
@@ -189,39 +189,39 @@ export function TimeSlotGrid({ onSelect }: TimeSlotGridProps) {
               onClick={() => handleTimeSlotClick(slot)}
               disabled={!slot.available}
               className={cn(
-                'group px-4 py-3 sm:py-3.5 rounded-[20px] text-sm font-bold transition-all duration-300 cursor-pointer',
+                'group px-4 py-3 sm:py-3.5 rounded-2xl text-sm font-bold transition-all duration-300 cursor-pointer',
                 'flex flex-col items-center justify-center shadow-sm relative overflow-hidden',
                 // Available & Unselected
-                slot.available && !isSelected && !isNearlyFull && 'bg-white dark:bg-slate-900/50 border-2 border-slate-100/80 dark:border-slate-800 hover:border-blue-200 dark:hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-none hover:-translate-y-1 hover:text-blue-600 text-slate-700 dark:text-slate-300',
+                slot.available && !isSelected && !isNearlyFull && 'bg-card border-2 border-border hover:border-primary/25 hover:shadow-xl hover:text-primary text-muted-ink ',
                 // Nearly Full & Unselected
-                slot.available && !isSelected && isNearlyFull && 'bg-amber-50/50 dark:bg-amber-500/5 border-2 border-amber-100 dark:border-amber-500/20 hover:border-amber-300 dark:hover:border-amber-500/50 hover:shadow-xl hover:shadow-amber-500/10 hover:-translate-y-1 text-amber-700 dark:text-amber-400',
+                slot.available && !isSelected && isNearlyFull && 'bg-warn-soft border-2 border-warn/25 hover:border-warn/25 hover:shadow-xl text-warn ',
                 // Selected
-                slot.available && isSelected && 'bg-blue-500 text-white shadow-lg shadow-blue-500/25 border-2 border-blue-500 scale-105 hover:bg-blue-600 z-10',
+                slot.available && isSelected && 'bg-primary text-primary-foreground shadow-lg border-2 border-primary scale-105 hover:bg-primary/90 z-10',
                 // Unavailable
-                !slot.available && 'bg-slate-50 dark:bg-slate-800/30 border-2 border-transparent text-slate-300 dark:text-slate-600 cursor-not-allowed opacity-60 shadow-none'
+                !slot.available && 'bg-surface border-2 border-transparent text-muted-foreground cursor-not-allowed opacity-60 shadow-none'
               )}
             >
               <span className="relative z-10">{slot.time}</span>
               
               {slot.available && (
                 <div className={cn(
-                  "mt-1 text-[9px] font-medium transition-colors relative z-10",
-                  isSelected ? "text-blue-100" : isNearlyFull ? "text-amber-500" : "text-slate-400"
+                  "mt-1 text-xs font-medium transition-colors relative z-10",
+                  isSelected ? "text-primary-foreground" : isNearlyFull ? "text-warn" : "text-muted-foreground"
                 )}>
                   {slotsLeft > 1 ? t('slots.available') : t('slots.nearlyFull', { count: slotsLeft })}
                 </div>
               )}
               
               {!slot.available && (
-                <div className="mt-1 text-[9px] font-medium text-slate-400 opacity-60 relative z-10">
+                <div className="mt-1 text-xs font-medium text-muted-foreground opacity-60 relative z-10">
                   {t('slots.full')}
                 </div>
               )}
 
               {/* Decorative progress-like background for nearly full */}
               {isNearlyFull && !isSelected && (
-                <div className="absolute inset-x-0 bottom-0 h-1 bg-amber-500/20">
-                  <div className="h-full bg-amber-500 w-2/3"></div>
+                <div className="absolute inset-x-0 bottom-0 h-1 bg-warn-soft">
+                  <div className="h-full bg-warn w-2/3"></div>
                 </div>
               )}
             </button>
@@ -232,10 +232,10 @@ export function TimeSlotGrid({ onSelect }: TimeSlotGridProps) {
   );
 
   return (
-    <div className="w-full max-w-4xl mx-auto bg-white dark:bg-slate-900/50 rounded-[32px] border-2 border-slate-100/80 dark:border-slate-800 p-4 sm:p-6 md:p-8 shadow-xl shadow-slate-200/50 dark:shadow-none">
+    <div className="w-full max-w-4xl mx-auto bg-card rounded-2xl border-2 border-border p-4 sm:p-6 md:p-8 shadow-xl">
       {morningSlots.length > 0 && renderSlots(morningSlots, t('morningSlots'), true)}
       {morningSlots.length > 0 && afternoonSlots.length > 0 && (
-        <div className="w-full h-px bg-slate-100/80 dark:bg-slate-800 my-8"></div>
+        <div className="w-full h-px bg-muted/80 my-8"></div>
       )}
       {afternoonSlots.length > 0 && renderSlots(afternoonSlots, t('afternoonSlots'), false)}
     </div>

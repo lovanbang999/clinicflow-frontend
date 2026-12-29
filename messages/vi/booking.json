@@ -171,7 +171,11 @@
     "personal": "Tôi có việc bận cá nhân đột xuất",
     "improved": "Sức khỏe của tôi đã tốt hơn rồi",
     "doctor": "Tôi muốn đổi sang bác sĩ khác",
-    "reschedule": "Tôi sẽ đặt lại lịch vào thời điểm khác"
+    "reschedule": "Tôi sẽ đặt lại lịch vào thời điểm khác",
+    "busy": "Bận việc đột xuất",
+    "better": "Đã khỏe hơn",
+    "otherTime": "Muốn đổi sang giờ khác",
+    "otherPlace": "Đã khám ở nơi khác"
   },
   "cancelWarning": "Lịch hẹn đã hủy sẽ không thể khôi phục.",
   "queuePosition": "Hàng đợi",

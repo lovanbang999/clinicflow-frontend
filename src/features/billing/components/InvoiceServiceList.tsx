@@ -7,7 +7,7 @@ import { ReceiptIcon, SyringeIcon, StethoscopeIcon, PlusIcon, TrashIcon } from '
 import { useTranslations } from 'next-intl';
 import { Invoice, InvoiceStatus } from '@/features/billing/api/billing';
 import { InvoiceAddServiceForm } from './InvoiceAddServiceForm';
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useFormat } from '@/hooks/useFormat';
 
 interface InvoiceServiceListProps {
   invoice: Invoice;
@@ -16,6 +16,7 @@ interface InvoiceServiceListProps {
 }
 
 export function InvoiceServiceList({ invoice, onAddItem, onRemoveItem }: InvoiceServiceListProps) {
+  const formats = useFormat();
   const t = useTranslations('receptionistBilling.detail');
   const tAdd = useTranslations('receptionistBilling.detail.addService');
 
@@ -23,23 +24,22 @@ export function InvoiceServiceList({ invoice, onAddItem, onRemoveItem }: Invoice
 
   const isDraft = invoice.status === InvoiceStatus.DRAFT || invoice.status === InvoiceStatus.OPEN;
 
-  const formatCurrency = useLocaleCurrency();
 
   return (
-    <Card className="rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+    <Card className="rounded-2xl border border-border shadow-sm overflow-hidden">
+      <div className="px-6 py-4 border-b border-border bg-surface/50 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <ReceiptIcon size={20} className="text-slate-500" />
-          <h2 className="font-semibold text-slate-800">{t('itemsTitle')}</h2>
+          <ReceiptIcon size={20} className="text-muted-foreground" />
+          <h2 className="font-semibold text-foreground">{t('itemsTitle')}</h2>
         </div>
         {isDraft && onAddItem && (
           <Button
             size="sm"
             variant="outline"
             onClick={() => setShowAddForm((v) => !v)}
-            className="h-8 gap-1.5 text-xs border-dashed border-[#1392ec] text-[#1392ec] hover:bg-blue-50 cursor-pointer"
+            className="h-8 gap-1.5 text-xs border-dashed border-primary text-primary hover:bg-soft cursor-pointer"
           >
-            <PlusIcon size={13} weight="bold" />
+            <PlusIcon size={13} />
             {tAdd('addBtn')}
           </Button>
         )}
@@ -50,13 +50,12 @@ export function InvoiceServiceList({ invoice, onAddItem, onRemoveItem }: Invoice
         <InvoiceAddServiceForm
           onAddItem={onAddItem}
           onClose={() => setShowAddForm(false)}
-          t={(key: string) => tAdd(key)}
         />
       )}
 
       <div className="p-0 overflow-x-auto">
         <table className="w-full text-sm text-left">
-          <thead className="text-xs text-slate-500 bg-slate-50 border-b border-slate-100 uppercase">
+          <thead className="text-xs text-muted-foreground bg-surface border-b border-border">
             <tr>
               <th className="px-6 py-3 font-semibold">{t('tables.serviceName')}</th>
               <th className="px-6 py-3 font-semibold text-center">{t('tables.qty')}</th>
@@ -65,36 +64,36 @@ export function InvoiceServiceList({ invoice, onAddItem, onRemoveItem }: Invoice
               {isDraft && onRemoveItem && <th className="px-4 py-3 w-10" />}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-border">
              {invoice.items?.map((item) => {
                const isLabItem = item.isLab || item.labOrderId;
                return (
-                 <tr key={item.id} className="hover:bg-slate-50/50">
+                 <tr key={item.id} className="hover:bg-surface/50">
                    <td className="px-6 py-4 cursor-pointer">
                      <div className="flex items-center gap-3">
-                       <div className={`p-2 rounded-lg ${isLabItem ? 'bg-amber-100 text-amber-600' : 'bg-blue-100 text-blue-600'}`}>
+                       <div className={`p-2 rounded-lg ${isLabItem ? 'bg-warn-soft text-warn' : 'bg-soft text-primary'}`}>
                          {isLabItem ? <SyringeIcon size={16} /> : <StethoscopeIcon size={16} />}
                        </div>
                        <div>
-                         <p className="font-medium text-slate-800">{item.itemName}</p>
+                         <p className="font-medium text-foreground">{item.itemName}</p>
                          {isLabItem && (
-                           <p className="text-[10px] text-amber-600 font-medium">{t('labLabel')}</p>
+                           <p className="text-xs text-warn font-medium">{t('labLabel')}</p>
                          )}
                        </div>
                      </div>
                    </td>
-                   <td className="px-6 py-4 text-center text-slate-600">{item.quantity}</td>
-                   <td className="px-6 py-4 text-right text-slate-600">{formatCurrency(item.unitPrice)}</td>
-                   <td className="px-6 py-4 text-right font-medium text-slate-800">{formatCurrency(item.totalPrice)}</td>
+                   <td className="px-6 py-4 text-center text-muted-ink">{item.quantity}</td>
+                   <td className="px-6 py-4 text-right text-muted-ink">{formats.money(item.unitPrice)}</td>
+                   <td className="px-6 py-4 text-right font-medium text-foreground">{formats.money(item.totalPrice)}</td>
                    {isDraft && onRemoveItem && (
                      <td className="px-4 py-4">
                        {!isLabItem && (
                          <button
                            onClick={() => onRemoveItem(item.id)}
-                           className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                           className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive-soft transition-colors cursor-pointer"
                            title={tAdd('deleteTitle')}
                          >
-                           <TrashIcon size={14} weight="bold" />
+                           <TrashIcon size={14} />
                          </button>
                        )}
                      </td>
@@ -102,10 +101,10 @@ export function InvoiceServiceList({ invoice, onAddItem, onRemoveItem }: Invoice
                  </tr>
                );
              })}
-            <tr className="bg-slate-50">
-              <td colSpan={3} className="px-6 py-4 text-right font-semibold text-slate-600">{t('totalLabel')}</td>
-              <td className="px-6 py-4 text-right font-bold text-[#1392ec] text-base cursor-pointer">
-                {formatCurrency(invoice.totalAmount)}
+            <tr className="bg-surface">
+              <td colSpan={3} className="px-6 py-4 text-right font-semibold text-muted-ink">{t('totalLabel')}</td>
+              <td className="px-6 py-4 text-right font-bold text-primary text-base cursor-pointer">
+                {formats.money(invoice.totalAmount)}
               </td>
               {isDraft && onRemoveItem && <td />}
             </tr>

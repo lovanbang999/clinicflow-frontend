@@ -153,7 +153,7 @@
   "deleteDoctor": {
     "title": "Xóa bác sĩ",
     "message": "Bạn có chắc muốn xóa {name} khỏi hệ thống? Tài khoản của họ sẽ bị vô hiệu hóa.",
-    "warning": "Đây là xóa mềm — dữ liệu vẫn được lưu lại cho mục đích kiểm tra.",
+    "warning": "Đây là xóa mềm, dữ liệu vẫn được lưu lại cho mục đích kiểm tra.",
     "cancel": "Hủy",
     "confirm": "Xóa bác sĩ",
     "deleting": "Đang xóa..."

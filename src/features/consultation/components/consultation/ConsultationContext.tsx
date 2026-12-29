@@ -79,7 +79,7 @@ export function ConsultationProvider({
     joinBookingLabRoom(item.bookingId);
     
     const unsubscribe = onLabResultCompleted((payload) => {
-      toast.info(`${t('tabs.labs')}: ${payload.testName} ${t('messages.resultReady', { defaultMessage: 'đã có kết quả' })}`);
+      toast.info(t('messages.resultReady', { test: payload.testName }));
       fetchRecord(true);
     });
 

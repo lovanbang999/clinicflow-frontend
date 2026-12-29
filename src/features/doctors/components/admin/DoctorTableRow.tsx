@@ -1,6 +1,7 @@
 'use client';
 
 import { useDoctorName } from '@/hooks/useDoctorName';
+import { useSpecialtyName } from '@/hooks/useSpecialtyName';
 import { useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import {
@@ -11,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { SPECIALTY_STYLES, STATUS_STYLES, type Doctor } from './types';
 import { BackendUser } from '@/types';
 import { getInitials } from '@/lib/utils/helpers';
+import { useFormat } from '@/hooks/useFormat';
 
 type Props = {
   doctor: Doctor;
@@ -21,31 +23,33 @@ type Props = {
 
 export function DoctorTableRow({ doctor, onEdit, onMore }: Props) {
   const t = useTranslations('adminDoctors');
+  const formats = useFormat();
   const doctorName = useDoctorName();
   const moreButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const statusStyles = STATUS_STYLES[doctor.status];
+  const specialtyName = useSpecialtyName();
   const specialtyStyle =
-    SPECIALTY_STYLES[doctor.specialty] ?? 'bg-gray-100 text-gray-700 border-gray-200';
+    SPECIALTY_STYLES[doctor.specialty] ?? 'bg-muted text-muted-ink border-border';
 
   return (
-    <tr className="group hover:bg-blue-50/30 transition-colors">
+    <tr className="group hover:bg-soft transition-colors">
       {/* Doctor info */}
       <td className="px-6 py-4 whitespace-nowrap">
         <div className="flex items-center gap-4">
           {doctor.avatar ? (
             <div
-              className="size-10 rounded-full bg-cover bg-center shrink-0 border border-[#e5e7eb]"
+              className="size-10 rounded-full bg-cover bg-center shrink-0 border border-border"
               style={{ backgroundImage: `url("${doctor.avatar}")` }}
             />
           ) : (
-            <div className="size-10 rounded-full flex items-center justify-center font-bold text-sm border shrink-0 bg-blue-100 text-blue-600 border-blue-200">
+            <div className="size-10 rounded-full flex items-center justify-center font-bold text-sm border shrink-0 bg-soft text-primary border-primary/25">
               {getInitials(doctor.fullName)}
             </div>
           )}
           <div>
-            <p className="text-sm font-bold text-[#111518]">{doctorName(doctor.fullName)}</p>
-            <p className="text-xs text-[#64748b]">{doctor.email}</p>
+            <p className="text-sm font-bold text-foreground">{doctorName(doctor.fullName)}</p>
+            <p className="text-xs text-muted-foreground">{doctor.email}</p>
           </div>
         </div>
       </td>
@@ -59,17 +63,10 @@ export function DoctorTableRow({ doctor, onEdit, onMore }: Props) {
               specialtyStyle,
             )}
           >
-            {(() => {
-              try {
-                const specialties = t.raw('specialties');
-                return specialties[doctor.specialty] || doctor.specialty;
-              } catch {
-                return doctor.specialty;
-              }
-            })()}
+            {specialtyName(doctor.specialty) || '—'}
           </span>
           {doctor.roomName && (
-            <span className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
+            <span className="text-xs text-muted-foreground font-semibold flex items-center gap-1">
               {doctor.roomName}
             </span>
           )}
@@ -78,7 +75,7 @@ export function DoctorTableRow({ doctor, onEdit, onMore }: Props) {
 
       {/* Experience */}
       <td className="px-6 py-4 whitespace-nowrap">
-        <p className="text-sm font-medium text-[#111518]">
+        <p className="text-sm font-medium text-foreground">
           {t('table.years', { count: doctor.experience })}
         </p>
       </td>
@@ -86,11 +83,11 @@ export function DoctorTableRow({ doctor, onEdit, onMore }: Props) {
       {/* Fee */}
       <td className="px-6 py-4 whitespace-nowrap">
         {doctor.consultationFee && doctor.consultationFee > 0 ? (
-          <p className="text-sm font-bold text-blue-600">
-            {new Intl.NumberFormat('vi-VN').format(doctor.consultationFee)} <span className="text-[10px] text-slate-400">{t('currency')}</span>
+          <p className="text-sm font-bold text-primary">
+            {formats.money(doctor.consultationFee)}
           </p>
         ) : (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-done-soft text-done">
             {t('table.free')}
           </span>
         )}
@@ -115,7 +112,7 @@ export function DoctorTableRow({ doctor, onEdit, onMore }: Props) {
           <button
             title={t('table.actions.edit')}
             onClick={() => onEdit?.(doctor)}
-            className="p-2 text-[#64748b] hover:text-[#1392ec] hover:bg-[#1392ec]/10 rounded-lg transition-colors cursor-pointer"
+            className="p-2 text-muted-foreground hover:text-primary hover:bg-soft rounded-lg transition-colors cursor-pointer"
           >
             <PencilSimpleIcon size={20} />
           </button>
@@ -123,9 +120,9 @@ export function DoctorTableRow({ doctor, onEdit, onMore }: Props) {
             ref={moreButtonRef}
             title={t('table.actions.more')}
             onClick={() => onMore?.(doctor, moreButtonRef)}
-            className="p-2 text-[#64748b] hover:text-[#1392ec] hover:bg-[#1392ec]/10 rounded-lg transition-colors cursor-pointer"
+            className="p-2 text-muted-foreground hover:text-primary hover:bg-soft rounded-lg transition-colors cursor-pointer"
           >
-            <DotsThreeVerticalIcon size={20} weight="bold" />
+            <DotsThreeVerticalIcon size={20} />
           </button>
         </div>
       </td>

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Eye, EyeOff } from 'lucide-react';
+import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -61,7 +61,7 @@ export function StepResetPassword({
       {/* New password */}
       <div className="space-y-2">
         <Label htmlFor="fp-new-password" className="text-sm font-medium">
-          {t('newPassword')} <span className="text-red-500">*</span>
+          {t('newPassword')} <span className="text-destructive">*</span>
         </Label>
         <div className="relative">
           <Input
@@ -72,17 +72,17 @@ export function StepResetPassword({
             onChange={(e) => { setNewPassword(e.target.value); if (error) setError(''); }}
             disabled={isLoading}
             className={[
-              'h-11 pr-10 bg-white focus-visible:ring-2 focus-visible:ring-blue-600/30',
-              error ? 'border-red-500' : '',
+              'h-11 pr-10 bg-card focus-visible:ring-2 focus-visible:ring-primary/25',
+              error ? 'border-destructive' : '',
             ].join(' ')}
           />
           <button
             type="button"
             tabIndex={-1}
             onClick={() => setShowNew((v) => !v)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-ink cursor-pointer"
           >
-            {showNew ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            {showNew ? <EyeSlashIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
           </button>
         </div>
       </div>
@@ -90,7 +90,7 @@ export function StepResetPassword({
       {/* Confirm password */}
       <div className="space-y-2">
         <Label htmlFor="fp-confirm-password" className="text-sm font-medium">
-          {t('confirmPassword')} <span className="text-red-500">*</span>
+          {t('confirmPassword')} <span className="text-destructive">*</span>
         </Label>
         <div className="relative">
           <Input
@@ -101,27 +101,27 @@ export function StepResetPassword({
             onChange={(e) => { setConfirmPassword(e.target.value); if (error) setError(''); }}
             disabled={isLoading}
             className={[
-              'h-11 pr-10 bg-white focus-visible:ring-2 focus-visible:ring-blue-600/30',
-              error ? 'border-red-500' : '',
+              'h-11 pr-10 bg-card focus-visible:ring-2 focus-visible:ring-primary/25',
+              error ? 'border-destructive' : '',
             ].join(' ')}
           />
           <button
             type="button"
             tabIndex={-1}
             onClick={() => setShowConfirm((v) => !v)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-ink cursor-pointer"
           >
-            {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            {showConfirm ? <EyeSlashIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
           </button>
         </div>
-        {error && <p className="text-sm text-red-500">{error}</p>}
+        {error && <p className="text-sm text-destructive">{error}</p>}
       </div>
 
       {/* Submit */}
       <Button
         type="submit"
         disabled={isLoading}
-        className="h-11 w-full rounded-xl bg-blue-600 text-base font-medium shadow-sm hover:bg-blue-700 cursor-pointer"
+        className="h-11 w-full rounded-xl bg-primary text-base font-medium shadow-sm hover:bg-primary/90 cursor-pointer"
       >
         {isLoading ? (
           <span className="flex items-center gap-2">

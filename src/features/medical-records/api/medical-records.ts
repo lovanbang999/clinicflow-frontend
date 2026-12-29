@@ -88,6 +88,9 @@ export interface VisitHistoryItem {
       medicineName: string;
       dosage: string;
       frequency: string;
+      routeCode?: string | null;
+      frequencyCode?: string | null;
+      timingCode?: string | null;
       durationDays?: number;
       quantity: number;
       unit?: string;
@@ -130,7 +133,9 @@ export interface CreateMedicalRecordDto {
 
 export interface ICD10Record {
   code: string;
+  /** The Ministry of Health's Vietnamese name, which goes into the record. */
   name: string;
+  nameEn?: string | null;
 }
 
 export interface MedicineResponse {
@@ -277,6 +282,9 @@ export interface VisitResultsResponse {
       medicineName: string;
       dosage: string;
       frequency: string;
+      routeCode?: string | null;
+      frequencyCode?: string | null;
+      timingCode?: string | null;
       durationDays?: number;
       quantity: number;
       unit: string;
@@ -336,6 +344,9 @@ export interface PrescriptionItemInput {
   medicineName: string;
   dosage: string;
   frequency: string;
+  routeCode?: string | null;
+  frequencyCode?: string | null;
+  timingCode?: string | null;
   durationDays?: number;
   quantity: number;
   unit?: string;
@@ -397,8 +408,11 @@ export const medicalRecordsApi = {
   },
 
   // Step 4
-  getVisitResults: async (bookingId: string): Promise<VisitResultsResponse> => {
-    const res = await apiClient.get(`medical-records/${bookingId}/results`);
+  /** `language` is for papers, which may be in another language than the screen. */
+  getVisitResults: async (bookingId: string, language?: string): Promise<VisitResultsResponse> => {
+    const res = await apiClient.get(`medical-records/${bookingId}/results`, {
+      headers: language ? { 'Accept-Language': language } : undefined,
+    });
     return res.data.data;
   },
   logPrint: (bookingId: string) => apiClient.post(`medical-records/${bookingId}/print`),

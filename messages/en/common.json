@@ -129,7 +129,7 @@
     "fetchPatientRecordsError": "Error fetching patient records",
     "createScheduleSuccess": "Schedule created successfully",
     "updateScheduleSuccess": "Schedule updated successfully",
-    "deleteScheduleSuccess": "Schedule deleted successfully",
+    "deleteScheduleSuccess": "Shift removed",
     "restoreScheduleSuccess": "Schedule restored successfully",
     "fetchSchedulesError": "Failed to fetch schedules",
     "fetchScheduleStatsError": "Failed to fetch schedule statistics",
@@ -232,5 +232,6 @@
     "download": "Download original"
   },
   "searching": "Searching...",
-  "select": "Select..."
+  "select": "Select...",
+  "logout": "Sign out"
 }

@@ -129,7 +129,7 @@
     "fetchPatientRecordsError": "Lỗi khi lấy hồ sơ bệnh nhân",
     "createScheduleSuccess": "Tạo lịch thành công",
     "updateScheduleSuccess": "Cập nhật lịch thành công",
-    "deleteScheduleSuccess": "Xóa lịch thành công",
+    "deleteScheduleSuccess": "Đã xóa ca làm việc",
     "restoreScheduleSuccess": "Khôi phục lịch thành công",
     "fetchSchedulesError": "Không thể tải danh sách lịch",
     "fetchScheduleStatsError": "Không thể tải thống kê lịch",
@@ -232,5 +232,6 @@
     "download": "Tải ảnh gốc"
   },
   "searching": "Đang tìm...",
-  "select": "Chọn..."
+  "select": "Chọn...",
+  "logout": "Đăng xuất"
 }

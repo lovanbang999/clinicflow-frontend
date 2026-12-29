@@ -67,7 +67,7 @@
     "description": "Trải nghiệm tiêu chuẩn mới về chất lượng y tế. Kết nối với các chuyên gia tận tâm và quản lý sức khỏe gia đình dễ dàng và tự tin tại cơ sở vật chất hiện đại của chúng tôi.",
     "cta": "Đặt lịch khám",
     "phone": "+84 912 345 678",
-    "doctorCount": "2.000+ Bác sĩ",
+    "doctorCount": "{count} bác sĩ",
     "doctorSubtext": "Sẵn sàng hỗ trợ bạn hôm nay",
     "statusLabel": "Trạng thái",
     "statusValue": "Phòng khám mở cửa",
@@ -126,7 +126,9 @@
       "description": "Chăm sóc toàn diện cho trẻ sơ sinh, trẻ em và thanh thiếu niên trong môi trường thân thiện.",
       "price": "Từ 250,000đ",
       "duration": "30 phút"
-    }
+    },
+    "priceFrom": "Từ {price}",
+    "none": "Hiện chưa có dịch vụ nào đang mở."
   },
   "cta": {
     "title": "Sức Khỏe Của Bạn Là Ưu Tiên Của Chúng Tôi",
@@ -135,7 +137,7 @@
     "secondaryButton": "Tìm Phòng Khám"
   },
   "footer": {
-    "tagline": "Cung cấp dịch vụ chăm sóc sức khỏe đẳng cấp thế giới với trọng tâm là sự thoải mái của bệnh nhân và điều trị y tế tiên tiến.",
+    "tagline": "Phòng khám tư nhân đa khoa. Đặt lịch trước, khám đúng giờ, biết giá trước khi làm.",
     "copyright": "© {year} {brand}. Tất cả quyền được bảo lưu.",
     "patients": "Bệnh nhân",
     "findDoctor": "Tìm bác sĩ",
@@ -152,12 +154,14 @@
     "termsOfService": "Điều khoản dịch vụ",
     "hipaaCompliance": "Tuân thủ HIPAA",
     "cookiePolicy": "Chính sách cookie",
-    "emergency": "Trường hợp khẩn cấp, gọi 115"
+    "emergency": "Trường hợp khẩn cấp, gọi 115",
+    "services": "Dịch vụ"
   },
   "specialists": {
     "title": "Chuyên Gia Hàng Đầu Của Chúng Tôi",
     "subtitle": "Tư vấn với các chuyên gia đẳng cấp thế giới trong nhiều lĩnh vực y tế.",
-    "bookAppointment": "Đặt Lịch Khám"
+    "bookAppointment": "Đặt Lịch Khám",
+    "new": "Mới"
   },
   "howItWorks": {
     "title": "Cách Thức Đặt Lịch",
@@ -187,7 +191,10 @@
     "monFri": "Thứ 2 - Thứ 6:",
     "saturday": "Thứ 7:",
     "sunday": "Chủ Nhật:",
-    "closed": "Đóng cửa"
+    "closed": "Đóng cửa",
+    "address": "175 Tây Sơn, Trung Liệt, Đống Đa, Hà Nội",
+    "directions": "Chỉ đường",
+    "map": "Bản đồ đến phòng khám"
   },
   "about": {
     "title": "Về {brand}",
@@ -195,7 +202,7 @@
     "story": {
       "title": "Câu chuyện của chúng tôi",
       "p1": "Được thành lập vào năm 2020, {brand} bắt đầu với một tầm nhìn đơn giản nhưng mạnh mẽ: giúp mọi người tiếp cận dịch vụ y tế chất lượng cao một cách hiệu quả và thân thiện thông qua đổi mới kỹ thuật số.",
-      "p2": "Chúng tôi tin rằng công nghệ nên trao quyền cho mối quan hệ giữa bác sĩ và bệnh nhân, chứ không phải thay thế nó. Nền tảng của chúng tôi được thiết kế để giảm thiểu gánh nặng hành chính, cho phép các đội ngũ y tế tập trung vào điều quan trọng nhất — sức khỏe của bạn."
+      "p2": "Chúng tôi tin rằng công nghệ nên trao quyền cho mối quan hệ giữa bác sĩ và bệnh nhân, chứ không phải thay thế nó. Nền tảng của chúng tôi được thiết kế để giảm thiểu gánh nặng hành chính, cho phép các đội ngũ y tế tập trung vào điều quan trọng nhất, sức khỏe của bạn."
     },
     "mission": {
       "title": "Sứ mệnh của chúng tôi",

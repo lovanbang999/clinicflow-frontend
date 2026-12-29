@@ -29,6 +29,7 @@ import {
   NumericStepper, 
   ChoiceGrid 
 } from '../shared/ExamHelpers';
+import { useRecordedTexts } from '@/features/lab/hooks/useRecordedTexts';
 
 // --- SPECIALTY FORMS ---
 
@@ -40,6 +41,7 @@ interface BaseFormProps<T> {
 // 1. GENERAL / OTHERS
 const GeneralForm: React.FC<BaseFormProps<GeneralFindings>> = ({ value, onChange }) => {
   const t = useTranslations('emr.visit.specialist.forms.GENERAL');
+  const { options } = useRecordedTexts();
   const ts = useTranslations('emr.visit.specialist.forms.shared');
 
   const update = <K extends keyof GeneralFindings>(field: K, val: GeneralFindings[K]) => 
@@ -58,7 +60,7 @@ const GeneralForm: React.FC<BaseFormProps<GeneralFindings>> = ({ value, onChange
         </FormGroup>
       </Section>
 
-      <Section title={ts('conclusion')} dotColor="bg-teal-500">
+      <Section title={ts('conclusion')} dotColor="bg-primary">
         <FormGroup label={ts('conclusion')}>
           <TextArea 
             rows={2}
@@ -67,7 +69,7 @@ const GeneralForm: React.FC<BaseFormProps<GeneralFindings>> = ({ value, onChange
             placeholder={ts('conclusionPlaceholder')}
           />
           <QuickSuggestions 
-            suggestions={['Bình thường', 'Ổn định', 'Cần theo dõi thêm', 'Chuyển tuyến']} 
+            suggestions={options('normal', 'stable', 'needsFollowUp', 'referToAHospital')} 
             onSelect={(s) => update('conclusion', s)}
           />
         </FormGroup>
@@ -78,6 +80,7 @@ const GeneralForm: React.FC<BaseFormProps<GeneralFindings>> = ({ value, onChange
 
 // 2. EYE (OPHTHALMOLOGY)
 const EyeForm: React.FC<BaseFormProps<EyeFindings>> = ({ value, onChange }) => {
+  const tTerm = useTranslations('ui.terms');
   const t = useTranslations('emr.visit.specialist.forms.EYE');
   const ts = useTranslations('emr.visit.specialist.forms.shared');
 
@@ -107,7 +110,7 @@ const EyeForm: React.FC<BaseFormProps<EyeFindings>> = ({ value, onChange }) => {
         </div>
       </Section>
 
-      <Section title={t('iop')} dotColor="bg-teal-500">
+      <Section title={t('iop')} dotColor="bg-primary">
         <div className="grid grid-cols-3 gap-4">
            <FormGroup label={t('iopRight')}>
              <Input value={value.iopRight || ''} onChange={(e) => update('iopRight', e.target.value)} placeholder="mmHg" />
@@ -120,22 +123,22 @@ const EyeForm: React.FC<BaseFormProps<EyeFindings>> = ({ value, onChange }) => {
            <FormGroup label={t('iopMethod')}>
               <Select value={value.iopMethod || ''} onChange={(e) => update('iopMethod', e.target.value)}>
                  <option value="">-- {ts('select')} --</option>
-                 <option value="non-contact">Non-contact</option>
+                 <option value="non-contact">{tTerm('nonContact')}</option>
                  <option value="goldmann">Goldmann</option>
               </Select>
            </FormGroup>
         </div>
       </Section>
 
-      <Section title={t('fundus')} dotColor="bg-purple-500">
+      <Section title={t('fundus')} dotColor="bg-lab">
         <div className="grid grid-cols-2 gap-4 mb-4">
           <FormGroup label={t('fundusResult')}>
             <Select value={value.fundusResult || ''} onChange={(e) => update('fundusResult', e.target.value)}>
               <option value="">-- {ts('select')} --</option>
               <option value="normal">{ts('normal')}</option>
-              <option value="dr">Retinopathy (DR)</option>
-              <option value="amd">AMD</option>
-              <option value="hemorrhage">Hemorrhage</option>
+              <option value="dr">{tTerm('retinopathy')}</option>
+              <option value="amd">{tTerm('macular')}</option>
+              <option value="hemorrhage">{tTerm('haemorrhage')}</option>
             </Select>
           </FormGroup>
           <FormGroup label={t('lens')}>
@@ -177,8 +180,8 @@ const DentalForm: React.FC<BaseFormProps<DentalFindings>> = ({ value, onChange }
             <div 
               key={n} 
               onClick={() => toggleTooth(n)}
-              className={`p-2 border rounded-md text-center cursor-pointer text-[11px] font-bold transition-all ${
-                value.problemTeeth?.includes(n) ? 'bg-blue-100 border-blue-500 text-blue-800 shadow-sm' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
+              className={`p-2 border rounded-md text-center cursor-pointer text-xs font-bold transition-all ${
+                value.problemTeeth?.includes(n) ? 'bg-soft border-primary text-primary shadow-sm' : 'bg-card border-border text-muted-foreground hover:bg-surface'
               }`}
             >
               {n}
@@ -186,11 +189,11 @@ const DentalForm: React.FC<BaseFormProps<DentalFindings>> = ({ value, onChange }
           ))}
         </div>
         <FormGroup label={ts('clinicalDescription')}>
-          <TextArea value={value.clinicalNote || ''} onChange={(e) => update('clinicalNote', e.target.value)} placeholder="VD: R36 sâu ngà độ II..." />
+          <TextArea value={value.clinicalNote || ''} onChange={(e) => update('clinicalNote', e.target.value)} placeholder={t('noteExample')} />
         </FormGroup>
       </Section>
 
-      <Section title={t('gumStatus')} dotColor="bg-teal-500">
+      <Section title={t('gumStatus')} dotColor="bg-primary">
          <div className="grid grid-cols-1 gap-6">
             <FormGroup label={t('gumStatus')}>
               <ChoiceGrid 
@@ -198,9 +201,9 @@ const DentalForm: React.FC<BaseFormProps<DentalFindings>> = ({ value, onChange }
                 onSelect={(val) => update('gumStatus', val)}
                 options={[
                   { value: 'normal', label: ts('normal') },
-                  { value: 'gingivitis1', label: t('gingivitis1'), color: 'bg-amber-50 border-amber-500 text-amber-700' },
-                  { value: 'gingivitis2', label: t('gingivitis2'), color: 'bg-red-50 border-red-500 text-red-700' },
-                  { value: 'periodontitis', label: t('periodontitis'), color: 'bg-red-100 border-red-600 text-red-800' },
+                  { value: 'gingivitis1', label: t('gingivitis1'), color: 'bg-warn-soft border-warn text-warn' },
+                  { value: 'gingivitis2', label: t('gingivitis2'), color: 'bg-destructive-soft border-destructive text-destructive' },
+                  { value: 'periodontitis', label: t('periodontitis'), color: 'bg-destructive-soft border-destructive text-destructive' },
                 ]}
               />
             </FormGroup>
@@ -210,8 +213,8 @@ const DentalForm: React.FC<BaseFormProps<DentalFindings>> = ({ value, onChange }
                 onSelect={(val) => update('hygiene', val)}
                 options={[
                   { value: 'good', label: t('hygieneGood') },
-                  { value: 'average', label: t('hygieneAvg'), color: 'bg-slate-50 border-slate-400 text-slate-700' },
-                  { value: 'poor', label: t('hygienePoor'), color: 'bg-amber-50 border-amber-400 text-amber-800' },
+                  { value: 'average', label: t('hygieneAvg'), color: 'bg-surface border-input text-muted-ink' },
+                  { value: 'poor', label: t('hygienePoor'), color: 'bg-warn-soft border-warn text-warn' },
                 ]}
               />
             </FormGroup>
@@ -248,7 +251,7 @@ const ENTForm: React.FC<BaseFormProps<EntFindings>> = ({ value, onChange }) => {
            </FormGroup>
         </div>
       </Section>
-      <Section title={t('nose')} dotColor="bg-teal-500">
+      <Section title={t('nose')} dotColor="bg-primary">
         <div className="grid grid-cols-2 gap-4">
            <FormGroup label={t('septum')}>
               <Select value={value.nose_septum || ''} onChange={(e) => update('nose_septum', e.target.value)}>
@@ -273,6 +276,7 @@ const ENTForm: React.FC<BaseFormProps<EntFindings>> = ({ value, onChange }) => {
 // 5. CARDIOLOGY
 const CardiologyForm: React.FC<BaseFormProps<CardiologyFindings>> = ({ value, onChange }) => {
   const t = useTranslations('emr.visit.specialist.forms.CARDIOLOGY');
+  const { options } = useRecordedTexts();
   const ts = useTranslations('emr.visit.specialist.forms.shared');
   const update = <K extends keyof CardiologyFindings>(field: K, val: CardiologyFindings[K]) => 
     onChange({ ...value, [field]: val });
@@ -288,11 +292,11 @@ const CardiologyForm: React.FC<BaseFormProps<CardiologyFindings>> = ({ value, on
                 <option value="murmur_diastolic">{t('murmurDiastolic')}</option>
                 <option value="arrhythmic">{t('arrhythmic')}</option>
              </Select>
-             <QuickSuggestions suggestions={t.raw('heartSuggestions')} onSelect={(s) => update('heartSounds', s)} />
+             <QuickSuggestions suggestions={options('normalS1S2', 'systolicMurmur', 'diastolicMurmur')} onSelect={(s) => update('heartSounds', s)} />
           </FormGroup>
           <FormGroup label={t('heartRate')}>
              <NumericStepper value={value.hr || '80'} onChange={(val) => update('hr', val)} />
-             <label className="text-[10px] text-slate-400 mt-1">{ts('bpm')}</label>
+             <label className="text-xs text-muted-foreground mt-1">{ts('bpm')}</label>
           </FormGroup>
         </div>
         <div className="grid grid-cols-2 gap-4">
@@ -302,7 +306,7 @@ const CardiologyForm: React.FC<BaseFormProps<CardiologyFindings>> = ({ value, on
                 onSelect={(val) => update('pulses', val)}
                 options={[
                   { value: 'normal', label: ts('normal') },
-                  { value: 'weak', label: t('pulseWeak'), color: 'bg-amber-50 border-amber-500 text-amber-700' },
+                  { value: 'weak', label: t('pulseWeak'), color: 'bg-warn-soft border-warn text-warn' },
                 ]}
               />
            </FormGroup>
@@ -312,8 +316,8 @@ const CardiologyForm: React.FC<BaseFormProps<CardiologyFindings>> = ({ value, on
                 onSelect={(val) => update('edema', val)}
                 options={[
                   { value: 'none', label: ts('none') },
-                  { value: 'mild', label: t('edemaMild'), color: 'bg-amber-50 border-amber-500 text-amber-800' },
-                  { value: 'pitting', label: t('edemaPitting'), color: 'bg-red-50 border-red-500 text-red-800' },
+                  { value: 'mild', label: t('edemaMild'), color: 'bg-warn-soft border-warn text-warn' },
+                  { value: 'pitting', label: t('edemaPitting'), color: 'bg-destructive-soft border-destructive text-destructive' },
                 ]}
               />
            </FormGroup>
@@ -329,31 +333,32 @@ const CardiologyForm: React.FC<BaseFormProps<CardiologyFindings>> = ({ value, on
 // 6. DERMATOLOGY
 const DermatologyForm: React.FC<BaseFormProps<DermatologyFindings>> = ({ value, onChange }) => {
   const t = useTranslations('emr.visit.specialist.forms.DERMATOLOGY');
+  const { options } = useRecordedTexts();
   const update = <K extends keyof DermatologyFindings>(field: K, val: DermatologyFindings[K]) => 
     onChange({ ...value, [field]: val });
 
   return (
     <div className="space-y-4">
       <Section title={t('distribution')}>
-        <TextArea value={value.distribution || ''} onChange={(e) => update('distribution', e.target.value)} placeholder="VD: Head, face, right arm..." />
+        <TextArea value={value.distribution || ''} onChange={(e) => update('distribution', e.target.value)} placeholder={t('distributionExample')} />
       </Section>
-      <Section title={t('lesionType')} dotColor="bg-pink-500">
+      <Section title={t('lesionType')} dotColor="bg-destructive">
         <div className="grid grid-cols-1 gap-6">
            <FormGroup label={t('lesionType')}>
               <ChoiceGrid 
                 currentValue={value.lesionType}
                 onSelect={(val) => update('lesionType', val)}
                 options={[
-                  { value: 'macule', label: 'Dát' },
-                  { value: 'papule', label: 'Sẩn' },
-                  { value: 'plaque', label: 'Mảng' },
-                  { value: 'vesicle', label: 'Mụn nước' },
+                  { value: 'macule', label: t('types.macule') },
+                  { value: 'papule', label: t('types.papule') },
+                  { value: 'plaque', label: t('types.plaque') },
+                  { value: 'vesicle', label: t('types.vesicle') },
                 ]}
               />
            </FormGroup>
            <FormGroup label={t('lesionColor')}>
               <Input value={value.color || ''} onChange={(e) => update('color', e.target.value)} />
-              <QuickSuggestions suggestions={['Hồng ban', 'Thâm', 'Trắng', 'Đỏ']} onSelect={(s) => update('color', s)} />
+              <QuickSuggestions suggestions={options('erythema', 'darkened', 'white', 'red')} onSelect={(s) => update('color', s)} />
            </FormGroup>
         </div>
       </Section>
@@ -375,7 +380,7 @@ const GynecologyForm: React.FC<BaseFormProps<GynecologyFindings>> = ({ value, on
            <FormGroup label={t('para')}><Input value={value.para || ''} onChange={(e) => update('para', e.target.value)} /></FormGroup>
         </div>
       </Section>
-      <Section title={t('exam')} dotColor="bg-blue-500">
+      <Section title={t('exam')} dotColor="bg-primary">
         <FormGroup label={t('vagina')}><TextArea value={value.vagina || ''} onChange={(e) => update('vagina', e.target.value)} /></FormGroup>
       </Section>
     </div>
@@ -385,6 +390,7 @@ const GynecologyForm: React.FC<BaseFormProps<GynecologyFindings>> = ({ value, on
 // 8. ORTHOPEDICS
 const OrthopedicsForm: React.FC<BaseFormProps<OrthopedicsFindings>> = ({ value, onChange }) => {
   const t = useTranslations('emr.visit.specialist.forms.ORTHOPEDICS');
+  const { options } = useRecordedTexts();
   const update = <K extends keyof OrthopedicsFindings>(field: K, val: OrthopedicsFindings[K]) => 
     onChange({ ...value, [field]: val });
 
@@ -394,17 +400,17 @@ const OrthopedicsForm: React.FC<BaseFormProps<OrthopedicsFindings>> = ({ value, 
         <div className="grid grid-cols-2 gap-4 items-end">
            <FormGroup label={t('location')}>
               <Input value={value.location || ''} onChange={(e) => update('location', e.target.value)} />
-              <QuickSuggestions suggestions={['Khớp gối', 'Cột sống thắt lưng', 'Cổ tay', 'Vai']} onSelect={(s) => update('location', s)} />
+              <QuickSuggestions suggestions={options('knee', 'lowerBack', 'wrist', 'shoulder')} onSelect={(s) => update('location', s)} />
            </FormGroup>
            <FormGroup label={t('vas')}>
               <div className="flex flex-col gap-2">
                  <NumericStepper value={value.vas || '0'} onChange={(val) => update('vas', val)} min={0} />
-                 <label className="text-[10px] text-slate-400">VAS (0-10)</label>
+                 <label className="text-xs text-muted-foreground">VAS (0-10)</label>
               </div>
            </FormGroup>
         </div>
       </Section>
-      <Section title={t('mobility')} dotColor="bg-teal-500">
+      <Section title={t('mobility')} dotColor="bg-primary">
         <FormGroup label={t('rom')}><TextArea value={value.rom || ''} onChange={(e) => update('rom', e.target.value)} /></FormGroup>
       </Section>
     </div>
@@ -432,6 +438,7 @@ const NeurologyForm: React.FC<BaseFormProps<NeurologyFindings>> = ({ value, onCh
 // 10. GASTROENTEROLOGY
 const GastroForm: React.FC<BaseFormProps<GastroFindings>> = ({ value, onChange }) => {
   const t = useTranslations('emr.visit.specialist.forms.GASTROENTEROLOGY');
+  const { options } = useRecordedTexts();
   const update = <K extends keyof GastroFindings>(field: K, val: GastroFindings[K]) => 
     onChange({ ...value, [field]: val });
 
@@ -445,24 +452,24 @@ const GastroForm: React.FC<BaseFormProps<GastroFindings>> = ({ value, onChange }
                 onSelect={(val) => update('wall', val)}
                 options={[
                   { value: 'soft', label: t('wallSoft') },
-                  { value: 'distended', label: t('wallDistended'), color: 'bg-amber-50 border-amber-500 text-amber-800' },
-                  { value: 'tender', label: t('wallTender'), color: 'bg-red-50 border-red-500 text-red-800' },
+                  { value: 'distended', label: t('wallDistended'), color: 'bg-warn-soft border-warn text-warn' },
+                  { value: 'tender', label: t('wallTender'), color: 'bg-destructive-soft border-destructive text-destructive' },
                 ]}
               />
            </FormGroup>
            <div className="grid grid-cols-2 gap-4">
               <FormGroup label={t('liver')}>
                 <Input value={value.liver || ''} onChange={(e) => update('liver', e.target.value)} />
-                <QuickSuggestions suggestions={t.raw('liverSuggestions')} onSelect={(s) => update('liver', s)} />
+                <QuickSuggestions suggestions={options('notPalpable', '_1cmBelowCostalMargin', '_2cmBelowCostalMargin')} onSelect={(s) => update('liver', s)} />
               </FormGroup>
               <FormGroup label={t('spleen')}>
                 <Input value={value.spleen || ''} onChange={(e) => update('spleen', e.target.value)} />
-                <QuickSuggestions suggestions={t.raw('spleenSuggestions')} onSelect={(s) => update('spleen', s)} />
+                <QuickSuggestions suggestions={options('notPalpable', 'gradeI', 'gradeIi')} onSelect={(s) => update('spleen', s)} />
               </FormGroup>
            </div>
         </div>
       </Section>
-      <Section title={t('endoscopy')} dotColor="bg-teal-500">
+      <Section title={t('endoscopy')} dotColor="bg-primary">
         <FormGroup label={t('endoResult')}><TextArea value={value.endo || ''} onChange={(e) => update('endo', e.target.value)} /></FormGroup>
       </Section>
     </div>
@@ -515,7 +522,7 @@ const RespForm: React.FC<BaseFormProps<RespFindings>> = ({ value, onChange }) =>
         <div className="grid grid-cols-1 gap-6">
            <FormGroup label={t('respRate')}>
               <NumericStepper value={value.rr || '16'} onChange={(val) => update('rr', val)} />
-              <label className="text-[10px] text-slate-400 mt-1">{ts('bpmUnit')}</label>
+              <label className="text-xs text-muted-foreground mt-1">{ts('bpmUnit')}</label>
            </FormGroup>
            <FormGroup label={t('auscultation')}>
               <ChoiceGrid 
@@ -523,8 +530,8 @@ const RespForm: React.FC<BaseFormProps<RespFindings>> = ({ value, onChange }) =>
                 onSelect={(val) => update('lungs', val)}
                 options={[
                   { value: 'clear', label: t('lungsClear') },
-                  { value: 'crackles', label: t('lungsCrackles'), color: 'bg-amber-50 border-amber-500 text-amber-800' },
-                  { value: 'wheezing', label: t('lungsWheezing'), color: 'bg-red-50 border-red-500 text-red-800' },
+                  { value: 'crackles', label: t('lungsCrackles'), color: 'bg-warn-soft border-warn text-warn' },
+                  { value: 'wheezing', label: t('lungsWheezing'), color: 'bg-destructive-soft border-destructive text-destructive' },
                 ]}
               />
               <TextArea 

@@ -26,7 +26,8 @@ import {
   TestTubeIcon,
 } from '@phosphor-icons/react';
 import { Card } from '@/components/ui/card';
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useFormat } from '@/hooks/useFormat';
+import { useTestName } from '@/hooks/useTestName';
 
 interface QuickAddInvoiceModalProps {
   isOpen: boolean;
@@ -47,6 +48,9 @@ export function QuickAddInvoiceModal({
   isSubmitting,
   bookingId,
 }: QuickAddInvoiceModalProps) {
+  const tIcon = useTranslations('ui.iconButtons');
+  const testName = useTestName();
+  const formats = useFormat();
   const t = useTranslations('receptionistBilling.bookingInvoices.quickAddModal');
 
   const [selectedLabOrderIds, setSelectedLabOrderIds] = useState<Set<string>>(new Set());
@@ -138,7 +142,6 @@ export function QuickAddInvoiceModal({
     }
   };
 
-  const formatCurrency = useLocaleCurrency();
 
   const handleSubmit = async () => {
     await onSubmit(Array.from(selectedLabOrderIds), manualItems);
@@ -158,40 +161,40 @@ export function QuickAddInvoiceModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-2xl p-4 bg-white max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-2xl p-4 bg-card max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-xl text-blue-900">{getTitle()}</DialogTitle>
+          <DialogTitle className="text-xl text-primary">{getTitle()}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6 py-4">
           {/* Section 1: Pending Orders (LAB only) */}
           {invoiceType === InvoiceType.SERVICE && (
             <div className="space-y-3">
-              <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wide">
+              <h3 className="text-sm font-bold text-muted-ink uppercase tracking-wide">
                 {t('pendingOrders', { count: pendingLabOrders.length })}
               </h3>
               {hasPendingOrders ? (
-                <Card className="border p-3 space-y-2 bg-slate-50/50">
+                <Card className="border p-3 space-y-2 bg-surface/50">
                   {pendingLabOrders.map((order) => (
                     <div
                       key={order.id}
-                      className="flex items-center justify-between p-2 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
+                      className="flex items-center justify-between p-2 rounded-md hover:bg-muted transition-colors cursor-pointer"
                       onClick={() => toggleLabOrder(order.id)}
                     >
                       <div className="flex items-center gap-3">
                         <div
                           className={`w-5 h-5 rounded-full flex items-center justify-center border transition-colors ${
                             selectedLabOrderIds.has(order.id)
-                              ? 'bg-blue-600 border-blue-600 text-white'
-                              : 'border-slate-300'
+                              ? 'bg-primary border-primary text-primary-foreground'
+                              : 'border-input'
                           }`}
                         >
-                          {selectedLabOrderIds.has(order.id) && <CheckCircleIcon weight="bold" size={14} />}
+                          {selectedLabOrderIds.has(order.id) && <CheckCircleIcon size={14} />}
                         </div>
                         <div>
-                          <p className="font-medium text-slate-800 text-sm flex items-center gap-1.5">
-                            <TestTubeIcon size={14} className="text-blue-500" />
-                            {order.testName}
+                          <p className="font-medium text-foreground text-sm flex items-center gap-1.5">
+                            <TestTubeIcon size={14} className="text-primary" />
+                            {testName(order)}
                           </p>
                         </div>
                       </div>
@@ -199,14 +202,14 @@ export function QuickAddInvoiceModal({
                   ))}
                 </Card>
               ) : (
-                <p className="text-sm text-slate-400 italic">{t('emptyPending')}</p>
+                <p className="text-sm text-muted-foreground italic">{t('emptyPending')}</p>
               )}
             </div>
           )}
 
           {/* Section 2: Manual Items */}
           <div className="space-y-3">
-            <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wide flex justify-between items-center">
+            <h3 className="text-sm font-bold text-muted-ink uppercase tracking-wide flex justify-between items-center">
               <span>
                 {invoiceType === InvoiceType.CONSULTATION && t('manualItemsConsultation')}
                 {invoiceType === InvoiceType.SERVICE && t('manualItemsLab')}
@@ -218,19 +221,19 @@ export function QuickAddInvoiceModal({
             {manualItems.length > 0 && (
               <div className="space-y-2 mb-4 max-h-[250px] overflow-y-auto pr-1">
                 {manualItems.map((item, idx) => (
-                  <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl border border-slate-200 bg-white shadow-sm gap-3">
+                  <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl border border-border bg-card shadow-sm gap-3">
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-slate-700 text-sm truncate">{item.itemName}</p>
+                      <p className="font-semibold text-muted-ink text-sm truncate">{item.itemName}</p>
                       {invoiceType === InvoiceType.PHARMACY && (
                         <div className="mt-1 flex items-center gap-1.5">
                           {item.medicineId ? (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium bg-done-soft text-done border border-done/25">
+                              <span className="w-1.5 h-1.5 rounded-full bg-done" />
                               {t('systemMedicine')}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
-                              <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium bg-muted text-muted-ink border border-border">
+                              <span className="w-1.5 h-1.5 rounded-full bg-avatar" />
                               {t('manualMedicine')}
                             </span>
                           )}
@@ -240,12 +243,12 @@ export function QuickAddInvoiceModal({
                     <div className="flex items-center gap-3 self-end sm:self-auto flex-wrap sm:flex-nowrap">
                       {/* Price input */}
                       <div className="flex items-center gap-1.5">
-                        <Label className="text-[10px] text-slate-400 uppercase font-bold sm:hidden">{t('price')}</Label>
+                        <Label className="text-xs text-muted-foreground font-medium sm:hidden">{t('price')}</Label>
                         <Input
                           type="number"
                           min="0"
                           step="1000"
-                          className="h-8 w-24 text-xs font-semibold text-slate-700 rounded-lg text-right"
+                          className="h-8 w-24 text-xs font-semibold text-muted-ink rounded-lg text-right"
                           value={item.unitPrice}
                           onChange={(e) => {
                             const val = e.target.value ? Number(e.target.value) : 0;
@@ -258,11 +261,11 @@ export function QuickAddInvoiceModal({
 
                       {/* Quantity input */}
                       <div className="flex items-center gap-1.5">
-                        <Label className="text-[10px] text-slate-400 uppercase font-bold sm:hidden">SL</Label>
+                        <Label className="text-xs text-muted-foreground font-medium sm:hidden">SL</Label>
                         <Input
                           type="number"
                           min="1"
-                          className="h-8 w-16 text-xs font-semibold text-slate-700 rounded-lg text-center"
+                          className="h-8 w-16 text-xs font-semibold text-muted-ink rounded-lg text-center"
                           value={item.quantity}
                           onChange={(e) => {
                             const val = e.target.value ? Number(e.target.value) : 1;
@@ -274,15 +277,16 @@ export function QuickAddInvoiceModal({
                       </div>
 
                       <div className="w-24 text-right">
-                        <span className="font-bold text-blue-700 text-xs">
-                          {formatCurrency(Number(item.quantity) * Number(item.unitPrice))}
+                        <span className="font-bold text-primary text-xs">
+                          {formats.money(Number(item.quantity) * Number(item.unitPrice))}
                         </span>
                       </div>
 
                       <Button
+                        aria-label={tIcon('delete')}
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg"
+                        className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive-soft rounded-lg"
                         onClick={() => handleRemoveManualItem(idx)}
                       >
                         <TrashIcon size={16} />
@@ -294,19 +298,19 @@ export function QuickAddInvoiceModal({
             )}
 
             {/* Add manual item form */}
-            <div className="p-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 space-y-4">
+            <div className="p-4 rounded-xl border border-dashed border-input bg-surface/50 space-y-4">
               {invoiceType !== InvoiceType.PHARMACY && (
                 <div className="space-y-1.5">
                   <Label className="text-xs">{t('searchService')}</Label>
                   <select
-                    className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex h-10 w-full rounded-md border border-border bg-card px-3 py-2 text-sm ring-offset-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-input focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     value={selectedServiceId}
                     onChange={(e) => handleServiceSelect(e.target.value)}
                   >
                     <option value="">{t('selectService')}</option>
                     {services.map((svc) => (
                       <option key={svc.id} value={svc.id}>
-                        {svc.name} - {formatCurrency(svc.price)}
+                        {svc.name} - {formats.money(svc.price)}
                       </option>
                     ))}
                   </select>
@@ -351,7 +355,7 @@ export function QuickAddInvoiceModal({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="w-full text-blue-600 border-blue-200 hover:bg-blue-50 mt-2"
+                className="w-full text-primary border-primary/25 hover:bg-soft mt-2"
                 onClick={handleAddManualItem}
                 disabled={!newItemName || !newUnitPrice || !newQuantity}
               >
@@ -361,14 +365,14 @@ export function QuickAddInvoiceModal({
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+        <div className="flex justify-end gap-3 pt-4 border-t border-border">
           <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>
             {t('cancel')}
           </Button>
           <Button
             onClick={handleSubmit}
             disabled={!isFormValid || isSubmitting}
-            className="bg-blue-600 hover:bg-blue-700 text-white"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
             {isSubmitting ? t('submitting') : t('submit')}
           </Button>

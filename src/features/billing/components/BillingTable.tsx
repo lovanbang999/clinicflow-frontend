@@ -1,14 +1,13 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { format } from 'date-fns';
-import { vi, enUS } from 'date-fns/locale';
 import { InvoiceStatusBadge } from '@/features/billing/components/InvoiceStatusBadge';
 import { Invoice, InvoiceType } from '@/features/billing/api/billing';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EyeIcon, MagnifyingGlassIcon, StethoscopeIcon, TestTubeIcon, PillIcon } from '@phosphor-icons/react';
-import { useTranslations, useLocale } from 'next-intl';
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useTranslations } from 'next-intl';
+import { useFormat } from '@/hooks/useFormat';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 interface BillingTableProps {
   invoices: Invoice[];
@@ -23,37 +22,36 @@ export function BillingTable({
   basePath = '/receptionist/billing',
   tPath = 'receptionistBilling'
 }: BillingTableProps) {
+  const doctorName = useDoctorName();
+  const formats = useFormat();
   const router = useRouter();
   const tNamespace = tPath as 'receptionistBilling' | 'adminInvoices';
   const t = useTranslations(tNamespace);
   const tTypes = useTranslations(`${tNamespace}.bookingInvoices.types` as 'receptionistBilling.bookingInvoices.types' | 'adminInvoices.bookingInvoices.types');
-  const locale = useLocale();
-  const dateLocale = locale === 'vi' ? vi : enUS;
 
-  const formatCurrency = useLocaleCurrency();
 
   const InvoiceTypeBadge = ({ type }: { type: InvoiceType }) => {
     const config: Record<InvoiceType, { label: string; className: string; icon: React.ReactNode }> = {
       [InvoiceType.CONSULTATION]: {
         label: tTypes('CONSULTATION'),
-        className: 'bg-blue-50 text-blue-700 border border-blue-100',
-        icon: <StethoscopeIcon size={12} weight="bold" />,
+        className: 'bg-soft text-primary border border-primary/25',
+        icon: <StethoscopeIcon size={12} />,
       },
       [InvoiceType.SERVICE]: {
         label: tTypes('SERVICE'),
-        className: 'bg-violet-50 text-violet-700 border border-violet-100',
-        icon: <TestTubeIcon size={12} weight="bold" />,
+        className: 'bg-lab-soft text-lab border border-lab/25',
+        icon: <TestTubeIcon size={12} />,
       },
       [InvoiceType.PHARMACY]: {
         label: tTypes('PHARMACY'),
-        className: 'bg-emerald-50 text-emerald-700 border border-emerald-100',
-        icon: <PillIcon size={12} weight="bold" />,
+        className: 'bg-done-soft text-done border border-done/25',
+        icon: <PillIcon size={12} />,
       },
     };
 
     const { label, className, icon } = config[type] ?? {
       label: type,
-      className: 'bg-slate-50 text-slate-600',
+      className: 'bg-surface text-muted-ink',
       icon: null,
     };
 
@@ -68,7 +66,7 @@ export function BillingTable({
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm text-left">
-        <thead className="text-xs text-slate-500 bg-slate-50/80 uppercase">
+        <thead className="text-xs text-muted-foreground bg-surface/80">
           <tr>
             <th className="px-6 py-4 font-semibold">{t('table.invoiceNumber')}</th>
             <th className="px-6 py-4 font-semibold">{t('table.patientDoctor')}</th>
@@ -78,7 +76,7 @@ export function BillingTable({
             <th className="px-6 py-4 font-semibold text-center">{t('table.actions')}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-border">
           {loading ? (
             Array.from({ length: 5 }).map((_, i) => (
               <tr key={i}>
@@ -92,29 +90,29 @@ export function BillingTable({
             ))
           ) : invoices.length === 0 ? (
             <tr>
-              <td colSpan={6} className="px-6 py-10 text-center text-slate-500">
+              <td colSpan={6} className="px-6 py-10 text-center text-muted-foreground">
                 <div className="flex flex-col items-center justify-center">
-                  <MagnifyingGlassIcon size={32} className="text-slate-300 mb-2" />
+                  <MagnifyingGlassIcon size={32} className="text-muted-foreground mb-2" />
                   <p>{t('table.empty')}</p>
                 </div>
               </td>
             </tr>
           ) : (
             invoices.map((inv) => (
-              <tr key={inv.id} className="hover:bg-slate-50/50 transition-colors">
+              <tr key={inv.id} className="hover:bg-surface/50 transition-colors">
                 <td className="px-6 py-4">
-                  <p className="font-semibold text-slate-800 cursor-pointer hover:underline hover:text-[#1392ec]" onClick={() => router.push(`${basePath}/${inv.id}`)}>{inv.invoiceNumber}</p>
-                  <p className="text-xs text-slate-500">
-                    {format(new Date(inv.createdAt), 'HH:mm - dd/MM', { locale: dateLocale })}
+                  <p className="font-semibold text-foreground cursor-pointer hover:underline hover:text-primary" onClick={() => router.push(`${basePath}/${inv.id}`)}>{inv.invoiceNumber}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {formats.dateTime(inv.createdAt)}
                   </p>
                 </td>
                 <td className="px-6 py-4">
-                  <p className="font-medium text-slate-800">
+                  <p className="font-medium text-foreground">
                     {inv.booking?.patientProfile?.fullName || t('table.unknown')}
                     {inv.booking?.patientProfile?.patientCode && ` (${inv.booking.patientProfile.patientCode})`}
                   </p>
-                  <p className="text-xs text-slate-500">
-                    BS: {inv.booking?.doctor?.fullName || t('table.unknown')}
+                  <p className="text-xs text-muted-foreground">
+                    {doctorName(inv.booking?.doctor?.fullName) || t('table.unknown')}
                   </p>
                 </td>
                 <td className="px-6 py-4">
@@ -123,16 +121,16 @@ export function BillingTable({
                 <td className="px-6 py-4">
                   <InvoiceStatusBadge status={inv.status} />
                 </td>
-                <td className="px-6 py-4 text-right font-medium text-[#1392ec]">
-                  {formatCurrency(Number(inv.totalAmount || 0))}
+                <td className="px-6 py-4 text-right font-medium text-primary">
+                  {formats.money(Number(inv.totalAmount || 0))}
                 </td>
                 <td className="px-6 py-4 text-center">
                   <button
                     onClick={() => router.push(`${basePath}/${inv.id}`)}
-                    className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-blue-50 text-[#1392ec] hover:bg-blue-100 cursor-pointer transition-colors"
+                    className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-soft text-primary hover:bg-soft cursor-pointer transition-colors"
                     title={t('table.viewDetails')}
                   >
-                    <EyeIcon size={18} weight="bold" />
+                    <EyeIcon size={18} />
                   </button>
                 </td>
               </tr>

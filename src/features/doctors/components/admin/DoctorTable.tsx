@@ -53,11 +53,11 @@ export function DoctorTable({
   const to = (page - 1) * limit + doctors.length;
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-sm overflow-hidden flex flex-col relative min-h-100">
+    <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden flex flex-col relative min-h-100">
       {/* Loading overlay */}
       {isLoading && (
-        <div className="absolute inset-0 bg-white/50 z-10 flex items-center justify-center backdrop-blur-[1px]">
-          <CircleNotchIcon size={32} className="text-[#1392ec] animate-spin" />
+        <div className="absolute inset-0 bg-card/50 z-10 flex items-center justify-center backdrop-blur-[1px]">
+          <CircleNotchIcon size={32} className="text-primary animate-spin" />
         </div>
       )}
 
@@ -77,12 +77,12 @@ export function DoctorTable({
       <div className="overflow-x-auto flex-1">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#f8fafc] border-b border-[#e5e7eb]">
+            <tr className="bg-surface border-b border-border">
               {COLUMNS.map((col) => (
                 <th
                   key={col}
                   className={cn(
-                    'px-6 py-4 text-xs font-bold text-[#64748b] uppercase tracking-wider',
+                    'px-6 py-4 text-xs font-medium text-muted-foreground',
                     col === 'action' && 'text-right',
                   )}
                 >
@@ -92,10 +92,10 @@ export function DoctorTable({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-[#e5e7eb]">
+          <tbody className="divide-y divide-border">
             {doctors.length === 0 ? (
               <tr>
-                <td colSpan={6} className="py-16 text-center text-[#94a3b8] text-sm">
+                <td colSpan={6} className="py-16 text-center text-muted-foreground text-sm">
                   {t('table.empty')}
                 </td>
               </tr>

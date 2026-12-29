@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useFormat } from '@/hooks/useFormat';
 import { medicalRecordsApi } from '@/features/medical-records/api/medical-records';
 import { useApiData } from '@/hooks/useApiData';
 import { DEFAULT_PAGE_SIZE } from '@/lib/utils/pagination';
@@ -8,7 +8,7 @@ import { filterVisits, groupVisitsByMonth } from '../utils/visit-history.utils';
 
 /** Paginated visit history. Status and search filters apply to the loaded page only. */
 export function usePatientHistory() {
-  const locale = useLocale();
+  const formats = useFormat();
   const [currentPage, setCurrentPage] = useState(1);
   const [activeFilter, setActiveFilter] = useState<VisitStatusFilter>('ALL');
   const [searchTerm, setSearchTerm] = useState('');
@@ -34,8 +34,8 @@ export function usePatientHistory() {
   }, [visits]);
 
   const groupedVisits = useMemo(
-    () => groupVisitsByMonth(filterVisits(visits, activeFilter, searchTerm), locale),
-    [visits, activeFilter, searchTerm, locale],
+    () => groupVisitsByMonth(filterVisits(visits, activeFilter, searchTerm), formats),
+    [visits, activeFilter, searchTerm, formats],
   );
 
   const toggleVisit = (id: string) => setExpandedVisitId((prev) => (prev === id ? null : id));

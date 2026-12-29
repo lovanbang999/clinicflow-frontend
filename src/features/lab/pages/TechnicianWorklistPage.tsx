@@ -10,7 +10,6 @@ import { WorklistSearchBar } from '@/features/lab/components/WorklistSearchBar';
 import { toast } from 'sonner';
 import { FileTextIcon, HourglassIcon, MicroscopeIcon, CheckCircleIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
-import { format } from 'date-fns';
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,12 +27,19 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useDoctorName } from '@/hooks/useDoctorName';
+import { useLiveData } from '@/hooks/useLiveData';
+import { ConnectionNotice } from '@/components/ui/connection-notice';
+import { useFormat } from '@/hooks/useFormat';
+import { StatusBadge } from '@/components/clinic/StatusBadge';
+import { useTestName } from '@/hooks/useTestName';
 
 type TabKey = 'pending' | 'inProgress';
 type UnifiedOrder = LabOrder;
 
 export default function TechnicianWorklistPage() {
+  const formats = useFormat();
   const t = useTranslations('technicianWorklist');
+  const testName = useTestName();
   const doctorName = useDoctorName();
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabKey>('pending');
@@ -84,7 +90,8 @@ export default function TechnicianWorklistPage() {
   }, [allOrders, router, t]);
 
   // Subscribe to WebSocket: auto-refresh when a new paid lab order arrives
-  const { onNewLabOrder } = useLabOrderSocket();
+  const { onNewLabOrder, isConnected } = useLabOrderSocket();
+  const { isLost } = useLiveData(isConnected, () => void refetch());
   useEffect(() => {
     const unsubscribe = onNewLabOrder((payload) => {
       toast.info(t('messages.newOrderArrived', { name: payload.patientName }));
@@ -115,14 +122,15 @@ export default function TechnicianWorklistPage() {
   };
 
   const tabs = [
-    { key: 'pending' as TabKey, label: <div className="flex items-center gap-1.5"><HourglassIcon size={18} weight="duotone" /> <span>{t('tabs.pending')} ({(allOrders ?? []).filter((o: LabOrder) => o.status === 'PAID').length})</span></div> },
-    { key: 'inProgress' as TabKey, label: <div className="flex items-center gap-1.5"><MicroscopeIcon size={18} weight="duotone" /> <span>{t('tabs.inProgress')} ({(allOrders ?? []).filter((o: LabOrder) => o.status === 'IN_PROGRESS').length})</span></div> },
+    { key: 'pending' as TabKey, label: <div className="flex items-center gap-1.5"><HourglassIcon size={18} /> <span>{t('tabs.pending')} ({(allOrders ?? []).filter((o: LabOrder) => o.status === 'PAID').length})</span></div> },
+    { key: 'inProgress' as TabKey, label: <div className="flex items-center gap-1.5"><MicroscopeIcon size={18} /> <span>{t('tabs.inProgress')} ({(allOrders ?? []).filter((o: LabOrder) => o.status === 'IN_PROGRESS').length})</span></div> },
   ];
 
   return (
-    <div className="flex flex-col h-full bg-[#f8fafc] overflow-hidden">
+    <div className="flex flex-col h-full bg-surface overflow-hidden">
+      <ConnectionNotice isLost={isLost} onReload={() => void refetch()} />
       {/* Filters & Tabs Area - Clean toolbar row inside the gray workspace under layout header */}
-      <div className="bg-[#f8fafc] border-b border-slate-200/60 px-8 py-4 shrink-0 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-surface border-b border-border px-8 py-4 shrink-0 flex flex-wrap items-center justify-between gap-4">
         {/* Tabs */}
         <div>
           <Tabs
@@ -132,12 +140,12 @@ export default function TechnicianWorklistPage() {
             }}
             className="w-full"
           >
-            <TabsList className="bg-slate-100/80 p-1 rounded-xl">
+            <TabsList className="bg-muted/80 p-1 rounded-xl">
               {tabs.map((tab) => (
                 <TabsTrigger
                   key={tab.key}
                   value={tab.key}
-                  className="px-6 py-2 rounded-lg text-xs font-bold transition-all data-[state=active]:bg-white data-[state=active]:text-[#1392ec] data-[state=active]:shadow-sm"
+                  className="px-6 py-2 rounded-lg text-xs font-bold transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-sm"
                 >
                   {tab.label}
                 </TabsTrigger>
@@ -158,9 +166,9 @@ export default function TechnicianWorklistPage() {
           <Button
             variant="outline"
             onClick={() => router.push('/technician/history')}
-            className="h-10 rounded-xl border-slate-200 bg-white text-xs font-bold text-slate-600 hover:text-[#1392ec] hover:border-[#1392ec]/30 flex items-center gap-1.5 cursor-pointer shadow-sm"
+            className="h-10 rounded-xl border-border bg-card text-xs font-bold text-muted-ink hover:text-primary hover:border-primary/25 flex items-center gap-1.5 cursor-pointer shadow-sm"
           >
-            <CheckCircleIcon size={18} weight="bold" className="text-slate-500" />
+            <CheckCircleIcon size={18} className="text-muted-foreground" />
             <span>{t('tabs.history')}</span>
           </Button>
         </div>
@@ -170,7 +178,7 @@ export default function TechnicianWorklistPage() {
         {isLoading ? (
           <div className="space-y-4">
             {[1, 2, 3].map(i => (
-              <Card key={i} className="p-5 border-slate-200 shadow-sm">
+              <Card key={i} className="p-5 border-border shadow-sm">
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-3 flex-1">
                     <Skeleton className="h-5 w-1/3 rounded-md" />
@@ -183,12 +191,12 @@ export default function TechnicianWorklistPage() {
             ))}
           </div>
         ) : orders.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 bg-white rounded-2xl border-2 border-dashed border-slate-200 shadow-sm">
-            <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4">
-              <FileTextIcon size={40} className="text-slate-300" />
+          <div className="flex flex-col items-center justify-center py-20 bg-card rounded-2xl border-2 border-dashed border-border shadow-sm">
+            <div className="w-20 h-20 bg-surface rounded-full flex items-center justify-center mb-4">
+              <FileTextIcon size={40} className="text-muted-foreground" />
             </div>
-            <p className="text-slate-500 font-bold text-lg">{t('worklist.empty')}</p>
-            <p className="text-slate-400 text-sm mt-1">{t('worklist.emptyDesc') || 'No orders found matching your search.'}</p>
+            <p className="text-muted-foreground font-bold text-lg">{t('worklist.empty')}</p>
+            <p className="text-muted-foreground text-sm mt-1">{t('worklist.emptyDesc')}</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -201,74 +209,64 @@ export default function TechnicianWorklistPage() {
                 <Card
                   key={order.id}
                   className={cn(
-                    "group relative overflow-hidden border-slate-200 hover:border-[#1392ec]/40 hover:shadow-md transition-all duration-300 cursor-pointer",
-                    isNew && "ring-2 ring-[#1392ec]/40 ring-offset-2"
+                    "group relative overflow-hidden border-border hover:border-primary/25 hover:shadow-md transition-all duration-300 cursor-pointer",
+                    isNew && "ring-2 ring-primary/25 ring-offset-2"
                   )}
                   onClick={() => handleOpenWorkspace(order)}
                 >
                   {isNew && (
-                    <div className="absolute top-0 left-0 w-1 h-full bg-[#1392ec] animate-pulse" />
+                    <div className="absolute top-0 left-0 w-1 h-full bg-primary animate-pulse" />
                   )}
 
                   <div className="p-5">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-2">
-                          <h3 className="font-bold text-slate-900 text-base group-hover:text-[#1392ec] transition-colors truncate">
-                            {order.testName}
+                          <h3 className="font-bold text-foreground text-base group-hover:text-primary transition-colors truncate">
+                            {testName(order)}
                           </h3>
-                          <Badge
-                            variant="secondary"
-                            className={cn(
-                              "text-[10px] font-bold uppercase tracking-wider px-2",
-                              order.status === 'PAID' ? "bg-amber-50 text-amber-600 border-amber-100" :
-                                order.status === 'IN_PROGRESS' ? "bg-blue-50 text-[#1392ec] border-blue-100" :
-                                  "bg-emerald-50 text-emerald-600 border-emerald-100"
-                            )}
-                          >
-                            {order.status}
-                          </Badge>
+                          <StatusBadge kind="order" status={order.status as never} />
                         </div>
 
                         <div className="flex flex-wrap items-center gap-y-1 gap-x-4">
                           {patient && (
-                            <div className="flex items-center gap-1.5 text-sm text-slate-600">
-                              <UserIcon size={16} className="text-slate-400" />
-                              <span className="font-semibold text-slate-700">{patient.fullName}</span>
-                              <span className="text-slate-400">({patient.patientCode})</span>
+                            <div className="flex items-center gap-1.5 text-sm text-muted-ink">
+                              <UserIcon size={16} className="text-muted-foreground" />
+                              <span className="font-semibold text-muted-ink">{patient.fullName}</span>
+                              <span className="text-muted-foreground">({patient.patientCode})</span>
                             </div>
                           )}
 
                           {doctor && (
-                            <div className="flex items-center gap-1.5 text-sm text-slate-500">
-                              <MicroscopeIcon size={16} className="text-slate-400" />
+                            <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                              <MicroscopeIcon size={16} className="text-muted-foreground" />
                               <span>{doctorName(doctor.fullName)}</span>
                             </div>
                           )}
 
                           {/* Assignment badge */}
                           {order.assignedTechnicianId ? (
-                            <Badge className="text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 px-2">
+                            <Badge className="text-xs font-bold bg-soft text-primary border border-primary/25 px-2">
                               {t('worklist.assigned')}
                             </Badge>
                           ) : (
-                            <Badge className="text-[10px] font-bold bg-slate-50 text-slate-500 border border-slate-200 px-2">
+                            <Badge className="text-xs font-bold bg-surface text-muted-foreground border border-border px-2">
                               {t('worklist.auto')}
                             </Badge>
                           )}
                         </div>
 
-                        <div className="flex items-center gap-4 mt-3 pt-3 border-t border-slate-50">
+                        <div className="flex items-center gap-4 mt-3 pt-3 border-t border-border">
                           {order.orderedAt && (
-                            <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
+                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
                               <CalendarIcon size={14} />
-                              {format(new Date(order.orderedAt), 'dd/MM/yyyy')}
+                              {formats.date(order.orderedAt)}
                             </div>
                           )}
                           {order.orderedAt && (
-                            <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
+                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
                               <ClockIcon size={14} />
-                              {format(new Date(order.orderedAt), 'HH:mm')}
+                              {formats.time(order.orderedAt)}
                             </div>
                           )}
                         </div>
@@ -278,7 +276,7 @@ export default function TechnicianWorklistPage() {
                         {order.status === 'PAID' && (
                           <Button
                             size="sm"
-                            className="bg-[#1392ec] hover:bg-[#1392ec]/90 text-white font-bold px-5 h-9 rounded-xl shadow-sm shadow-[#1392ec]/20"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-5 h-9 rounded-xl shadow-sm"
                             onClick={(e) => { e.stopPropagation(); setOrderIdToStart(order.id); }}
                           >
                             {t('worklist.actions.start')}
@@ -287,7 +285,7 @@ export default function TechnicianWorklistPage() {
                         {order.status === 'IN_PROGRESS' && (
                           <Button
                             size="sm"
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 h-9 rounded-xl shadow-sm shadow-emerald-600/20"
+                            className="bg-done hover:bg-done/90 text-card font-bold px-5 h-9 rounded-xl shadow-sm"
                             onClick={(e) => { e.stopPropagation(); handleOpenWorkspace(order); }}
                           >
                             {t('worklist.actions.result')}
@@ -295,7 +293,7 @@ export default function TechnicianWorklistPage() {
                         )}
                         {order.status === 'COMPLETED' && (
                           <div className="h-9 flex items-center pr-2">
-                            <CheckCircleIcon size={24} weight="fill" className="text-emerald-500" />
+                            <CheckCircleIcon size={24} weight="fill" className="text-done" />
                           </div>
                         )}
                       </div>
@@ -325,7 +323,7 @@ export default function TechnicianWorklistPage() {
                   setOrderIdToStart(null);
                 }
               }}
-              className="bg-[#1392ec] hover:bg-[#1392ec]/90 text-white"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {t('worklist.actions.start')}
             </AlertDialogAction>

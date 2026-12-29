@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from 'react';
 import type { QueueRecord } from '@/features/queue/api/queue';
 import { medicalRecordsApi, type VisitResultsResponse, type SaveSymptomsDto } from '@/features/medical-records/api/medical-records';
+import { CheckIcon, WarningIcon } from '@phosphor-icons/react';
+import { useFormat } from '@/hooks/useFormat';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
@@ -14,14 +16,17 @@ interface TabVitalsProps {
 }
 
 import { NumericStepper, QuickSuggestions } from '../shared/ExamHelpers';
+import { useRecordedTexts } from '@/features/lab/hooks/useRecordedTexts';
 
 export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVitalsProps) {
+  const formats = useFormat();
   const t = useTranslations('emr.visit');
+  const { options } = useRecordedTexts();
   const [formData, setFormData] = useState<SaveSymptomsDto>({});
 
   const isDirtyRef = useRef(false);
   const [prevRecord, setPrevRecord] = useState(medicalRecord);
-  const [lastSavedTime, setLastSavedTime] = useState<string | null>(null);
+  const [lastSavedTime, setLastSavedTime] = useState<Date | null>(null);
   const [isSavingDraft, setIsSavingDraft] = useState(false);
 
   // Derive state from props during render phase to avoid cascading updates in effect
@@ -73,15 +78,13 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
 
         await medicalRecordsApi.saveSymptoms(item.bookingId, finalData);
         
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        setLastSavedTime(timeStr);
+        setLastSavedTime(new Date());
         
         isDirtyRef.current = false;
         onChange(); 
       } catch (error) {
         void error;
-        toast.error(t('messages.saveError') || 'Lỗi tự động lưu bản nháp');
+        toast.error(t('messages.saveError'));
       } finally {
         setIsSavingDraft(false);
       }
@@ -120,14 +123,14 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
     <div className="flex flex-col gap-4 animate-in fade-in duration-300 h-full">
       {/* Severe Hypertensive Crisis Banner Alert */}
       {isBpCrisis && (
-        <div className="bg-red-50 border-2 border-red-500 text-red-700 px-4 py-3 rounded-xl shadow-md flex items-start gap-3 animate-bounce">
-          <span className="text-xl leading-none shrink-0 mt-0.5">⚠️</span>
+        <div className="bg-destructive-soft border-2 border-destructive text-destructive px-4 py-3 rounded-xl shadow-md flex items-start gap-3">
+          <WarningIcon size={20} weight="fill" aria-hidden className="mt-0.5 shrink-0" />
           <div className="min-w-0">
-            <h4 className="font-extrabold text-[12px] uppercase tracking-wide text-red-800">
-              {t('symptoms.bpCrisisAlertTitle') || 'CẢNH BÁO TĂNG HUYẾT ÁP CẤP CỨU!'}
+            <h4 className="font-medium text-xs text-destructive">
+              {t('symptoms.bpCrisisAlertTitle')}
             </h4>
-            <p className="text-[11px] font-semibold mt-0.5">
-              {t('symptoms.bpCrisisAlertDesc', { sys, dia }) || `Huyết áp đo được cực kỳ cao (${sys}/${dia} mmHg). Bác sĩ cần lưu ý theo dõi sát sao và có can thiệp y tế khẩn cấp.`}
+            <p className="text-xs font-semibold mt-0.5">
+              {t('symptoms.bpCrisisAlertDesc', { sys, dia })}
             </p>
           </div>
         </div>
@@ -135,30 +138,30 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
 
       {/* Vitals Title & Draft Autosave status */}
       <div className="flex items-center justify-between mt-1">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-          {t('symptoms.vitals') || 'Sinh hiệu'}
+        <h3 className="text-xs font-medium text-muted-foreground">
+          {t('symptoms.vitals')}
         </h3>
-        <div className="text-[10px]">
+        <div className="text-xs">
           {isSavingDraft ? (
-            <span className="text-blue-600 font-medium animate-pulse flex items-center gap-1.5 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-500 animate-ping shrink-0"></span>
-              {t('symptoms.saving') || 'Đang lưu...'}
+            <span className="text-primary font-medium animate-pulse flex items-center gap-1.5 bg-soft px-2.5 py-1 rounded-lg border border-primary/25">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary animate-ping shrink-0"></span>
+              {t('symptoms.saving')}
             </span>
           ) : lastSavedTime ? (
-            <span className="text-emerald-600 font-semibold flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 shadow-sm">
-              <span className="shrink-0 text-xs">✓</span> {t('symptoms.draftSavedAt') || 'Đã tự động lưu nháp lúc'} {lastSavedTime}
+            <span className="text-done font-semibold flex items-center gap-1 bg-done-soft px-2.5 py-1 rounded-lg border border-done/25 shadow-sm">
+              <CheckIcon size={14} aria-hidden /> {t('symptoms.draftSavedAt')} {formats.time(lastSavedTime)}
             </span>
           ) : null}
         </div>
       </div>
 
       {/* Vitals & Anthropometrics Grid */}
-      <div className="flex-none grid grid-cols-4 gap-2.5">
+      <div className="flex-none grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-2.5">
         {/* ROW 1: PRIMARY VITALS */}
         {/* BP */}
-        <div className={`col-span-2 bg-white border rounded-xl p-3 shadow-sm transition-all duration-200 ${isAbnormalBp ? 'border-red-300 bg-red-50/50' : 'border-slate-200'}`}>
-          <div className="flex justify-between items-center mb-1.5">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{t('symptoms.bp')}</span>
+        <div className={`col-span-2 bg-card border rounded-xl p-3 shadow-sm transition-all duration-200 ${isAbnormalBp ? 'border-destructive/25 bg-destructive-soft' : 'border-border'}`}>
+          <div className="mb-1.5">
+            <span className="text-xs font-medium text-muted-foreground">{t('symptoms.bp')}</span>
             {!isReadOnly && (
               <QuickSuggestions 
                 className="mt-0 gap-1"
@@ -170,20 +173,20 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
           </div>
           <div className="flex items-center">
             <input 
-              className={`bg-transparent text-[18px] font-bold text-slate-900 w-full focus:outline-none placeholder:text-slate-300 ${isReadOnly ? 'cursor-not-allowed opacity-80' : ''}`}
+              className={`bg-transparent text-[18px] font-bold text-foreground w-full focus:outline-none placeholder:text-muted-foreground ${isReadOnly ? 'cursor-not-allowed opacity-80' : ''}`}
               placeholder={isReadOnly ? '—' : '120/80'} 
               value={formData.bloodPressure || ''}
               onChange={(e) => handleChange('bloodPressure', e.target.value)}
               readOnly={isReadOnly}
             />
-            <span className="text-[11px] font-semibold text-slate-400">mmHg</span>
+            <span className="text-xs font-semibold text-muted-foreground">mmHg</span>
           </div>
         </div>
 
         {/* Heart Rate */}
-        <div className={`col-span-1 bg-white border rounded-xl p-3 shadow-sm transition-all duration-200 flex flex-col justify-between ${isAbnormalHr ? 'border-red-300 bg-red-50/50' : 'border-slate-200'}`}>
-          <div className="flex justify-between items-center mb-1">
-            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">{t('symptoms.heartRate')}</span>
+        <div className={`col-span-1 bg-card border rounded-xl p-3 shadow-sm transition-all duration-200 flex flex-col justify-between ${isAbnormalHr ? 'border-destructive/25 bg-destructive-soft' : 'border-border'}`}>
+          <div className="mb-1.5">
+            <span className="text-xs font-medium text-muted-foreground">{t('symptoms.heartRate')}</span>
             {!isReadOnly && (
               <QuickSuggestions 
                 className="mt-0 gap-1 scale-90 origin-right"
@@ -200,14 +203,14 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
               onChange={(val) => handleChange('heartRate', val ? parseFloat(val) : undefined)} 
               disabled={isReadOnly}
             />
-            <span className="text-[9px] font-bold text-slate-400 uppercase ml-1 whitespace-nowrap">{t('symptoms.heartRateUnit')}</span>
+            <span className="text-xs font-medium text-muted-foreground ml-1 whitespace-nowrap">{t('symptoms.heartRateUnit')}</span>
           </div>
         </div>
 
         {/* Temperature */}
-        <div className={`col-span-1 bg-white border rounded-xl p-3 shadow-sm transition-all duration-200 flex flex-col justify-between ${isAbnormalTemp ? 'border-red-300 bg-red-50/50' : 'border-slate-200'}`}>
-          <div className="flex justify-between items-center mb-1">
-            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">{t('symptoms.temperature')}</span>
+        <div className={`col-span-1 bg-card border rounded-xl p-3 shadow-sm transition-all duration-200 flex flex-col justify-between ${isAbnormalTemp ? 'border-destructive/25 bg-destructive-soft' : 'border-border'}`}>
+          <div className="mb-1.5">
+            <span className="text-xs font-medium text-muted-foreground">{t('symptoms.temperature')}</span>
             {!isReadOnly && (
               <QuickSuggestions 
                 className="mt-0 gap-1 scale-90 origin-right"
@@ -225,15 +228,15 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
               onChange={(val) => handleChange('temperature', val ? parseFloat(val) : undefined)} 
               disabled={isReadOnly}
             />
-            <span className="text-[9px] font-bold text-slate-400 ml-1">°C</span>
+            <span className="text-xs font-bold text-muted-foreground ml-1">°C</span>
           </div>
         </div>
 
         {/* ROW 2: ANTHROPOMETRICS & OTHERS */}
         {/* SpO2 */}
-        <div className={`col-span-1 bg-white border rounded-xl p-3 shadow-sm transition-all duration-200 flex flex-col justify-between ${isAbnormalSpo2 ? 'border-red-300 bg-red-50/50' : 'border-slate-200'}`}>
-          <div className="flex justify-between items-center mb-1">
-            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">SpO₂</span>
+        <div className={`col-span-1 bg-card border rounded-xl p-3 shadow-sm transition-all duration-200 flex flex-col justify-between ${isAbnormalSpo2 ? 'border-destructive/25 bg-destructive-soft' : 'border-border'}`}>
+          <div className="mb-1.5">
+            <span className="text-xs font-medium text-muted-foreground">SpO₂</span>
             {!isReadOnly && (
               <QuickSuggestions 
                 className="mt-0 gap-1 scale-90 origin-right"
@@ -252,14 +255,14 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
               onChange={(val) => handleChange('spO2', val ? parseFloat(val) : undefined)} 
               disabled={isReadOnly}
             />
-            <span className="text-[9px] font-bold text-slate-400 ml-1">%</span>
+            <span className="text-xs font-bold text-muted-foreground ml-1">%</span>
           </div>
         </div>
 
         {/* Weight */}
-        <div className="col-span-1 bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex flex-col justify-between">
-          <div className="flex justify-between items-center mb-1">
-            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">{t('symptoms.weight')}</span>
+        <div className="col-span-1 bg-card border border-border rounded-xl p-3 shadow-sm flex flex-col justify-between">
+          <div className="mb-1.5">
+            <span className="text-xs font-medium text-muted-foreground">{t('symptoms.weight')}</span>
             {!isReadOnly && (
               <QuickSuggestions 
                 className="mt-0 gap-1 scale-90 origin-right"
@@ -276,14 +279,14 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
               onChange={(val) => handleChange('weightKg', val ? parseFloat(val) : undefined)} 
               disabled={isReadOnly}
             />
-            <span className="text-[9px] font-bold text-slate-400 uppercase ml-1">kg</span>
+            <span className="text-xs font-medium text-muted-foreground ml-1">kg</span>
           </div>
         </div>
 
         {/* Height */}
-        <div className="col-span-1 bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex flex-col justify-between">
-          <div className="flex justify-between items-center mb-1">
-            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">{t('symptoms.height')}</span>
+        <div className="col-span-1 bg-card border border-border rounded-xl p-3 shadow-sm flex flex-col justify-between">
+          <div className="mb-1.5">
+            <span className="text-xs font-medium text-muted-foreground">{t('symptoms.height')}</span>
             {!isReadOnly && (
               <QuickSuggestions 
                 className="mt-0 gap-1 scale-90 origin-right"
@@ -300,16 +303,16 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
               onChange={(val) => handleChange('heightCm', val ? parseFloat(val) : undefined)} 
               disabled={isReadOnly}
             />
-            <span className="text-[9px] font-bold text-slate-400 uppercase ml-1">cm</span>
+            <span className="text-xs font-medium text-muted-foreground ml-1">cm</span>
           </div>
         </div>
 
         {/* BMI integrated result */}
-        <div className={`col-span-1 bg-white border rounded-xl p-3 shadow-sm flex flex-col justify-between transition-all duration-200 ${isAbnormalBmi ? 'bg-amber-50/50 border-amber-200' : 'border-slate-200'}`}>
-          <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">BMI</div>
+        <div className={`col-span-1 bg-card border rounded-xl p-3 shadow-sm flex flex-col justify-between transition-all duration-200 ${isAbnormalBmi ? 'bg-warn-soft border-warn/25' : 'border-border'}`}>
+          <div className="text-xs font-medium text-muted-foreground">BMI</div>
           <div className="flex items-baseline gap-1.5 overflow-hidden">
-            <span className="text-[16px] font-bold text-slate-900">{bmiSpan}</span>
-            <span className="text-[9px] font-bold text-slate-500 truncate bg-slate-100 px-1 py-0.5 rounded uppercase tracking-tighter">
+            <span className="text-[16px] font-bold text-foreground">{bmiSpan}</span>
+            <span className="text-xs font-medium text-muted-foreground truncate bg-muted px-1 py-0.5 rounded">
               {bmiCat || '—'}
             </span>
           </div>
@@ -317,18 +320,18 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
       </div>
 
       {/* Symptoms & Clinical Findings - Vertical Stack for more space */}
-      <div className="flex-1 flex flex-col gap-4 min-h-0">
+      <div className="flex flex-col gap-4">
         {/* Symptoms Section */}
-        <div className="flex-none bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div className="flex-none bg-card border border-border rounded-xl p-4 shadow-sm">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_5px_rgba(59,130,246,0.5)]"></div>
-            <div className="text-[12px] font-bold text-slate-800 uppercase tracking-tight">{t('symptoms.header')}</div>
+            <div className="w-1.5 h-1.5 rounded-full bg-primary shadow-float"></div>
+            <div className="text-xs font-medium text-foreground">{t('symptoms.header')}</div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase tracking-wider">{t('symptoms.chiefComplaint')}</label>
+              <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('symptoms.chiefComplaint')}</label>
               <textarea 
-                className={`w-full border rounded-lg p-2.5 text-[12px] min-h-[60px] transition-all resize-none ${isReadOnly ? 'bg-slate-50 border-slate-100 text-slate-700 outline-none' : 'focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-50 border-slate-200'}`}
+                className={`w-full border rounded-lg p-2.5 text-xs min-h-[60px] transition-all resize-none ${isReadOnly ? 'bg-surface border-border text-muted-ink outline-none' : 'focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 border-border'}`}
                 placeholder={isReadOnly ? '—' : t('symptoms.chiefComplaintPlaceholder')}
                 value={formData.chiefComplaint || ''}
                 onChange={(e) => handleChange('chiefComplaint', e.target.value)}
@@ -337,15 +340,15 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
               {!isReadOnly && (
                 <QuickSuggestions 
                   className="gap-1 mt-1.5"
-                  suggestions={t.raw('symptoms.quick.chief') as string[]} 
+                  suggestions={options('fever', 'cough', 'headache', 'abdominalPain', 'tiredness', 'shortnessOfBreath', 'soreThroat', 'runnyNose')} 
                   onSelect={(s) => handleChange('chiefComplaint', (formData.chiefComplaint ? `${formData.chiefComplaint}, ${s}` : s))}
                 />
               )}
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-slate-500 mb-1.5 uppercase tracking-wider">{t('symptoms.additionalSymptoms')}</label>
+              <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('symptoms.additionalSymptoms')}</label>
               <textarea 
-                className={`w-full border rounded-lg p-2.5 text-[12px] min-h-[60px] transition-all resize-none ${isReadOnly ? 'bg-slate-50 border-slate-100 text-slate-700 outline-none' : 'focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-50 border-slate-200'}`}
+                className={`w-full border rounded-lg p-2.5 text-xs min-h-[60px] transition-all resize-none ${isReadOnly ? 'bg-surface border-border text-muted-ink outline-none' : 'focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 border-border'}`}
                 placeholder={isReadOnly ? '—' : t('symptoms.additionalSymptomsPlaceholder')}
                 value={formData.additionalSymptoms || ''}
                 onChange={(e) => handleChange('additionalSymptoms', e.target.value)}
@@ -354,7 +357,7 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
               {!isReadOnly && (
                 <QuickSuggestions 
                   className="gap-1 mt-1.5"
-                  suggestions={t.raw('symptoms.quick.other') as string[]} 
+                  suggestions={options('dizziness', 'nausea', 'poorAppetite', 'insomnia', 'bodyAches', 'rash', 'constipation', 'diarrhoea')} 
                   onSelect={(s) => handleChange('additionalSymptoms', (formData.additionalSymptoms ? `${formData.additionalSymptoms}, ${s}` : s))}
                 />
               )}
@@ -363,14 +366,14 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
         </div>
 
         {/* Clinical Findings Section */}
-        <div className="flex-1 flex flex-col bg-white border border-slate-200 rounded-xl p-4 shadow-sm min-h-0">
+        <div className="bg-card border border-border rounded-xl p-4 shadow-sm">
           <div className="flex-none flex items-center gap-2 mb-3">
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.5)]"></div>
-            <div className="text-[12px] font-bold text-slate-800 uppercase tracking-tight">{t('symptoms.clinicalFindings')}</div>
+            <div className="w-1.5 h-1.5 rounded-full bg-done shadow-float"></div>
+            <div className="text-xs font-medium text-foreground">{t('symptoms.clinicalFindings')}</div>
           </div>
           <div className="flex-1 flex flex-col min-h-0">
             <textarea 
-              className={`flex-1 w-full border rounded-lg p-2.5 text-[12px] transition-all resize-none ${isReadOnly ? 'bg-slate-50 border-slate-100 text-slate-700 outline-none' : 'focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-50 border-slate-200'}`}
+              className={`min-h-28 w-full border rounded-lg p-2.5 text-xs transition-all resize-none ${isReadOnly ? 'bg-surface border-border text-muted-ink outline-none' : 'focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 border-border'}`}
               placeholder={isReadOnly ? '—' : t('symptoms.clinicalFindingsPlaceholder')}
               value={formData.clinicalFindings || ''}
               onChange={(e) => handleChange('clinicalFindings', e.target.value)}
@@ -379,7 +382,7 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
             {!isReadOnly && (
               <QuickSuggestions 
                 className="flex-none gap-1 mt-1.5"
-                suggestions={t.raw('symptoms.quick.findings') as string[]} 
+                suggestions={options('regularHeartRhythmClearS1S2', 'lungsClearNoCrackles', 'abdomenSoftNotDistended', 'throatSlightlyRed', 'tonsilsNotSwollen')} 
                 onSelect={(s) => handleChange('clinicalFindings', (formData.clinicalFindings ? `${formData.clinicalFindings}, ${s}` : s))}
               />
             )}

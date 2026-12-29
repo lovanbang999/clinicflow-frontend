@@ -63,9 +63,9 @@ export function PatientFilters({
   const hasActiveFilters = activeFilterCount > 0;
 
   return (
-    <div className="px-6 py-4 border-b border-[#e5e7eb] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="px-6 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       {/* Table title */}
-      <h3 className="font-bold text-[#111518] text-base shrink-0">
+      <h3 className="font-bold text-foreground text-base shrink-0">
         {t('table.title')}
       </h3>
 
@@ -75,14 +75,14 @@ export function PatientFilters({
         <div className="relative">
           <MagnifyingGlassIcon
             size={16}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94a3b8]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
           />
           <input
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t('table.searchPlaceholder')}
-            className="pl-9 pr-4 py-2 bg-[#f6f7f8] border border-[#e5e7eb] rounded-xl text-sm text-[#111518] placeholder:text-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-[#1392ec]/30 focus:border-[#1392ec] w-64 transition-all"
+            className="pl-9 pr-4 py-2 bg-surface border border-border rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary w-64 transition-all"
           />
         </div>
 
@@ -90,9 +90,9 @@ export function PatientFilters({
         {hasActiveFilters && (
           <button
             onClick={onClearFilters}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1392ec]/10 text-[#1392ec] rounded-lg text-xs font-semibold hover:bg-[#1392ec]/20 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-soft text-primary rounded-lg text-xs font-semibold hover:bg-soft transition-all cursor-pointer"
           >
-            <XIcon size={12} weight="bold" />
+            <XIcon size={12} />
             {t('table.clear')} ({activeFilterCount})
           </button>
         )}
@@ -104,14 +104,14 @@ export function PatientFilters({
               className={cn(
                 'flex items-center gap-2 px-4 py-2 border rounded-xl text-sm font-semibold transition-all cursor-pointer',
                 hasActiveFilters
-                  ? 'border-[#1392ec] text-[#1392ec] bg-[#1392ec]/5 hover:bg-[#1392ec]/10'
-                  : 'border-[#e5e7eb] text-[#64748b] hover:bg-[#f6f7f8] hover:text-[#111518]',
+                  ? 'border-primary text-primary bg-soft hover:bg-soft'
+                  : 'border-border text-muted-foreground hover:bg-surface hover:text-foreground',
               )}
             >
               <FunnelIcon size={16} weight={hasActiveFilters ? 'fill' : 'regular'} />
               {t('table.filter')}
               {activeFilterCount > 0 && (
-                <span className="size-5 rounded-full bg-[#1392ec] text-white text-xs flex items-center justify-center font-bold">
+                <span className="size-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center font-bold">
                   {activeFilterCount}
                 </span>
               )}
@@ -120,7 +120,7 @@ export function PatientFilters({
 
           <DropdownMenuContent align="end" className="w-52">
             {/* Gender */}
-            <DropdownMenuLabel className="text-xs text-[#94a3b8] uppercase tracking-wider font-bold">
+            <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
               {t('table.columns.gender')}
             </DropdownMenuLabel>
             {ALL_GENDERS.map((g) => (
@@ -144,7 +144,7 @@ export function PatientFilters({
             <DropdownMenuSeparator />
 
             {/* Status */}
-            <DropdownMenuLabel className="text-xs text-[#94a3b8] uppercase tracking-wider font-bold">
+            <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
               {t('table.columns.status')}
             </DropdownMenuLabel>
             {ALL_STATUSES.map((s) => {
@@ -172,7 +172,7 @@ export function PatientFilters({
             <DropdownMenuSeparator />
 
             {/* Blood Type */}
-            <DropdownMenuLabel className="text-xs text-[#94a3b8] uppercase tracking-wider font-bold">
+            <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
               {t('table.columns.blood')}
             </DropdownMenuLabel>
             {ALL_BLOOD_TYPES.map((bt) => (
@@ -198,7 +198,7 @@ export function PatientFilters({
                 <DropdownMenuSeparator />
                 <button
                   onClick={onClearFilters}
-                  className="w-full text-center text-xs text-[#64748b] hover:text-red-500 py-1.5 transition-colors cursor-pointer font-medium"
+                  className="w-full text-center text-xs text-muted-foreground hover:text-destructive py-1.5 transition-colors cursor-pointer font-medium"
                 >
                   {t('table.clearAll')}
                 </button>
@@ -210,16 +210,16 @@ export function PatientFilters({
         {/* Add Patient */}
         <button
           onClick={onAddPatient}
-          className="flex items-center gap-1.5 px-4 py-2 bg-[#1392ec] hover:bg-[#1180d0] text-white text-sm font-semibold rounded-xl transition-all shadow-sm shadow-[#1392ec]/20 cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold rounded-xl transition-all shadow-sm cursor-pointer"
         >
-          <PlusIcon size={16} weight="bold" />
+          <PlusIcon size={16} />
           {t('table.addPatient')}
         </button>
 
         {/* Export */}
         <button
           onClick={onExport}
-          className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#64748b] border border-[#e5e7eb] rounded-xl hover:bg-[#f6f7f8] transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground border border-border rounded-xl hover:bg-surface transition-colors cursor-pointer"
         >
           <DownloadSimpleIcon size={16} />
           {t('table.export')}

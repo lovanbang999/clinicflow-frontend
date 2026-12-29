@@ -84,6 +84,6 @@ test.describe('Receptionist Check-in', () => {
     
     // Wait for the page to load
     await expect(page.locator('text=Test Patient').first()).toBeVisible();
-    await expect(page.locator('text=Dr. John Doe').first()).toBeVisible();
+    await expect(page.locator('text=BS. John Doe').first()).toBeVisible();
   });
 });

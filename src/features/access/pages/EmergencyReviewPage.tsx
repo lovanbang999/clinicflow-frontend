@@ -11,8 +11,8 @@ import { TablePagination } from '@/components/shared/TablePagination';
 import { accessApi, type EmergencyAccess } from '@/features/access/api/access';
 import { useApiHandler } from '@/hooks/useApiHandler';
 import { useAuthStore } from '@/lib/store/authStore';
-import { formatDateTime } from '@/lib/utils/formatters';
 import type { PaginatedResult } from '@/types';
+import { useFormat } from '@/hooks/useFormat';
 
 const PAGE_SIZE = 10;
 
@@ -22,8 +22,8 @@ export default function EmergencyReviewPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-6 sm:p-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#111518]">{t('title')}</h1>
-        <p className="mt-1.5 text-sm text-slate-600">{t('subtitle')}</p>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">{t('title')}</h1>
+        <p className="mt-1.5 text-sm text-muted-ink">{t('subtitle')}</p>
       </div>
       <Tabs defaultValue="waiting">
         <TabsList>
@@ -70,7 +70,7 @@ function EmergencyList({ reviewed }: { reviewed: boolean }) {
 
   if (hasFailed) {
     return (
-      <div role="alert" className="flex flex-wrap items-center gap-4 text-sm text-slate-700">
+      <div role="alert" className="flex flex-wrap items-center gap-4 text-sm text-muted-ink">
         {t('loadError')}
         <Button variant="outline" size="sm" onClick={refresh}>
           {t('retry')}
@@ -81,7 +81,7 @@ function EmergencyList({ reviewed }: { reviewed: boolean }) {
   if (!result) return <Skeleton className="h-40 w-full rounded-2xl" />;
   if (result.items.length === 0) {
     return (
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-muted-ink">
         {t(reviewed ? 'emergencyReview.emptyDone' : 'emergencyReview.emptyWaiting')}
       </p>
     );
@@ -109,8 +109,9 @@ function EmergencyList({ reviewed }: { reviewed: boolean }) {
 }
 
 function EmergencyItem({ access, onReviewed }: { access: EmergencyAccess; onReviewed: () => void }) {
+  const formats = useFormat();
   const t = useTranslations('staff.emergencyReview');
-  const tErrors = useTranslations('errors.access.emergency');
+  const tErrors = useTranslations('errors.ACCESS.EMERGENCY');
   const viewerId = useAuthStore((state) => state.user?.id);
   const { execute, isLoading } = useApiHandler();
   const [note, setNote] = useState('');
@@ -126,27 +127,27 @@ function EmergencyItem({ access, onReviewed }: { access: EmergencyAccess; onRevi
     });
 
   return (
-    <article className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
-      <h2 className="text-base font-bold text-[#111518]">
+    <article className="rounded-2xl border border-border bg-card p-5">
+      <h2 className="text-base font-bold text-foreground">
         {access.patientProfile.fullName} ({access.patientProfile.patientCode})
       </h2>
-      <p className="mt-0.5 text-sm text-slate-600">
-        {t('opened', { name: access.user.fullName, time: formatDateTime(access.createdAt) })}
+      <p className="mt-0.5 text-sm text-muted-ink">
+        {t('opened', { name: access.user.fullName, time: formats.dateTime(access.createdAt) })}
       </p>
-      <p className="mt-3 text-sm text-[#111518]">
+      <p className="mt-3 text-sm text-foreground">
         <span className="font-semibold">{t('reason')}:</span> {access.reason}
       </p>
 
       {access.reviewedAt ? (
-        <div className="mt-3 border-t border-[#e5e7eb] pt-3 text-sm text-slate-600">
+        <div className="mt-3 border-t border-border pt-3 text-sm text-muted-ink">
           {t('reviewedBy', {
             name: access.reviewer?.fullName ?? '',
-            time: formatDateTime(access.reviewedAt),
+            time: formats.dateTime(access.reviewedAt),
           })}
-          {access.reviewNote && <p className="mt-1 text-[#111518]">{access.reviewNote}</p>}
+          {access.reviewNote && <p className="mt-1 text-foreground">{access.reviewNote}</p>}
         </div>
       ) : isOwn ? (
-        <p className="mt-3 text-sm text-slate-600">{tErrors('ownReview')}</p>
+        <p className="mt-3 text-sm text-muted-ink">{tErrors('OWN_REVIEW')}</p>
       ) : (
         <div className="mt-4 space-y-3">
           <div className="space-y-2">
@@ -162,7 +163,7 @@ function EmergencyItem({ access, onReviewed }: { access: EmergencyAccess; onRevi
           <Button
             onClick={() => void handleReview()}
             disabled={isLoading}
-            className="bg-[#0f75bd] hover:bg-[#0b5c96]"
+            className="bg-primary hover:bg-primary/90"
           >
             {isLoading ? t('confirming') : t('confirm')}
           </Button>

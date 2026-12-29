@@ -17,17 +17,17 @@ export function ConsultationHeader({ onExitRequest }: ConsultationHeaderProps) {
   const isB2Done = ['RESULTS_READY', 'DIAGNOSED', 'PRESCRIBED', 'COMPLETED'].includes(visitStep);
 
   return (
-    <div className="bg-white border-b border-gray-200 px-5 py-2.5 flex items-center gap-3 shrink-0 relative z-10 w-full mb-0 h-14">
+    <div className="bg-card border-b border-border px-5 py-2.5 flex items-center gap-3 shrink-0 relative z-10 w-full mb-0 h-14">
       <Button
         variant="ghost"
         size="icon"
         onClick={onExitRequest}
-        className="w-8 h-8 rounded border border-gray-200 text-slate-500 hover:bg-slate-100"
+        className="w-8 h-8 rounded border border-border text-muted-foreground hover:bg-muted"
         title={t('shared.back')}
       >
-        <ArrowLeftIcon size={14} weight="bold" />
+        <ArrowLeftIcon size={14} />
       </Button>
-      <div className="text-[14px] font-semibold text-slate-800 ml-1">
+      <div className="text-sm font-semibold text-foreground ml-1">
         {t('pageTitle')}
       </div>
       
@@ -63,18 +63,18 @@ export function ConsultationHeader({ onExitRequest }: ConsultationHeaderProps) {
 
 function StepPill({ label, status }: { label: string; status: 'completed' | 'current' | 'pending' }) {
   const styles = {
-    completed: 'border-[#C0DD97] text-green-700 bg-green-50',
-    current: 'border-blue-200 text-blue-800 bg-blue-50 font-medium',
-    pending: 'border-gray-200 text-gray-500 bg-gray-50',
+    completed: 'border-done/25 text-done bg-done-soft',
+    current: 'border-primary/25 text-primary bg-soft font-medium',
+    pending: 'border-border text-muted-foreground bg-surface',
   };
 
   return (
-    <span className={`text-[11px] px-2.5 py-1 rounded-full border ${styles[status]}`}>
+    <span className={`text-xs px-2.5 py-1 rounded-full border ${styles[status]}`}>
       {label}
     </span>
   );
 }
 
 function Separator() {
-  return <span className="text-slate-400 text-[11px]">›</span>;
+  return <span className="text-muted-foreground text-xs">›</span>;
 }

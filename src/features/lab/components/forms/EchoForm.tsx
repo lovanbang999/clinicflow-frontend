@@ -10,6 +10,8 @@ import {
 import { cn } from '@/lib/utils';
 import { useResultForm } from '@/features/lab/hooks/useResultForm';
 import { parseResultText } from '@/features/lab/utils/parse-result-text';
+import { useRecordedTexts } from '@/features/lab/hooks/useRecordedTexts';
+import { RECORDED } from '@/features/lab/recorded-texts';
 import { FormSection } from './shared/FormSection';
 import { FormSelect } from './shared/FormSelect';
 import { FormField } from './shared/FormField';
@@ -20,14 +22,14 @@ const DEFAULT_FINDINGS: EchoFinding = {
   device: '',
   probe: '',
   organs: [
-    { label: 'Gan — kích thước (cm)', finding: '', measurements: '' },
-    { label: 'Túi mật', finding: '', description: '' },
-    { label: 'Đường mật', finding: '', description: '' },
-    { label: 'Tụy', finding: '', description: '' },
-    { label: 'Lách', finding: '', description: '' },
-    { label: 'Thận phải', finding: '', description: '' },
-    { label: 'Thận trái', finding: '', description: '' },
-    { label: 'Dịch ổ bụng', finding: '', description: '' },
+    { label: RECORDED.liver, finding: '', measurements: '' },
+    { label: RECORDED.gallbladder, finding: '', description: '' },
+    { label: RECORDED.bileDuct, finding: '', description: '' },
+    { label: RECORDED.pancreas, finding: '', description: '' },
+    { label: RECORDED.spleen, finding: '', description: '' },
+    { label: RECORDED.rightKidney, finding: '', description: '' },
+    { label: RECORDED.leftKidney, finding: '', description: '' },
+    { label: RECORDED.ascites, finding: '', description: '' },
   ],
   description: '',
   conclusion: '',
@@ -42,6 +44,7 @@ export function EchoForm({
   onSave,
 }: BaseFormProps) {
   const t = useTranslations('technicianWorklist');
+  const { show } = useRecordedTexts();
   
   const {
     form,
@@ -68,26 +71,26 @@ export function EchoForm({
   return (
     <form id="clinical-result-form" onSubmit={handleSubmit} className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Header Info */}
-      <div className="bg-teal-50/50 border border-teal-100 rounded-2xl p-4 flex items-center gap-4 text-teal-800">
-        <div className="w-10 h-10 rounded-xl bg-white border border-teal-100 flex items-center justify-center text-teal-600">
-          <ClockIcon weight="bold" size={20} />
+      <div className="bg-soft border border-primary/25 rounded-2xl p-4 flex items-center gap-4 text-primary">
+        <div className="w-10 h-10 rounded-xl bg-card border border-primary/25 flex items-center justify-center text-primary">
+          <ClockIcon size={20} />
         </div>
         <div className="text-sm">
-          <strong>{t('forms.general.echoTypeDesc').split(' — ')[0]}</strong> — {t('forms.general.echoTypeDesc').split(' — ')[1]}
+          {t('forms.general.echoTypeDesc')}
         </div>
       </div>
 
       <div className="w-full flex flex-col gap-8">
         <div className="w-full space-y-6">
-          <FormSection title={t('forms.general.echoSectionTitle')} accentColor="bg-teal-500">
+          <FormSection title={t('forms.general.echoSectionTitle')} accentColor="bg-primary">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
               {fields.map((field, idx) => {
-                const label = t(`forms.general.echoDEFAULT_organs_${idx}` as Parameters<typeof t>[0]);
-                const orgLabel = form.getValues(`organs.${idx}.label`);
+                const organ = form.getValues(`organs.${idx}.label`);
+                const isMeasured = organ === RECORDED.liver || organ === RECORDED.spleen;
                 return (
                   <FormField 
                     key={field.id} 
-                    label={label} 
+                    label={show(organ)}
                     required 
                     error={form.formState.errors.organs?.[idx]?.finding?.message}
                   >
@@ -95,17 +98,17 @@ export function EchoForm({
                       <input 
                         type="text" 
                         className={cn(
-                          "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-bold focus:bg-white focus:border-teal-400 outline-none transition-all",
-                          form.formState.errors.organs?.[idx]?.finding && "border-rose-300 bg-rose-50/10"
+                          "w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm font-bold focus:bg-card focus:border-primary outline-none transition-all",
+                          form.formState.errors.organs?.[idx]?.finding && "border-destructive/25 bg-destructive-soft"
                         )}
                         placeholder={t('forms.general.placeholderFinding')}
                         {...form.register(`organs.${idx}.finding`, { required: t('forms.general.requiredFinding') })}
                         disabled={isCompleted}
                       />
-                      {(orgLabel.includes('Gan') || orgLabel.includes('Lách') || orgLabel.includes('Liver') || orgLabel.includes('Spleen')) && (
+                      {isMeasured && (
                         <input 
                           type="text" 
-                          className="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium focus:bg-white focus:border-teal-400 outline-none transition-all"
+                          className="w-full bg-surface/50 border border-border rounded-xl px-4 py-2 text-xs font-medium focus:bg-card focus:border-primary outline-none transition-all"
                           placeholder={t('forms.general.placeholderMore')}
                           {...form.register(`organs.${idx}.measurements`)}
                           disabled={isCompleted}
@@ -117,10 +120,10 @@ export function EchoForm({
               })}
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-slate-100">
-              <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">{t('forms.general.notesLabel')}</label>
+            <div className="space-y-3 pt-4 border-t border-border">
+              <label className="text-xs font-medium text-muted-foreground pl-1">{t('forms.general.notesLabel')}</label>
               <textarea 
-                className="w-full min-h-[120px] bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium focus:bg-white focus:border-blue-400 outline-none transition-all placeholder:text-slate-400"
+                className="w-full min-h-[120px] bg-surface border border-border rounded-2xl p-4 text-sm font-medium focus:bg-card focus:border-primary outline-none transition-all placeholder:text-muted-foreground"
                 placeholder={t('forms.general.placeholderDesc')}
                 {...form.register('description')}
                 disabled={isCompleted}
@@ -135,8 +138,8 @@ export function EchoForm({
               <input 
                 type="text" 
                 className={cn(
-                  "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-bold focus:bg-white focus:border-blue-400 outline-none transition-all",
-                  form.formState.errors.conclusion && "border-rose-300 bg-rose-50/10"
+                  "w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm font-bold focus:bg-card focus:border-primary outline-none transition-all",
+                  form.formState.errors.conclusion && "border-destructive/25 bg-destructive-soft"
                 )}
                 placeholder={t('forms.general.placeholderConclusion')}
                 {...form.register('conclusion', { required: t('forms.general.requiredConclusion') })}
@@ -147,7 +150,7 @@ export function EchoForm({
         </div>
 
         <div className="w-full space-y-6">
-          <FormSection title={t('forms.general.sectionUpload')} accentColor="bg-slate-400">
+          <FormSection title={t('forms.general.sectionUpload')} accentColor="bg-avatar">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField 
                 label={t('forms.general.deviceLabel')} 
@@ -201,30 +204,30 @@ export function EchoForm({
 
             <div 
               className={cn(
-                "p-6 rounded-[28px] border flex items-center justify-between transition-all group",
+                "p-6 rounded-2xl border flex items-center justify-between transition-all group",
                 isAbnormal 
-                  ? "bg-rose-50 border-rose-200 shadow-sm shadow-rose-100" 
-                  : "bg-emerald-50 border-emerald-200 shadow-sm shadow-emerald-100"
+                  ? "bg-destructive-soft border-destructive/25 shadow-sm " 
+                  : "bg-done-soft border-done/25 shadow-sm "
               )}
               onClick={() => !isCompleted && setIsAbnormal(!isAbnormal)}
             >
               <div className="flex items-center gap-4">
                 <div className={cn(
-                  "w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 duration-300",
-                  isAbnormal ? "bg-rose-500 text-white shadow-lg shadow-rose-200" : "bg-emerald-500 text-white shadow-lg shadow-emerald-200"
+                  "w-12 h-12 rounded-2xl flex items-center justify-center transition-transform  duration-300",
+                  isAbnormal ? "bg-destructive text-card shadow-lg " : "bg-done text-card shadow-lg "
                 )}>
-                  {isAbnormal ? <WarningCircleIcon weight="fill" size={24} /> : <CheckIcon weight="bold" size={24} />}
+                  {isAbnormal ? <WarningCircleIcon weight="fill" size={24} /> : <CheckIcon size={24} />}
                 </div>
                 <div>
                   <p className={cn(
-                    "text-xs font-black uppercase tracking-wider",
-                    isAbnormal ? "text-rose-800" : "text-emerald-800"
+                    "text-xs font-medium",
+                    isAbnormal ? "text-destructive" : "text-done"
                   )}>
                     {isAbnormal ? t('forms.general.abnormalStatus') : t('forms.general.normalStatus')}
                   </p>
                   <p className={cn(
-                    "text-[10px] font-medium opacity-80 mt-0.5 uppercase tracking-widest",
-                    isAbnormal ? "text-rose-600" : "text-emerald-600"
+                    "text-xs font-medium opacity-80 mt-0.5",
+                    isAbnormal ? "text-destructive" : "text-done"
                   )}>
                     {isAbnormal ? t('forms.general.abnormalToggleNormal') : t('forms.general.abnormalToggleAbnormal')}
                   </p>
@@ -235,10 +238,10 @@ export function EchoForm({
               <div className="flex items-center">
                 <div className={cn(
                   "w-14 h-8 rounded-full relative transition-all duration-300 flex items-center px-1",
-                  isAbnormal ? "bg-rose-500" : "bg-slate-200"
+                  isAbnormal ? "bg-destructive" : "bg-fill-strong"
                 )}>
                   <div className={cn(
-                    "w-6 h-6 bg-white rounded-full shadow-md transition-all duration-300 transform",
+                    "w-6 h-6 bg-card rounded-full shadow-md transition-all duration-300 transform",
                     isAbnormal ? "translate-x-6" : "translate-x-0"
                   )} />
                 </div>
@@ -247,10 +250,10 @@ export function EchoForm({
 
             {isAbnormal && (
               <div className="space-y-3 animate-in fade-in slide-in-from-top-2">
-                <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">{t('forms.general.clinicalNotes')}</label>
+                <label className="text-xs font-medium text-muted-foreground pl-1">{t('forms.general.clinicalNotes')}</label>
                 <input 
                   type="text" 
-                  className="w-full bg-slate-50 border border-rose-200 rounded-xl px-4 py-3 text-sm font-bold focus:bg-white focus:border-rose-400 outline-none transition-all"
+                  className="w-full bg-surface border border-destructive/25 rounded-xl px-4 py-3 text-sm font-bold focus:bg-card focus:border-destructive outline-none transition-all"
                   placeholder={t('forms.general.placeholderNotes')}
                   {...form.register('abnormalNote' as keyof EchoFinding)}
                   disabled={isCompleted}

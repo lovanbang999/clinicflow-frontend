@@ -22,9 +22,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { type AdminMedicine } from '@/features/medicines/api/admin-medicines';
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
 import { PaginationValue, TablePagination } from '@/components/shared/TablePagination';
 import { getPageRange } from '@/lib/utils/pagination';
+import { useFormat } from '@/hooks/useFormat';
 
 const COLUMNS = [
   'code',
@@ -76,8 +76,9 @@ export function MedicineTable({
   onRestore,
   onViewDetail,
 }: Props) {
+  const tTerm = useTranslations('ui.terms');
+  const formats = useFormat();
   const t = useTranslations('adminMedicines.table');
-  const formatCurrency = useLocaleCurrency();
 
   const { from, to } = getPageRange(page, LIMIT, total);
 
@@ -87,35 +88,35 @@ export function MedicineTable({
   ];
 
   const STATUS_STYLES = {
-    active: { wrapper: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' },
-    inactive: { wrapper: 'bg-gray-50 text-gray-700 border-gray-200', dot: 'bg-gray-500' },
+    active: { wrapper: 'bg-done-soft text-done border-done/25', dot: 'bg-done' },
+    inactive: { wrapper: 'bg-surface text-muted-ink border-border', dot: 'bg-avatar' },
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-sm overflow-hidden relative min-h-[360px]">
+    <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden relative min-h-[360px]">
       {/* Loading overlay */}
       {isLoading && (
-        <div className="absolute inset-0 bg-white/60 z-10 flex items-center justify-center backdrop-blur-[1px]">
-          <CircleNotchIcon size={32} className="text-[#1392ec] animate-spin" />
+        <div className="absolute inset-0 bg-card z-10 flex items-center justify-center backdrop-blur-[1px]">
+          <CircleNotchIcon size={32} className="text-primary animate-spin" />
         </div>
       )}
 
       {/* Toolbar */}
-      <div className="p-6 border-b border-[#e5e7eb] flex flex-wrap gap-3 justify-between items-center">
-        <h3 className="text-lg font-bold text-[#111518]">{t('title')}</h3>
+      <div className="p-6 border-b border-border flex flex-wrap gap-3 justify-between items-center">
+        <h3 className="text-lg font-bold text-foreground">{t('title')}</h3>
         <div className="flex flex-1 items-center gap-3 justify-end">
           {/* Search */}
           <div className="relative w-72">
             <MagnifyingGlassIcon
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94a3b8]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
             />
             <input
               type="text"
               placeholder={t('searchPlaceholder')}
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full bg-[#f8fafc] border border-[#e5e7eb] rounded-xl py-2 pl-9 pr-3 text-sm text-[#111518] placeholder:text-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] transition-all"
+              className="w-full bg-surface border border-border rounded-xl py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all"
             />
           </div>
           {/* Filter Status */}
@@ -123,23 +124,23 @@ export function MedicineTable({
             <DropdownMenuTrigger asChild>
               <button
                 className={cn(
-                  'flex items-center gap-2 px-4 py-2 border rounded-xl text-sm font-semibold transition-all cursor-pointer bg-white',
+                  'flex items-center gap-2 px-4 py-2 border rounded-xl text-sm font-semibold transition-all cursor-pointer bg-card',
                   filterActive !== 'all'
-                    ? 'border-[#1392ec] text-[#1392ec] bg-[#1392ec]/5 hover:bg-[#1392ec]/10'
-                    : 'border-[#e5e7eb] text-[#64748b] hover:bg-gray-50 hover:text-[#111518]',
+                    ? 'border-primary text-primary bg-soft hover:bg-soft'
+                    : 'border-border text-muted-foreground hover:bg-surface hover:text-foreground',
                 )}
               >
                 <FunnelIcon size={18} weight={filterActive !== 'all' ? 'fill' : 'regular'} />
                 {t('filter')}
                 {filterActive !== 'all' && (
-                  <span className="size-5 rounded-full bg-[#1392ec] text-white text-xs flex items-center justify-center font-bold">
+                  <span className="size-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center font-bold">
                     1
                   </span>
                 )}
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuLabel className="text-xs text-[#94a3b8] uppercase tracking-wider font-bold">
+              <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
                 {t('columns.status')}
               </DropdownMenuLabel>
               {FILTER_OPTIONS.map(({ value, label }) => {
@@ -169,9 +170,9 @@ export function MedicineTable({
                   <DropdownMenuSeparator />
                   <button
                     onClick={() => onFilterChange('all')}
-                    className="w-full text-center text-xs text-[#64748b] hover:text-red-500 py-1.5 transition-colors cursor-pointer font-medium"
+                    className="w-full text-center text-xs text-muted-foreground hover:text-destructive py-1.5 transition-colors cursor-pointer font-medium"
                   >
-                    Clear Status Filter
+                    {tTerm('clearStatus')}
                   </button>
                 </>
               )}
@@ -181,9 +182,9 @@ export function MedicineTable({
           {/* Add button */}
           <button
             onClick={onAddMedicine}
-            className="flex items-center gap-2 px-4 py-2 bg-[#1392ec] text-white rounded-xl text-sm font-bold hover:bg-[#1180d0] transition-all shadow-md shadow-[#1392ec]/20 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all shadow-md cursor-pointer"
           >
-            <PlusIcon size={16} weight="bold" />
+            <PlusIcon size={16} />
             {t('addMedicine')}
           </button>
         </div>
@@ -193,12 +194,12 @@ export function MedicineTable({
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#f8fafc] border-b border-[#e5e7eb]">
+            <tr className="bg-surface border-b border-border">
               {COLUMNS.map((col) => (
                 <th
                   key={col}
                   className={cn(
-                    'px-6 py-4 text-xs font-bold text-[#64748b] uppercase tracking-wider',
+                    'px-6 py-4 text-xs font-medium text-muted-foreground',
                     col === 'action' && 'text-right',
                   )}
                 >
@@ -207,25 +208,25 @@ export function MedicineTable({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e5e7eb]">
+          <tbody className="divide-y divide-border">
             {medicines.length === 0 ? (
               <tr>
-                <td colSpan={9} className="py-16 text-center text-[#94a3b8] text-sm">
+                <td colSpan={9} className="py-16 text-center text-muted-foreground text-sm">
                   {t('empty')}
                 </td>
               </tr>
             ) : (
               medicines.map((med) => (
-                <tr key={med.id} className="group hover:bg-[#f8fafc] transition-colors">
+                <tr key={med.id} className="group hover:bg-surface transition-colors">
                   {/* Code */}
-                  <td className="px-6 py-4 text-sm font-bold text-[#111518] whitespace-nowrap">
+                  <td className="px-6 py-4 text-sm font-bold text-foreground whitespace-nowrap">
                     {med.code}
                   </td>
 
                   {/* Medicine Name (Generic + Strength) */}
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="size-10 rounded-xl bg-blue-50 text-[#1392ec] flex items-center justify-center shrink-0 border border-blue-100">
+                      <div className="size-10 rounded-xl bg-soft text-primary flex items-center justify-center shrink-0 border border-primary/25">
                         {med.imageUrl ? (
                           <Image
                             src={med.imageUrl}
@@ -235,17 +236,17 @@ export function MedicineTable({
                             className="rounded-xl object-cover size-full"
                           />
                         ) : (
-                          <span className="text-xs font-bold uppercase">
+                          <span className="text-xs font-medium">
                             {med.genericName.slice(0, 2)}
                           </span>
                         )}
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-[#111518]">
+                        <p className="text-sm font-bold text-foreground">
                           {med.genericName}
                         </p>
                         {med.concentration && (
-                          <p className="text-xs text-[#64748b] font-medium">
+                          <p className="text-xs text-muted-foreground font-medium">
                             {med.concentration}
                           </p>
                         )}
@@ -254,23 +255,23 @@ export function MedicineTable({
                   </td>
 
                   {/* Generic Name */}
-                  <td className="px-6 py-4 text-sm font-medium text-[#111518]">
+                  <td className="px-6 py-4 text-sm font-medium text-foreground">
                     {med.genericName}
                   </td>
 
                   {/* Brand Name */}
-                  <td className="px-6 py-4 text-sm font-medium text-[#64748b]">
+                  <td className="px-6 py-4 text-sm font-medium text-muted-foreground">
                     {med.brandName || '—'}
                   </td>
 
                   {/* Dosage Form */}
-                  <td className="px-6 py-4 text-sm font-medium text-[#64748b] whitespace-nowrap">
+                  <td className="px-6 py-4 text-sm font-medium text-muted-foreground whitespace-nowrap">
                     {med.dosageForm || '—'}
                   </td>
 
                   {/* Price */}
-                  <td className="px-6 py-4 text-sm font-bold text-[#111518] whitespace-nowrap">
-                    {formatCurrency(med.defaultPrice)}
+                  <td className="px-6 py-4 text-sm font-bold text-foreground whitespace-nowrap">
+                    {formats.money(med.defaultPrice)}
                   </td>
 
                   {/* Stock */}
@@ -278,12 +279,12 @@ export function MedicineTable({
                     <span
                       className={cn(
                         'font-bold',
-                        med.stockQuantity === 0 ? 'text-rose-500' : 'text-[#64748b]',
+                        med.stockQuantity === 0 ? 'text-destructive' : 'text-muted-foreground',
                       )}
                     >
                       {med.stockQuantity}
                     </span>{' '}
-                    <span className="text-xs text-slate-400 font-medium">
+                    <span className="text-xs text-muted-foreground font-medium">
                       {med.defaultUnit}
                     </span>
                   </td>
@@ -294,11 +295,11 @@ export function MedicineTable({
                       className={cn(
                         'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border',
                         med.isActive
-                          ? 'bg-green-50 text-green-700 border-green-200'
-                          : 'bg-gray-100 text-gray-600 border-gray-200',
+                          ? 'bg-done-soft text-done border-done/25'
+                          : 'bg-muted text-muted-ink border-border',
                       )}
                     >
-                      <span className={cn('size-1.5 rounded-full', med.isActive ? 'bg-green-500' : 'bg-gray-400')} />
+                      <span className={cn('size-1.5 rounded-full', med.isActive ? 'bg-done' : 'bg-avatar')} />
                       {med.isActive ? t('statusActive') : t('statusInactive')}
                     </span>
                   </td>
@@ -309,14 +310,14 @@ export function MedicineTable({
                       <button
                         title={t('actions.view')}
                         onClick={() => onViewDetail(med)}
-                        className="p-2 hover:bg-[#1392ec]/10 rounded-lg text-[#64748b] hover:text-[#1392ec] transition-colors cursor-pointer"
+                        className="p-2 hover:bg-soft rounded-lg text-muted-foreground hover:text-primary transition-colors cursor-pointer"
                       >
                         <EyeIcon size={18} />
                       </button>
                       <button
                         title={t('actions.edit')}
                         onClick={() => onEdit(med)}
-                        className="p-2 hover:bg-[#1392ec]/10 rounded-lg text-[#64748b] hover:text-[#1392ec] transition-colors cursor-pointer"
+                        className="p-2 hover:bg-soft rounded-lg text-muted-foreground hover:text-primary transition-colors cursor-pointer"
                       >
                         <PencilSimpleIcon size={18} />
                       </button>
@@ -324,7 +325,7 @@ export function MedicineTable({
                         <button
                           title={t('actions.restore')}
                           onClick={() => onRestore(med)}
-                          className="p-2 hover:bg-emerald-50 rounded-lg text-[#64748b] hover:text-emerald-600 transition-colors cursor-pointer"
+                          className="p-2 hover:bg-done-soft rounded-lg text-muted-foreground hover:text-done transition-colors cursor-pointer"
                         >
                           <ArrowCounterClockwiseIcon size={18} />
                         </button>
@@ -333,7 +334,7 @@ export function MedicineTable({
                         <button
                           title={t('actions.delete')}
                           onClick={() => onDelete(med)}
-                          className="p-2 hover:bg-red-50 rounded-lg text-[#64748b] hover:text-red-500 transition-colors cursor-pointer"
+                          className="p-2 hover:bg-destructive-soft rounded-lg text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
                         >
                           <TrashIcon size={18} />
                         </button>

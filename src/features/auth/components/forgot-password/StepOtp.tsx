@@ -7,7 +7,7 @@ import {
   useState,
 } from 'react';
 import { useTranslations } from 'next-intl';
-import { RefreshCw } from 'lucide-react';
+import { ArrowsClockwiseIcon } from '@phosphor-icons/react';
 
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
@@ -152,10 +152,10 @@ export function StepOtp({
               autoComplete="one-time-code"
               className={[
                 'h-12 w-10 sm:h-14 sm:w-12 rounded-xl border-2 text-center text-lg font-semibold',
-                'bg-white text-slate-800 outline-none transition-all duration-200',
-                'focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25',
-                digit ? 'border-blue-400 bg-blue-50' : 'border-slate-200',
-                error ? 'border-red-400 bg-red-50 focus:border-red-500 focus:ring-red-500/25' : '',
+                'bg-card text-foreground outline-none transition-all duration-200',
+                'focus:border-primary focus:ring-2 focus:ring-primary/25',
+                digit ? 'border-primary bg-soft' : 'border-border',
+                error ? 'border-destructive bg-destructive-soft focus:border-destructive focus:ring-destructive/25' : '',
                 isLoading ? 'opacity-50 cursor-not-allowed' : '',
               ].join(' ')}
             />
@@ -163,7 +163,7 @@ export function StepOtp({
         </div>
 
         {error && (
-          <p className="text-center text-sm text-red-500 animate-in fade-in duration-200">
+          <p className="text-center text-sm text-destructive animate-in fade-in duration-200">
             {error}
           </p>
         )}
@@ -173,7 +173,7 @@ export function StepOtp({
       <Button
         type="submit"
         disabled={isLoading || !otpFilled}
-        className="h-11 w-full rounded-xl bg-blue-600 text-base font-medium shadow-sm hover:bg-blue-700 cursor-pointer disabled:opacity-50"
+        className="h-11 w-full rounded-xl bg-primary text-base font-medium shadow-sm hover:bg-primary/90 cursor-pointer disabled:opacity-50"
       >
         {isLoading ? (
           <span className="flex items-center gap-2">
@@ -186,18 +186,18 @@ export function StepOtp({
       </Button>
 
       {/* Resend */}
-      <div className="flex flex-col items-center gap-1 text-sm text-slate-500">
+      <div className="flex flex-col items-center gap-1 text-sm text-muted-foreground">
         <span>{t('noCode')}</span>
         {canResend ? (
           <button
             type="button"
             onClick={handleResend}
             disabled={resending}
-            className="flex items-center gap-1.5 font-semibold text-blue-700 hover:underline disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 font-semibold text-primary hover:underline disabled:opacity-50 cursor-pointer"
           >
             {resending ? (
               <>
-                <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                <ArrowsClockwiseIcon className="h-3.5 w-3.5 animate-spin" />
                 {t('resendingOtp')}
               </>
             ) : (
@@ -205,7 +205,7 @@ export function StepOtp({
             )}
           </button>
         ) : (
-          <span className="text-slate-400">{t('resendIn', { seconds: countdown })}</span>
+          <span className="text-muted-foreground">{t('resendIn', { seconds: countdown })}</span>
         )}
       </div>
     </form>

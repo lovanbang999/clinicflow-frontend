@@ -10,6 +10,7 @@ const { toastError, translate } = vi.hoisted(() => ({
   translate: Object.assign((key: string) => key, { has: () => true }),
 }));
 vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
+vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams() }));
 vi.mock('next-intl', () => ({ useTranslations: () => translate }));
 
 beforeEach(() => toastError.mockClear());

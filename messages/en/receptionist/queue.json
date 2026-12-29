@@ -33,7 +33,7 @@
       "avgWaitTime": "Avg. Wait Time"
     },
     "table": {
-      "stt": "STT",
+      "stt": "No.",
       "patient": "Patient",
       "status": "Status",
       "waitTime": "Wait Time",

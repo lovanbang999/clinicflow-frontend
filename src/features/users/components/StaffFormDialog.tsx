@@ -22,6 +22,7 @@ import {
 import { STAFF_ROLES, type StaffRole } from '@/lib/auth/permissions';
 import type { AdminCreateUserDto, User } from '@/types';
 import { StaffIdentityFields } from './StaffIdentityFields';
+import { fieldProblems } from '@/lib/utils/error-helper';
 
 interface StaffFormDialogProps {
   /** Nobody means a new account. */
@@ -54,6 +55,7 @@ function StaffForm({
   onClose,
 }: Pick<StaffFormDialogProps, 'user' | 'onSave'> & { onClose: () => void }) {
   const t = useTranslations('staff');
+  const tRoles = useTranslations('domain.roles');
   const [values, setValues] = useState(() => (user ? toStaffForm(user) : EMPTY_STAFF_FORM));
   const [errors, setErrors] = useState<StaffFormErrors>({});
   const [isSaving, setIsSaving] = useState(false);
@@ -78,8 +80,15 @@ function StaffForm({
     try {
       await onSave(toStaffPayload(values));
       onClose();
-    } catch {
-      // Shown as a toast by the caller
+    } catch (error) {
+      // The caller shows a toast. Each refused field gets its own rule next to it
+      setErrors(
+        Object.fromEntries(
+          fieldProblems(error)
+            .filter(({ field }) => field in values)
+            .map(({ field }) => [field, field]),
+        ),
+      );
       setIsSaving(false);
     }
   };
@@ -88,14 +97,14 @@ function StaffForm({
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
       <fieldset aria-describedby={errors.roles ? 'staff-roles-error' : 'staff-roles-hint'}>
         <legend className="text-sm font-medium">{t('form.roles')}</legend>
-        <p id="staff-roles-hint" className="mt-1 text-[13px] text-slate-500">
+        <p id="staff-roles-hint" className="mt-1 text-xs text-muted-foreground">
           {t('form.rolesHint')}
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {STAFF_ROLES.map((role) => (
             <label
               key={role}
-              className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#e5e7eb] p-3 transition-colors hover:bg-slate-50 has-data-[state=checked]:border-[#1392ec] has-data-[state=checked]:bg-[#1392ec]/5"
+              className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-3 transition-colors hover:bg-surface has-data-[state=checked]:border-primary has-data-[state=checked]:bg-soft"
             >
               <Checkbox
                 checked={values.roles.includes(role)}
@@ -103,8 +112,8 @@ function StaffForm({
                 className="mt-0.5"
               />
               <span className="min-w-0">
-                <span className="block text-sm font-medium text-[#111518]">{t(`roles.${role}`)}</span>
-                <span className="mt-0.5 block text-[13px] leading-snug text-slate-500">
+                <span className="block text-sm font-medium text-foreground">{tRoles(role)}</span>
+                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
                   {t(`roleHints.${role}`)}
                 </span>
               </span>
@@ -112,7 +121,7 @@ function StaffForm({
           ))}
         </div>
         {errors.roles && (
-          <p id="staff-roles-error" className="mt-2 text-[13px] text-red-600">
+          <p id="staff-roles-error" className="mt-2 text-xs text-destructive">
             {t(`form.errors.${errors.roles}`)}
           </p>
         )}
@@ -131,7 +140,7 @@ function StaffForm({
         <Button type="button" variant="outline" onClick={onClose} disabled={isSaving}>
           {t('form.cancel')}
         </Button>
-        <Button type="submit" disabled={isSaving} className="bg-[#0f75bd] hover:bg-[#0b5c96]">
+        <Button type="submit" disabled={isSaving} className="bg-primary hover:bg-primary/90">
           {isSaving && <Spinner />}
           {t(isSaving ? 'form.saving' : user ? 'form.save' : 'form.create')}
         </Button>

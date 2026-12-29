@@ -28,3 +28,10 @@ export function formatDoctorName(name: string | null | undefined, prefix: string
   const hasHigherTitle = bare === trimmed && /^(GS|PGS|TS|ThS|BSCK|CK|Prof)[\s.]/i.test(trimmed);
   return hasHigherTitle ? trimmed : `${prefix} ${bare}`;
 }
+
+/** "Lịch hẹn" is found with "lich hen". */
+export const withoutAccents = (text: string) =>
+  text.normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/gi, 'd').toLowerCase();
+
+/** "Nội khoa" -> "noi-khoa". */
+export const slugOf = (text: string) => withoutAccents(text).trim().replace(/[^a-z0-9]+/g, '-');

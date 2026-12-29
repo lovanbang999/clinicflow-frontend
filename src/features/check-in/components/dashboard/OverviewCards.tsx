@@ -37,46 +37,46 @@ export function OverviewCards() {
   return (
     <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {/* Total Appointments */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-5 cursor-pointer hover:shadow-md transition-shadow">
-        <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+      <div className="bg-card p-6 rounded-2xl border border-border shadow-sm flex items-center gap-5 cursor-pointer hover:shadow-md transition-shadow">
+        <div className="w-12 h-12 bg-soft text-primary rounded-xl flex items-center justify-center shrink-0">
           <CalendarCheckIcon className="h-6 w-6" weight="fill" />
         </div>
         <div>
-          <p className="text-3xl font-bold text-slate-900">{totalToday}</p>
-          <p className="text-sm font-medium text-slate-400">{t('totalAppointments')}</p>
+          <p className="text-3xl font-bold text-foreground">{totalToday}</p>
+          <p className="text-sm font-medium text-muted-foreground">{t('totalAppointments')}</p>
         </div>
       </div>
 
       {/* Waiting for Check-in (Confirmed) */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-5 cursor-pointer hover:shadow-md transition-shadow">
-        <div className="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0">
+      <div className="bg-card p-6 rounded-2xl border border-border shadow-sm flex items-center gap-5 cursor-pointer hover:shadow-md transition-shadow">
+        <div className="w-12 h-12 bg-warn-soft text-warn rounded-xl flex items-center justify-center shrink-0">
           <HourglassIcon className="h-6 w-6" weight="fill" />
         </div>
         <div>
-          <p className="text-3xl font-bold text-slate-900">{waitingCheckIn}</p>
-          <p className="text-sm font-medium text-slate-400">{t('waiting')}</p>
+          <p className="text-3xl font-bold text-foreground">{waitingCheckIn}</p>
+          <p className="text-sm font-medium text-muted-foreground">{t('waiting')}</p>
         </div>
       </div>
 
       {/* In Queue / Checked In */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-5 cursor-pointer hover:shadow-md transition-shadow">
-        <div className="w-12 h-12 bg-sky-50 text-sky-600 rounded-xl flex items-center justify-center shrink-0">
+      <div className="bg-card p-6 rounded-2xl border border-border shadow-sm flex items-center gap-5 cursor-pointer hover:shadow-md transition-shadow">
+        <div className="w-12 h-12 bg-soft text-primary rounded-xl flex items-center justify-center shrink-0">
           <UserCheckIcon className="h-6 w-6" weight="fill" />
         </div>
         <div>
-          <p className="text-3xl font-bold text-slate-900">{inQueueCount}</p>
-          <p className="text-sm font-medium text-slate-400">{t('inQueue')}</p>
+          <p className="text-3xl font-bold text-foreground">{inQueueCount}</p>
+          <p className="text-sm font-medium text-muted-foreground">{t('inQueue')}</p>
         </div>
       </div>
 
       {/* Completed */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-5 cursor-pointer hover:shadow-md transition-shadow">
-        <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+      <div className="bg-card p-6 rounded-2xl border border-border shadow-sm flex items-center gap-5 cursor-pointer hover:shadow-md transition-shadow">
+        <div className="w-12 h-12 bg-done-soft text-done rounded-xl flex items-center justify-center shrink-0">
           <CheckCircleIcon className="h-6 w-6" weight="fill" />
         </div>
         <div>
-          <p className="text-3xl font-bold text-slate-900">{completedToday}</p>
-          <p className="text-sm font-medium text-slate-400">{t('completed')}</p>
+          <p className="text-3xl font-bold text-foreground">{completedToday}</p>
+          <p className="text-sm font-medium text-muted-foreground">{t('completed')}</p>
         </div>
       </div>
     </section>

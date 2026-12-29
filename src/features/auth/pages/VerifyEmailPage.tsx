@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
-import { MailCheck, ArrowLeft, RefreshCw } from 'lucide-react';
+import { ArrowLeftIcon, ArrowsClockwiseIcon, EnvelopeOpenIcon } from '@phosphor-icons/react';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { Button } from '@/components/ui/button';
@@ -162,7 +162,7 @@ export default function VerifyEmailPage() {
   const otpFilled = otp.every((d) => d !== '');
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-50">
+    <div className="relative min-h-screen overflow-hidden bg-surface">
       {/* Background blobs */}
 
       {/* Language Switcher */}
@@ -175,19 +175,19 @@ export default function VerifyEmailPage() {
         <button
           type="button"
           onClick={() => router.push('/login')}
-          className="flex items-center gap-2 rounded-lg bg-white/80 px-3 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/30 cursor-pointer"
+          className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm font-medium text-muted-ink shadow-sm backdrop-blur hover:bg-card hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/25 cursor-pointer"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeftIcon className="h-4 w-4" />
           {tCommon('backToLogin')}
         </button>
       </div>
 
       <div className="relative flex min-h-screen items-center justify-center p-4">
-        <Card className="w-full max-w-md border border-slate-200/70 bg-white/80 shadow-xl backdrop-blur supports-backdrop-filter:bg-white/70">
+        <Card className="w-full max-w-md border border-border bg-card shadow-xl backdrop-blur supports-backdrop-filter:bg-card">
           <CardHeader className="space-y-4 text-center pb-4">
             {/* Icon */}
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-4 ring-blue-100">
-              <MailCheck className="h-7 w-7 text-blue-600" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-soft ring-4 ring-primary/25">
+              <EnvelopeOpenIcon className="h-7 w-7 text-primary" />
             </div>
 
             <div className="space-y-1">
@@ -198,7 +198,7 @@ export default function VerifyEmailPage() {
                 {t('subtitle')}
               </CardDescription>
               {email && (
-                <p className="mt-1 text-sm font-medium text-slate-800 break-all">
+                <p className="mt-1 text-sm font-medium text-foreground break-all">
                   {email}
                 </p>
               )}
@@ -209,12 +209,12 @@ export default function VerifyEmailPage() {
             {success ? (
               /* ── Success state ── */
               <div className="flex flex-col items-center gap-3 py-6 text-center animate-in fade-in duration-500">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
-                  <MailCheck className="h-8 w-8 text-blue-600" />
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-soft">
+                  <EnvelopeOpenIcon className="h-8 w-8 text-primary" />
                 </div>
-                <p className="text-lg font-semibold text-slate-800">{t('success')}</p>
-                <p className="text-sm text-slate-500">{t('successDescription')}</p>
-                <p className="text-xs text-slate-400">{t('redirectingToLogin')}</p>
+                <p className="text-lg font-semibold text-foreground">{t('success')}</p>
+                <p className="text-sm text-muted-foreground">{t('successDescription')}</p>
+                <p className="text-xs text-muted-foreground">{t('redirectingToLogin')}</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -239,10 +239,10 @@ export default function VerifyEmailPage() {
                         autoComplete="one-time-code"
                         className={[
                           'h-12 w-10 sm:h-14 sm:w-12 rounded-xl border-2 text-center text-lg font-semibold',
-                          'bg-white text-slate-800 outline-none transition-all duration-200',
-                          'focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25',
-                          digit ? 'border-blue-400 bg-blue-50' : 'border-slate-200',
-                          error ? 'border-red-400 bg-red-50 focus:border-red-500 focus:ring-red-500/25' : '',
+                          'bg-card text-foreground outline-none transition-all duration-200',
+                          'focus:border-primary focus:ring-2 focus:ring-primary/25',
+                          digit ? 'border-primary bg-soft' : 'border-border',
+                          error ? 'border-destructive bg-destructive-soft focus:border-destructive focus:ring-destructive/25' : '',
                           isLoading ? 'opacity-50 cursor-not-allowed' : '',
                         ].join(' ')}
                       />
@@ -250,7 +250,7 @@ export default function VerifyEmailPage() {
                   </div>
 
                   {error && (
-                    <p className="text-center text-sm text-red-500 animate-in fade-in duration-200">
+                    <p className="text-center text-sm text-destructive animate-in fade-in duration-200">
                       {error}
                     </p>
                   )}
@@ -260,7 +260,7 @@ export default function VerifyEmailPage() {
                 <Button
                   type="submit"
                   disabled={isLoading || !otpFilled}
-                  className="h-11 w-full rounded-xl bg-blue-600 text-base font-medium shadow-sm hover:bg-blue-700 cursor-pointer disabled:opacity-50"
+                  className="h-11 w-full rounded-xl bg-primary text-base font-medium shadow-sm hover:bg-primary/90 cursor-pointer disabled:opacity-50"
                 >
                   {isLoading ? (
                     <span className="flex items-center gap-2">
@@ -273,18 +273,18 @@ export default function VerifyEmailPage() {
                 </Button>
 
                 {/* Resend */}
-                <div className="flex flex-col items-center gap-1 text-sm text-slate-500">
+                <div className="flex flex-col items-center gap-1 text-sm text-muted-foreground">
                   <span>{t('noCode')}</span>
                   {canResend ? (
                     <button
                       type="button"
                       onClick={handleResend}
                       disabled={resending}
-                      className="flex items-center gap-1.5 font-semibold text-blue-700 hover:underline disabled:opacity-50 cursor-pointer"
+                      className="flex items-center gap-1.5 font-semibold text-primary hover:underline disabled:opacity-50 cursor-pointer"
                     >
                       {resending ? (
                         <>
-                          <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                          <ArrowsClockwiseIcon className="h-3.5 w-3.5 animate-spin" />
                           {t('resendingOtp')}
                         </>
                       ) : (
@@ -292,7 +292,7 @@ export default function VerifyEmailPage() {
                       )}
                     </button>
                   ) : (
-                    <span className="text-slate-400">
+                    <span className="text-muted-foreground">
                       {t('resendIn', { seconds: countdown })}
                     </span>
                   )}

@@ -84,6 +84,10 @@
     "selectDoctorFirst": "Please select a doctor first",
     "selectDateFirst": "Please select a date first",
     "noSlots": "No available slots for this doctor on the selected date.",
-    "loadingSlots": "Loading available slots..."
-  }
+    "loadingSlots": "Loading available slots...",
+    "cancelReason": "Moved by reception"
+  },
+  "checkInSuccess": "Checked in",
+  "estimatedWait": "About {minutes, plural, one {# minute} other {# minutes}} to wait",
+  "queueNumber": "Number: {number}"
 }

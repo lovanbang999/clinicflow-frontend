@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { PaginationValue, TablePagination } from '@/components/shared/TablePagination';
 import { getPageRange } from '@/lib/utils/pagination';
+import { useFormat } from '@/hooks/useFormat';
 
 interface PatientPaginationProps {
   page: number;
@@ -19,6 +20,7 @@ export function PatientPagination({
   totalPages,
   onPageChange,
 }: PatientPaginationProps) {
+  const formats = useFormat();
   const t = useTranslations('adminPatients');
   const { from, to } = getPageRange(page, limit, totalItems);
   const range = totalItems === 0 ? '0' : `${from}-${to}`;
@@ -32,7 +34,7 @@ export function PatientPagination({
       nextLabel={t('table.next')}
     >
       {t('table.showing')} <PaginationValue>{range}</PaginationValue> {t('table.of')}{' '}
-      <PaginationValue>{totalItems.toLocaleString('en-US')}</PaginationValue> {t('table.results')}
+      <PaginationValue>{formats.number(totalItems)}</PaginationValue> {t('table.results')}
     </TablePagination>
   );
 }
