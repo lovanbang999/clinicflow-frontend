@@ -20,36 +20,36 @@ export function ModeToggle() {
         onClick={() => setBookingMode('CONSULTATION')}
         className={`relative text-left p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer ${
           isConsultation
-            ? 'border-[#1570EF] bg-[#EFF4FF]/60 shadow-md shadow-[#1570EF]/10'
-            : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm'
+            ? 'border-primary bg-soft shadow-md '
+            : 'border-border bg-card hover:border-input hover:shadow-sm'
         }`}
       >
         {isConsultation && (
           <span className="absolute top-3 right-3">
-            <CheckCircleIcon size={18} weight="fill" className="text-[#1570EF]" />
+            <CheckCircleIcon size={18} weight="fill" className="text-primary" />
           </span>
         )}
 
         <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-3 ${
-          isConsultation ? 'bg-[#1570EF]' : 'bg-slate-100'
+          isConsultation ? 'bg-primary' : 'bg-muted'
         }`}>
           <StethoscopeIcon
             size={18}
             weight="fill"
-            className={isConsultation ? 'text-white' : 'text-slate-500'}
+            className={isConsultation ? 'text-primary-foreground' : 'text-muted-foreground'}
           />
         </div>
 
-        <p className={`text-[14px] font-bold mb-1 ${isConsultation ? 'text-slate-900' : 'text-slate-700'}`}>
+        <p className={`text-sm font-bold mb-1 ${isConsultation ? 'text-foreground' : 'text-muted-ink'}`}>
           {t('consultationTitle')}
         </p>
-        <p className="text-[11px] text-slate-500 leading-relaxed mb-2.5">
+        <p className="text-xs text-muted-foreground leading-relaxed mb-2.5">
           {t('consultationDesc')}
         </p>
-        <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md ${
+        <span className={`inline-block text-xs font-bold px-2 py-0.5 rounded-md ${
           isConsultation
-            ? 'bg-[#1570EF]/10 text-[#1570EF]'
-            : 'bg-slate-100 text-slate-500'
+            ? 'bg-soft text-primary'
+            : 'bg-muted text-muted-foreground'
         }`}>
           {t('consultationTag')}
         </span>
@@ -61,36 +61,36 @@ export function ModeToggle() {
         onClick={() => setBookingMode('DIRECT_SERVICE')}
         className={`relative text-left p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer ${
           isDirectService
-            ? 'border-[#1570EF] bg-[#EFF4FF]/60 shadow-md shadow-[#1570EF]/10'
-            : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm'
+            ? 'border-primary bg-soft shadow-md '
+            : 'border-border bg-card hover:border-input hover:shadow-sm'
         }`}
       >
         {isDirectService && (
           <span className="absolute top-3 right-3">
-            <CheckCircleIcon size={18} weight="fill" className="text-[#1570EF]" />
+            <CheckCircleIcon size={18} weight="fill" className="text-primary" />
           </span>
         )}
 
         <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-3 ${
-          isDirectService ? 'bg-[#1570EF]' : 'bg-slate-100'
+          isDirectService ? 'bg-primary' : 'bg-muted'
         }`}>
           <FlaskIcon
             size={18}
             weight="fill"
-            className={isDirectService ? 'text-white' : 'text-slate-500'}
+            className={isDirectService ? 'text-primary-foreground' : 'text-muted-foreground'}
           />
         </div>
 
-        <p className={`text-[14px] font-bold mb-1 ${isDirectService ? 'text-slate-900' : 'text-slate-700'}`}>
+        <p className={`text-sm font-bold mb-1 ${isDirectService ? 'text-foreground' : 'text-muted-ink'}`}>
           {t('directServiceTitle')}
         </p>
-        <p className="text-[11px] text-slate-500 leading-relaxed mb-2.5">
+        <p className="text-xs text-muted-foreground leading-relaxed mb-2.5">
           {t('directServiceDesc')}
         </p>
-        <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md ${
+        <span className={`inline-block text-xs font-bold px-2 py-0.5 rounded-md ${
           isDirectService
-            ? 'bg-[#1570EF]/10 text-[#1570EF]'
-            : 'bg-slate-100 text-slate-500'
+            ? 'bg-soft text-primary'
+            : 'bg-muted text-muted-foreground'
         }`}>
           {t('directServiceTag')}
         </span>

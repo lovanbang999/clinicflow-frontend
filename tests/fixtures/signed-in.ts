@@ -20,7 +20,7 @@ export async function signInAs(page: Page, ...roles: StaffRole[]) {
         headers: {
           'access-control-allow-origin': route.request().headers().origin ?? '*',
           'access-control-allow-credentials': 'true',
-          'access-control-allow-headers': 'authorization,content-type',
+          'access-control-allow-headers': 'authorization,content-type,accept-language',
         },
       }),
     );

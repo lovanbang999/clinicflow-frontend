@@ -1,5 +1,7 @@
 import { apiClient } from '@/lib/api/client';
 
+export type LabFormType = 'BLOOD_LAB' | 'IMAGING' | 'ECG' | 'ENDOSCOPY' | 'SPIROMETRY' | 'GENERAL';
+
 export interface LabResult {
   id: string;
   resultText?: string;
@@ -24,7 +26,7 @@ export interface LabOrder {
     id: string;
     name: string;
     price?: number;
-    labFormType?: string;
+    labFormType?: LabFormType;
     categoryId?: string;
   };
   assignedTechnician?: {
@@ -112,7 +114,7 @@ export const labOrdersApi = {
     startDate?: string;
     endDate?: string;
     categoryId?: string;
-    labFormType?: string;
+    labFormType?: LabFormType;
     search?: string;
     page?: number;
     limit?: number;

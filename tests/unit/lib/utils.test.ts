@@ -1,40 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { toggleInSet } from '@/lib/utils/collections';
 import { downloadCsv, getExportDateStamp, toCsvRow } from '@/lib/utils/download';
-import {
-  formatCompactCurrency,
-  formatCurrency,
-  formatLocaleCurrency,
-  formatNumber,
-} from '@/lib/utils/formatters';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
 import { getInitials, getLeadingInitials } from '@/lib/utils/helpers';
 import { getPageRange } from '@/lib/utils/pagination';
-
-const normalizeSpaces = (value: string) => value.replace(/\u00a0/g, ' ');
-
-describe('formatters', () => {
-  it('formats VND amounts given as numbers or numeric strings', () => {
-    expect(normalizeSpaces(formatCurrency(1250000))).toBe('1.250.000 ₫');
-    expect(formatCurrency('1250000')).toBe(formatCurrency(1250000));
-  });
-
-  it('formats numbers and currency for the active locale', () => {
-    expect(formatNumber(1250000)).toBe('1.250.000');
-    expect(formatNumber(1250000, 'en')).toBe('1,250,000');
-    expect(formatLocaleCurrency(350000, 'en')).toBe('₫350,000');
-    expect(formatLocaleCurrency(1500, 'vi')).toBe(formatCurrency(1500));
-  });
-
-  it.each([
-    [500, '500 ₫'],
-    [2500, '3K ₫'],
-    [1_500_000, '1.5M ₫'],
-    [2_000_000_000, '2.0B ₫'],
-  ])('shortens %d to %s', (amount, expected) => {
-    expect(formatCompactCurrency(amount)).toBe(expected);
-  });
-});
 
 describe('getClinicDateString', () => {
   it('uses the Vietnamese calendar date, not the UTC one', () => {

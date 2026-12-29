@@ -35,14 +35,13 @@
   "outcomeAbandoned": "Kết thúc",
   "outcomeReported": "Đã báo cáo",
   "exploreNow": "Khám phá ngay",
-  "aiSuggestions": "{aiName} — Gợi ý bắt đầu",
+  "aiSuggestions": "{aiName}: Gợi ý bắt đầu",
   "confirmBookingPrefix": "Tôi muốn đặt lịch này:",
   "confirmBookingDoctor": "Bác sĩ: {doctorName}",
   "confirmBookingDateTime": "Ngày: {date} | Giờ: {startTime} - {endTime}",
   "confirmBookingRoom": "Phòng: {roomName}",
   "confirmBookingWidget": "Tôi xác nhận đặt lịch khám với {doctorName} vào lúc {startTime} - {endTime} ngày {date}{roomSuffix}.",
   "confirmBookingWidgetRoomSuffix": ", phòng {roomName}",
-  "timeFormatString": "dd/MM/yyyy 'lúc' HH:mm",
   "openHistory": "Mở lịch sử",
   "quickPrompt1Label": "Triệu chứng & Chuyên khoa",
   "quickPrompt1Prompt": "Tôi đang bị đau đầu và chóng mặt, tôi nên khám chuyên khoa nào?",
@@ -55,5 +54,9 @@
   "quickPrompt5Label": "Kiểm tra sức khỏe tổng quát",
   "quickPrompt5Prompt": "Tôi muốn đặt lịch khám sức khỏe tổng quát định kỳ",
   "quickPrompt6Label": "Hỏi về chi phí khám",
-  "quickPrompt6Prompt": "Chi phí khám bệnh tại phòng khám là bao nhiêu?"
+  "quickPrompt6Prompt": "Chi phí khám bệnh tại phòng khám là bao nhiêu?",
+  "errors": {
+    "tooSlow": "Câu trả lời đến quá lâu. Hãy thử lại hoặc hỏi ngắn hơn.",
+    "failed": "Trợ lý chưa trả lời được. Hãy thử lại."
+  }
 }

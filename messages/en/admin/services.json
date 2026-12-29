@@ -119,7 +119,7 @@
     "deleting": "Deleting..."
   },
   "iconPicker": {
-    "searchPlaceholder": "Search icons...",
-    "noResults": "No icons found"
+    "choose": "Choose an icon",
+    "change": "Change the icon"
   }
 }

@@ -10,13 +10,8 @@ import { useProfile } from '@/features/auth/hooks/useProfile';
 import { UpdateProfileDto } from '@/types';
 import { Skeleton } from '@/components/ui/skeleton';
 
-interface AccountProfileTabProps {
-  /** Translation namespace that holds this tab's labels. */
-  namespace: string;
-}
-
-export function AccountProfileTab({ namespace }: AccountProfileTabProps) {
-  const t = useTranslations(namespace);
+export function AccountProfileTab() {
+  const t = useTranslations('receptionistSettings.account');
   const { user, isLoading, fetchProfile, updateProfile } = useProfile();
   const [formData, setFormData] = useState<UpdateProfileDto>({});
   const [initialLoading, setInitialLoading] = useState(true);
@@ -55,7 +50,7 @@ export function AccountProfileTab({ namespace }: AccountProfileTabProps) {
 
   if (initialLoading) {
     return (
-      <Card className="border-none shadow-sm bg-white dark:bg-slate-900 overflow-hidden">
+      <Card className="border-none shadow-sm bg-card overflow-hidden">
         <CardHeader>
           <Skeleton className="h-8 w-48 mb-2" />
           <Skeleton className="h-4 w-72" />
@@ -72,10 +67,10 @@ export function AccountProfileTab({ namespace }: AccountProfileTabProps) {
   }
 
   return (
-    <Card className="border-none shadow-sm bg-white dark:bg-slate-900 overflow-hidden">
+    <Card className="border-none shadow-sm bg-card overflow-hidden">
       <CardHeader>
         <CardTitle className="text-xl font-bold flex items-center gap-2">
-          <span className="w-2 h-8 bg-[#1392ec] rounded-full" />
+          <span className="w-2 h-8 bg-primary rounded-full" />
           {t('title')}
         </CardTitle>
         <CardDescription>
@@ -93,7 +88,7 @@ export function AccountProfileTab({ namespace }: AccountProfileTabProps) {
                 value={formData.fullName || ''}
                 onChange={handleChange}
                 placeholder={t('fullNamePlaceholder')}
-                className="bg-slate-50 dark:bg-slate-800"
+                className="bg-surface"
                 required
               />
             </div>
@@ -106,7 +101,7 @@ export function AccountProfileTab({ namespace }: AccountProfileTabProps) {
                 value={formData.phone || ''}
                 onChange={handleChange}
                 placeholder={t('phonePlaceholder')}
-                className="bg-slate-50 dark:bg-slate-800"
+                className="bg-surface"
                 required
               />
             </div>
@@ -119,7 +114,7 @@ export function AccountProfileTab({ namespace }: AccountProfileTabProps) {
                 value={formData.address || ''}
                 onChange={handleChange}
                 placeholder={t('addressPlaceholder')}
-                className="bg-slate-50 dark:bg-slate-800"
+                className="bg-surface"
               />
             </div>
 
@@ -129,7 +124,7 @@ export function AccountProfileTab({ namespace }: AccountProfileTabProps) {
                 id="email"
                 value={user?.email || ''}
                 readOnly
-                className="bg-slate-100 dark:bg-slate-800/50 text-slate-500 cursor-not-allowed"
+                className="bg-muted text-muted-foreground cursor-not-allowed"
               />
             </div>
           </div>
@@ -138,11 +133,11 @@ export function AccountProfileTab({ namespace }: AccountProfileTabProps) {
             <Button
               type="submit"
               disabled={isLoading}
-              className="bg-[#1392ec] hover:bg-[#1392ec]/90 text-white min-w-[140px] rounded-xl h-11"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground min-w-[140px] rounded-xl h-11"
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-card/30 border-t-card rounded-full animate-spin" />
                   {t('savingBtn')}
                 </div>
               ) : (

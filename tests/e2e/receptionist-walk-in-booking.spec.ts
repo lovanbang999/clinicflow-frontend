@@ -26,7 +26,7 @@ test.describe('Receptionist Walk-in Booking', () => {
         status: 200,
         json: { data: { users: [
           { id: 'doc-1', fullName: 'Dr. Smith', doctorProfile: { specialties: ['Cardiology'] }, workingHours: [{ dayOfWeek: 'MONDAY' }, { dayOfWeek: 'TUESDAY' }, { dayOfWeek: 'WEDNESDAY' }, { dayOfWeek: 'THURSDAY' }, { dayOfWeek: 'FRIDAY' }, { dayOfWeek: 'SATURDAY' }, { dayOfWeek: 'SUNDAY' }] },
-          { id: 'doc-2', fullName: 'Dr. Jones', doctorProfile: { specialties: ['General'] }, workingHours: [{ dayOfWeek: 'MONDAY' }, { dayOfWeek: 'TUESDAY' }, { dayOfWeek: 'WEDNESDAY' }, { dayOfWeek: 'THURSDAY' }, { dayOfWeek: 'FRIDAY' }, { dayOfWeek: 'SATURDAY' }, { dayOfWeek: 'SUNDAY' }] }
+          { id: 'doc-2', fullName: 'BS. Jones', doctorProfile: { specialties: ['General'] }, workingHours: [{ dayOfWeek: 'MONDAY' }, { dayOfWeek: 'TUESDAY' }, { dayOfWeek: 'WEDNESDAY' }, { dayOfWeek: 'THURSDAY' }, { dayOfWeek: 'FRIDAY' }, { dayOfWeek: 'SATURDAY' }, { dayOfWeek: 'SUNDAY' }] }
         ] } }
       });
     });
@@ -110,20 +110,20 @@ test.describe('Receptionist Walk-in Booking', () => {
     await selectPatientBtn.click();
 
     // Step 2: Doctor Selection
-    await expect(page.getByText('Dr. Smith')).toBeVisible();
+    await expect(page.getByText('BS. Smith')).toBeVisible();
     
     // Test Doctor Search
     const docSearchInput = page.getByPlaceholder(/Tìm tên bác sĩ/i).first();
     if (await docSearchInput.isVisible()) {
       await docSearchInput.fill('Jones');
-      await expect(page.getByText('Dr. Jones')).toBeVisible();
-      await expect(page.getByText('Dr. Smith')).toBeHidden();
+      await expect(page.getByText('BS. Jones')).toBeVisible();
+      await expect(page.getByText('BS. Smith')).toBeHidden();
       // clear search
       await docSearchInput.fill('');
     }
 
     // Select Doctor by clicking the card (div.group)
-    const doctorCard = page.locator('div.group').filter({ hasText: 'Dr. Smith' });
+    const doctorCard = page.locator('div.group').filter({ hasText: 'BS. Smith' });
     await doctorCard.click();
 
     // Step 3: Appointment Time (Walk-in is default)
@@ -163,8 +163,8 @@ test.describe('Receptionist Walk-in Booking', () => {
     await selectPatientBtn.click();
 
     // Step 2: Doctor Selection
-    await expect(page.getByText('Dr. Smith')).toBeVisible();
-    const doctorCard = page.locator('div.group').filter({ hasText: 'Dr. Smith' });
+    await expect(page.getByText('BS. Smith')).toBeVisible();
+    const doctorCard = page.locator('div.group').filter({ hasText: 'BS. Smith' });
     await doctorCard.click();
 
     // Step 3: Submit Booking
@@ -190,8 +190,8 @@ test.describe('Receptionist Walk-in Booking', () => {
     await selectPatientBtn.click();
 
     // Step 2: Doctor Selection
-    await expect(page.getByText('Dr. Smith')).toBeVisible();
-    const doctorCard = page.locator('div.group').filter({ hasText: 'Dr. Smith' });
+    await expect(page.getByText('BS. Smith')).toBeVisible();
+    const doctorCard = page.locator('div.group').filter({ hasText: 'BS. Smith' });
     await doctorCard.click();
 
     // Step 3: Switch to Pre-Booking
@@ -233,7 +233,7 @@ test.describe('Receptionist Walk-in Booking', () => {
     await searchInput.fill('0987654321');
     await searchInput.press('Enter');
     await page.locator('button').filter({ hasText: /Chọn|Select/i }).first().click();
-    await page.locator('div.group').filter({ hasText: 'Dr. Smith' }).click();
+    await page.locator('div.group').filter({ hasText: 'BS. Smith' }).click();
 
     // Step 3: Switch to Pre-Booking
     const preBookingBtn = page.locator('button').filter({ hasText: /Đặt trước/i });

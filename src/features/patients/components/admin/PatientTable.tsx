@@ -8,6 +8,7 @@ import {
   PencilSimpleIcon,
 } from '@phosphor-icons/react';
 import { getInitials } from '@/lib/utils/helpers';
+import type { Gender } from '@/types/user';
 
 export type PatientRow = {
   id: string;
@@ -36,26 +37,25 @@ type PatientTableProps = {
 function StatusBadge({
   status,
   isActive,
-  t,
 }: {
   status?: 'active' | 'inactive' | 'pending';
   isActive: boolean;
-  t: (key: string) => string;
 }) {
+  const t = useTranslations('adminPatients');
   const resolved = status ?? (isActive ? 'active' : 'inactive');
 
-  const styles: Record<string, string> = {
+  const styles = {
     active:
-      'bg-emerald-50 text-emerald-700 border border-emerald-100',
+      'bg-done-soft text-done border border-done/25',
     inactive:
-      'bg-slate-100 text-slate-500 border border-slate-200',
+      'bg-muted text-muted-foreground border border-border',
     pending:
-      'bg-amber-50 text-amber-700 border border-amber-100',
+      'bg-warn-soft text-warn border border-warn/25',
   };
 
   return (
     <span
-      className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${styles[resolved]}`}
+      className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${styles[resolved]}`}
     >
       {t(`table.statuses.${resolved}`)}
     </span>
@@ -69,6 +69,7 @@ export function PatientTable({
   onMedicalHistory,
   onEdit,
 }: PatientTableProps) {
+  const tGender = useTranslations('domain.gender');
   const t = useTranslations('adminPatients');
 
   const columns = [
@@ -88,11 +89,11 @@ export function PatientTable({
     <div className="overflow-x-auto flex-1">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="bg-[#f6f7f8]/70">
+          <tr className="bg-surface/70">
             {columns.map((col, i) => (
               <th
                 key={col}
-                className={`px-4 py-3.5 text-xs font-semibold text-[#94a3b8] uppercase tracking-wider whitespace-nowrap ${i === columns.length - 1 ? 'text-right' : ''
+                className={`px-4 py-3.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider whitespace-nowrap ${i === columns.length - 1 ? 'text-right' : ''
                   }`}
               >
                 {col}
@@ -100,23 +101,23 @@ export function PatientTable({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#f0f3f4]">
+        <tbody className="divide-y divide-border">
           {loading ? (
             Array.from({ length: 8 }).map((_, i) => (
               <tr key={i} className="animate-pulse">
                 <td className="px-4 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="size-9 rounded-full bg-slate-200 shrink-0" />
-                    <div className="h-4 bg-slate-200 rounded w-28" />
+                    <div className="size-9 rounded-full bg-fill-strong shrink-0" />
+                    <div className="h-4 bg-fill-strong rounded w-28" />
                   </div>
                 </td>
                 {Array.from({ length: 8 }).map((_, j) => (
                   <td key={j} className="px-4 py-4">
-                    <div className="h-4 bg-slate-200 rounded w-20" />
+                    <div className="h-4 bg-fill-strong rounded w-20" />
                   </td>
                 ))}
                 <td className="px-4 py-4">
-                  <div className="h-4 bg-slate-200 rounded w-28 ml-auto" />
+                  <div className="h-4 bg-fill-strong rounded w-28 ml-auto" />
                 </td>
               </tr>
             ))
@@ -124,7 +125,7 @@ export function PatientTable({
             <tr>
               <td
                 colSpan={columns.length}
-                className="px-4 py-16 text-center text-sm text-[#94a3b8]"
+                className="px-4 py-16 text-center text-sm text-muted-foreground"
               >
                 {t('table.empty')}
               </td>
@@ -133,12 +134,12 @@ export function PatientTable({
             patients.map((patient) => (
               <tr
                 key={patient.id}
-                className="hover:bg-[#f6f7f8]/50 transition-colors group"
+                className="hover:bg-surface/50 transition-colors group"
               >
                 {/* Patient */}
                 <td className="px-4 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="size-9 rounded-full bg-slate-100 shrink-0 overflow-hidden flex items-center justify-center">
+                    <div className="size-9 rounded-full bg-muted shrink-0 overflow-hidden flex items-center justify-center">
                       {patient.avatar ? (
                         <Image
                           src={patient.avatar}
@@ -148,54 +149,54 @@ export function PatientTable({
                           className="object-cover size-full"
                         />
                       ) : (
-                        <div className="size-10 rounded-full flex items-center justify-center font-bold text-sm border shrink-0 bg-blue-100 text-blue-600 border-blue-200">
+                        <div className="size-10 rounded-full flex items-center justify-center font-bold text-sm border shrink-0 bg-soft text-primary border-primary/25">
                           {getInitials(patient.fullName)}
                         </div>
                       )}
                     </div>
                     <div>
-                      <p className="font-medium text-[#111518] text-sm whitespace-nowrap">
+                      <p className="font-medium text-foreground text-sm whitespace-nowrap">
                         {patient.fullName}
                       </p>
                       {patient.email && (
-                        <p className="text-xs text-[#94a3b8] whitespace-nowrap">{patient.email}</p>
+                        <p className="text-xs text-muted-foreground whitespace-nowrap">{patient.email}</p>
                       )}
                     </div>
                   </div>
                 </td>
 
                 {/* DOB */}
-                <td className="px-4 py-4 text-sm text-[#64748b] whitespace-nowrap">
+                <td className="px-4 py-4 text-sm text-muted-foreground whitespace-nowrap">
                   {patient.dateOfBirth ?? '—'}
                 </td>
 
                 {/* Gender */}
-                <td className="px-4 py-4 text-sm text-[#64748b]">
-                  {patient.gender ?? '—'}
+                <td className="px-4 py-4 text-sm text-muted-foreground">
+                  {patient.gender ? tGender(patient.gender as Gender) : '—'}
                 </td>
 
                 {/* Phone */}
-                <td className="px-4 py-4 text-sm text-[#64748b] whitespace-nowrap">
+                <td className="px-4 py-4 text-sm text-muted-foreground whitespace-nowrap">
                   {patient.phone ?? '—'}
                 </td>
 
                 {/* Blood type */}
-                <td className="px-4 py-4 text-sm text-[#64748b]">
+                <td className="px-4 py-4 text-sm text-muted-foreground">
                   {patient.bloodType ?? '—'}
                 </td>
 
                 {/* Last visit */}
-                <td className="px-4 py-4 text-sm text-[#64748b] whitespace-nowrap">
+                <td className="px-4 py-4 text-sm text-muted-foreground whitespace-nowrap">
                   {patient.lastVisit ?? '—'}
                 </td>
 
                 {/* Next appointment */}
-                <td className="px-4 py-4 text-sm text-[#64748b] whitespace-nowrap">
+                <td className="px-4 py-4 text-sm text-muted-foreground whitespace-nowrap">
                   {patient.nextAppointment ?? '—'}
                 </td>
 
                 {/* Doctor */}
-                <td className="px-4 py-4 text-sm text-[#64748b] whitespace-nowrap">
+                <td className="px-4 py-4 text-sm text-muted-foreground whitespace-nowrap">
                   {patient.assignedDoctor ?? '—'}
                 </td>
 
@@ -204,7 +205,6 @@ export function PatientTable({
                   <StatusBadge
                     status={patient.status}
                     isActive={patient.isActive}
-                    t={t}
                   />
                 </td>
 
@@ -214,21 +214,21 @@ export function PatientTable({
                     <button
                       onClick={() => onViewProfile?.(patient)}
                       title={t('table.actions.viewProfile')}
-                      className="p-1.5 text-[#94a3b8] hover:text-[#1392ec] transition-colors rounded-lg hover:bg-[#1392ec]/10 cursor-pointer"
+                      className="p-1.5 text-muted-foreground hover:text-primary transition-colors rounded-lg hover:bg-soft cursor-pointer"
                     >
                       <EyeIcon size={18} />
                     </button>
                     <button
                       onClick={() => onMedicalHistory?.(patient)}
                       title={t('table.actions.medicalHistory')}
-                      className="p-1.5 text-[#94a3b8] hover:text-[#1392ec] transition-colors rounded-lg hover:bg-[#1392ec]/10 cursor-pointer"
+                      className="p-1.5 text-muted-foreground hover:text-primary transition-colors rounded-lg hover:bg-soft cursor-pointer"
                     >
                       <ClipboardTextIcon size={18} />
                     </button>
                     <button
                       onClick={() => onEdit?.(patient)}
                       title={t('table.actions.edit')}
-                      className="p-1.5 text-[#94a3b8] hover:text-[#1392ec] transition-colors rounded-lg hover:bg-[#1392ec]/10 cursor-pointer"
+                      className="p-1.5 text-muted-foreground hover:text-primary transition-colors rounded-lg hover:bg-soft cursor-pointer"
                     >
                       <PencilSimpleIcon size={18} />
                     </button>

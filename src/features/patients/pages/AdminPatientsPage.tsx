@@ -97,10 +97,10 @@ export default function AdminPatientsPage() {
       <PatientKpiCards data={kpiData} loading={loadingKpi} />
 
       {/* Patient Records Table */}
-      <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-sm overflow-hidden flex flex-col relative min-h-100">
+      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden flex flex-col relative min-h-100">
         {loadingList && (
-          <div className="absolute inset-0 bg-white/60 z-10 flex items-center justify-center backdrop-blur-[1px]">
-            <CircleNotchIcon size={32} className="text-[#1392ec] animate-spin" />
+          <div className="absolute inset-0 bg-card z-10 flex items-center justify-center backdrop-blur-[1px]">
+            <CircleNotchIcon size={32} className="text-primary animate-spin" />
           </div>
         )}
 

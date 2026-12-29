@@ -62,7 +62,10 @@
       "item2": "Basic Vitals & ECG",
       "item3": "Digital Health Report",
       "item4": "Prescription Management"
-    }
+    },
+    "defaultOverview": "For {name}, the doctor takes your history, examines you and explains the result in the same visit.",
+    "defaultCare": "If you need further tests, the doctor explains why and what they cost before anything is done.",
+    "specialist": "Specialist"
   },
   "actions": {
     "bookNow": "Book Now",
@@ -105,5 +108,6 @@
       "price": "150,000 VND",
       "duration": "15 mins"
     }
-  }
+  },
+  "defaultDescription": "Examination and advice by our doctors."
 }

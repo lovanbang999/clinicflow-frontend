@@ -77,8 +77,8 @@ export function SuspendAccountDialog<TAccount extends { id: string; isActive: bo
               className={cn(
                 'size-9 rounded-xl flex items-center justify-center shrink-0',
                 isSuspending
-                  ? 'bg-amber-50 text-amber-600'
-                  : 'bg-emerald-50 text-emerald-600',
+                  ? 'bg-warn-soft text-warn'
+                  : 'bg-done-soft text-done',
               )}
             >
               {isSuspending ? (
@@ -96,9 +96,9 @@ export function SuspendAccountDialog<TAccount extends { id: string; isActive: bo
         <div className="px-6 py-5 space-y-4">
           {/* Self-lock warning */}
           {isSelf && (
-            <div className="flex items-start gap-3 p-3 bg-red-50 border border-red-200 rounded-xl">
-              <WarningCircleIcon size={18} className="text-red-500 mt-0.5 shrink-0" weight="fill" />
-              <p className="text-sm text-red-700 font-medium">
+            <div className="flex items-start gap-3 p-3 bg-destructive-soft border border-destructive/25 rounded-xl">
+              <WarningCircleIcon size={18} className="text-destructive mt-0.5 shrink-0" weight="fill" />
+              <p className="text-sm text-destructive font-medium">
                 {labels.selfLockWarning}
               </p>
             </div>
@@ -106,7 +106,7 @@ export function SuspendAccountDialog<TAccount extends { id: string; isActive: bo
 
           {/* Description */}
           {!isSelf && (
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-muted-ink">
               {labels.description}
             </p>
           )}
@@ -114,9 +114,9 @@ export function SuspendAccountDialog<TAccount extends { id: string; isActive: bo
           {/* Reason input — only when suspending */}
           {isSuspending && !isSelf && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <label className="text-xs font-medium text-muted-foreground">
                 {labels.reason}{' '}
-                <span className="text-red-500">*</span>
+                <span className="text-destructive">*</span>
               </label>
               <textarea
                 rows={3}
@@ -129,22 +129,22 @@ export function SuspendAccountDialog<TAccount extends { id: string; isActive: bo
                 className={cn(
                   'w-full px-3 py-2 text-sm border rounded-xl resize-none focus:outline-none focus:ring-2 transition-all',
                   reasonError
-                    ? 'border-red-400 focus:ring-red-200 focus:border-red-400'
-                    : 'border-slate-200 focus:ring-[#1392ec]/20 focus:border-[#1392ec]',
+                    ? 'border-destructive focus:ring-destructive/25 focus:border-destructive'
+                    : 'border-border focus:ring-primary/25 focus:border-primary',
                 )}
               />
               {reasonError && (
-                <p className="text-xs text-red-500">{labels.reasonRequired}</p>
+                <p className="text-xs text-destructive">{labels.reasonRequired}</p>
               )}
             </div>
           )}
         </div>
 
-        <DialogFooter className="px-6 py-4 border-t border-slate-100">
+        <DialogFooter className="px-6 py-4 border-t border-border">
           <button
             onClick={() => onOpenChange(false)}
             disabled={loading}
-            className="px-5 py-2 rounded-xl text-sm font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all cursor-pointer disabled:opacity-50"
+            className="px-5 py-2 rounded-xl text-sm font-semibold text-muted-ink border border-border hover:bg-surface transition-all cursor-pointer disabled:opacity-50"
           >
             {labels.cancel}
           </button>
@@ -152,14 +152,14 @@ export function SuspendAccountDialog<TAccount extends { id: string; isActive: bo
             onClick={handleConfirm}
             disabled={loading || !canConfirm}
             className={cn(
-              'flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold text-white transition-all shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+              'flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold text-primary-foreground transition-all shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
               isSuspending
-                ? 'bg-amber-600 hover:bg-amber-700 shadow-amber-200'
-                : 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-200',
+                ? 'bg-warn hover:bg-warn/90 '
+                : 'bg-done hover:bg-done/90 ',
             )}
           >
             {loading && (
-              <span className="size-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+              <span className="size-4 rounded-full border-2 border-card/30 border-t-card animate-spin" />
             )}
             {labels.confirm}
           </button>

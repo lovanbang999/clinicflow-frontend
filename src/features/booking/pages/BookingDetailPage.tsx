@@ -3,10 +3,8 @@
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { use, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { useLocale } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
-import { format, isValid } from 'date-fns';
-import { vi, enUS } from 'date-fns/locale';
+import { isValid } from 'date-fns';
 import { bookingsApi } from '@/features/booking/api/bookings';
 import { Booking, BookingStatus } from '@/types';
 import {
@@ -31,20 +29,20 @@ import { DetailHero } from '@/features/booking/components/my-bookings/detail/Det
 import { DetailSectionCard, DetailInfoRow } from '@/features/booking/components/my-bookings/detail/DetailSection';
 import { DetailSkeleton } from '@/features/booking/components/my-bookings/detail/DetailSkeleton';
 import { BookingCancelDialog } from '@/features/booking/components/my-bookings/BookingCancelDialog';
-import { formatLocaleCurrency } from '@/lib/utils/formatters';
+import { useFormat } from '@/hooks/useFormat';
 
 interface BookingDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
 export default function BookingDetailPage({ params }: BookingDetailPageProps) {
+  const tIcon = useTranslations('ui.iconButtons');
+  const formats = useFormat();
   const { id } = use(params);
 
   const td = useTranslations('booking.detail');
   const doctorName = useDoctorName();
   const router = useRouter();
-  const locale = useLocale();
-  const dateLocale = locale === 'vi' ? vi : enUS;
   const { cancelBooking } = useBookings();
 
   const [booking, setBooking] = useState<Booking | null>(null);
@@ -97,13 +95,13 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
   if (error || !booking) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 flex flex-col items-center text-center gap-4">
-        <div className="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center">
-          <WarningIcon size={28} weight="fill" className="text-red-400" />
+        <div className="w-14 h-14 rounded-2xl bg-destructive-soft flex items-center justify-center">
+          <WarningIcon size={28} weight="fill" className="text-destructive" />
         </div>
-        <p className="text-base font-semibold text-slate-700 dark:text-slate-300">{td('notFound')}</p>
+        <p className="text-base font-semibold text-muted-ink">{td('notFound')}</p>
         <button
           onClick={() => router.back()}
-          className="px-4 py-2 bg-[#1570EF] text-white text-sm font-semibold rounded-xl cursor-pointer"
+          className="px-4 py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-xl cursor-pointer"
         >
           {td('backToList')}
         </button>
@@ -116,11 +114,11 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
   const createdAt = new Date(booking.createdAt);
 
   const formattedDate = isValid(bookingDate)
-    ? format(bookingDate, 'dd MMMM yyyy', { locale: dateLocale })
+    ? formats.date(bookingDate)
     : booking.bookingDate || '—';
 
   const formattedCreated = isValid(createdAt)
-    ? format(createdAt, 'dd/MM/yyyy · HH:mm', { locale: dateLocale })
+    ? formats.dateTime(createdAt)
     : '—';
     
   const timeRange = booking.startTime 
@@ -132,7 +130,7 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
     : '—';
     
   const price = booking.service?.price != null
-    ? formatLocaleCurrency(booking.service.price, locale)
+    ? formats.money(booking.service.price)
     : '—';
 
   return (
@@ -142,12 +140,13 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
         {/* Header Navigation */}
         <div className="flex items-center gap-3">
           <button
+            aria-label={tIcon('back')}
             onClick={() => router.back()}
-            className="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer shadow-sm"
+            className="w-8 h-8 rounded-xl bg-card border border-border flex items-center justify-center text-muted-foreground hover:bg-surface hover:text-foreground transition-colors cursor-pointer shadow-sm"
           >
-            <ArrowLeftIcon size={17} weight="bold" />
+            <ArrowLeftIcon size={17} />
           </button>
-          <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">{td('title')}</h1>
+          <h1 className="text-lg font-bold text-foreground">{td('title')}</h1>
         </div>
 
         {/* Hero Card */}
@@ -199,7 +198,7 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
           <DetailInfoRow 
             icon={NoteIcon} 
             label={td('patientNotes')} 
-            value={<span className={!booking.patientNotes ? 'text-slate-400 italic font-normal' : ''}>
+            value={<span className={!booking.patientNotes ? 'text-muted-foreground italic font-normal' : ''}>
               {booking.patientNotes ?? td('noNotes')}
             </span>}
           />
@@ -212,8 +211,8 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
               icon={ChatsIcon} 
               label={td('doctorNotes')} 
               value={booking.doctorNotes}
-              iconColor="text-[#1570EF]"
-              bgColor="bg-blue-50"
+              iconColor="text-primary"
+              bgColor="bg-soft"
             />
           </DetailSectionCard>
         )}
@@ -222,7 +221,7 @@ export default function BookingDetailPage({ params }: BookingDetailPageProps) {
         {canCancel && (
           <button
             onClick={() => setShowCancelDialog(true)}
-            className="w-full py-3 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 text-sm font-semibold rounded-2xl transition-colors cursor-pointer flex items-center justify-center gap-2"
+            className="w-full py-3 border border-destructive/25 text-destructive bg-destructive-soft hover:bg-destructive-soft text-sm font-semibold rounded-2xl transition-colors cursor-pointer flex items-center justify-center gap-2"
           >
             <XCircleIcon size={18} weight="fill" />
             {td('cancelAppointment')}

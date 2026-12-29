@@ -11,8 +11,12 @@ import { PersonalInfoTab } from '@/features/doctors/components/settings/Personal
 import { ProfessionalTab } from '@/features/doctors/components/settings/ProfessionalTab';
 import { SecurityTab } from '@/features/doctors/components/settings/SecurityTab';
 import { usePermissions } from '@/lib/auth/usePermissions';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 export default function DoctorSettingsPage() {
+  const tTerm = useTranslations('ui.terms');
+  const doctorName = useDoctorName();
+  const tIcon = useTranslations('ui.iconButtons');
   const t = useTranslations('doctorSettings');
   const tProf = useTranslations('doctorSettings.professional');
   const tSec = useTranslations('doctorSettings.security');
@@ -142,38 +146,39 @@ export default function DoctorSettingsPage() {
     <div className="mx-auto py-6 px-8 space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="size-9 rounded-xl bg-[#1392ec]/10 text-[#1392ec] flex items-center justify-center">
-          <UserCircleIcon size={20} weight="duotone" />
+        <div className="size-9 rounded-xl bg-soft text-primary flex items-center justify-center">
+          <UserCircleIcon size={20} />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-slate-900">{t('title')}</h1>
-          <p className="text-xs text-slate-500 mt-0.5">{t('subtitle')}</p>
+          <h1 className="text-xl font-bold text-foreground">{t('title')}</h1>
+          <p className="text-xs text-muted-foreground mt-0.5">{t('subtitle')}</p>
         </div>
       </div>
 
       {/* Avatar + Basic Info Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <div className="bg-card rounded-2xl border border-border shadow-sm p-6">
         <div className="flex items-center gap-5">
           <div className="relative shrink-0">
             {displayAvatar ? (
-              <div className="size-20 rounded-full overflow-hidden border-2 border-white shadow-md relative">
+              <div className="size-20 rounded-full overflow-hidden border-2 border-card shadow-md relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={displayAvatar}
-                  alt="Avatar"
+                  alt={tTerm('photo')}
                   className="size-20 object-cover"
                 />
               </div>
             ) : (
-              <div className="size-20 rounded-full bg-[#0f75bd] flex items-center justify-center text-white text-2xl font-bold shadow-md">
+              <div className="size-20 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-2xl font-bold shadow-md">
                 {initials}
               </div>
             )}
             <button
+              aria-label={tIcon('changePhoto')}
               onClick={() => fileInputRef.current?.click()}
-              className="absolute bottom-0 right-0 size-7 bg-white border border-slate-200 rounded-full flex items-center justify-center text-[#1392ec] hover:bg-blue-50 shadow-sm cursor-pointer transition-colors"
+              className="absolute bottom-0 right-0 size-7 bg-card border border-border rounded-full flex items-center justify-center text-primary hover:bg-soft shadow-sm cursor-pointer transition-colors"
             >
-              <CameraIcon size={14} weight="bold" />
+              <CameraIcon size={14} />
             </button>
             <input
               ref={fileInputRef}
@@ -184,12 +189,12 @@ export default function DoctorSettingsPage() {
             />
           </div>
           <div>
-            <p className="font-bold text-slate-900 text-lg">{user?.fullName}</p>
-            <p className="text-sm text-slate-500">{user?.email}</p>
+            <p className="font-bold text-foreground text-lg">{doctorName(user?.fullName)}</p>
+            <p className="text-sm text-muted-foreground">{user?.email}</p>
             {specialties.length > 0 && (
               <div className="flex gap-1.5 mt-2 flex-wrap">
                 {specialties.map((sp) => (
-                  <span key={sp} className="text-xs bg-blue-50 text-blue-700 border border-blue-100 px-2 py-0.5 rounded-full cursor-default">
+                  <span key={sp} className="text-xs bg-soft text-primary border border-primary/25 px-2 py-0.5 rounded-full cursor-default">
                     {sp}
                   </span>
                 ))}
@@ -200,7 +205,7 @@ export default function DoctorSettingsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 bg-slate-100 p-1 rounded-xl">
+      <div className="flex gap-1 bg-muted p-1 rounded-xl">
         {([
           { id: 'info', label: t('tabs.personalInfo'), icon: UserCircleIcon },
           { id: 'professional', label: t('tabs.professionalProfile'), icon: StethoscopeIcon },
@@ -211,8 +216,8 @@ export default function DoctorSettingsPage() {
             onClick={() => setActiveTab(id)}
             className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
               activeTab === id
-                ? 'bg-white text-[#1392ec] shadow-sm'
-                : 'text-slate-500 hover:text-slate-800'
+                ? 'bg-card text-primary shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <Icon size={15} weight={activeTab === id ? 'fill' : 'regular'} />

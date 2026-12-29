@@ -67,7 +67,7 @@
     "description": "Experience a new standard of medical excellence. Connect with compassionate specialists and manage your family's health with ease and confidence in our state-of-the-art facilities.",
     "cta": "Schedule Visit",
     "phone": "+84 912 345 678",
-    "doctorCount": "2,000+ Doctors",
+    "doctorCount": "{count, plural, one {# doctor} other {# doctors}}",
     "doctorSubtext": "Ready to help you today",
     "statusLabel": "Status",
     "statusValue": "Clinic Open",
@@ -126,7 +126,9 @@
       "description": "Comprehensive care for infants, children, and adolescents in a friendly environment.",
       "price": "From 250,000 VND",
       "duration": "30 mins"
-    }
+    },
+    "priceFrom": "From {price}",
+    "none": "No services are open right now."
   },
   "cta": {
     "title": "Your Health is Our Priority",
@@ -135,7 +137,7 @@
     "secondaryButton": "Find a Location"
   },
   "footer": {
-    "tagline": "Providing world-class healthcare services with a focus on patient comfort and advanced medical treatments.",
+    "tagline": "A private outpatient clinic. Book ahead, be seen on time, know the price first.",
     "copyright": "© {year} {brand}. All rights reserved.",
     "patients": "Patients",
     "findDoctor": "Find a Doctor",
@@ -152,12 +154,14 @@
     "termsOfService": "Terms of Service",
     "hipaaCompliance": "HIPAA Compliance",
     "cookiePolicy": "Cookie Policy",
-    "emergency": "In case of emergency, dial 115"
+    "emergency": "In case of emergency, dial 115",
+    "services": "Services"
   },
   "specialists": {
     "title": "Our Leading Specialists",
     "subtitle": "Consult with world-class experts across various medical fields.",
-    "bookAppointment": "Book Appointment"
+    "bookAppointment": "Book Appointment",
+    "new": "New"
   },
   "howItWorks": {
     "title": "How Booking Works",
@@ -187,7 +191,10 @@
     "monFri": "Mon - Fri:",
     "saturday": "Saturday:",
     "sunday": "Sunday:",
-    "closed": "Closed"
+    "closed": "Closed",
+    "address": "175 Tay Son, Trung Liet, Dong Da, Hanoi",
+    "directions": "Directions",
+    "map": "Map to the clinic"
   },
   "about": {
     "title": "About {brand}",
@@ -195,7 +202,7 @@
     "story": {
       "title": "Our Story",
       "p1": "Founded in 2020, {brand} began with a simple yet powerful vision: to make high-quality healthcare accessible, efficient, and patient-friendly through digital innovation.",
-      "p2": "We believe that technology should empower the relationship between doctors and patients, not replace it. Our platform is designed to minimize administrative burdens, allowing healthcare providers to focus on what matters most—your health."
+      "p2": "We believe that technology should empower the relationship between doctors and patients, not replace it. Our platform is designed to minimize administrative burdens, allowing healthcare providers to focus on what matters most: your health."
     },
     "mission": {
       "title": "Our Mission",

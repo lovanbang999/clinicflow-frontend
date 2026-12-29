@@ -12,10 +12,10 @@ export function StepIndicator({ currentIndex, totalSteps = 3 }: StepIndicatorPro
           className={[
             'h-2 rounded-full transition-all duration-300',
             i === currentIndex
-              ? 'w-6 bg-blue-600'
+              ? 'w-6 bg-primary'
               : i < currentIndex
-                ? 'w-2 bg-blue-300'
-                : 'w-2 bg-slate-200',
+                ? 'w-2 bg-primary'
+                : 'w-2 bg-fill-strong',
           ].join(' ')}
         />
       ))}

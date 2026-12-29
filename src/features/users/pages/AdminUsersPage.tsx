@@ -120,10 +120,10 @@ export default function AdminUsersPage() {
       <AdminUserStats stats={stats} loadingStats={loadingStats} />
 
       {/* Table card */}
-      <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-sm overflow-hidden flex flex-col relative min-h-[400px]">
+      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden flex flex-col relative min-h-[400px]">
         {loadingList && (
-          <div className="absolute inset-0 bg-white/50 z-10 flex items-center justify-center backdrop-blur-[1px]">
-            <CircleNotchIcon size={32} className="text-[#1392ec] animate-spin" />
+          <div className="absolute inset-0 bg-card/50 z-10 flex items-center justify-center backdrop-blur-[1px]">
+            <CircleNotchIcon size={32} className="text-primary animate-spin" />
           </div>
         )}
 

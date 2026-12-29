@@ -4,10 +4,10 @@
   "modeToggle": {
     "consultationTitle": "Consultation Visit",
     "consultationDesc": "Patient doesn't know what they need. Doctor will assess and order services after.",
-    "consultationTag": "Flow B1 → B2 → B3",
+    "consultationTag": "Check-in, consultation, then orders",
     "directServiceTitle": "Direct Service Booking",
     "directServiceDesc": "Patient already knows what test / specialist exam they need. Collect payment & issue queue number now.",
-    "directServiceTag": "Flow B3 → B4"
+    "directServiceTag": "Payment, then the service"
   },
   "patient": {
     "title": "Patient Selection",
@@ -76,11 +76,11 @@
     "doctorBadge": "Doctor",
     "selectedCount": "{count} service(s) selected",
     "dutyDoctorLabel": "Duty Doctor",
-    "dutyDoctorNote": "Patient does not need to see this doctor — for record signing & result receipt only",
+    "dutyDoctorNote": "Patient does not need to see this doctor, for record signing & result receipt only",
     "dutyDoctorSelect": "Select",
     "dutyDoctorSelected": "Selected",
     "onDutyBadge": "On Duty",
-    "flowNote": "Collect payment immediately after this step. Create LAB Invoice, assign queue number, print ticket. Patient goes directly to the service room — no consultation needed.",
+    "flowNote": "Collect payment immediately after this step. Create LAB Invoice, assign queue number, print ticket. Patient goes directly to the service room, no consultation needed.",
     "submitBtn": "Confirm & Collect Payment",
     "submitting": "Processing...",
     "errorSelectServices": "Please select at least 1 service",

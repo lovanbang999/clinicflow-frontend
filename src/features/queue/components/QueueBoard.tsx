@@ -20,6 +20,7 @@ import { MoneyIcon } from '@phosphor-icons/react';
 import { useQueue } from '@/features/queue/hooks/useQueue';
 import { BookingStatus } from '@/types';
 import { usePermissions } from '@/lib/auth/usePermissions';
+import { ConnectionNotice } from '@/components/ui/connection-notice';
 
 interface QueueBoardProps {
   doctorId?: string;
@@ -28,6 +29,7 @@ interface QueueBoardProps {
 }
 
 export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: QueueBoardProps) {
+  const tTerm = useTranslations('ui.terms');
   const t = useTranslations('receptionistQueue.board');
   const allowed = usePermissions();
   const canMarkNoShow = allowed('queue.manage', 'visit.examine');
@@ -37,6 +39,8 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
     stats,
     isLoading,
     isConnected,
+    isLost,
+    fetchQueueData,
     callPatient,
     markNoShow
   } = useQueue(doctorId);
@@ -77,27 +81,27 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
   const getStatusConfig = (status: BookingStatus) => {
     switch (status) {
       case BookingStatus.CHECKED_IN:
-        return { color: 'bg-blue-100 text-blue-700 font-bold border-blue-200', text: t('status.waiting') };
+        return { color: 'bg-soft text-primary font-bold border-primary/25', text: t('status.waiting') };
       case BookingStatus.IN_PROGRESS:
-        return { color: 'bg-emerald-100 text-emerald-700 font-bold border-emerald-200 animate-pulse', text: t('status.examining') };
+        return { color: 'bg-done-soft text-done font-bold border-done/25 animate-pulse', text: t('status.examining') };
       case BookingStatus.COMPLETED:
-        return { color: 'bg-slate-100 text-slate-500 font-medium border-slate-200', text: t('status.completed') };
+        return { color: 'bg-muted text-muted-foreground font-medium border-border', text: t('status.completed') };
       case BookingStatus.NO_SHOW:
-        return { color: 'bg-rose-50 text-rose-600 font-bold border-rose-100', text: t('status.noShow') };
+        return { color: 'bg-destructive-soft text-destructive font-bold border-destructive/25', text: t('status.noShow') };
       default:
         // Try translating via status key if defined
-        return { color: 'bg-slate-50 text-slate-400', text: status };
+        return { color: 'bg-surface text-muted-foreground', text: status };
     }
   };
 
   if (!doctorId) {
     return (
-      <div className="flex flex-col items-center justify-center h-64 bg-slate-50/50 rounded-3xl border border-dashed border-slate-300 p-8 text-center mt-4">
-        <div className="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center mb-4">
-          <UsersIcon size={32} className="text-slate-400" />
+      <div className="flex flex-col items-center justify-center h-64 bg-surface/50 rounded-3xl border border-dashed border-input p-8 text-center mt-4">
+        <div className="w-16 h-16 rounded-2xl bg-card shadow-sm flex items-center justify-center mb-4">
+          <UsersIcon size={32} className="text-muted-foreground" />
         </div>
-        <p className="text-slate-600 font-medium">{t('selectDoctor')}</p>
-        <p className="text-slate-400 text-sm mt-1">{t('selectDoctorDesc')}</p>
+        <p className="text-muted-ink font-medium">{t('selectDoctor')}</p>
+        <p className="text-muted-foreground text-sm mt-1">{t('selectDoctorDesc')}</p>
       </div>
     );
   }
@@ -109,78 +113,77 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
     <div className="space-y-6">
       {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm col-span-2 flex flex-col justify-center relative overflow-hidden">
+        <div className="bg-card p-5 rounded-2xl border border-border shadow-sm col-span-2 flex flex-col justify-center relative overflow-hidden">
           <div className="absolute top-0 right-0 p-4 opacity-5">
             <UsersIcon size={80} weight="fill" />
           </div>
           <div className="relative z-10 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-soft flex items-center justify-center text-primary shrink-0">
               <UsersIcon size={24} weight="fill" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-500">{t('stats.totalInQueue')}</p>
+              <p className="text-sm font-semibold text-muted-foreground">{t('stats.totalInQueue')}</p>
               <div className="flex items-baseline gap-2">
-                <p className="text-3xl font-extrabold text-slate-900">{stats?.totalQueued || 0}</p>
-                <span className="text-sm text-slate-400 font-medium mt-1 pr-2">{t('patientsUnit')}</span>
+                <p className="text-3xl font-bold text-foreground">{stats?.totalQueued || 0}</p>
+                <span className="text-sm text-muted-foreground font-medium mt-1 pr-2">{t('patientsUnit')}</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm col-span-2 flex items-center gap-4 relative overflow-hidden">
-          <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 shrink-0">
+        <div className="bg-card p-5 rounded-2xl border border-border shadow-sm col-span-2 flex items-center gap-4 relative overflow-hidden">
+          <div className="w-12 h-12 rounded-xl bg-warn-soft flex items-center justify-center text-warn shrink-0">
             <ClockIcon size={24} weight="fill" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-slate-500">{t('stats.avgWaitTime')}</p>
+            <p className="text-sm font-semibold text-muted-foreground">{t('stats.avgWaitTime')}</p>
             <div className="flex items-baseline gap-2">
-              <p className="text-3xl font-extrabold text-slate-900">{stats?.averageWaitTimeMinutes || 0}</p>
-              <span className="text-sm text-slate-400 font-medium mt-1 pr-2">{t('timeUnit.minutes')}</span>
+              <p className="text-3xl font-bold text-foreground">{stats?.averageWaitTimeMinutes || 0}</p>
+              <span className="text-sm text-muted-foreground font-medium mt-1 pr-2">{t('timeUnit.minutes')}</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Operational Dashboard Split */}
+      <ConnectionNotice isLost={isLost} onReload={() => void fetchQueueData()} />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         {/* LEFT COLUMN: Currently Serving (Dominant Card) */}
         <div className="lg:col-span-4 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse ring-4 ring-emerald-500/20" />
+            <h3 className="font-bold text-foreground flex items-center gap-2">
+              <div className="w-2.5 h-2.5 rounded-full bg-done animate-pulse ring-4 ring-done/25" />
               {doctorName ? `${t('inExamLabel')} - ${doctorName}` : t('inExamLabel')}
             </h3>
-            {isConnected ? (
-              <span className="text-[10px] uppercase tracking-wider font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">{t('live')}</span>
-            ) : (
-              <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 bg-slate-50 px-2 py-0.5 rounded-md">{t('offline')}</span>
+            {isConnected && (
+              <span className="rounded-md bg-done-soft px-2 py-0.5 text-xs font-medium text-done">{t('live')}</span>
             )}
           </div>
 
           {isLoading ? (
-            <div className="bg-slate-50 h-40 rounded-2xl border-2 border-slate-100 animate-pulse" />
+            <div className="bg-surface h-40 rounded-2xl border-2 border-border animate-pulse" />
           ) : inProgressItems.length > 0 ? (
             <div className="space-y-3">
               {inProgressItems.map(item => (
-                <div key={item.id} className="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm relative overflow-hidden group">
-                  <div className="absolute -right-6 -top-6 text-emerald-500/10 group-hover:scale-110 transition-transform duration-500">
+                <div key={item.id} className="bg-done-soft p-5 rounded-2xl border-2 border-done/25 shadow-sm relative overflow-hidden group">
+                  <div className="absolute -right-6 -top-6 text-done transition-transform duration-500">
                     <UsersIcon size={120} weight="fill" />
                   </div>
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="inline-flex w-10 h-10 items-center justify-center rounded-xl text-lg font-black bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
+                      <span className="inline-flex w-10 h-10 items-center justify-center rounded-xl text-lg font-bold bg-done text-card shadow-lg">
                         {item.queuePosition}
                       </span>
-                      <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-md uppercase tracking-wide">
+                      <span className="text-xs font-medium text-done bg-done-soft px-2 py-1 rounded-md">
                         {t('inRoom')}
                       </span>
                     </div>
-                    <p className="font-extrabold text-lg text-slate-900 truncate">
-                      {item.booking.patientProfile?.fullName || 'N/A'}
+                    <p className="font-bold text-lg text-foreground truncate">
+                      {item.booking.patientProfile?.fullName || '—'}
                     </p>
-                    <p className="text-sm font-medium text-emerald-600/80 mt-1 flex items-center gap-1.5">
-                      <CheckIcon size={16} weight="bold" />
+                    <p className="text-sm font-medium text-done mt-1 flex items-center gap-1.5">
+                      <CheckIcon size={16} />
                       Code: {item.booking.bookingCode}
                     </p>
 
@@ -188,10 +191,10 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
                       <div className="mt-5">
                         <button
                           onClick={() => handleCompleteVisit()}
-                          className="w-full bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer"
+                          className="w-full bg-done hover:bg-done/90 text-card px-4 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                         >
                           {t('completeVisit')}
-                          <CheckIcon size={16} weight="bold" />
+                          <CheckIcon size={16} />
                         </button>
                       </div>
                     )}
@@ -200,26 +203,26 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
               ))}
             </div>
           ) : (
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center flex flex-col items-center justify-center min-h-[160px]">
-              <div className="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
-                <CheckIcon size={24} className="text-slate-300" weight="bold" />
+            <div className="bg-card p-6 rounded-2xl border border-border shadow-sm text-center flex flex-col items-center justify-center min-h-[160px]">
+              <div className="w-12 h-12 rounded-full bg-surface flex items-center justify-center mb-3">
+                <CheckIcon size={24} className="text-muted-foreground" />
               </div>
-              <p className="font-medium text-slate-500">{t('emptyClinic')}</p>
-              <p className="text-xs text-slate-400 mt-1">{t('waitingForNext')}</p>
+              <p className="font-medium text-muted-foreground">{t('emptyClinic')}</p>
+              <p className="text-xs text-muted-foreground mt-1">{t('waitingForNext')}</p>
             </div>
           )}
         </div>
 
         {/* RIGHT COLUMN: Waiting List Table */}
         <div className="lg:col-span-8 flex flex-col h-full">
-          <h3 className="font-bold text-slate-800 mb-4 pb-1 border-b border-transparent">{t('waitingList')} ({waitingItems.length})</h3>
+          <h3 className="font-bold text-foreground mb-4 pb-1 border-b border-transparent">{t('waitingList')} ({waitingItems.length})</h3>
 
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex-1 flex flex-col">
+          <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden flex-1 flex flex-col">
             <div className="overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
-                  <tr className="text-[11px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50/80 border-b border-slate-100">
-                    <th className="px-5 py-3 w-16 text-center">STT</th>
+                  <tr className="text-xs font-medium text-muted-foreground bg-surface/80 border-b border-border">
+                    <th className="px-5 py-3 w-16 text-center">{tTerm('number')}</th>
                     <th className="px-5 py-3">{t('table.patient')}</th>
                     <th className="px-5 py-3">{t('table.status')}</th>
                     <th className="px-5 py-3">{t('table.waitTime')}</th>
@@ -227,19 +230,19 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
                     <th className="px-5 py-3 text-right">{t('table.actions')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border">
                   {isLoading ? (
                     <tr>
-                      <td colSpan={5} className="px-5 py-10 text-center text-slate-400">
+                      <td colSpan={5} className="px-5 py-10 text-center text-muted-foreground">
                         <div className="flex items-center justify-center gap-2 text-sm font-medium">
-                          <span className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+                          <span className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                           {t('loadingList')}
                         </div>
                       </td>
                     </tr>
                   ) : waitingItems.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-5 py-12 text-center text-slate-400">
+                      <td colSpan={5} className="px-5 py-12 text-center text-muted-foreground">
                         <p className="text-sm font-medium">{t('noData')}</p>
                       </td>
                     </tr>
@@ -247,25 +250,25 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
                     waitingItems.map((item) => {
                       const statusConfig = getStatusConfig(item.booking.status);
                       return (
-                        <tr key={item.id} className="hover:bg-slate-50/50 transition-colors group">
+                        <tr key={item.id} className="hover:bg-surface/50 transition-colors group">
                           <td className="px-5 py-4 text-center">
-                            <span className={`inline-flex w-8 h-8 items-center justify-center rounded-lg text-sm font-bold bg-slate-100 text-slate-600 group-hover:bg-slate-200 transition-colors`}>
+                            <span className={`inline-flex w-8 h-8 items-center justify-center rounded-lg text-sm font-bold bg-muted text-muted-ink group-hover:bg-fill-strong transition-colors`}>
                               {item.queuePosition}
                             </span>
                           </td>
                           <td className="px-5 py-4">
                             <div>
-                              <p className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition-colors">{item.booking.patientProfile?.fullName || 'N/A'}</p>
-                              <p className="text-xs text-slate-400 font-medium mt-0.5">{item.booking.bookingCode}</p>
+                              <p className="font-bold text-foreground text-sm group-hover:text-primary transition-colors">{item.booking.patientProfile?.fullName || '—'}</p>
+                              <p className="text-xs text-muted-foreground font-medium mt-0.5">{item.booking.bookingCode}</p>
                             </div>
                           </td>
                           <td className="px-5 py-4">
-                            <span className={`inline-flex px-2.5 py-1 rounded-md text-[11px] uppercase tracking-wide border font-bold ${statusConfig.color}`}>
+                            <span className={`inline-flex px-2.5 py-1 rounded-md text-xs uppercase tracking-wide border font-bold ${statusConfig.color}`}>
                               {statusConfig.text}
                             </span>
                           </td>
                           <td className="px-5 py-4">
-                            <div className="flex items-center gap-1.5 text-slate-500 font-medium">
+                            <div className="flex items-center gap-1.5 text-muted-foreground font-medium">
                               <TimerIcon size={16} />
                               <span className="text-xs">{t('estimatedTime', { time: item.estimatedWaitMinutes })}</span>
                             </div>
@@ -280,23 +283,23 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
 
                               if (hasUnpaid) {
                                 return (
-                                  <div className="flex items-center gap-1 text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100 w-fit">
-                                    <MoneyIcon size={14} weight="bold" />
-                                    <span className="text-[10px] font-bold uppercase tracking-tight">{t('table.pendingPayment')}</span>
+                                  <div className="flex items-center gap-1 text-warn bg-warn-soft px-2 py-0.5 rounded border border-warn/25 w-fit">
+                                    <MoneyIcon size={14} />
+                                    <span className="text-xs font-medium">{t('table.pendingPayment')}</span>
                                   </div>
                                 );
                               }
 
                               if (invoices.length > 0) {
                                 return (
-                                  <div className="flex items-center gap-1 text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100 w-fit">
-                                    <CheckIcon size={14} weight="bold" />
-                                    <span className="text-[10px] font-bold uppercase tracking-tight">{t('table.paid')}</span>
+                                  <div className="flex items-center gap-1 text-done bg-done-soft px-2 py-0.5 rounded border border-done/25 w-fit">
+                                    <CheckIcon size={14} />
+                                    <span className="text-xs font-medium">{t('table.paid')}</span>
                                   </div>
                                 );
                               }
 
-                              return <span className="text-[10px] text-slate-300 italic">N/A</span>;
+                              return <span className="text-xs text-muted-foreground italic">—</span>;
                             })()}
                           </td>
                           <td className="px-5 py-4 text-right">
@@ -304,20 +307,20 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
                               {isDoctorView && item.booking.status === BookingStatus.CHECKED_IN && (
                                 <button
                                   onClick={() => handleCallPatient(item.booking.id)}
-                                  className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
                                 >
                                   {t('callPatient')}
-                                  <ArrowRightIcon size={14} weight="bold" />
+                                  <ArrowRightIcon size={14} />
                                 </button>
                               )}
 
                               {canMarkNoShow && item.booking.status === BookingStatus.CHECKED_IN && (
                                 <button
                                   onClick={() => handleMarkNoShow(item.booking.id)}
-                                  className="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 rounded-md transition-colors cursor-pointer"
+                                  className="text-muted-foreground hover:text-destructive hover:bg-destructive-soft p-1.5 rounded-md transition-colors cursor-pointer"
                                   title={t('markNoShow')}
                                 >
-                                  <ProhibitIcon size={18} weight="bold" />
+                                  <ProhibitIcon size={18} />
                                 </button>
                               )}
 
@@ -325,8 +328,8 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
                                 onClick={() => {
                                   const booking = item.booking;
                                   const data: TicketData = {
-                                    patientName: booking.patientProfile?.fullName || 'N/A',
-                                    patientCode: booking.patientProfile?.patientCode || 'N/A',
+                                    patientName: booking.patientProfile?.fullName || '—',
+                                    patientCode: booking.patientProfile?.patientCode || '—',
                                     doctorName: doctorName,
                                     items: [{
                                       serviceName: booking.service?.name || t('consultationService'),
@@ -338,10 +341,10 @@ export function QueueBoard({ doctorId, doctorName, isDoctorView = false }: Queue
                                   };
                                   printTicket(data);
                                 }}
-                                className="text-slate-400 hover:text-blue-600 hover:bg-blue-50 p-1.5 rounded-md transition-colors cursor-pointer"
+                                className="text-muted-foreground hover:text-primary hover:bg-soft p-1.5 rounded-md transition-colors cursor-pointer"
                                 title={t('printTicket')}
                               >
-                                <PrinterIcon size={18} weight="bold" />
+                                <PrinterIcon size={18} />
                               </button>
                             </div>
                           </td>

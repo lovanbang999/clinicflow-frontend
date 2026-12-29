@@ -121,8 +121,8 @@ export default function ReceptionistPatientsPage() {
       {/* Header & Stats */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#111518]">{t('title')}</h1>
-          <p className="text-sm text-[#64748b] mt-1">{t('description')}</p>
+          <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{t('description')}</p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -132,9 +132,9 @@ export default function ReceptionistPatientsPage() {
               setRegMode('guest');
               setIsRegisterOpen(true);
             }}
-            className="flex items-center gap-2 px-4 py-2.5 bg-white border border-[#e5e7eb] text-[#111518] text-sm font-bold rounded-xl hover:bg-slate-50 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 bg-card border border-border text-foreground text-sm font-bold rounded-xl hover:bg-surface transition-all shadow-sm disabled:opacity-50 cursor-pointer"
           >
-            <UserPlusIcon size={20} weight="bold" className="text-[#1392ec]" />
+            <UserPlusIcon size={20} className="text-primary" />
             {t('actions.guest')}
           </button>
 
@@ -144,9 +144,9 @@ export default function ReceptionistPatientsPage() {
               setRegMode('standard');
               setIsRegisterOpen(true);
             }}
-            className="flex items-center gap-2 px-6 py-2.5 bg-[#1392ec] text-white text-sm font-bold rounded-xl hover:bg-[#1180d0] transition-all shadow-lg shadow-[#1392ec]/20 disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground text-sm font-bold rounded-xl hover:bg-primary/90 transition-all shadow-lg disabled:opacity-50 cursor-pointer"
           >
-            <PlusIcon size={20} weight="bold" />
+            <PlusIcon size={20} />
             {t('actions.register')}
           </button>
         </div>
@@ -156,12 +156,12 @@ export default function ReceptionistPatientsPage() {
       <PatientStatsCards stats={stats} loading={loadingStats} />
 
       {/* Main Table Layer */}
-      <div className="bg-white border border-[#f0f3f4] rounded-2xl shadow-sm overflow-hidden min-h-[500px] flex flex-col">
+      <div className="bg-card border border-border rounded-2xl shadow-sm overflow-hidden min-h-[500px] flex flex-col">
         {/* Table Toolbar */}
-        <div className="p-4 border-b border-[#f0f3f4] flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white">
+        <div className="p-4 border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card">
           <div className="relative flex-1 max-w-md">
             <MagnifyingGlassIcon
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94a3b8]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
               size={18}
             />
             <input
@@ -169,11 +169,11 @@ export default function ReceptionistPatientsPage() {
               placeholder={t('search.placeholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-[#f8fafc] border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2 bg-surface border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
             />
             {loadingList && (
               <CircleNotchIcon
-                className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-[#1392ec]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-primary"
                 size={16}
               />
             )}
@@ -191,7 +191,7 @@ export default function ReceptionistPatientsPage() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="p-4 border-t border-[#f0f3f4] bg-[#f8fafc]/50">
+        <div className="p-4 border-t border-border bg-surface/50">
           <PatientPagination
             page={page}
             limit={LIMIT}

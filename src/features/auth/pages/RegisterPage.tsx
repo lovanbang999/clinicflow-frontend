@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { EyeIcon, EyeOffIcon, Mail, Lock, User, Phone, ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon, EnvelopeSimpleIcon, EyeIcon, EyeSlashIcon, LockIcon, PhoneIcon, UserIcon } from '@phosphor-icons/react';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { Button } from '@/components/ui/button';
@@ -22,6 +22,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { useRouter } from '@/i18n/navigation';
 import { BRAND_NAME } from '@/lib/seo/site';
+import { useErrorText } from '@/hooks/useErrorText';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -32,6 +33,7 @@ export default function RegisterPage() {
   const tCommon = useTranslations('common');
 
   const { register, isLoading } = useAuth();
+  const { fieldErrors } = useErrorText();
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -85,7 +87,7 @@ export default function RegisterPage() {
       newErrors.email = tValidation('email');
     }
 
-    // Phone validation
+    // PhoneIcon validation
     if (!formData.phone) {
       newErrors.phone = tValidation('required', { field: tFields('phoneNumber') });
     } else if (!validatePhone(formData.phone)) {
@@ -123,14 +125,14 @@ export default function RegisterPage() {
         phone: formData.phone,
         password: formData.password,
       });
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (err) {
-      // Error handling is done in useAuth hook
+    } catch (error) {
+      // useAuth shows the toast; what is wrong with a field goes next to it
+      setErrors((current) => ({ ...current, ...fieldErrors(error) }));
     }
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-50">
+    <div className="relative min-h-screen overflow-hidden bg-surface">
 
       {/* Language Switcher - Top Right */}
       <div className="absolute top-4 right-4 z-10">
@@ -142,15 +144,15 @@ export default function RegisterPage() {
         <button
           type="button"
           onClick={() => router.push('/')}
-          className="flex items-center gap-2 rounded-lg bg-white/80 px-3 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/30 cursor-pointer"
+          className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm font-medium text-muted-ink shadow-sm backdrop-blur hover:bg-card hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/25 cursor-pointer"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeftIcon className="h-4 w-4" />
           {tCommon('backToHome')}
         </button>
       </div>
 
       <div className="relative flex min-h-screen items-center justify-center p-4 py-12">
-        <Card className="w-full max-w-md border border-slate-200/70 bg-white/80 shadow-xl backdrop-blur supports-backdrop-filter:bg-white/70">
+        <Card className="w-full max-w-md border border-border bg-card shadow-xl backdrop-blur supports-backdrop-filter:bg-card">
           <CardHeader className="space-y-3 text-center">
             {/* Logo */}
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl">
@@ -177,11 +179,11 @@ export default function RegisterPage() {
               {/* Full Name */}
               <div className="space-y-2">
                 <Label htmlFor="fullName" className="text-sm font-medium">
-                  {t('fullName')} <span className="text-red-500">*</span>
+                  {t('fullName')} <span className="text-destructive">*</span>
                 </Label>
 
                 <div className="relative">
-                  <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <UserIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="fullName"
                     name="fullName"
@@ -192,26 +194,26 @@ export default function RegisterPage() {
                     disabled={isLoading}
                     className={[
                       'h-11 pl-10',
-                      'bg-white',
-                      'focus-visible:ring-2 focus-visible:ring-indigo-600/30',
-                      errors.fullName ? 'border-red-500 focus-visible:ring-red-500/30' : '',
+                      'bg-card',
+                      'focus-visible:ring-2 focus-visible:ring-lab/25',
+                      errors.fullName ? 'border-destructive focus-visible:ring-destructive/25' : '',
                     ].join(' ')}
                   />
                 </div>
 
                 {errors.fullName && (
-                  <p className="text-sm text-red-500">{errors.fullName}</p>
+                  <p className="text-sm text-destructive">{errors.fullName}</p>
                 )}
               </div>
 
               {/* Email */}
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-sm font-medium">
-                  {t('email')} <span className="text-red-500">*</span>
+                  {t('email')} <span className="text-destructive">*</span>
                 </Label>
 
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <EnvelopeSimpleIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="email"
                     name="email"
@@ -222,24 +224,24 @@ export default function RegisterPage() {
                     disabled={isLoading}
                     className={[
                       'h-11 pl-10',
-                      'bg-white',
-                      'focus-visible:ring-2 focus-visible:ring-indigo-600/30',
-                      errors.email ? 'border-red-500 focus-visible:ring-red-500/30' : '',
+                      'bg-card',
+                      'focus-visible:ring-2 focus-visible:ring-lab/25',
+                      errors.email ? 'border-destructive focus-visible:ring-destructive/25' : '',
                     ].join(' ')}
                   />
                 </div>
 
-                {errors.email && <p className="text-sm text-red-500">{errors.email}</p>}
+                {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
               </div>
 
-              {/* Phone */}
+              {/* PhoneIcon */}
               <div className="space-y-2">
                 <Label htmlFor="phone" className="text-sm font-medium">
-                  {t('phoneNumber')} <span className="text-red-500">*</span>
+                  {t('phoneNumber')} <span className="text-destructive">*</span>
                 </Label>
 
                 <div className="relative">
-                  <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <PhoneIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="phone"
                     name="phone"
@@ -250,24 +252,24 @@ export default function RegisterPage() {
                     disabled={isLoading}
                     className={[
                       'h-11 pl-10',
-                      'bg-white',
-                      'focus-visible:ring-2 focus-visible:ring-indigo-600/30',
-                      errors.phone ? 'border-red-500 focus-visible:ring-red-500/30' : '',
+                      'bg-card',
+                      'focus-visible:ring-2 focus-visible:ring-lab/25',
+                      errors.phone ? 'border-destructive focus-visible:ring-destructive/25' : '',
                     ].join(' ')}
                   />
                 </div>
 
-                {errors.phone && <p className="text-sm text-red-500">{errors.phone}</p>}
+                {errors.phone && <p className="text-sm text-destructive">{errors.phone}</p>}
               </div>
 
               {/* Password */}
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-sm font-medium">
-                  {t('password')} <span className="text-red-500">*</span>
+                  {t('password')} <span className="text-destructive">*</span>
                 </Label>
 
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <LockIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="password"
                     name="password"
@@ -278,9 +280,9 @@ export default function RegisterPage() {
                     disabled={isLoading}
                     className={[
                       'h-11 pl-10 pr-11',
-                      'bg-white',
-                      'focus-visible:ring-2 focus-visible:ring-indigo-600/30',
-                      errors.password ? 'border-red-500 focus-visible:ring-red-500/30' : '',
+                      'bg-card',
+                      'focus-visible:ring-2 focus-visible:ring-lab/25',
+                      errors.password ? 'border-destructive focus-visible:ring-destructive/25' : '',
                     ].join(' ')}
                   />
 
@@ -288,30 +290,30 @@ export default function RegisterPage() {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-muted-ink focus:outline-none focus:ring-2 focus:ring-lab/25 cursor-pointer"
                     disabled={isLoading}
                   >
                     {showPassword ? (
                       <EyeIcon className="h-5 w-5" />
                     ) : (
-                      <EyeOffIcon className="h-5 w-5" />
+                      <EyeSlashIcon className="h-5 w-5" />
                     )}
                   </button>
                 </div>
 
                 {errors.password && (
-                  <p className="text-sm text-red-500">{errors.password}</p>
+                  <p className="text-sm text-destructive">{errors.password}</p>
                 )}
               </div>
 
               {/* Confirm Password */}
               <div className="space-y-2">
                 <Label htmlFor="confirmPassword" className="text-sm font-medium">
-                  {t('confirmPassword')} <span className="text-red-500">*</span>
+                  {t('confirmPassword')} <span className="text-destructive">*</span>
                 </Label>
 
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <LockIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="confirmPassword"
                     name="confirmPassword"
@@ -322,10 +324,10 @@ export default function RegisterPage() {
                     disabled={isLoading}
                     className={[
                       'h-11 pl-10 pr-11',
-                      'bg-white',
-                      'focus-visible:ring-2 focus-visible:ring-indigo-600/30',
+                      'bg-card',
+                      'focus-visible:ring-2 focus-visible:ring-lab/25',
                       errors.confirmPassword
-                        ? 'border-red-500 focus-visible:ring-red-500/30'
+                        ? 'border-destructive focus-visible:ring-destructive/25'
                         : '',
                     ].join(' ')}
                   />
@@ -334,19 +336,19 @@ export default function RegisterPage() {
                     type="button"
                     onClick={() => setShowConfirmPassword((v) => !v)}
                     aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-muted-ink focus:outline-none focus:ring-2 focus:ring-lab/25 cursor-pointer"
                     disabled={isLoading}
                   >
                     {showConfirmPassword ? (
                       <EyeIcon className="h-5 w-5" />
                     ) : (
-                      <EyeOffIcon className="h-5 w-5" />
+                      <EyeSlashIcon className="h-5 w-5" />
                     )}
                   </button>
                 </div>
 
                 {errors.confirmPassword && (
-                  <p className="text-sm text-red-500">{errors.confirmPassword}</p>
+                  <p className="text-sm text-destructive">{errors.confirmPassword}</p>
                 )}
               </div>
 
@@ -354,7 +356,7 @@ export default function RegisterPage() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="h-11 w-full rounded-xl bg-indigo-600 text-base font-medium shadow-sm hover:bg-indigo-700 cursor-pointer"
+                className="h-11 w-full rounded-xl bg-primary text-base font-medium shadow-sm hover:bg-primary/90 cursor-pointer"
               >
                 {isLoading ? (
                   <span className="flex items-center gap-2">
@@ -368,23 +370,23 @@ export default function RegisterPage() {
 
               {/* Divider */}
               <div className="relative py-1">
-                <div className="h-px w-full bg-slate-200" />
-                <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-xs text-slate-500">
+                <div className="h-px w-full bg-fill-strong" />
+                <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-2 text-xs text-muted-foreground">
                   {tCommon('or')}
                 </span>
               </div>
 
               {/* Login Link */}
-              <div className="text-center text-sm text-slate-600">
+              <div className="text-center text-sm text-muted-ink">
                 {t('hasAccount')}{' '}
-                <Link href="/login" className="font-semibold text-indigo-700 hover:underline">
+                <Link href="/login" className="font-semibold text-primary hover:underline">
                   {t('loginNow')}
                 </Link>
               </div>
             </form>
 
             {/* Footer tiny note */}
-            <p className="mt-5 text-center text-xs text-slate-500">
+            <p className="mt-5 text-center text-xs text-muted-foreground">
               {t('termsPrefix')}{' '}
               <Link href="/terms" className="hover:underline">
                 {t('terms')}

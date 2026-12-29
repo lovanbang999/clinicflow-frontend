@@ -219,7 +219,8 @@ export interface WorkspaceQueueItem {
   unbilledOrderCount: number;
   status: string;
   visitStep?: string;
-  currentStepCode: string; // 'B1', 'B3', 'B8'
+  /** Paying for the consultation, paying for services, finished. */
+  currentStepCode: 'B1' | 'B3' | 'B8';
   isUrgent: boolean;
   createdAt: string;
   invoiceTypes: InvoiceType[];

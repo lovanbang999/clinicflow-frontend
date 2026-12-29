@@ -1,5 +1,7 @@
+import { useTranslations } from 'next-intl';
 import { UseFormReturn } from 'react-hook-form';
 import { EndoscopyFinding } from '@/features/lab/components/forms/types';
+import { useRecordedTexts } from '@/features/lab/hooks/useRecordedTexts';
 import { FormSelect } from '@/features/lab/components/forms/shared/FormSelect';
 
 interface EndoscopyLesionFieldsProps {
@@ -8,40 +10,38 @@ interface EndoscopyLesionFieldsProps {
 }
 
 export function EndoscopyLesionFields({ form, disabled }: EndoscopyLesionFieldsProps) {
+  const t = useTranslations('technicianWorklist.forms.fields');
+  const { options } = useRecordedTexts();
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
       <div className="space-y-3">
-        <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Vị trí tổn thương</label>
+        <label className="text-xs font-medium text-muted-foreground pl-1">{t('lesionPlace')}</label>
         <input 
           type="text" 
-          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-bold focus:bg-white focus:border-orange-400 outline-none transition-all"
-          placeholder="VD: Hang vị bờ cong nhỏ"
+          className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm font-bold focus:bg-card focus:border-warn outline-none transition-all"
+          placeholder={t('lesionPlaceExample')}
           {...form.register('lesionPosition')}
           disabled={disabled}
         />
       </div>
       <div className="space-y-3">
-        <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Kích thước (mm)</label>
+        <label className="text-xs font-medium text-muted-foreground pl-1">{t('lesionSize')}</label>
         <input 
           type="text" 
-          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-bold focus:bg-white focus:border-orange-400 outline-none transition-all"
+          className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm font-bold focus:bg-card focus:border-warn outline-none transition-all"
           placeholder="8"
           {...form.register('lesionSize')}
           disabled={disabled}
         />
       </div>
       <div className="space-y-3">
-        <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Tá tràng</label>
+        <label className="text-xs font-medium text-muted-foreground pl-1">{t('duodenum')}</label>
         <FormSelect
           control={form.control}
           name="duodenum"
           disabled={disabled}
-          placeholder="Chọn tình trạng..."
-          options={[
-            { label: 'Bình thường', value: 'Bình thường' },
-            { label: 'Loét tá tràng', value: 'Loét tá tràng' },
-            { label: 'Viêm tá tràng', value: 'Viêm tá tràng' },
-          ]}
+          placeholder={t('choose')}
+          options={options('normal', 'duodenalUlcer', 'duodenitis')}
         />
       </div>
     </div>

@@ -67,7 +67,6 @@ export function IdleLogout() {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogAction
-            className="cursor-pointer bg-[#0f75bd] hover:bg-[#0b5c96]"
             onClick={() => {
               markActivity();
               setSecondsLeft(null);

@@ -1,7 +1,8 @@
+import type { useTranslations } from 'next-intl';
 import type { Invoice } from '@/features/billing/api/billing';
 
 type InvoiceItem = Invoice['items'][number];
-type Translate = (key: string, values?: Record<string, string>) => string;
+type Translate = ReturnType<typeof useTranslations<'receptionistBilling'>>;
 
 /** Where the patient has to go for an item of the invoice, as printed on the ticket. */
 export function getTicketRoom(item: InvoiceItem, consultationRoom: string | undefined, t: Translate): string {
@@ -14,6 +15,5 @@ export function getTicketRoom(item: InvoiceItem, consultationRoom: string | unde
     return category?.name?.toUpperCase() || t('ticketRooms.technical');
   }
 
-  const room = consultationRoom?.toUpperCase();
-  return !room || room.includes('PHÒNG KHÁM') ? numbered('01') : room;
+  return consultationRoom?.toUpperCase() || numbered('01');
 }

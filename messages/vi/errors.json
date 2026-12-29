@@ -1,130 +1,243 @@
 {
-  "auth": {
-    "register": {
-      "emailExists": "Email này đã được đăng ký",
-      "failed": "Đăng ký thất bại. Vui lòng thử lại"
+  "AUTH": {
+    "LOGIN": {
+      "INVALID_CREDENTIALS": "Sai tên đăng nhập hoặc mật khẩu.",
+      "LOCKED": "Nhập sai mật khẩu nhiều lần. Thử lại sau {minutes} phút.",
+      "NOT_VERIFIED": "Hãy xác thực email trước khi đăng nhập.",
+      "ACCOUNT_INACTIVE": "Tài khoản này đã ngừng hoạt động."
     },
-    "login": {
-      "invalidCredentials": "Email hoặc mật khẩu không đúng",
-      "notVerified": "Vui lòng xác thực email trước khi đăng nhập",
-      "failed": "Đăng nhập thất bại. Vui lòng thử lại",
-      "accountInactive": "Tài khoản đã bị khóa",
-      "locked": "Sai mật khẩu 5 lần. Tài khoản tạm khóa 15 phút"
+    "OTP": {
+      "BLOCKED": "Mã bị khóa sau {max} lần nhập sai. Hãy xin mã mới.",
+      "COOLDOWN": "Đợi {seconds} giây rồi hãy xin mã mới.",
+      "DAILY_LIMIT": "Hôm nay bạn đã xin đủ {max} mã. Hãy thử lại vào ngày mai."
     },
-    "verify": {
-      "invalidOtp": "Mã OTP không đúng",
-      "expiredOtp": "Mã OTP đã hết hạn",
-      "failed": "Xác thực thất bại. Vui lòng thử lại"
+    "PASSWORD": {
+      "CHANGE_REQUIRED": "Hãy đổi mật khẩu tạm trước.",
+      "CURRENT_WRONG": "Mật khẩu hiện tại chưa đúng."
     },
-    "resetPassword": {
-      "otpVerified": "Xác nhận OTP thành công",
-      "success": "Đặt lại mật khẩu thành công",
-      "invalidOtp": "Mã OTP không đúng. Vui lòng yêu cầu mã mới",
-      "expiredOtp": "Mã OTP đã hết hạn. Vui lòng yêu cầu mã mới",
-      "failed": "Đặt lại mật khẩu thất bại. Vui lòng thử lại"
+    "PERMISSION_DENIED": "Bạn không có quyền làm việc này.",
+    "REFRESH": {
+      "INVALID_TOKEN": "Phiên làm việc đã hết. Hãy đăng nhập lại.",
+      "TOKEN_EXPIRED": "Phiên làm việc đã hết. Hãy đăng nhập lại."
     },
-    "refresh": {
-      "invalidToken": "Token không hợp lệ",
-      "expired": "Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại"
+    "REGISTER": {
+      "EMAIL_EXISTS": "Email này đã được đăng ký."
     },
-    "password": {
-      "changeRequired": "Bạn cần đổi mật khẩu tạm trước khi dùng tiếp"
-    },
-    "permissionDenied": "Bạn không có quyền làm việc này"
-  },
-  "user": {
-    "notFound": "Không tìm thấy người dùng",
-    "emailExists": "Email đã tồn tại",
-    "phoneExists": "Số điện thoại đã tồn tại",
-    "password": {
-      "sameAsOld": "Mật khẩu mới không được trùng với mật khẩu cũ"
-    },
-    "username": {
-      "exists": "Tên đăng nhập này đã có người dùng"
-    },
-    "license": {
-      "required": "Vai trò này cần số chứng chỉ hành nghề và ngày cấp"
-    },
-    "roles": {
-      "lastOwner": "Phòng khám phải còn ít nhất một chủ phòng khám đang hoạt động"
+    "VERIFY": {
+      "ALREADY_VERIFIED": "Tài khoản này đã được xác thực.",
+      "INVALID_OTP": "Mã không đúng. Bạn còn {count} lần thử.",
+      "OTP_EXPIRED": "Mã đã hết hạn. Hãy xin mã mới.",
+      "OTP_NOT_FOUND": "Chưa có mã nào được gửi cho email này. Hãy xin mã mới.",
+      "OTP_USED": "Mã này đã dùng hoặc đã được thay bằng mã khác."
     }
   },
-  "category": {
-    "notFound": "Không tìm thấy danh mục",
-    "codeExists": "Mã danh mục đã tồn tại",
-    "hasServices": "Không thể xóa danh mục đang chứa dịch vụ"
-  },
-  "service": {
-    "notFound": "Không tìm thấy dịch vụ",
-    "nameExists": "Tên dịch vụ đã tồn tại",
-    "hasActiveBookings": "Không thể xóa dịch vụ đang có lịch hẹn"
-  },
-  "booking": {
-    "notFound": "Không tìm thấy lịch hẹn",
-    "duplicate": "Bạn đã có lịch hẹn vào thời gian này",
-    "invalidDate": "Ngày đặt lịch không hợp lệ",
-    "invalidTransition": "Không thể chuyển sang trạng thái này",
-    "update": {
-      "doctorBusy": "Bác sĩ đang trong một ca khám khác"
+  "ACCESS": {
+    "RECORD": {
+      "NOT_IN_CARE": "Đây không phải bệnh nhân của bạn. Nếu cần xem ngay, hãy dùng Truy cập khẩn cấp."
+    },
+    "EMERGENCY": {
+      "NOT_FOUND": "Không tìm thấy lượt truy cập khẩn cấp này.",
+      "NOT_NEEDED": "Bạn đã có quyền xem hồ sơ này.",
+      "ALREADY_REVIEWED": "Lượt truy cập này đã được duyệt.",
+      "OWN_REVIEW": "Người khác phải duyệt lượt truy cập của chính bạn."
     }
   },
-  "queue": {
-    "notFound": "Không tìm thấy hàng đợi",
-    "slotFull": "Khung giờ này đã đầy"
-  },
-  "network": {
-    "error": "Lỗi kết nối mạng",
-    "timeout": "Hết thời gian chờ"
-  },
-  "server": {
-    "error": "Lỗi máy chủ. Vui lòng thử lại sau"
-  },
-  "billing": {
-    "invoice": {
-      "notFound": "Không tìm thấy hóa đơn",
-      "alreadyPaid": "Hóa đơn này đã được thanh toán",
-      "finalized": "Hóa đơn này đã được chốt, không thể thay đổi"
-    },
-    "payment": {
-      "failed": "Thanh toán thất bại. Vui lòng thử lại"
+  "AI": {
+    "SESSION": {
+      "NOT_FOUND": "Không tìm thấy cuộc trò chuyện này."
     }
   },
-  "generic": "Đã có lỗi xảy ra. Vui lòng thử lại",
-  "http": {
-    "400": {
-      "failed": "Yêu cầu không hợp lệ. Vui lòng kiểm tra lại."
+  "BILLING": {
+    "CONSULTATION_NOT_COMPLETED": "Chỉ thu được tiền khám sau khi bác sĩ khám xong bước đầu.",
+    "INSURANCE_EXCEEDS_PAYMENT": "Phần bảo hiểm không được lớn hơn tổng tiền.",
+    "INVOICE_ALREADY_PAID": "Hóa đơn này đã thanh toán.",
+    "INVOICE_NOT_DRAFT": "Hóa đơn đã chốt nên không sửa được nữa.",
+    "INVOICE_NOT_FOUND": "Không tìm thấy hóa đơn.",
+    "PAYMENT_FAILED": "Không thu được tiền cho hóa đơn đã hủy hoặc đã hoàn.",
+    "PHARMACY_INVOICE_EXPIRED": "Chỉ bán thuốc theo đơn trong ngày khám. Hãy hướng dẫn bệnh nhân mua bên ngoài.",
+    "PHARMACY_REQUIRES_COMPLETED": "Bác sĩ khám xong mới lập được hóa đơn thuốc."
+  },
+  "BOOKING": {
+    "NOT_FOUND": "Không tìm thấy lịch hẹn.",
+    "ACCESS_FORBIDDEN": "Lịch hẹn này không thuộc về bạn.",
+    "SERVICE_ALREADY_SET": "Lịch hẹn này đã có dịch vụ.",
+    "CREATE": {
+      "ALREADY_IN_QUEUE": "Bệnh nhân đã có trong hàng đợi.",
+      "DOCTOR_INACTIVE": "Bác sĩ này không còn nhận khám.",
+      "DOCTOR_OFF": "Bác sĩ không làm việc ngày này.",
+      "DUPLICATE": "Bệnh nhân đã có lịch với bác sĩ này trong ngày.",
+      "INVALID_DATE": "Hãy chọn thời điểm trong tương lai.",
+      "INVALID_TIME": "Hãy chọn giờ khám.",
+      "OUTSIDE_HOURS": "Bác sĩ chỉ làm việc từ {from} đến {to}.",
+      "SLOT_TAKEN": "Giờ này vừa có người đặt. Hãy chọn giờ khác."
     },
-    "401": {
-      "failed": "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại."
-    },
-    "403": {
-      "failed": "Bạn không có quyền thực hiện việc này."
-    },
-    "404": {
-      "failed": "Không tìm thấy dữ liệu."
-    },
-    "409": {
-      "failed": "Dữ liệu vừa được thay đổi. Vui lòng tải lại trang."
-    },
-    "429": {
-      "failed": "Quá nhiều yêu cầu. Vui lòng thử lại sau ít phút."
-    },
-    "500": {
-      "failed": "Hệ thống gặp lỗi. Vui lòng thử lại."
+    "UPDATE": {
+      "DOCTOR_BUSY": "Bác sĩ đang khám bệnh nhân khác.",
+      "INVALID_STATUS": "Chỉ lịch hẹn đã xác nhận mới vào được hàng đợi.",
+      "INVALID_TRANSITION": "Lịch hẹn không chuyển được sang trạng thái này. Hãy tải lại trang."
     }
   },
-  "access": {
-    "record": {
-      "notInCare": "Người bệnh này không do bạn khám. Cần xem ngay thì dùng Mở khẩn hồ sơ"
+  "CATALOGUE": {
+    "UNKNOWN_LANGUAGE": "Hệ thống chưa có ngôn ngữ này.",
+    "NAME_REQUIRED": "Hãy nhập tên."
+  },
+  "CATEGORY": {
+    "NOT_FOUND": "Không tìm thấy danh mục.",
+    "CREATE": {
+      "CODE_EXISTS": "Mã danh mục này đã có."
     },
-    "emergency": {
-      "notFound": "Không tìm thấy lần mở khẩn này",
-      "notNeeded": "Bạn đã xem được hồ sơ này, không cần mở khẩn",
-      "alreadyReviewed": "Lần mở khẩn này đã được duyệt",
-      "ownReview": "Lần mở khẩn của bạn phải do người khác duyệt"
+    "DELETE": {
+      "HAS_SERVICES": "Danh mục còn dịch vụ nên chưa xóa được."
     }
   },
-  "patient": {
-    "notFound": "Không tìm thấy người bệnh"
-  }
+  "EMR": {
+    "NOT_FOUND": "Không tìm thấy bệnh án.",
+    "SYMPTOMS_FIRST": "Hãy lưu phần triệu chứng trước.",
+    "CONCLUSION_FIRST": "Hãy lưu phần kết luận trước khi kê đơn.",
+    "RESULTS_FIRST": "Còn chỉ định chưa có kết quả nên chưa kết luận được.",
+    "ORDER_NOT_FOUND": "Không tìm thấy chỉ định.",
+    "ORDER_STARTED": "Chỉ định đã bắt đầu thực hiện nên không bỏ được.",
+    "ORDER_AFTER_CONCLUSION": "Đã kết luận nên không thêm chỉ định được nữa.",
+    "ORDER_UNPAID": "Bệnh nhân cần đóng tiền trước khi thực hiện.",
+    "ORDER_NOT_STARTED": "Hãy bắt đầu thực hiện trước khi nhập kết quả.",
+    "ORDER_FINISHED": "Chỉ định này đã xong.",
+    "ORDER_CANCELLED": "Chỉ định này đã hủy."
+  },
+  "LAB": {
+    "ORDER_NOT_FOUND": "Không tìm thấy phiếu chỉ định.",
+    "ORDER_FORBIDDEN": "Bạn không được xem phiếu chỉ định này.",
+    "ORDER_UNPAID": "Bệnh nhân cần đóng tiền trước khi thực hiện.",
+    "ORDER_ALREADY_BILLED": "Phiếu đã lên hóa đơn. Hãy báo quầy thu ngân.",
+    "ORDER_DELETE_COMPLETED": "Phiếu đã có kết quả nên không xóa được.",
+    "ORDER_DELETE_FORBIDDEN": "Chỉ bác sĩ chỉ định mới xóa được phiếu này."
+  },
+  "MEDICINE": {
+    "NOT_FOUND": "Không tìm thấy thuốc.",
+    "CREATE": {
+      "CODE_EXISTS": "Mã thuốc này đã có."
+    },
+    "ALREADY_ACTIVE": "Thuốc này đang dùng rồi."
+  },
+  "PATIENT": {
+    "NOT_FOUND": "Không tìm thấy bệnh nhân.",
+    "CREATE": {
+      "EXISTS": "Email hoặc số điện thoại này đã có hồ sơ."
+    }
+  },
+  "PRESCRIPTION": {
+    "NOT_FOUND": "Bác sĩ chưa kê đơn thuốc.",
+    "ALREADY_FULFILLED": "Đơn thuốc này đã cấp."
+  },
+  "QUEUE": {
+    "FULL": "Bác sĩ đã đủ {max} khách không hẹn trong hôm nay.",
+    "NOT_FOUND": "Bệnh nhân không có trong hàng đợi.",
+    "PROMOTE": {
+      "SLOT_FULL": "Khung giờ này vẫn kín."
+    }
+  },
+  "ROOM": {
+    "NOT_FOUND": "Không tìm thấy phòng.",
+    "CREATE": {
+      "NAME_EXISTS": "Tên phòng này đã có."
+    },
+    "DELETE": {
+      "HAS_ACTIVE_SLOTS": "Phòng còn {count} ca làm việc nên chưa đóng được."
+    },
+    "RESTORE": {
+      "ALREADY_ACTIVE": "Phòng này đang mở rồi."
+    }
+  },
+  "SCHEDULE": {
+    "NOT_FOUND": "Không tìm thấy lịch làm việc.",
+    "FORBIDDEN": "Bạn chỉ sửa được lịch của mình.",
+    "CREATE": {
+      "CONFLICT": "Ngày này đã có đơn nghỉ."
+    },
+    "PAST_TIME_SLOT": "Giờ này đã qua.",
+    "PAST_DATE": "Hãy chọn ngày từ hôm nay trở đi.",
+    "SLOT_LOCKED": "Người khác đang giữ giờ này. Hãy thử lại sau ít phút.",
+    "START_AFTER_END": "Giờ bắt đầu phải trước giờ kết thúc.",
+    "OFF_DAY_PROCESSED": "Đơn nghỉ này đã được xử lý.",
+    "BREAK_OUTSIDE_HOURS": "Giờ nghỉ phải nằm trong giờ làm việc."
+  },
+  "SERVICE": {
+    "NOT_FOUND": "Không tìm thấy dịch vụ hoặc dịch vụ đã ngừng.",
+    "CREATE": {
+      "NAME_EXISTS": "Tên dịch vụ này đã có."
+    },
+    "DELETE": {
+      "HAS_ACTIVE_BOOKINGS": "Dịch vụ còn lịch hẹn nên chưa ngừng được."
+    },
+    "DURATION_RANGE": "Thời gian phải từ {min} đến {max} phút.",
+    "SLOTS_RANGE": "Số lượt mỗi giờ phải từ {min} đến {max}.",
+    "PRICE_NEGATIVE": "Giá không được âm.",
+    "ALREADY_ACTIVE": "Dịch vụ này đang mở rồi."
+  },
+  "UPLOAD": {
+    "NO_FILE": "Hãy chọn một tệp.",
+    "TYPE_NOT_ALLOWED": "Loại tệp này không dùng được.",
+    "TOO_LARGE": "Tệp lớn hơn {size}.",
+    "NOT_FOUND": "Không tìm thấy tệp.",
+    "VIEW_DENIED": "Bạn không được xem tệp này."
+  },
+  "USER": {
+    "NOT_FOUND": "Không tìm thấy người này.",
+    "ALREADY_EXISTS": "Người này đã có tài khoản.",
+    "OWN_ACCOUNT": "Bạn không thể khóa hoặc xóa tài khoản của chính mình.",
+    "EMAIL": {
+      "EXISTS": "Email này đã được dùng."
+    },
+    "PHONE": {
+      "EXISTS": "Số điện thoại này đã được dùng."
+    },
+    "USERNAME": {
+      "EXISTS": "Tên đăng nhập này đã được dùng."
+    },
+    "PASSWORD": {
+      "SAME_AS_OLD": "Mật khẩu mới phải khác mật khẩu cũ."
+    },
+    "LICENSE": {
+      "REQUIRED": "Vai trò này cần số và ngày cấp giấy phép hành nghề."
+    },
+    "ROLES": {
+      "LAST_OWNER": "Phòng khám cần ít nhất một chủ phòng khám đang hoạt động."
+    }
+  },
+  "VALIDATION": {
+    "FAILED": "Có thông tin chưa hợp lệ. Hãy kiểm tra lại.",
+    "IS_NOT_EMPTY": "Không được để trống.",
+    "IS_EMAIL": "Email chưa đúng.",
+    "IS_PHONE_NUMBER": "Số điện thoại chưa đúng.",
+    "MATCHES": "Chưa đúng định dạng.",
+    "MIN_LENGTH": "Cần ít nhất {limit} ký tự.",
+    "MAX_LENGTH": "Nhiều nhất {limit} ký tự.",
+    "IS_LENGTH": "Cần từ {limit} đến {max} ký tự.",
+    "MIN": "Nhỏ nhất là {limit}.",
+    "MAX": "Lớn nhất là {limit}.",
+    "IS_INT": "Cần một số nguyên.",
+    "IS_NUMBER": "Cần một con số.",
+    "IS_POSITIVE": "Phải lớn hơn 0.",
+    "IS_DATE_STRING": "Ngày chưa đúng.",
+    "IS_ENUM": "Hãy chọn một mục trong danh sách.",
+    "IS_IN": "Hãy chọn một mục trong danh sách.",
+    "IS_UUID": "Hãy chọn một mục trong danh sách.",
+    "ARRAY_MIN_SIZE": "Cần chọn ít nhất {limit} mục.",
+    "ARRAY_MAX_SIZE": "Chọn nhiều nhất {limit} mục.",
+    "INVALID": "Chưa hợp lệ."
+  },
+  "NETWORK": {
+    "ERROR": "Không kết nối được với hệ thống. Hãy kiểm tra mạng.",
+    "TIMEOUT": "Hệ thống trả lời quá lâu. Hãy thử lại."
+  },
+  "HTTP": {
+    "400": "Yêu cầu chưa hợp lệ. Hãy kiểm tra lại.",
+    "401": "Phiên làm việc đã hết. Hãy đăng nhập lại.",
+    "403": "Bạn không có quyền làm việc này.",
+    "404": "Không tìm thấy dữ liệu.",
+    "409": "Dữ liệu vừa thay đổi. Hãy tải lại trang.",
+    "413": "Tệp quá lớn.",
+    "429": "Bạn thao tác quá nhanh. Hãy thử lại sau ít phút.",
+    "500": "Hệ thống gặp lỗi. Hãy thử lại."
+  },
+  "GENERIC": "Có lỗi xảy ra. Hãy thử lại."
 }

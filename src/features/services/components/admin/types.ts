@@ -45,14 +45,14 @@ export const DEFAULT_SERVICE_FORM: ServiceForm = {
 };
 
 export const ICON_COLORS = [
-  'bg-blue-50 text-[#1392ec]',
-  'bg-teal-50 text-teal-600',
-  'bg-rose-50 text-rose-600',
-  'bg-orange-50 text-orange-600',
-  'bg-cyan-50 text-cyan-600',
-  'bg-emerald-50 text-emerald-600',
-  'bg-amber-50 text-amber-600',
-  'bg-sky-50 text-sky-600',
+  'bg-soft text-primary',
+  'bg-soft text-primary',
+  'bg-destructive-soft text-destructive',
+  'bg-warn-soft text-warn',
+  'bg-soft text-primary',
+  'bg-done-soft text-done',
+  'bg-warn-soft text-warn',
+  'bg-soft text-primary',
 ] as const;
 
 export function iconColor(idx: number) {

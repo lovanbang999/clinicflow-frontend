@@ -1,0 +1,135 @@
+{
+  "close": "Đóng",
+  "cancel": "Hủy",
+  "confirm": "Xác nhận",
+  "loading": "Đang tải",
+  "search": "Tìm kiếm",
+  "clearSearch": "Xóa ô tìm",
+  "noMatch": "Không tìm thấy \"{query}\".",
+  "actions": "Thao tác",
+  "states": {
+    "emptyTitle": "Chưa có gì ở đây",
+    "errorTitle": "Chưa tải được dữ liệu",
+    "errorHint": "Kiểm tra kết nối rồi thử lại.",
+    "retry": "Thử lại"
+  },
+  "connection": {
+    "lost": "Mất kết nối trực tiếp. Số liệu có thể đã cũ, đang nối lại.",
+    "reload": "Tải lại ngay"
+  },
+  "language": {
+    "label": "Ngôn ngữ"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo máy"
+  },
+  "money": {
+    "unit": "đồng"
+  },
+  "birthDate": {
+    "day": "Ngày",
+    "month": "Tháng",
+    "year": "Năm",
+    "invalid": "Ngày sinh không đúng."
+  },
+  "pages": {
+    "previous": "Trang trước",
+    "next": "Trang sau"
+  },
+  "calendar": {
+    "choose": "Chọn ngày"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Địa chỉ này không có hoặc đã được đổi.",
+    "home": "Về trang đầu"
+  },
+  "crash": {
+    "title": "Trang này gặp lỗi",
+    "description": "Thử lại. Nếu vẫn lỗi, hãy tải lại trang."
+  },
+  "menu": {
+    "open": "Mở menu",
+    "main": "Menu chính",
+    "account": "Tài khoản"
+  },
+  "notifications": {
+    "open": "Thông báo",
+    "openUnread": "Thông báo, {count} chưa đọc",
+    "unread": "Chưa đọc"
+  },
+  "iconButtons": {
+    "close": "Đóng",
+    "remove": "Bỏ",
+    "previous": "Trước",
+    "next": "Sau",
+    "back": "Quay lại",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "view": "Xem",
+    "changePhoto": "Đổi ảnh",
+    "reload": "Tải lại",
+    "bookAgain": "Đặt lại",
+    "send": "Gửi",
+    "increase": "Tăng",
+    "decrease": "Giảm",
+    "newChat": "Cuộc trò chuyện mới",
+    "more": "Thêm",
+    "openChat": "Mở trợ lý"
+  },
+  "terms": {
+    "number": "STT",
+    "hotline": "Đường dây nóng",
+    "doctorPhoto": "Ảnh bác sĩ",
+    "previousMonth": "Tháng trước",
+    "nextMonth": "Tháng sau",
+    "photo": "Ảnh đại diện",
+    "loading": "Đang tải",
+    "findings": "Mô tả kết quả",
+    "preview": "Ảnh xem trước",
+    "nonContact": "Không tiếp xúc",
+    "retinopathy": "Bệnh võng mạc đái tháo đường",
+    "macular": "Thoái hóa hoàng điểm",
+    "haemorrhage": "Xuất huyết",
+    "heartRate": "Mạch",
+    "bloodPressure": "Huyết áp",
+    "temperature": "Nhiệt độ",
+    "plan": "Hướng điều trị",
+    "dose": "Liều",
+    "frequency": "Số lần",
+    "attention": "Cần chú ý",
+    "clearStatus": "Bỏ lọc trạng thái",
+    "active": "Đang dùng",
+    "inactive": "Ngừng dùng",
+    "clinicPhoto": "Bên trong phòng khám",
+    "loadPatientFailed": "Không tải được hồ sơ bệnh nhân",
+    "taxCodeExample": "Ví dụ: 0101234567",
+    "addressExample": "Ví dụ: 123 Xã Đàn, Đống Đa, Hà Nội",
+    "code": "Mã",
+    "phone": "Điện thoại",
+    "printedOn": "Ngày in",
+    "recordId": "Mã"
+  },
+  "translations": {
+    "hint": "Để trống thì hiện bản tiếng Việt.",
+    "missing": "{count} mục chưa có bản dịch, người đọc đang thấy tiếng Việt.",
+    "open": "Dịch ngay",
+    "title": "Các mục chưa dịch",
+    "save": "{count, plural, =0 {Lưu} other {Lưu # mục}}",
+    "types": {
+      "service": "Dịch vụ",
+      "category": "Nhóm dịch vụ",
+      "room": "Phòng",
+      "doctor": "Giới thiệu bác sĩ",
+      "medicine": "Thuốc"
+    },
+    "notSaved": "Đã lưu mục này nhưng chưa lưu được bản dịch"
+  },
+  "print": {
+    "official": "Bản chính thức (tiếng Việt)",
+    "translation": "Bản dịch để tham khảo"
+  }
+}

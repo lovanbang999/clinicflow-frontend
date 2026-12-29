@@ -13,9 +13,9 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { useTranslations } from 'next-intl';
 import { AffectedAppointment } from '@/features/schedules/api/schedules';
+import { StatusBadge } from '@/components/clinic/StatusBadge';
 
 interface PendingCreation {
   date: string;
@@ -42,16 +42,16 @@ export function ConflictAppointmentsDialog({
     <Dialog open={!!pendingCreation} onOpenChange={onClose}>
       <DialogContent className="max-w-lg rounded-2xl p-4 space-y-4">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-red-600">
-            <WarningCircleIcon size={22} weight="duotone" />
+          <DialogTitle className="flex items-center gap-2 text-destructive">
+            <WarningCircleIcon size={22} />
             {t('affectedModal.title')}
           </DialogTitle>
-          <DialogDescription className="text-sm text-slate-600 dark:text-slate-400 pt-1">
+          <DialogDescription className="text-sm text-muted-ink pt-1">
             {t.rich('affectedModal.description', {
               date: pendingCreation?.date || '',
               count: pendingCreation?.affectedAppointments?.length || 0,
               strong1: (chunks) => <strong>{chunks}</strong>,
-              strong2: (chunks) => <strong className="text-red-600">{chunks}</strong>,
+              strong2: (chunks) => <strong className="text-destructive">{chunks}</strong>,
             })}
           </DialogDescription>
         </DialogHeader>
@@ -62,24 +62,22 @@ export function ConflictAppointmentsDialog({
             {pendingCreation?.affectedAppointments?.map((appt) => (
               <div
                 key={appt.id}
-                className="flex items-center gap-3 rounded-xl border border-red-100 bg-red-50 dark:bg-red-950/20 dark:border-red-800/30 px-3 py-2"
+                className="flex items-center gap-3 rounded-xl border border-destructive/25 bg-destructive-soft px-3 py-2"
               >
-                <WarningCircleIcon size={16} weight="fill" className="text-red-400 shrink-0" />
+                <WarningCircleIcon size={16} weight="fill" className="text-destructive shrink-0" />
                 <div className="text-xs flex-1 min-w-0">
-                  <p className="font-semibold text-slate-800 dark:text-slate-200 truncate">{appt.patientName}</p>
-                  <p className="text-slate-500 truncate">{appt.serviceName} · {appt.startTime}</p>
+                  <p className="font-semibold text-foreground truncate">{appt.patientName}</p>
+                  <p className="text-muted-foreground truncate">{appt.serviceName} · {appt.startTime}</p>
                 </div>
-                <Badge variant="outline" className="text-[10px] border-red-200 text-red-500 shrink-0">
-                  {appt.status}
-                </Badge>
+                <StatusBadge kind="booking" status={appt.status as never} className="shrink-0" />
               </div>
             ))}
           </div>
 
           {/* Warning note */}
-          <div className="flex items-start gap-2 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/30 p-3">
-            <WarningCircleIcon size={16} weight="fill" className="text-amber-500 shrink-0 mt-0.5" />
-            <p className="text-xs text-amber-800 dark:text-amber-200">
+          <div className="flex items-start gap-2 rounded-xl bg-warn-soft border border-warn/25 p-3">
+            <WarningCircleIcon size={16} weight="fill" className="text-warn shrink-0 mt-0.5" />
+            <p className="text-xs text-warn">
               {t('affectedModal.footerNote')}
             </p>
           </div>
@@ -89,19 +87,19 @@ export function ConflictAppointmentsDialog({
           <Button
             variant="outline"
             onClick={onClose}
-            className="rounded-xl cursor-pointer border-slate-200 text-slate-600"
+            className="rounded-xl cursor-pointer border-border text-muted-ink"
           >
             {t('cancelModal.cancelBtn')}
           </Button>
           <Button
             onClick={onConfirm}
             disabled={isSaving}
-            className="bg-red-600 hover:bg-red-700 text-white rounded-xl cursor-pointer font-semibold gap-2"
+            className="bg-destructive hover:bg-destructive/90 text-card rounded-xl cursor-pointer font-semibold gap-2"
           >
             {isSaving ? (
               <SpinnerIcon size={14} className="animate-spin" />
             ) : (
-              <WarningCircleIcon size={16} weight="bold" />
+              <WarningCircleIcon size={16} />
             )}
             {t('affectedModal.understandBtn')}
           </Button>

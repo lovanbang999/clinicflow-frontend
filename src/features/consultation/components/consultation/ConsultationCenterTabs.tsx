@@ -51,9 +51,9 @@ export function ConsultationCenterTabs() {
   const labCount = (medicalRecord?.labOrders?.length || 0) + draftLabs.length;
 
   return (
-    <div className="flex flex-col overflow-hidden bg-white/50">
+    <div className="flex flex-col overflow-hidden bg-card/50">
       {/* Tabs Header */}
-      <div className="flex bg-white border-b border-gray-200 px-5 gap-6 shrink-0">
+      <div className="flex bg-card border-b border-border px-5 gap-6 shrink-0">
         <TabHeaderItem
           label={t('tabs.vitals')}
           isActive={activeTab === 'vitals'}
@@ -147,13 +147,13 @@ export function ConsultationCenterTabs() {
 function TabHeaderItem({ label, isActive, onClick, count }: { label: string; isActive: boolean; onClick: () => void; count?: number }) {
   return (
     <div
-      className={`py-3 text-[13px] cursor-pointer border-b-[3px] flex items-center gap-1.5 transition-colors -mb-px hover:text-slate-800 ${isActive ? 'text-blue-600 border-blue-500 font-medium' : 'text-slate-500 border-transparent'
+      className={`py-3 text-xs cursor-pointer border-b-[3px] flex items-center gap-1.5 transition-colors -mb-px hover:text-foreground ${isActive ? 'text-primary border-primary font-medium' : 'text-muted-foreground border-transparent'
         }`}
       onClick={onClick}
     >
       {label}
       {count !== undefined && count > 0 && (
-        <span className="text-[10px] bg-blue-50 text-blue-800 rounded-full px-1.5 py-0 min-w-[16px] text-center border border-blue-100">
+        <span className="text-xs bg-soft text-primary rounded-full px-1.5 py-0 min-w-[16px] text-center border border-primary/25">
           {count}
         </span>
       )}

@@ -1,54 +1,66 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { SidebarSimpleIcon } from '@phosphor-icons/react';
+import { ListIcon, SidebarSimpleIcon, UserCircleIcon } from '@phosphor-icons/react';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 import { usePathname } from '@/i18n/navigation';
+import { findStaffPage, menuFor } from '@/lib/auth/staff-pages';
 import { useUIStore } from '@/lib/store/uiStore';
-import { getLeadingInitials } from '@/lib/utils/helpers';
 import type { User } from '@/types/user';
-import { findStaffPage } from '@/lib/auth/staff-pages';
+import { AccountMenu } from '../shared/AccountMenu';
+import { QuickSearch } from './QuickSearch';
+import { StaffNav } from './StaffNav';
 
 export function StaffHeader({ user }: { user: User }) {
   const t = useTranslations('staff');
+  const tRole = useTranslations('domain.roles');
   const page = findStaffPage(usePathname());
   const toggleSidebar = useUIStore((state) => state.toggleSidebarCollapsed);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const account = menuFor(user).find(({ key }) => key === 'account');
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== 'b' || !(event.ctrlKey || event.metaKey)) return;
+      event.preventDefault();
+      toggleSidebar();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [toggleSidebar]);
 
   return (
-    <header className="flex h-20 shrink-0 items-center justify-between gap-4 border-b border-[#e5e7eb] bg-white px-4 sm:px-6">
-      <div className="flex min-w-0 items-center gap-3">
-        <button
-          type="button"
-          onClick={toggleSidebar}
-          aria-label={t('toggleMenu')}
-          className="cursor-pointer rounded-xl p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
-        >
-          <SidebarSimpleIcon size={22} />
-        </button>
-        <p className="truncate text-lg font-bold tracking-tight text-[#111518] sm:text-xl">
-          {page && t(`nav.${page.key}`)}
-        </p>
-      </div>
+    <header className="flex h-16 shrink-0 items-center gap-1 px-2.5 md:px-6 print:hidden">
+      <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="icon" className="md:hidden" aria-label={t('menu')}>
+            <Icon icon={ListIcon} size={22} />
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="left" aria-describedby={undefined} className="w-[290px] p-3">
+          <SheetTitle className="sr-only">{t('menu')}</SheetTitle>
+          <StaffNav user={user} onNavigate={() => setIsMenuOpen(false)} />
+          <QuickSearch user={user} onDone={() => setIsMenuOpen(false)} className="mt-4" />
+        </SheetContent>
+      </Sheet>
+      <Button variant="ghost" size="icon" className="max-md:hidden" onClick={toggleSidebar} aria-label={t('toggleMenu')}>
+        <Icon icon={SidebarSimpleIcon} size={22} />
+      </Button>
+      <p className="min-w-0 flex-1 truncate font-semibold">{page && t(`nav.${page.key}`)}</p>
 
-      <div className="flex shrink-0 items-center gap-3 sm:gap-5">
-        <LanguageSwitcher />
-        <NotificationBell />
-        <div className="flex items-center gap-3 border-l border-[#e5e7eb] pl-3 sm:pl-5">
-          <div className="hidden max-w-60 text-right md:block">
-            <p className="truncate text-sm font-bold leading-tight text-[#111518]">{user.fullName}</p>
-            <p className="truncate text-[13px] text-slate-500">
-              {user.roles.map((role) => t(`roles.${role}`)).join(', ')}
-            </p>
-          </div>
-          <div
-            aria-hidden
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#1392ec]/10 text-sm font-bold text-[#0f75bd]"
-          >
-            {getLeadingInitials(user.fullName)}
-          </div>
-        </div>
-      </div>
+      <QuickSearch user={user} className="w-[280px] max-lg:hidden" />
+      <LanguageSwitcher />
+      <NotificationBell />
+      <AccountMenu
+        name={user.fullName}
+        detail={user.roles.map((role) => tRole(role)).join(', ')}
+        links={account ? [{ href: account.href, label: t('nav.account'), icon: UserCircleIcon }] : []}
+      />
     </header>
   );
 }

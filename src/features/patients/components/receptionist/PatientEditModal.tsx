@@ -139,14 +139,14 @@ export function PatientEditModal({
   return (
     <Dialog open={open} onOpenChange={(val) => !val && onClose()}>
       <DialogContent className="max-w-2xl p-0 overflow-hidden">
-        <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-100">
+        <DialogHeader className="px-6 pt-6 pb-4 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="size-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
+            <div className="size-10 rounded-xl bg-warn-soft text-warn flex items-center justify-center">
               <PencilSimpleIcon size={24} weight="fill" />
             </div>
             <div>
-              <DialogTitle className="text-xl font-bold text-[#111518]">{t('title')}</DialogTitle>
-              <p className="text-sm text-[#64748b]">{t('subtitle')}</p>
+              <DialogTitle className="text-xl font-bold text-foreground">{t('title')}</DialogTitle>
+              <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
             </div>
           </div>
         </DialogHeader>
@@ -155,64 +155,64 @@ export function PatientEditModal({
           <form id="edit-patient-form" onSubmit={handleSubmit} className="space-y-6">
             {/* Basic Info Section */}
             <div>
-              <h4 className="text-xs font-bold text-[#1392ec] uppercase tracking-widest mb-4">{t('sectionBasic')}</h4>
+              <h4 className="text-xs font-medium text-primary mb-4">{t('sectionBasic')}</h4>
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2">
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.fullName')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.fullName')}</label>
                   <input
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
                     className={cn(
-                      "w-full px-4 py-2.5 bg-white border rounded-xl text-sm focus:ring-2 outline-none transition-all",
-                      errors.fullName ? "border-red-500 focus:ring-red-500/20" : "border-[#e5e7eb] focus:ring-[#1392ec]/20 focus:border-[#1392ec]"
+                      "w-full px-4 py-2.5 bg-card border rounded-xl text-sm focus:ring-2 outline-none transition-all",
+                      errors.fullName ? "border-destructive focus:ring-destructive/25" : "border-border focus:ring-primary/25 focus:border-primary"
                     )}
                   />
-                  {errors.fullName && <p className="text-xs text-red-500 mt-1">{errors.fullName}</p>}
+                  {errors.fullName && <p className="text-xs text-destructive mt-1">{errors.fullName}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.phone')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.phone')}</label>
                   <input
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
                     className={cn(
-                      "w-full px-4 py-2.5 bg-white border rounded-xl text-sm focus:ring-2 outline-none transition-all",
-                      errors.phone ? "border-red-500 focus:ring-red-500/20" : "border-[#e5e7eb] focus:ring-[#1392ec]/20 focus:border-[#1392ec]"
+                      "w-full px-4 py-2.5 bg-card border rounded-xl text-sm focus:ring-2 outline-none transition-all",
+                      errors.phone ? "border-destructive focus:ring-destructive/25" : "border-border focus:ring-primary/25 focus:border-primary"
                     )}
                   />
-                  {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
+                  {errors.phone && <p className="text-xs text-destructive mt-1">{errors.phone}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.email')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.email')}</label>
                   <input
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+                    className="w-full px-4 py-2.5 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.dob')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.dob')}</label>
                   <input
                     type="date"
                     name="dateOfBirth"
                     value={formData.dateOfBirth}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+                    className="w-full px-4 py-2.5 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.gender')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.gender')}</label>
                   <select
                     name="gender"
                     value={formData.gender}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+                    className="w-full px-4 py-2.5 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
                   >
                     <option value="">{t('form.genderOptions.select')}</option>
                     <option value="MALE">{t('form.genderOptions.male')}</option>
@@ -222,40 +222,40 @@ export function PatientEditModal({
                 </div>
 
                 <div className="col-span-2">
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.address')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.address')}</label>
                   <input
                     name="address"
                     value={formData.address}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+                    className="w-full px-4 py-2.5 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="h-px bg-slate-100" />
+            <div className="h-px bg-muted" />
 
             {/* Medical & Insurance Section */}
             <div>
-              <h4 className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-4">{t('sectionMedical')}</h4>
+              <h4 className="text-xs font-medium text-done mb-4">{t('sectionMedical')}</h4>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.nationalId')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.nationalId')}</label>
                   <input
                     name="nationalId"
                     value={formData.nationalId}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+                    className="w-full px-4 py-2.5 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
                   />
                 </div>
                 {canEditHealth && (
                 <div>
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.bloodType')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.bloodType')}</label>
                   <select
                     name="bloodType"
                     value={formData.bloodType}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all"
+                    className="w-full px-4 py-2.5 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all"
                   >
                     <option value="">{t('form.bloodTypeOptions.unknown')}</option>
                     <option value="A+">A+</option>
@@ -271,26 +271,26 @@ export function PatientEditModal({
                 )}
                 {canEditHealth && (
                 <div className="col-span-2">
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.allergies')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.allergies')}</label>
                   <textarea
                     name="allergies"
                     value={formData.allergies}
                     onChange={handleChange}
                     rows={2}
-                    className="w-full px-4 py-2 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all resize-none"
+                    className="w-full px-4 py-2 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all resize-none"
                     placeholder={t('form.allergiesPlaceholder')}
                   />
                 </div>
                 )}
                 {canEditHealth && (
                 <div className="col-span-2">
-                  <label className="block text-xs font-bold text-[#64748b] mb-1.5 px-0.5">{t('form.chronicConditions')}</label>
+                  <label className="block text-xs font-bold text-muted-foreground mb-1.5 px-0.5">{t('form.chronicConditions')}</label>
                   <textarea
                     name="chronicConditions"
                     value={formData.chronicConditions}
                     onChange={handleChange}
                     rows={2}
-                    className="w-full px-4 py-2 bg-white border border-[#e5e7eb] rounded-xl text-sm focus:ring-2 focus:ring-[#1392ec]/20 focus:border-[#1392ec] outline-none transition-all resize-none"
+                    className="w-full px-4 py-2 bg-card border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/25 focus:border-primary outline-none transition-all resize-none"
                     placeholder={t('form.chronicConditionsPlaceholder')}
                   />
                 </div>
@@ -300,10 +300,10 @@ export function PatientEditModal({
           </form>
         </div>
 
-        <DialogFooter className="px-6 py-4 border-t border-slate-100 bg-[#f8fafc]">
+        <DialogFooter className="px-6 py-4 border-t border-border bg-surface">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 text-sm font-bold text-[#64748b] hover:bg-[#e5e7eb]/50 rounded-xl transition-all cursor-pointer"
+            className="px-6 py-2.5 text-sm font-bold text-muted-foreground hover:bg-fill-strong/50 rounded-xl transition-all cursor-pointer"
           >
             {t('actions.cancel')}
           </button>
@@ -311,11 +311,11 @@ export function PatientEditModal({
             form="edit-patient-form"
             type="submit"
             disabled={isSubmitting}
-            className="flex items-center gap-2 px-8 py-2.5 bg-amber-500 text-white text-sm font-bold rounded-xl hover:bg-amber-600 transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="flex items-center gap-2 px-8 py-2.5 bg-warn text-card text-sm font-bold rounded-xl hover:bg-warn/90 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {isSubmitting ? (
               <>
-                <CircleNotchIcon className="animate-spin" size={18} weight="bold" />
+                <CircleNotchIcon className="animate-spin" size={18} />
                 {t('actions.saving')}
               </>
             ) : (

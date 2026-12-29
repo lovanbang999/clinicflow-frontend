@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarBlankIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 import { useBookingStore } from '@/features/booking/store/bookingStore';
 import { SmartSuggestions } from './SmartSuggestions';
@@ -12,6 +12,7 @@ interface DatePickerProps {
 }
 
 export function DatePicker({ onSelect }: DatePickerProps) {
+  const tTerm = useTranslations('ui.terms');
   const t = useTranslations('booking.datePicker');
   const WEEKDAYS = t.raw('weekdays') as string[];
   const MONTHS = t.raw('months') as string[];
@@ -66,32 +67,32 @@ export function DatePicker({ onSelect }: DatePickerProps) {
   return (
     <div className="w-full max-w-5xl mx-auto flex flex-col xl:flex-row items-center xl:items-start justify-center gap-8 px-2 sm:px-0">
       {/* Calendar Container */}
-      <div className="w-full max-w-[340px] sm:max-w-md xl:w-[420px] bg-white dark:bg-slate-900/50 rounded-[16px] md:rounded-[32px] border-2 border-slate-100/80 dark:border-slate-800 p-4 sm:p-8 shadow-xl shadow-slate-200/50 dark:shadow-none">
+      <div className="w-full max-w-[340px] sm:max-w-md xl:w-[420px] bg-card rounded-[16px] md:rounded-2xl border-2 border-border p-4 sm:p-8 shadow-xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <button
             onClick={handlePreviousMonth}
-            className="p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-400 dark:text-slate-500 hover:text-blue-500 rounded-2xl transition-colors active:scale-95"
-            aria-label="Previous month"
+            className="p-2.5 hover:bg-surface text-muted-foreground hover:text-primary rounded-2xl transition-colors active:scale-95"
+            aria-label={tTerm('previousMonth')}
           >
-            <ChevronLeft className="w-6 h-6" strokeWidth={2.5} />
+            <CaretLeftIcon className="w-6 h-6" />
           </button>
 
           <div className="flex items-center gap-3">
-            <div className="hidden md:flex w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 items-center justify-center">
-              <CalendarIcon className="w-5 h-5 text-blue-500" />
+            <div className="hidden md:flex w-10 h-10 rounded-xl bg-soft items-center justify-center">
+              <CalendarBlankIcon className="w-5 h-5 text-primary" />
             </div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-xl font-bold text-foreground">
               {MONTHS[month]} {year}
             </h2>
           </div>
 
           <button
             onClick={handleNextMonth}
-            className="p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-400 dark:text-slate-500 hover:text-blue-500 rounded-2xl transition-colors active:scale-95"
-            aria-label="Next month"
+            className="p-2.5 hover:bg-surface text-muted-foreground hover:text-primary rounded-2xl transition-colors active:scale-95"
+            aria-label={tTerm('nextMonth')}
           >
-            <ChevronRight className="w-6 h-6" strokeWidth={2.5} />
+            <CaretRightIcon className="w-6 h-6" />
           </button>
         </div>
 
@@ -100,7 +101,7 @@ export function DatePicker({ onSelect }: DatePickerProps) {
           {WEEKDAYS.map((day) => (
             <div
               key={day}
-              className="text-center text-[11px] font-bold text-slate-400 uppercase tracking-widest py-2"
+              className="text-center text-xs font-medium text-muted-foreground py-2"
             >
               {day}
             </div>
@@ -129,13 +130,13 @@ export function DatePicker({ onSelect }: DatePickerProps) {
                   'aspect-square rounded-[14px] text-sm font-semibold transition-all duration-300',
                   'flex items-center justify-center',
                   // Disabled / Past dates
-                  isPast && 'text-slate-300 dark:text-slate-600 cursor-not-allowed opacity-50',
+                  isPast && 'text-muted-foreground cursor-not-allowed opacity-50',
                   // Normal dates
-                  !isPast && !isSelected && !isToday && 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-500 hover:scale-105',
+                  !isPast && !isSelected && !isToday && 'text-muted-ink hover:bg-surface hover:text-primary ',
                   // Today (unselected)
-                  isToday && !isSelected && 'border-2 border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-500/10 hover:bg-blue-50 dark:hover:bg-blue-500/20',
+                  isToday && !isSelected && 'border-2 border-primary/25 text-primary bg-soft hover:bg-soft ',
                   // Selected
-                  isSelected && 'bg-blue-500 text-white shadow-lg shadow-blue-500/25 scale-105 hover:bg-blue-600 font-bold'
+                  isSelected && 'bg-primary text-primary-foreground shadow-lg scale-105 hover:bg-primary/90 font-bold'
                 )}
               >
                 {day}
@@ -145,18 +146,18 @@ export function DatePicker({ onSelect }: DatePickerProps) {
         </div>
 
         {/* Legend / Status Indicators */}
-        <div className="pt-6 border-t border-slate-100/80 dark:border-slate-800 flex items-center justify-between px-2">
+        <div className="pt-6 border-t border-border flex items-center justify-between px-2">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-blue-500 shadow-sm shadow-blue-500/30"></div>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{t('selected')}</span>
+            <div className="w-3 h-3 rounded-full bg-primary shadow-sm"></div>
+            <span className="text-xs font-medium text-muted-foreground">{t('selected')}</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full border-2 border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/10"></div>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{t('today')}</span>
+            <div className="w-3 h-3 rounded-full border-2 border-primary/25 bg-soft"></div>
+            <span className="text-xs font-medium text-muted-foreground">{t('today')}</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700"></div>
-            <span className="text-xs font-medium text-slate-400 dark:text-slate-500">{t('past')}</span>
+            <div className="w-3 h-3 rounded-full bg-muted border border-border"></div>
+            <span className="text-xs font-medium text-muted-foreground">{t('past')}</span>
           </div>
         </div>
       </div>

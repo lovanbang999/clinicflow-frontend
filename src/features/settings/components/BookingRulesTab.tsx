@@ -39,10 +39,10 @@ export const BookingRulesTab: React.FC<BookingRulesTabProps> = ({ data, onSave, 
   };
 
   return (
-    <Card className="border-none shadow-sm bg-slate-50/50 dark:bg-slate-900/50 backdrop-blur-sm">
+    <Card className="border-none shadow-sm bg-surface/50 backdrop-blur-sm">
       <CardHeader>
         <CardTitle className="text-xl font-bold flex items-center gap-2">
-          <span className="w-2 h-8 bg-green-500 rounded-full" />
+          <span className="w-2 h-8 bg-done rounded-full" />
           {t('bookingRules')}
         </CardTitle>
         <CardDescription>
@@ -54,7 +54,7 @@ export const BookingRulesTab: React.FC<BookingRulesTabProps> = ({ data, onSave, 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Working Hours */}
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('workingHours')}</h3>
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">{t('workingHours')}</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="openTime">{t('openTime')}</Label>
@@ -64,7 +64,7 @@ export const BookingRulesTab: React.FC<BookingRulesTabProps> = ({ data, onSave, 
                     type="time"
                     value={formData.openTime || '08:00'}
                     onChange={handleChange}
-                    className="bg-white dark:bg-slate-800"
+                    className="bg-card"
                   />
                 </div>
                 <div className="space-y-2">
@@ -75,7 +75,7 @@ export const BookingRulesTab: React.FC<BookingRulesTabProps> = ({ data, onSave, 
                     type="time"
                     value={formData.closeTime || '17:00'}
                     onChange={handleChange}
-                    className="bg-white dark:bg-slate-800"
+                    className="bg-card"
                   />
                 </div>
               </div>
@@ -83,14 +83,14 @@ export const BookingRulesTab: React.FC<BookingRulesTabProps> = ({ data, onSave, 
 
             {/* Slot Configuration */}
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('slotConfig')}</h3>
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">{t('slotConfig')}</h3>
               <div className="space-y-2">
                 <Label>{t('slotDuration')}</Label>
                 <Select
                   value={String(formData.slotDuration)}
                   onValueChange={(val) => handleSelectChange('slotDuration', val)}
                 >
-                  <SelectTrigger className="bg-white dark:bg-slate-800">
+                  <SelectTrigger className="bg-card">
                     <SelectValue placeholder={t('selectDuration')} />
                   </SelectTrigger>
                   <SelectContent>
@@ -106,7 +106,7 @@ export const BookingRulesTab: React.FC<BookingRulesTabProps> = ({ data, onSave, 
 
             {/* Policies */}
             <div className="space-y-4 col-span-full">
-              <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">{t('policies')}</h3>
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">{t('policies')}</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="cancelationWindowHours">{t('cancelWindow')}</Label>
@@ -117,9 +117,9 @@ export const BookingRulesTab: React.FC<BookingRulesTabProps> = ({ data, onSave, 
                       type="number"
                       value={formData.cancelationWindowHours || 0}
                       onChange={handleChange}
-                      className="bg-white dark:bg-slate-800"
+                      className="bg-card"
                     />
-                    <span className="text-sm text-slate-500">{t('hours')}</span>
+                    <span className="text-sm text-muted-foreground">{t('hours')}</span>
                   </div>
                 </div>
                 <div className="space-y-2">
@@ -131,13 +131,13 @@ export const BookingRulesTab: React.FC<BookingRulesTabProps> = ({ data, onSave, 
                       type="number"
                       value={formData.noShowGraceMinutes || 0}
                       onChange={handleChange}
-                      className="bg-white dark:bg-slate-800"
+                      className="bg-card"
                     />
-                    <span className="text-sm text-slate-500">{t('minutes')}</span>
+                    <span className="text-sm text-muted-foreground">{t('minutes')}</span>
                   </div>
                 </div>
                 <div className="flex flex-col justify-end space-y-4">
-                  <div className="flex items-center justify-between p-3 rounded-lg border bg-white dark:bg-slate-800">
+                  <div className="flex items-center justify-between p-3 rounded-lg border bg-card">
                     <Label htmlFor="allowOnlineBooking" className="cursor-pointer">
                       {t('allowOnline')}
                     </Label>
@@ -156,10 +156,10 @@ export const BookingRulesTab: React.FC<BookingRulesTabProps> = ({ data, onSave, 
             <Button
               type="submit"
               disabled={loading}
-              className="bg-green-600 hover:bg-green-700 text-white min-w-[120px]"
+              className="bg-done hover:bg-done/90 text-card min-w-[120px]"
             >
               {loading ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-card/30 border-t-card rounded-full animate-spin" />
               ) : (
                 t('saveChanges')
               )}

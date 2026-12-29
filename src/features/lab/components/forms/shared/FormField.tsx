@@ -24,13 +24,13 @@ export function FormField({
   return (
     <div className={cn("space-y-2 flex flex-col w-full group", className)}>
       <div className="flex items-center justify-between px-1">
-        <label className="text-xs font-black text-slate-400 uppercase tracking-widest group-focus-within:text-blue-500 transition-colors">
+        <label className="text-xs font-medium text-muted-foreground group-focus-within:text-primary transition-colors">
           {label}
-          {required && <span className="ml-1 text-rose-500">*</span>}
+          {required && <span className="ml-1 text-destructive">*</span>}
         </label>
         
         {error && (
-          <span className="text-[10px] font-bold text-rose-500 flex items-center gap-1 animate-in fade-in slide-in-from-right-1">
+          <span className="text-xs font-bold text-destructive flex items-center gap-1 animate-in fade-in slide-in-from-right-1">
             <WarningCircleIcon weight="fill" size={12} />
             {error}
           </span>
@@ -42,7 +42,7 @@ export function FormField({
       </div>
 
       {description && !error && (
-        <p className="px-1 text-[10px] font-medium text-slate-400 italic">
+        <p className="px-1 text-xs font-medium text-muted-foreground italic">
           {description}
         </p>
       )}

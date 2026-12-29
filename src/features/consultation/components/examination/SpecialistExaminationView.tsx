@@ -17,6 +17,7 @@ interface SpecialistExaminationViewProps {
 }
 
 export function SpecialistExaminationView({ item, vso: initialVso, onExit, onSuccess }: SpecialistExaminationViewProps) {
+  const tIcon = useTranslations('ui.iconButtons');
   const t = useTranslations('emr.visit.specialist');
   const [orders, setOrders] = useState<VisitServiceOrder[]>(initialVso ? [initialVso] : []);
 
@@ -35,23 +36,24 @@ export function SpecialistExaminationView({ item, vso: initialVso, onExit, onSuc
   }, [item.bookingId, initialVso]);
 
   return (
-    <div className="flex flex-col h-full bg-[#f8fafc] overflow-hidden text-[13px]">
+    <div className="flex flex-col h-full bg-surface overflow-hidden text-xs">
       {/* HEADER */}
-      <div className="bg-white border-b border-gray-200 px-5 py-2.5 flex justify-between items-center shrink-0 w-full mb-0 h-14 z-20">
+      <div className="bg-card border-b border-border px-5 py-2.5 flex justify-between items-center shrink-0 w-full mb-0 h-14 z-20">
         <div className="flex items-center gap-3">
           <Button
+            aria-label={tIcon('back')}
             variant="ghost"
             size="icon"
             onClick={onExit}
-            className="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200"
+            className="w-8 h-8 rounded-full bg-surface hover:bg-muted text-muted-ink border border-border"
           >
-            <ArrowLeftIcon size={16} weight="bold" />
+            <ArrowLeftIcon size={16} />
           </Button>
           <div>
-            <h1 className="text-[15px] font-bold text-slate-800 tracking-tight">
+            <h1 className="text-[15px] font-bold text-foreground tracking-tight">
               {t('recordResultTitle')}
             </h1>
-            <p className="text-[11px] text-slate-500 font-medium">
+            <p className="text-xs text-muted-foreground font-medium">
               {t('recordResultDesc')}
             </p>
           </div>

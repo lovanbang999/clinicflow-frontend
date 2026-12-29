@@ -16,6 +16,7 @@ interface ClinicProfileTabProps {
 }
 
 export const ClinicProfileTab: React.FC<ClinicProfileTabProps> = ({ data, onSave, loading }) => {
+  const tTerm = useTranslations('ui.terms');
   const t = useTranslations('adminSettings');
   const [formData, setFormData] = React.useState<ClinicProfile>(data);
 
@@ -30,10 +31,10 @@ export const ClinicProfileTab: React.FC<ClinicProfileTabProps> = ({ data, onSave
   };
 
   return (
-    <Card className="border-none shadow-sm bg-slate-50/50 dark:bg-slate-900/50 backdrop-blur-sm">
+    <Card className="border-none shadow-sm bg-surface/50 backdrop-blur-sm">
       <CardHeader>
         <CardTitle className="text-xl font-bold flex items-center gap-2">
-          <span className="w-2 h-8 bg-blue-500 rounded-full" />
+          <span className="w-2 h-8 bg-primary rounded-full" />
           {t('clinicProfile')}
         </CardTitle>
         <CardDescription>
@@ -51,7 +52,7 @@ export const ClinicProfileTab: React.FC<ClinicProfileTabProps> = ({ data, onSave
                 value={formData.name || ''}
                 onChange={handleChange}
                 placeholder={BRAND_NAME}
-                className="bg-white dark:bg-slate-800"
+                className="bg-card"
               />
             </div>
             <div className="space-y-2">
@@ -61,8 +62,8 @@ export const ClinicProfileTab: React.FC<ClinicProfileTabProps> = ({ data, onSave
                 name="taxId"
                 value={formData.taxId || ''}
                 onChange={handleChange}
-                placeholder="MST-12345678"
-                className="bg-white dark:bg-slate-800"
+                placeholder={tTerm('taxCodeExample')}
+                className="bg-card"
               />
             </div>
             <div className="col-span-full space-y-2">
@@ -72,8 +73,8 @@ export const ClinicProfileTab: React.FC<ClinicProfileTabProps> = ({ data, onSave
                 name="address"
                 value={formData.address || ''}
                 onChange={handleChange}
-                placeholder="123 Hospital St, Health District"
-                className="bg-white dark:bg-slate-800"
+                placeholder={tTerm('addressExample')}
+                className="bg-card"
               />
             </div>
             <div className="space-y-2">
@@ -84,7 +85,7 @@ export const ClinicProfileTab: React.FC<ClinicProfileTabProps> = ({ data, onSave
                 value={formData.phone || ''}
                 onChange={handleChange}
                 placeholder="+84 123 456 789"
-                className="bg-white dark:bg-slate-800"
+                className="bg-card"
               />
             </div>
             <div className="space-y-2">
@@ -96,7 +97,7 @@ export const ClinicProfileTab: React.FC<ClinicProfileTabProps> = ({ data, onSave
                 value={formData.email || ''}
                 onChange={handleChange}
                 placeholder="contact@clinic.com"
-                className="bg-white dark:bg-slate-800"
+                className="bg-card"
               />
             </div>
           </div>
@@ -105,10 +106,10 @@ export const ClinicProfileTab: React.FC<ClinicProfileTabProps> = ({ data, onSave
             <Button
               type="submit"
               disabled={loading}
-              className="bg-blue-600 hover:bg-blue-700 text-white min-w-[120px]"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground min-w-[120px]"
             >
               {loading ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-card/30 border-t-card rounded-full animate-spin" />
               ) : (
                 t('saveChanges')
               )}

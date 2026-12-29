@@ -39,10 +39,10 @@ export default function DoctorConsultationPage() {
 
   if (isLoading) {
     return (
-      <div className="flex h-full items-center justify-center bg-[#f8f9ff]">
+      <div className="flex h-full items-center justify-center bg-surface">
         <div className="flex flex-col items-center gap-4">
-          <SpinnerIcon size={40} className="animate-spin text-[#1275e2]" />
-          <p className="text-sm text-slate-500 font-medium">{t('loading')}</p>
+          <SpinnerIcon size={40} className="animate-spin text-primary" />
+          <p className="text-sm text-muted-foreground font-medium">{t('loading')}</p>
         </div>
       </div>
     );
@@ -51,7 +51,7 @@ export default function DoctorConsultationPage() {
   if (!record) return null;
 
   return (
-    <div className="flex flex-col h-full bg-[#edf1f8] relative z-10 w-full overflow-hidden shadow-inner hidden-scrollbar">
+    <div className="flex flex-col h-full bg-muted relative z-10 w-full overflow-hidden shadow-inner hidden-scrollbar">
       <DoctorConsultationView
         item={record}
         onExit={() => router.push('/doctor')}

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useTranslations } from 'next-intl';
-import { Clock, Calendar, User, CheckCircle, InfoIcon } from 'lucide-react';
+import { CalendarBlankIcon, CheckCircleIcon, ClockIcon, InfoIcon, UserIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
 export interface Slot {
@@ -37,7 +37,7 @@ export function SlotPicker({ slots, onSelectSlot, variant = 'default', fallbackM
   return (
     <div className="flex flex-col gap-2 mt-2">
       {fallbackMessage && (
-        <div className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 rounded-lg px-3 py-2">
+        <div className="flex items-start gap-1.5 text-xs text-warn bg-warn-soft border border-warn/25 rounded-lg px-3 py-2">
           <InfoIcon className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" />
           <span>{fallbackMessage}</span>
         </div>
@@ -63,23 +63,23 @@ export function SlotPicker({ slots, onSelectSlot, variant = 'default', fallbackM
           >
             {isSelected && (
               <div className="absolute top-2 right-2 text-primary">
-                <CheckCircle className="h-4 w-4" />
+                <CheckCircleIcon className="h-4 w-4" />
               </div>
             )}
             <CardContent className="p-3">
               <div className="flex flex-col gap-1.5 text-sm">
                 <div className="font-medium flex items-center pr-6">
-                  <User className="h-3.5 w-3.5 mr-1.5 text-muted-foreground" />
+                  <UserIcon className="h-3.5 w-3.5 mr-1.5 text-muted-foreground" />
                   {slot.doctorName}
                 </div>
                 
                 <div className="flex items-center text-muted-foreground">
-                  <Calendar className="h-3.5 w-3.5 mr-1.5" />
+                  <CalendarBlankIcon className="h-3.5 w-3.5 mr-1.5" />
                   <span>{slot.date}</span>
                 </div>
                 
                 <div className="flex items-center text-primary font-medium">
-                  <Clock className="h-3.5 w-3.5 mr-1.5" />
+                  <ClockIcon className="h-3.5 w-3.5 mr-1.5" />
                   <span>{slot.startTime} - {slot.endTime}</span>
                   <span className="text-muted-foreground font-normal ml-auto text-xs border rounded px-1.5 py-0.5">
                     {slot.roomName}

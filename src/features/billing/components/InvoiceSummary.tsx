@@ -3,9 +3,10 @@
 import { Card } from '@/components/ui/card';
 import { useTranslations } from 'next-intl';
 import { Invoice } from '@/features/billing/api/billing';
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useFormat } from '@/hooks/useFormat';
 
 export function InvoiceSummary({ invoice }: { invoice: Invoice }) {
+  const formats = useFormat();
   const t = useTranslations('receptionistBilling.detail');
 
   const totalA = Number(invoice.totalAmount || 0);
@@ -15,32 +16,31 @@ export function InvoiceSummary({ invoice }: { invoice: Invoice }) {
     : Number(invoice.paidAmount || 0);
   const remainingTotal = totalA - paidA;
 
-  const formatCurrency = useLocaleCurrency();
 
   return (
-    <Card className="rounded-2xl border border-[#1392ec]/20 shadow-sm overflow-hidden bg-blue-50/30">
+    <Card className="rounded-2xl border border-primary/25 shadow-sm overflow-hidden bg-soft">
       <div className="p-5 space-y-4">
-        <h3 className="font-semibold text-slate-800 border-b border-slate-200 pb-2 cursor-pointer">{t('summaryTitle')}</h3>
+        <h3 className="font-semibold text-foreground border-b border-border pb-2 cursor-pointer">{t('summaryTitle')}</h3>
         <div className="space-y-3 text-sm">
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-muted-ink">
             <span>{t('totalIncurred')}</span>
-            <span className="font-medium text-slate-800">{formatCurrency(invoice.totalAmount)}</span>
+            <span className="font-medium text-foreground">{formats.money(invoice.totalAmount)}</span>
           </div>
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-muted-ink">
             <span>{t('paidLabel')}</span>
-            <span className="font-medium text-emerald-600">{formatCurrency(paidA)}</span>
+            <span className="font-medium text-done">{formats.money(paidA)}</span>
           </div>
           {/* Visual Progress Bar */}
-          <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden cursor-pointer" title={`${Math.min(100, totalA > 0 ? (paidA / totalA) * 100 : 0).toFixed(0)}% paid`}>
+          <div className="h-2 w-full bg-fill-strong rounded-full overflow-hidden cursor-pointer" title={`${Math.min(100, totalA > 0 ? (paidA / totalA) * 100 : 0).toFixed(0)}% paid`}>
             <div 
-              className={`h-full ${remainingTotal <= 0 ? 'bg-emerald-500' : 'bg-[#1392ec]'}`}
+              className={`h-full ${remainingTotal <= 0 ? 'bg-done' : 'bg-primary'}`}
               style={{ width: `${Math.min(100, totalA > 0 ? (paidA / totalA) * 100 : 0)}%` }}
             />
           </div>
-          <div className="flex justify-between items-center pt-3 border-t border-blue-100 text-base">
-            <span className="font-bold text-slate-700">{t('debtLabel')}</span>
-            <span className={`font-bold ${remainingTotal > 0 ? 'text-red-500' : 'text-emerald-500'}`}>
-              {formatCurrency(remainingTotal > 0 ? remainingTotal : 0)}
+          <div className="flex justify-between items-center pt-3 border-t border-primary/25 text-base">
+            <span className="font-bold text-muted-ink">{t('debtLabel')}</span>
+            <span className={`font-bold ${remainingTotal > 0 ? 'text-destructive' : 'text-done'}`}>
+              {formats.money(remainingTotal > 0 ? remainingTotal : 0)}
             </span>
           </div>
         </div>

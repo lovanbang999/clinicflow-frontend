@@ -65,7 +65,7 @@
       "printResult": "Print Result",
       "finishCurrentFirst": "Finish/draft current exam first"
     },
-    "waitingTooLong": "Waiting too long — {minutes} mins",
+    "waitingTooLong": "Waiting too long: {minutes} mins",
     "infoNote": "You can only <strong>Enter Room</strong> with the currently called patient. Waiting patients are for reference only and cannot be examined yet.",
     "estimatedWait": "Estimated wait",
     "gender": {
@@ -186,7 +186,7 @@
       "yearsOld": "yrs"
     },
     "symptoms": {
-      "header": "S1 — Patient Symptom Inquiry",
+      "header": "S1: Patient Symptom Inquiry",
       "chiefComplaint": "Chief Complaint / Main Reason",
       "chiefComplaintPlaceholder": "e.g. Chest pain for 3 days, shortness of breath...",
       "clinicalFindings": "Clinical Findings",
@@ -199,7 +199,7 @@
       "error": "Error saving symptoms"
     },
     "services": {
-      "header": "S2 — Ordered Services",
+      "header": "S2: Ordered Services",
       "count": "services",
       "empty": "No services ordered yet",
       "catalog": "Service Catalog",
@@ -217,7 +217,7 @@
     "diagnosis": {
       "headerKtv": "Results from Technicians",
       "pendingBadge": "pending",
-      "headerForm": "S4 — Results & Diagnosis",
+      "headerForm": "S4: Results & Diagnosis",
       "pendingAlert": "⏳ Please wait for technicians to complete {count} services before diagnosing.",
       "icdCode": "ICD-10 Code",
       "icdPlaceholder": "e.g. J06.9",
@@ -235,7 +235,7 @@
       "error": "Error saving diagnosis"
     },
     "prescription": {
-      "header": "S5 — Prescription",
+      "header": "S5: Prescription",
       "pendingAlert": "Please complete Diagnosis (S4) before prescribing.",
       "medicineName": "Medicine Name",
       "medicineNamePlaceholder": "Ibuprofen",
@@ -256,7 +256,7 @@
       "saving": "Saving...",
       "save": "Complete & Prescribe",
       "pendingWarning": "Diagnosis (S4) must be completed first",
-      "success": "Prescription saved — visit completed",
+      "success": "Prescription saved: visit completed",
       "error": "Error saving prescription"
     },
     "shared": {
@@ -267,7 +267,7 @@
         "cancelled": "Cancelled"
       },
       "remove": "Remove",
-      "abnormal": "⚠ Abnormal",
+      "abnormal": "Abnormal",
       "emptyResult": "No text content for result",
       "viewFile": "View result file"
     }
@@ -453,7 +453,6 @@
       "doctor": "Doctor:",
       "room": "Room:",
       "queueNumber": "Your Queue Number",
-      "queueNumberSuffix": "",
       "estimatedWait": "Estimated Wait Time:",
       "waitUnit": "mins",
       "waitingCount": "Patients waiting before you:",
@@ -474,7 +473,8 @@
       "code": "Patient ID:",
       "patient": "Patient:",
       "service": "Service:",
-      "tagline": "General clinic"
+      "tagline": "General clinic",
+      "generalExam": "General visit"
     }
   },
   "patientsPerMonth": "Patients per Month",
@@ -513,11 +513,14 @@
       "title": "Visits per Day",
       "sub": "In current week",
       "trend": "6 Months Trend",
-      "monthLabel": "M{month}"
+      "monthLabel": "M{month}",
+      "monthShort": "M{month}",
+      "visits": "Visits"
     },
     "bookingStatus": {
       "title": "Booking Distribution",
-      "sub": "This Month"
+      "sub": "This Month",
+      "total": "total"
     },
     "sourceBreakdown": {
       "title": "Patient Source",
@@ -535,7 +538,7 @@
     },
     "clinicalKPIs": {
       "title": "Clinical KPIs",
-      "sub": "Clinic Performance — last 6 months",
+      "sub": "Clinic Performance: last 6 months",
       "avgWaitTime": "Avg Wait Time",
       "avgWaitTimeHint": "Average queue wait time",
       "returnRate": "Re-visit Rate",
@@ -580,7 +583,9 @@
       "secDiagnoses": "3. TOP 5 COMMON DIAGNOSES (ICD-10 CODE)",
       "diagnosesHeaders": "Rank,Disease Name,ICD-10 Code,Cases",
       "secServices": "4. TOP 5 MOST PERFORMED SERVICES",
-      "serviceHeaders": "Rank,Service Name,Completed Cases"
-    }
+      "serviceHeaders": "Rank,Service Name,Completed Cases",
+      "fileName": "Doctor_analytics_report"
+    },
+    "minutes": "{count} min"
   }
 }

@@ -79,16 +79,6 @@ export default function AdminMedicinesPage() {
   }, [fetchMedicines, buildFilters, fetchStats]);
 
   // Form dialog callbacks
-  const handleCreate = async (dto: Parameters<typeof createMedicine>[0]) => {
-    await createMedicine(dto);
-    refresh();
-  };
-
-  const handleUpdate = async (id: string, dto: Parameters<typeof updateMedicine>[1]) => {
-    await updateMedicine(id, dto);
-    refresh();
-  };
-
   // Delete dialog callback
   const handleDeleteConfirm = async (id: string) => {
     await deleteMedicine(id);
@@ -131,8 +121,9 @@ export default function AdminMedicinesPage() {
           }
         }}
         medicine={editMedicine}
-        onCreate={handleCreate}
-        onUpdate={handleUpdate}
+        onCreate={createMedicine}
+        onUpdate={updateMedicine}
+        onSaved={refresh}
       />
 
       {/* Delete confirmation */}

@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { Mail, ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon, EnvelopeSimpleIcon } from '@phosphor-icons/react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -62,10 +62,10 @@ export function StepEmail({
       {/* Email field */}
       <div className="space-y-2">
         <Label htmlFor="fp-email" className="text-sm font-medium">
-          {t('email')} <span className="text-red-500">*</span>
+          {t('email')} <span className="text-destructive">*</span>
         </Label>
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <EnvelopeSimpleIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             id="fp-email"
             name="email"
@@ -78,20 +78,20 @@ export function StepEmail({
             }}
             disabled={isLoading}
             className={[
-              'h-11 pl-10 bg-white',
-              'focus-visible:ring-2 focus-visible:ring-blue-600/30',
-              error ? 'border-red-500 focus-visible:ring-red-500/30' : '',
+              'h-11 pl-10 bg-card',
+              'focus-visible:ring-2 focus-visible:ring-primary/25',
+              error ? 'border-destructive focus-visible:ring-destructive/25' : '',
             ].join(' ')}
           />
         </div>
-        {error && <p className="text-sm text-red-500">{error}</p>}
+        {error && <p className="text-sm text-destructive">{error}</p>}
       </div>
 
       {/* Submit */}
       <Button
         type="submit"
         disabled={isLoading}
-        className="h-11 w-full rounded-xl bg-blue-600 text-base font-medium shadow-sm hover:bg-blue-700 cursor-pointer"
+        className="h-11 w-full rounded-xl bg-primary text-base font-medium shadow-sm hover:bg-primary/90 cursor-pointer"
       >
         {isLoading ? (
           <span className="flex items-center gap-2">
@@ -107,9 +107,9 @@ export function StepEmail({
       <div className="text-center text-sm pt-2">
         <Link
           href="/login"
-          className="font-medium text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2"
+          className="font-medium text-muted-foreground hover:text-muted-ink flex items-center justify-center gap-2"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeftIcon className="h-4 w-4" />
           {t('backToLogin')}
         </Link>
       </div>

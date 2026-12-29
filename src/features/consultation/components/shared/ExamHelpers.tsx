@@ -4,6 +4,7 @@ import React from 'react';
 import { PlusIcon, MinusIcon, CheckIcon } from '@phosphor-icons/react';
 import { Input as ShInput } from '@/components/ui/input';
 import { Textarea as ShTextarea } from '@/components/ui/textarea';
+import { useTranslations } from 'next-intl';
 
 // --- SHARED COMPONENTS ---
 
@@ -14,11 +15,11 @@ interface SectionProps {
   className?: string;
 }
 
-export const Section: React.FC<SectionProps> = ({ title, dotColor = 'bg-blue-500', children, className = '' }) => (
-  <div className={`bg-white border border-slate-200 rounded-xl p-4 mb-4 shadow-sm ${className}`}>
+export const Section: React.FC<SectionProps> = ({ title, dotColor = 'bg-primary', children, className = '' }) => (
+  <div className={`bg-card border border-border rounded-xl p-4 mb-4 shadow-sm ${className}`}>
     <div className="flex items-center gap-2 mb-4">
       <div className={`w-2 h-2 rounded-full ${dotColor}`} />
-      <h3 className="text-[12px] font-bold text-slate-800 uppercase tracking-tight">{title}</h3>
+      <h3 className="text-xs font-medium text-foreground">{title}</h3>
     </div>
     {children}
   </div>
@@ -32,7 +33,7 @@ interface FormGroupProps {
 
 export const FormGroup: React.FC<FormGroupProps> = ({ label, children, className = '' }) => (
   <div className={`flex flex-col gap-1.5 ${className}`}>
-    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">{label}</label>
+    <label className="text-xs font-medium text-muted-foreground">{label}</label>
     {children}
   </div>
 );
@@ -40,28 +41,29 @@ export const FormGroup: React.FC<FormGroupProps> = ({ label, children, className
 export const Input = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
   <ShInput
     {...props}
-    className={`text-[13px] border-slate-300 focus-visible:ring-blue-500 ${props.className || ''}`}
+    className={`text-xs border-input focus-visible:ring-primary ${props.className || ''}`}
   />
 );
 
 export const Select = (props: React.SelectHTMLAttributes<HTMLSelectElement>) => (
   <select
     {...props}
-    className={`w-full text-[13px] rounded-lg border border-slate-300 px-3 py-2 bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all ${props.className || ''}`}
+    className={`w-full text-xs rounded-lg border border-input px-3 py-2 bg-card focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all ${props.className || ''}`}
   />
 );
 
 export const TextArea = (props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
   <ShTextarea
     {...props}
-    className={`text-[13px] border-slate-300 focus-visible:ring-blue-500 min-h-[80px] ${props.className || ''}`}
+    className={`text-xs border-input focus-visible:ring-primary min-h-[80px] ${props.className || ''}`}
   />
 );
 
 // --- NEW UX HELPERS ---
 
 interface QuickSuggestionsProps {
-  suggestions: string[];
+  /** What the button says and what goes into the record, when they differ. */
+  suggestions: (string | { label: string; value: string })[];
   onSelect: (val: string) => void;
   currentValue?: string;
   className?: string;
@@ -69,18 +71,18 @@ interface QuickSuggestionsProps {
 
 export const QuickSuggestions: React.FC<QuickSuggestionsProps> = ({ suggestions, onSelect, currentValue, className = '' }) => (
   <div className={`flex flex-wrap gap-1.5 mt-2 ${className}`}>
-    {suggestions.map((s) => (
+    {suggestions.map((s) => (typeof s === 'string' ? { label: s, value: s } : s)).map(({ label, value }) => (
       <button
-        key={s}
+        key={value}
         type="button"
-        onClick={() => onSelect(s)}
-        className={`px-2 py-0.5 rounded-full text-[10px] font-medium border transition-all ${
-          currentValue === s
-            ? 'bg-blue-500 border-blue-600 text-white shadow-sm'
-            : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-blue-400 hover:bg-white active:scale-95'
+        onClick={() => onSelect(value)}
+        className={`px-2 py-0.5 rounded-full text-xs font-medium border transition-all ${
+          currentValue === value
+            ? 'bg-primary border-primary text-primary-foreground shadow-sm'
+            : 'bg-surface border-border text-muted-ink hover:border-primary hover:bg-card active:scale-95'
         }`}
       >
-        {s}
+        {label}
       </button>
     ))}
   </div>
@@ -97,6 +99,7 @@ interface NumericStepperProps {
 }
 
 export const NumericStepper: React.FC<NumericStepperProps> = ({ value, onChange, step = 1, min = 0, max, className = '', disabled }) => {
+  const tIcon = useTranslations('ui.iconButtons');
   const numValue = parseFloat(value?.toString() || '0');
   
   const adjust = (delta: number) => {
@@ -111,28 +114,30 @@ export const NumericStepper: React.FC<NumericStepperProps> = ({ value, onChange,
 
   return (
     <div className={`flex items-center gap-1 ${className}`}>
-      <button 
+      <button
+        aria-label={tIcon('decrease')} 
         type="button"
         onClick={() => adjust(-step)}
         disabled={disabled}
-        className={`w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-all ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-slate-50 active:scale-95'}`}
+        className={`w-8 h-8 flex items-center justify-center rounded-lg border border-border bg-card text-muted-ink transition-all ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-surface active:scale-95'}`}
       >
-        <MinusIcon size={14} weight="bold" />
+        <MinusIcon size={14} />
       </button>
       <input
         type="text"
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
-        className={`w-12 h-8 text-center text-[13px] font-bold border border-slate-200 rounded-lg outline-none focus:border-blue-500 bg-transparent ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+        className={`w-12 h-8 text-center text-xs font-bold border border-border rounded-lg outline-none focus:border-primary bg-transparent ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
       />
-      <button 
+      <button
+        aria-label={tIcon('increase')} 
         type="button"
         onClick={() => adjust(step)}
         disabled={disabled}
-        className={`w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-all ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-slate-50 active:scale-95'}`}
+        className={`w-8 h-8 flex items-center justify-center rounded-lg border border-border bg-card text-muted-ink transition-all ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-surface active:scale-95'}`}
       >
-        <PlusIcon size={14} weight="bold" />
+        <PlusIcon size={14} />
       </button>
     </div>
   );
@@ -152,13 +157,13 @@ export const ChoiceGrid: React.FC<ChoiceGridProps> = ({ options, currentValue, o
         key={opt.value}
         type="button"
         onClick={() => onSelect(opt.value)}
-        className={`flex items-center justify-center gap-2 px-3 py-2 rounded-lg border text-[12px] font-semibold transition-all ${
+        className={`flex items-center justify-center gap-2 px-3 py-2 rounded-lg border text-xs font-semibold transition-all ${
           currentValue === opt.value
-            ? opt.color || 'bg-blue-50 border-blue-500 text-blue-700 shadow-sm'
-            : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 active:scale-95'
+            ? opt.color || 'bg-soft border-primary text-primary shadow-sm'
+            : 'bg-card border-border text-muted-ink hover:bg-surface active:scale-95'
         }`}
       >
-        {currentValue === opt.value && <CheckIcon size={14} weight="bold" />}
+        {currentValue === opt.value && <CheckIcon size={14} />}
         {opt.label}
       </button>
     ))}

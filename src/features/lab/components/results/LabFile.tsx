@@ -42,7 +42,7 @@ export function LabFileImage({ url, alt, className }: { url: string; alt: string
   if (src) return <Image src={src} alt={alt} fill unoptimized className={className} />;
 
   return (
-    <div className="absolute inset-0 flex items-center justify-center text-slate-400">
+    <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
       {failed ? <ImageBrokenIcon size={20} aria-label={alt} /> : <Spinner className="w-4 h-4" />}
     </div>
   );

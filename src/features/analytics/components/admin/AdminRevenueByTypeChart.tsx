@@ -5,6 +5,8 @@ import { PieChart, Pie, Cell, Legend } from 'recharts';
 import { useTranslations } from 'next-intl';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
+import { useFormat } from '@/hooks/useFormat';
+import { ChartDonutIcon } from '@phosphor-icons/react';
 
 interface AdminRevenueByTypeChartProps {
   revenueByType?: {
@@ -15,9 +17,10 @@ interface AdminRevenueByTypeChartProps {
   loading?: boolean;
 }
 
-const COLORS = ['#1392ec', '#38bdf8', '#10b981']; // Cấm màu tím, dùng màu blue, light-blue, emerald
+const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']; // Cấm màu tím, dùng màu blue, light-blue, emerald
 
 export function AdminRevenueByTypeChart({ revenueByType, loading }: AdminRevenueByTypeChartProps) {
+  const formats = useFormat();
   const t = useTranslations('adminAnalytics');
 
   const rawData = React.useMemo(() => {
@@ -36,17 +39,17 @@ export function AdminRevenueByTypeChart({ revenueByType, loading }: AdminRevenue
 
   if (loading) {
     return (
-      <Card className="rounded-2xl border-slate-200 shadow-sm overflow-hidden h-full min-w-0">
+      <Card className="rounded-2xl border-border shadow-sm overflow-hidden h-full min-w-0">
         <CardHeader>
           <CardTitle className="text-sm font-semibold">{t('charts.revenueByType')}</CardTitle>
-          <CardDescription className="text-xs uppercase tracking-wider font-bold text-slate-400">
+          <CardDescription className="text-xs font-medium text-muted-foreground">
             {t('charts.revenueByTypeDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent className="h-[300px] flex items-center justify-center">
           <div className="animate-pulse flex flex-col items-center gap-4">
-            <div className="size-32 rounded-full border-4 border-slate-100 border-t-blue-500 animate-spin" />
-            <div className="h-4 w-32 bg-slate-100 rounded-lg" />
+            <div className="size-32 rounded-full border-4 border-border border-t-primary animate-spin" />
+            <div className="h-4 w-32 bg-muted rounded-lg" />
           </div>
         </CardContent>
       </Card>
@@ -55,35 +58,21 @@ export function AdminRevenueByTypeChart({ revenueByType, loading }: AdminRevenue
 
   if (data.length === 0) {
     return (
-      <Card className="rounded-2xl border-slate-200 shadow-sm overflow-hidden h-full min-w-0">
+      <Card className="rounded-2xl border-border shadow-sm overflow-hidden h-full min-w-0">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-semibold text-slate-900">{t('charts.revenueByType')}</CardTitle>
-          <CardDescription className="text-[10px] uppercase tracking-wider font-bold text-slate-400">
+          <CardTitle className="text-sm font-semibold text-foreground">{t('charts.revenueByType')}</CardTitle>
+          <CardDescription className="text-xs font-medium text-muted-foreground">
             {t('charts.revenueByTypeDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center h-[350px] pb-10">
           <div className="flex flex-col items-center gap-4">
-            <svg
-              width="120"
-              height="120"
-              viewBox="0 0 120 120"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="opacity-80"
-            >
-              <circle cx="60" cy="60" r="50" fill="#F0F9FF" />
-              <path
-                d="M60 20C37.9086 20 20 37.9086 20 60C20 82.0914 37.9086 100 60 100C82.0914 100 100 82.0914 100 60C100 37.9086 82.0914 20 60 20ZM60 30C76.5685 30 90 43.4315 90 60C90 76.5685 76.5685 90 60 90C43.4315 90 30 76.5685 30 60C30 43.4315 43.4315 30 60 30Z"
-                fill="#E0F2FE"
-              />
-              <circle cx="60" cy="60" r="4" fill="#7DD3FC" />
-            </svg>
+            <ChartDonutIcon size={48} aria-hidden className="text-muted-foreground" />
             <div className="text-center px-6">
-              <h3 className="text-sm font-bold text-slate-700 mb-1">
+              <h3 className="text-sm font-bold text-muted-ink mb-1">
                 {t('charts.emptyTitle')}
               </h3>
-              <p className="text-xs text-slate-400 max-w-[200px] leading-relaxed">
+              <p className="text-xs text-muted-foreground max-w-[200px] leading-relaxed">
                 {t('charts.emptySubtitle')}
               </p>
             </div>
@@ -99,10 +88,10 @@ export function AdminRevenueByTypeChart({ revenueByType, loading }: AdminRevenue
   }, {} as ChartConfig);
 
   return (
-    <Card className="rounded-2xl border-slate-200 shadow-sm overflow-hidden h-full min-w-0">
+    <Card className="rounded-2xl border-border shadow-sm overflow-hidden h-full min-w-0">
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-semibold text-slate-900">{t('charts.revenueByType')}</CardTitle>
-        <CardDescription className="text-[10px] uppercase tracking-wider font-bold text-slate-400">
+        <CardTitle className="text-sm font-semibold text-foreground">{t('charts.revenueByType')}</CardTitle>
+        <CardDescription className="text-xs font-medium text-muted-foreground">
           {t('charts.revenueByTypeDesc')}
         </CardDescription>
       </CardHeader>
@@ -128,7 +117,7 @@ export function AdminRevenueByTypeChart({ revenueByType, loading }: AdminRevenue
               <ChartTooltip
                 content={
                   <ChartTooltipContent
-                    formatter={(value) => `${Number(value).toLocaleString('vi-VN')} ₫`}
+                    formatter={(value) => formats.money(Number(value))}
                     hideLabel
                   />
                 }

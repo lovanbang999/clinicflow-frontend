@@ -46,7 +46,7 @@ export function ResetPasswordDialog({ user, open, onOpenChange, onConfirm }: Res
           <Button
             onClick={() => void handleConfirm()}
             disabled={isLoading}
-            className="bg-[#0f75bd] hover:bg-[#0b5c96]"
+            className="bg-primary hover:bg-primary/90"
           >
             {t('reset')}
           </Button>

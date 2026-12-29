@@ -49,13 +49,13 @@ export function PasswordField({
           type="button"
           onClick={() => setIsVisible((visible) => !visible)}
           aria-label={isVisible ? hideLabel : showLabel}
-          className="absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <ToggleIcon size={18} />
         </button>
       </div>
       {error && (
-        <p id={`${id}-error`} className="text-sm text-red-600">
+        <p id={`${id}-error`} className="text-sm text-destructive">
           {error}
         </p>
       )}

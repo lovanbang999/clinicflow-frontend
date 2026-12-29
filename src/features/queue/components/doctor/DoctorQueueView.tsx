@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { useTranslations } from 'next-intl';
+import { useTranslations, type Locale } from 'next-intl';
 import { InfoIcon, SpinnerIcon, ClipboardTextIcon } from '@phosphor-icons/react';
 import type { QueueRecord } from '@/features/queue/api/queue';
 import { BookingStatus } from '@/types';
@@ -14,6 +14,9 @@ import { QueueStatusTabs, type FilterType } from './QueueStatusTabs';
 import { QueueTaskFilters, type TaskTypeFilter } from './QueueTaskFilters';
 import { GroupedQueueList } from './GroupedQueueList';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
+import { useErrorText } from '@/hooks/useErrorText';
+import { loadPaperTexts, PaperLanguage, type PaperTexts } from '@/components/clinic/PaperLanguage';
+import { toast } from 'sonner';
 
 
 interface DoctorQueueViewProps {
@@ -35,6 +38,7 @@ export function DoctorQueueView({
   avgWaitMins = 0,
 }: DoctorQueueViewProps) {
   const t = useTranslations('doctorWorkspace.queueView');
+  const { errorText } = useErrorText();
 
   // Logic for counts
   const stats = useMemo(() => {
@@ -51,20 +55,26 @@ export function DoctorQueueView({
   const [activeFilter, setActiveFilter] = useState<FilterType>(BookingStatus.CHECKED_IN);
   const [taskTypeFilter, setTaskTypeFilter] = useState<TaskTypeFilter>('ALL');
   useClinicProfile(); // Loaded early, so it is ready when printing starts.
-  const [selectedPrintRecord, setSelectedPrintRecord] = useState<VisitResultsResponse | null>(null);
+  const [selectedPrintRecord, setSelectedPrintRecord] = useState<{
+    record: VisitResultsResponse;
+    texts: PaperTexts;
+  } | null>(null);
 
-  const handleDirectPrint = async (record: QueueRecord) => {
+  const handleDirectPrint = async (record: QueueRecord, language: Locale) => {
     try {
-      const fullRecord = await medicalRecordsApi.getVisitResults(record.bookingId);
+      const [fullRecord, texts] = await Promise.all([
+        medicalRecordsApi.getVisitResults(record.bookingId, language),
+        loadPaperTexts(language),
+      ]);
       // The access log has to know before anything leaves the printer
       await medicalRecordsApi.logPrint(record.bookingId);
-      setSelectedPrintRecord(fullRecord);
+      setSelectedPrintRecord({ record: fullRecord, texts });
       setTimeout(() => {
         window.print();
         setTimeout(() => setSelectedPrintRecord(null), 1000);
       }, 500);
-    } catch (err) {
-      void err;
+    } catch (error) {
+      toast.error(errorText(error));
     }
   };
 
@@ -89,13 +99,13 @@ export function DoctorQueueView({
 
 
   return (
-    <div className="flex flex-col flex-1 min-w-0 bg-[#f8f9ff] text-[#191c20] overflow-y-auto no-scrollbar print:overflow-visible print:h-auto print:bg-white" id="queue-mode">
+    <div className="flex flex-col flex-1 min-w-0 bg-surface text-foreground overflow-y-auto no-scrollbar print:overflow-visible print:h-auto print:bg-card" id="queue-mode">
       <div className="p-8 mx-auto w-full print:hidden">
         <section className="mb-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-6">
-                <h3 className="font-extrabold text-2xl text-[#191c20] tracking-tight">{t('title')}</h3>
+                <h3 className="font-bold text-2xl text-foreground tracking-tight">{t('title')}</h3>
                 {isConnected && <ConnectionBadge label={t('live')} />}
               </div>
 
@@ -132,7 +142,7 @@ export function DoctorQueueView({
                     item={item}
                     onCall={onCallPatient}
                     onEnterExam={onEnterExam}
-                    onPrint={() => handleDirectPrint(item)}
+                    onPrint={(language) => handleDirectPrint(item, language)}
                     isCallDisabled={stats.inExam > 0 || (isCheckedInTab && index > 0)}
                   />
                 ))
@@ -145,7 +155,9 @@ export function DoctorQueueView({
       </div>
 
       {selectedPrintRecord && (
-        <MedicalReport record={selectedPrintRecord} />
+        <PaperLanguage texts={selectedPrintRecord.texts}>
+          <MedicalReport record={selectedPrintRecord.record} />
+        </PaperLanguage>
       )}
     </div>
   );
@@ -153,8 +165,8 @@ export function DoctorQueueView({
 
 function ConnectionBadge({ label }: { label: string }) {
   return (
-    <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#dcfce7] text-[#15803d] text-[10px] font-bold tracking-wider uppercase border border-[#bbf7d0]">
-      <span className="w-1.5 h-1.5 bg-[#15803d] rounded-full animate-pulse"></span>
+    <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-done-soft text-done text-xs font-medium border border-done/25">
+      <span className="w-1.5 h-1.5 bg-done rounded-full animate-pulse"></span>
       {label}
     </span>
   );
@@ -162,15 +174,15 @@ function ConnectionBadge({ label }: { label: string }) {
 
 function LoadingState() {
   return (
-    <div className="border-2 border-dashed border-[#c4c6cf]/30 rounded-2xl py-20 flex flex-col items-center justify-center text-[#44474e] bg-white/50">
-      <SpinnerIcon size={40} className="animate-spin text-[#1275e2] mb-3" />
+    <div className="border-2 border-dashed border-input rounded-2xl py-20 flex flex-col items-center justify-center text-muted-ink bg-card/50">
+      <SpinnerIcon size={40} className="animate-spin text-primary mb-3" />
     </div>
   );
 }
 
 function EmptyState({ message }: { message: string }) {
   return (
-    <div className="border-2 border-dashed border-[#c4c6cf]/30 rounded-2xl py-20 flex items-center justify-center text-[#44474e]/50 bg-white/50">
+    <div className="border-2 border-dashed border-input rounded-2xl py-20 flex items-center justify-center text-muted-ink bg-card/50">
       <div className="flex flex-col items-center">
         <ClipboardTextIcon size={56} className="mb-4 opacity-20" />
         <p className="text-sm font-bold tracking-tight">{message}</p>
@@ -182,14 +194,14 @@ function EmptyState({ message }: { message: string }) {
 function InfoNote() {
   const t = useTranslations('doctorWorkspace.queueView');
   return (
-    <div className="mt-12 bg-[#1275e2]/5 p-6 rounded-2xl flex items-start gap-4 border border-[#1275e2]/10">
-      <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#1275e2] shrink-0 shadow-sm border border-[#1275e2]/10">
+    <div className="mt-12 bg-soft p-6 rounded-2xl flex items-start gap-4 border border-primary/25">
+      <div className="w-10 h-10 rounded-xl bg-card flex items-center justify-center text-primary shrink-0 shadow-sm border border-primary/25">
         <InfoIcon size={22} weight="fill" />
       </div>
       <div className="flex-1">
-        <p className="text-sm font-medium text-[#191c20] leading-relaxed">
+        <p className="text-sm font-medium text-foreground leading-relaxed">
           {t.rich('infoNote', {
-            strong: (chunks) => <span className="font-bold text-[#1275e2] underline underline-offset-4 decoration-[#1275e2]/30">{chunks}</span>,
+            strong: (chunks) => <span className="font-bold text-primary underline underline-offset-4 decoration-primary">{chunks}</span>,
           })}
         </p>
       </div>

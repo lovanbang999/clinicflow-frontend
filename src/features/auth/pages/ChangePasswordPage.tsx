@@ -66,7 +66,7 @@ export default function ChangePasswordPage() {
       if (user) setUser({ ...user, isPasswordTemp: false });
     } catch (error) {
       setIsSubmitting(false);
-      if (error instanceof ApiError && error.messageCode === 'AUTH.LOGIN.INVALID_CREDENTIALS') {
+      if (error instanceof ApiError && error.messageCode === 'AUTH.PASSWORD.CURRENT_WRONG') {
         setErrors({ currentPassword: t('wrongCurrent') });
       } else {
         toast.error(t('failed'));
@@ -105,7 +105,7 @@ export default function ChangePasswordPage() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="h-11 w-full rounded-xl bg-[#0f75bd] text-base hover:bg-[#0b5c96]"
+          className="h-11 w-full rounded-xl bg-primary text-base hover:bg-primary/90"
         >
           {isSubmitting && <Spinner />}
           {isSubmitting ? t('submitting') : t('submitButton')}

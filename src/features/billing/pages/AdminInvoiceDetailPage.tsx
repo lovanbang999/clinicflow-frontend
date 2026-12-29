@@ -14,6 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
 
 export default function AdminInvoiceDetailPage() {
+  const tIcon = useTranslations('ui.iconButtons');
   const params = useParams();
   const router = useRouter();
   const t = useTranslations('adminInvoices.detail');
@@ -62,7 +63,7 @@ export default function AdminInvoiceDetailPage() {
     return (
       <div className="p-6 text-center">
         <h2 className="text-xl font-bold">{t('notFound')}</h2>
-        <button onClick={() => router.back()} className="mt-4 text-[#1392ec] underline cursor-pointer">{t('back')}</button>
+        <button onClick={() => router.back()} className="mt-4 text-primary underline cursor-pointer">{t('back')}</button>
       </div>
     );
   }
@@ -73,17 +74,18 @@ export default function AdminInvoiceDetailPage() {
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center gap-4">
-        <button 
+        <button
+          aria-label={tIcon('back')} 
           onClick={() => router.back()}
-          className="p-2 hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
+          className="p-2 hover:bg-muted rounded-full transition-colors cursor-pointer"
         >
-          <ArrowLeftIcon size={20} className="text-slate-600" />
+          <ArrowLeftIcon size={20} className="text-muted-ink" />
         </button>
         <div>
-          <h1 className="text-2xl font-bold text-slate-800">
+          <h1 className="text-2xl font-bold text-foreground">
             {invoice.invoiceNumber}
           </h1>
-          <p className="text-slate-500">{t('subtitle')}</p>
+          <p className="text-muted-foreground">{t('subtitle')}</p>
         </div>
       </div>
 

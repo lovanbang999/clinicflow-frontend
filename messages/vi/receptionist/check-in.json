@@ -84,6 +84,10 @@
     "selectDoctorFirst": "Vui lòng chọn bác sĩ",
     "selectDateFirst": "Vui lòng chọn ngày khám",
     "noSlots": "Không có khung giờ trống cho bác sĩ này vào ngày đã chọn.",
-    "loadingSlots": "Đang tải khung giờ trống..."
-  }
+    "loadingSlots": "Đang tải khung giờ trống...",
+    "cancelReason": "Lễ tân đổi lịch"
+  },
+  "checkInSuccess": "Đã tiếp nhận",
+  "estimatedWait": "Chờ khoảng {minutes} phút",
+  "queueNumber": "Số thứ tự: {number}"
 }

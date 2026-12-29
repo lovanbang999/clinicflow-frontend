@@ -23,10 +23,10 @@ export function PatientSelectionStep() {
 
   return (
     <div className="relative pb-6">
-      <div className="absolute left-[15px] top-[32px] bottom-[-24px] w-px bg-slate-200" />
+      <div className="absolute left-[15px] top-[32px] bottom-[-24px] w-px bg-fill-strong" />
       <div className="flex items-start gap-4">
         <div
-          className={`w-8 h-8 rounded-full border-2 text-[13px] font-extrabold flex items-center justify-center shrink-0 z-10 transition-all duration-300 shadow-sm ${getStepNumberClass(1)} ${currentStep > 1 ? 'cursor-pointer hover:shadow-md hover:scale-105' : ''}`}
+          className={`w-8 h-8 rounded-full border-2 text-xs font-bold flex items-center justify-center shrink-0 z-10 transition-all duration-300 shadow-sm ${getStepNumberClass(1)} ${currentStep > 1 ? 'cursor-pointer hover:shadow-md ' : ''}`}
           onClick={() => { if (currentStep > 1) setCurrentStep(1); }}
         >
           1
@@ -36,8 +36,8 @@ export function PatientSelectionStep() {
             className={`mb-6 transition-all duration-300 ${currentStep > 1 ? 'cursor-pointer hover:opacity-70 inline-block' : ''}`}
             onClick={() => { if (currentStep > 1) setCurrentStep(1); }}
           >
-            <h3 className="text-xl font-black text-slate-900 mb-1 tracking-tight">{t('title')}</h3>
-            <p className="text-sm text-slate-500 font-medium leading-relaxed">{t('desc')}</p>
+            <h3 className="text-xl font-bold text-foreground mb-1 tracking-tight">{t('title')}</h3>
+            <p className="text-sm text-muted-foreground font-medium leading-relaxed">{t('desc')}</p>
           </div>
 
           {currentStep === 1 ? (
@@ -49,8 +49,8 @@ export function PatientSelectionStep() {
               {!showCreateForm && searchResults && searchResults.length > 0 && (
                 <div className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-400">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="w-1 h-3 bg-[#1570EF] rounded-full" />
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
+                    <span className="w-1 h-3 bg-primary rounded-full" />
+                    <p className="text-xs font-medium text-muted-foreground">
                       {searchQuery ? t('searchResults') : t('patientList')}
                     </p>
                   </div>

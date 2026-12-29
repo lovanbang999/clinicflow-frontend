@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { ClipboardTextIcon, ClockIcon, TimerIcon } from '@phosphor-icons/react';
 import type { TaskStyle } from './DoctorQueueCardStyles';
 import { calcAge, formatGender } from '@/lib/utils/patient.utils';
+import { useFormat } from '@/hooks/useFormat';
 
 export function Avatar({
   initials,
@@ -18,7 +19,7 @@ export function Avatar({
         {initials}
       </div>
       {!isNoShow && (
-        <div className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 border-white ${style.dotBg}`} />
+        <div className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 border-card ${style.dotBg}`} />
       )}
     </div>
   );
@@ -42,6 +43,7 @@ export function PatientDetails({
   patientNotes?: string | null;
 }) {
   const t = useTranslations('doctorWorkspace.queueView');
+  const formats = useFormat();
   
   const age = calcAge(dateOfBirth);
   const genderStr = formatGender(gender || undefined, {
@@ -52,26 +54,26 @@ export function PatientDetails({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#44474e] text-sm">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-ink text-sm">
         <div className="flex items-center gap-1.5">
-          <ClipboardTextIcon size={16} className="text-[#1275e2]" weight="fill" />
+          <ClipboardTextIcon size={16} className="text-primary" weight="fill" />
           <span className="font-semibold">{serviceName || t('generalExam')}</span>
         </div>
         {age !== null && (
           <>
-            <span className="text-[#c4c6cf]">•</span>
+            <span className="text-muted-foreground">•</span>
             <p>
               {age} {t('age')}
             </p>
           </>
         )}
-        <span className="text-[#c4c6cf]">•</span>
+        <span className="text-muted-foreground">•</span>
         <p>{genderStr}</p>
 
         {isPreBooked && scheduledTime && (
           <>
-            <span className="text-[#c4c6cf]">•</span>
-            <div className="flex items-center gap-1 text-[#1275e2] font-medium">
+            <span className="text-muted-foreground">•</span>
+            <div className="flex items-center gap-1 text-primary font-medium">
               <ClockIcon size={14} weight="fill" />
               {scheduledTime}
             </div>
@@ -79,18 +81,18 @@ export function PatientDetails({
         )}
         {!isPreBooked && createdAt && (
           <>
-            <span className="text-[#c4c6cf]">•</span>
-            <div className="flex items-center gap-1 text-[#44474e]/60">
+            <span className="text-muted-foreground">•</span>
+            <div className="flex items-center gap-1 text-muted-ink">
               <ClockIcon size={14} />
-              {new Date(createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
+              {formats.time(createdAt)}
             </div>
           </>
         )}
       </div>
 
       {patientNotes && (
-        <div className="flex items-start gap-1.5 text-xs text-[#5c5f66] bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5 max-w-xl transition-all duration-200 hover:border-slate-200">
-          <span className="font-bold text-[#2e3033] shrink-0">{t('reasonForVisit') || 'Lý do khám'}:</span>
+        <div className="flex items-start gap-1.5 text-xs text-muted-ink bg-surface border border-border rounded-lg px-2.5 py-1.5 max-w-xl transition-all duration-200 hover:border-border">
+          <span className="font-bold text-foreground shrink-0">{t('reasonForVisit')}:</span>
           <span className="italic truncate select-all">{"\""}{patientNotes}{"\""}</span>
         </div>
       )}
@@ -110,12 +112,12 @@ export function ClinicalTags({
   return (
     <div className="flex flex-wrap gap-2 mt-2.5">
       {allergies && (
-        <span className="px-2 py-0.5 rounded bg-[#ffdad6] text-[#ba1a1a] text-[9px] font-bold uppercase tracking-wider">
+        <span className="px-2 py-0.5 rounded bg-destructive-soft text-destructive text-xs font-medium">
           {t('tags.allergy')}: {allergies}
         </span>
       )}
       {chronicConditions && (
-        <span className="px-2 py-0.5 rounded bg-[#f3f4f9] text-[#191c20] text-[9px] font-bold uppercase tracking-wider border border-[#c4c6cf]/30">
+        <span className="px-2 py-0.5 rounded bg-muted text-foreground text-xs font-medium border border-input">
           {chronicConditions}
         </span>
       )}
@@ -127,11 +129,11 @@ export function WaitTime({ minutes, isUrgent }: { minutes?: number | null; isUrg
   const t = useTranslations('doctorWorkspace.queueView');
   return (
     <div className="text-right hidden sm:block">
-      <div className={`flex items-center gap-1.5 text-xs font-bold ${isUrgent ? 'text-[#A32D2D]' : 'text-[#44474e]'}`}>
+      <div className={`flex items-center gap-1.5 text-xs font-bold ${isUrgent ? 'text-destructive' : 'text-muted-ink'}`}>
         <TimerIcon size={14} weight={isUrgent ? 'fill' : 'regular'} />
         {minutes || 0} {t('minutes')}
       </div>
-      <p className="text-[9px] text-[#44474e]/60 font-bold uppercase tracking-widest mt-1">{t('estimatedWait')}</p>
+      <p className="text-xs text-muted-ink font-medium mt-1">{t('estimatedWait')}</p>
     </div>
   );
 }

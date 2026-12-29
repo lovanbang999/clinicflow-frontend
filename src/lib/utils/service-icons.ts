@@ -1,47 +1,109 @@
 import {
-  Stethoscope,
-  Heart,
-  Droplet,
-  Smile,
-  Eye,
-  FlaskConical,
-  Waves,
-  Activity,
-  Ear,
-  Baby,
-  type LucideIcon,
-} from 'lucide-react';
+  AmbulanceIcon,
+  BabyIcon,
+  BandaidsIcon,
+  BoneIcon,
+  BrainIcon,
+  ClipboardTextIcon,
+  DropIcon,
+  EarIcon,
+  EyeIcon,
+  FirstAidKitIcon,
+  FlaskIcon,
+  GenderIntersexIcon,
+  HandHeartIcon,
+  HeartbeatIcon,
+  HeartIcon,
+  MicroscopeIcon,
+  PersonIcon,
+  PillIcon,
+  PulseIcon,
+  ScanIcon,
+  StethoscopeIcon,
+  SyringeIcon,
+  TestTubeIcon,
+  ThermometerIcon,
+  ToothIcon,
+  VirusIcon,
+  WavesIcon,
+  WindIcon,
+  type Icon,
+} from '@phosphor-icons/react';
 
-export const SERVICE_ICON_MAP: Record<string, LucideIcon> = {
-  'Khám tổng quát': Stethoscope,
-  'Khám tim mạch': Heart,
-  'Khám da liễu': Droplet,
-  'Khám răng hàm mặt': Smile,
-  'Khám mắt': Eye,
-  'Xét nghiệm': FlaskConical,
-  'Siêu âm tổng quát': Waves,
-  'Nội soi': Activity,
-  'Khám tai mũi họng': Ear,
-  'Khám sản phụ khoa': Baby,
+/** The icons a service can have. The name is saved in `Service.iconUrl`. */
+export const SERVICE_ICONS: Record<string, Icon> = {
+  Stethoscope: StethoscopeIcon,
+  Heart: HeartIcon,
+  Heartbeat: HeartbeatIcon,
+  Pulse: PulseIcon,
+  Brain: BrainIcon,
+  Bone: BoneIcon,
+  Eye: EyeIcon,
+  Ear: EarIcon,
+  Tooth: ToothIcon,
+  Lungs: WindIcon,
+  Skin: DropIcon,
+  Baby: BabyIcon,
+  Women: GenderIntersexIcon,
+  Person: PersonIcon,
+  Mind: HandHeartIcon,
+  Flask: FlaskIcon,
+  TestTube: TestTubeIcon,
+  Microscope: MicroscopeIcon,
+  Virus: VirusIcon,
+  Ultrasound: WavesIcon,
+  Scan: ScanIcon,
+  Syringe: SyringeIcon,
+  Bandage: BandaidsIcon,
+  Pill: PillIcon,
+  Thermometer: ThermometerIcon,
+  FirstAid: FirstAidKitIcon,
+  Ambulance: AmbulanceIcon,
+  Clipboard: ClipboardTextIcon,
 };
 
-export const SERVICE_COLOR_MAP: Record<string, string> = {
-  'Khám tổng quát': 'bg-blue-700',
-  'Khám tim mạch': 'bg-red-700',
-  'Khám da liễu': 'bg-teal-700',
-  'Khám răng hàm mặt': 'bg-indigo-700',
-  'Khám mắt': 'bg-amber-700',
-  'Xét nghiệm': 'bg-rose-700',
-  'Siêu âm tổng quát': 'bg-sky-700',
-  'Nội soi': 'bg-violet-700',
-  'Khám tai mũi họng': 'bg-green-700',
-  'Khám sản phụ khoa': 'bg-pink-700',
+/** Names saved while the app still used another icon set. */
+const OLD_NAMES: Record<string, string> = {
+  HeartPulse: 'Heartbeat',
+  Activity: 'Pulse',
+  FlaskConical: 'Flask',
+  FlaskRound: 'Flask',
+  TestTube2: 'TestTube',
+  TestTubes: 'TestTube',
+  ScanLine: 'Scan',
+  Droplet: 'Skin',
+  Waves: 'Ultrasound',
+  Bandaid: 'Bandage',
 };
 
-export function getServiceIcon(serviceName: string): LucideIcon {
-  return SERVICE_ICON_MAP[serviceName] || Stethoscope;
+/** By category code, never by name: names change with the language. */
+const CATEGORY_ICONS: Record<string, string> = {
+  CAT_NOIKHOA: 'Stethoscope',
+  CAT_XETNGHIEM: 'TestTube',
+  CAT_CDHA: 'Scan',
+  CAT_NHIKHOA: 'Baby',
+  CAT_SANPHUKHOA: 'Women',
+  CAT_CHINHHINH: 'Bone',
+  CAT_TAMLY: 'Mind',
+  CAT_TMH: 'Ear',
+  CAT_DALIEU: 'Skin',
+  CAT_NHAKHOA: 'Tooth',
+  CAT_NHANKHOA: 'Eye',
+  CAT_THANKINH: 'Brain',
+};
+
+interface ServiceLike {
+  iconUrl?: string | null;
+  category?: { code: string } | null;
 }
 
-export function getServiceColor(serviceName: string): string {
-  return SERVICE_COLOR_MAP[serviceName] || 'bg-slate-700';
+/** `iconUrl` holds either an icon name or the address of a picture. */
+export const isPicture = (iconUrl?: string | null): iconUrl is string =>
+  Boolean(iconUrl && /[/.]/.test(iconUrl));
+
+const namedIcon = (name?: string | null): Icon | undefined =>
+  name ? SERVICE_ICONS[OLD_NAMES[name] ?? name] : undefined;
+
+export function getServiceIcon({ iconUrl, category }: ServiceLike): Icon {
+  return namedIcon(iconUrl) ?? namedIcon(CATEGORY_ICONS[category?.code ?? '']) ?? StethoscopeIcon;
 }

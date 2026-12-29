@@ -4,8 +4,10 @@ import { useState, useEffect, useCallback } from 'react';
 import { doctorsApi } from '@/features/doctors/api/doctors';
 import { Doctor } from '@/types';
 import { useApiHandler } from '@/hooks/useApiHandler';
+import { useErrorText } from '@/hooks/useErrorText';
 
 export function useDoctor(id: string) {
+  const { errorText } = useErrorText();
   const [doctor, setDoctor] = useState<Doctor | null>(null);
   const { execute, isLoading, error: apiError } = useApiHandler();
   const [error, setError] = useState<string | null>(null);
@@ -18,11 +20,11 @@ export function useDoctor(id: string) {
       () => doctorsApi.getById(id),
       { 
         errorFallbackMsg: 'fetchDoctorInfoError',
-        onError: (err) => setError(err.message || 'Failed to fetch doctor')
+        onError: (err) => setError(errorText(err))
       }
     );
     if (data) setDoctor(data);
-  }, [id, execute]);
+  }, [id, execute, errorText]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -34,6 +36,6 @@ export function useDoctor(id: string) {
   return { 
     doctor, 
     isLoading, 
-    error: error || (apiError ? (apiError.message || 'Error') : null) 
+    error: error || (apiError ? errorText(apiError) : null) 
   };
 }

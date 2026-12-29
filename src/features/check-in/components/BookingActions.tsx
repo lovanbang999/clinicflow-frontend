@@ -20,19 +20,19 @@ export function BookingActions({ booking, onConfirm, onCancel, onReschedule, onC
       <div className="flex items-center justify-center gap-2">
         <button
           onClick={(e) => { e.stopPropagation(); onConfirm(booking); }}
-          className="bg-[#1570EF] text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-[#0F5ED4] transition-colors cursor-pointer flex items-center gap-1.5 w-20 justify-center"
+          className="bg-primary text-primary-foreground text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-primary/90 transition-colors cursor-pointer flex items-center gap-1.5 w-20 justify-center"
         >
           {t('confirmBtn')}
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); onReschedule(booking); }}
-          className="border border-amber-200 text-amber-600 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-amber-50 transition-colors cursor-pointer w-20 justify-center flex items-center"
+          className="border border-warn/25 text-warn text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-warn-soft transition-colors cursor-pointer w-20 justify-center flex items-center"
         >
           {t('rescheduleBtn')}
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); onCancel(booking); }}
-          className="border border-rose-200 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer w-20 justify-center flex items-center"
+          className="border border-destructive/25 text-destructive text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-destructive-soft transition-colors cursor-pointer w-20 justify-center flex items-center"
         >
           {t('cancelBtn')}
         </button>
@@ -45,19 +45,19 @@ export function BookingActions({ booking, onConfirm, onCancel, onReschedule, onC
       <div className="flex items-center justify-center gap-2">
         <button
           onClick={(e) => { e.stopPropagation(); onCheckIn(booking); }}
-          className="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-emerald-700 transition-colors cursor-pointer w-20 justify-center flex items-center"
+          className="bg-done text-card text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-done/90 transition-colors cursor-pointer w-20 justify-center flex items-center"
         >
           {t('checkInBtn')}
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); onReschedule(booking); }}
-          className="border border-amber-200 text-amber-600 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-amber-50 transition-colors cursor-pointer w-20 justify-center flex items-center"
+          className="border border-warn/25 text-warn text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-warn-soft transition-colors cursor-pointer w-20 justify-center flex items-center"
         >
           {t('rescheduleBtn')}
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); onCancel(booking); }}
-          className="border border-rose-200 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer w-20 justify-center flex items-center"
+          className="border border-destructive/25 text-destructive text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-destructive-soft transition-colors cursor-pointer w-20 justify-center flex items-center"
         >
           {t('cancelBtn')}
         </button>
@@ -67,13 +67,13 @@ export function BookingActions({ booking, onConfirm, onCancel, onReschedule, onC
 
   if (booking.status === BookingStatus.COMPLETED || booking.status === BookingStatus.CHECKED_IN) {
     return (
-      <span className="text-xs text-slate-400 font-medium px-3">{t('noActions')}</span>
+      <span className="text-xs text-muted-foreground font-medium px-3">{t('noActions')}</span>
     );
   }
 
   // CANCELLED / other
   return (
-    <span className="text-slate-300 text-sm font-medium flex justify-center">
+    <span className="text-muted-foreground text-sm font-medium flex justify-center">
       <XCircleIcon size={18} />
     </span>
   );

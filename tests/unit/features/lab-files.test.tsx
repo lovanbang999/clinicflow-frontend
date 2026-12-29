@@ -57,7 +57,7 @@ it('shows images and documents of one result separately, without a direct link',
     <LabResultContent text="Normal" fileUrls="/lab-files/a.png,/lab-files/b.pdf" />
   );
 
-  const image = await screen.findByAltText('Lab result 1');
+  const image = await screen.findByAltText('resultsTab.imageAlt');
   expect(image.getAttribute('src')).toBe('blob:lab');
   expect(get).toHaveBeenCalledTimes(1);
   expect(container.innerHTML).not.toContain('/lab-files/');

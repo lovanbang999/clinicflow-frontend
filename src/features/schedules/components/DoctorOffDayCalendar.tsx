@@ -20,8 +20,7 @@ import {
   startOfDay,
   isValid,
 } from 'date-fns';
-import { vi, enUS } from 'date-fns/locale';
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -31,6 +30,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { ConfirmDeleteDialog } from './ConfirmDeleteDialog';
 import { ConflictAppointmentsDialog } from './ConflictAppointmentsDialog';
+import { useCalendarFormat } from '@/hooks/useFormat';
 
 interface Props {
   doctorId: string;
@@ -47,26 +47,28 @@ const toDateStr = (date: Date) => format(date, 'yyyy-MM-dd');
 
 const STATUS_CLASSES = {
   PENDING: {
-    calendar: 'bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 ring-1 ring-amber-300',
-    listContainer: 'bg-amber-50/50 dark:bg-amber-950/10 border-amber-100 dark:border-amber-800/30',
-    listText: 'text-amber-700 dark:text-amber-400',
-    badge: 'border-amber-200 text-amber-600 bg-amber-50/50 dark:bg-amber-950/30',
+    calendar: 'bg-warn-soft text-warn ring-1 ring-warn/25',
+    listContainer: 'bg-warn-soft border-warn/25 ',
+    listText: 'text-warn ',
+    badge: 'border-warn/25 text-warn bg-warn-soft ',
   },
   APPROVED: {
-    calendar: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 ring-1 ring-emerald-300 cursor-not-allowed',
-    listContainer: 'bg-emerald-50/50 dark:bg-emerald-950/10 border-emerald-100 dark:border-emerald-800/30',
-    listText: 'text-emerald-700 dark:text-emerald-400',
-    badge: 'border-emerald-200 text-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/30',
+    calendar: 'bg-done-soft text-done ring-1 ring-done/25 cursor-not-allowed',
+    listContainer: 'bg-done-soft border-done/25 ',
+    listText: 'text-done ',
+    badge: 'border-done/25 text-done bg-done-soft ',
   },
   REJECTED: {
-    calendar: 'bg-rose-100 text-rose-700 dark:bg-rose-950/30 dark:text-rose-400 ring-1 ring-rose-300',
-    listContainer: 'bg-rose-50/50 dark:bg-rose-950/10 border-rose-100 dark:border-rose-800/30',
-    listText: 'text-rose-700 dark:text-rose-400',
-    badge: 'border-rose-200 text-rose-600 bg-rose-50/50 dark:bg-rose-950/30',
+    calendar: 'bg-destructive-soft text-destructive ring-1 ring-destructive/25',
+    listContainer: 'bg-destructive-soft border-destructive/25 ',
+    listText: 'text-destructive ',
+    badge: 'border-destructive/25 text-destructive bg-destructive-soft ',
   },
 } as const;
 
 export function DoctorOffDayCalendar({ doctorId }: Props) {
+  const tIcon = useTranslations('ui.iconButtons');
+  const formats = useCalendarFormat();
   const {
     offDays,
     loadingOffDays,
@@ -78,8 +80,6 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
   } = useDoctorSchedule();
 
   const t = useTranslations('doctorSchedule.offDays');
-  const locale = useLocale();
-  const dateLocale = locale === 'vi' ? vi : enUS;
 
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
@@ -111,9 +111,9 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
   const formatOffDayDate = useCallback(
     (dateStr: string) => {
       const d = new Date(dateStr);
-      return isValid(d) ? format(d, 'EEE, dd/MM/yyyy', { locale: dateLocale }) : dateStr;
+      return isValid(d) ? formats.longDate(d) : dateStr;
     },
-    [dateLocale],
+    [formats],
   );
 
   const handleDayClick = useCallback(
@@ -131,7 +131,7 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
   const handleRegisterOffDay = useCallback(async () => {
     if (!selectedDate) return;
     const dateStr = toDateStr(selectedDate);
-    const reason = reasonInput.trim() || (locale === 'vi' ? 'Nghỉ phép' : 'Day off');
+    const reason = reasonInput.trim() || t('defaultReason');
 
     setPreviewing(true);
     try {
@@ -151,7 +151,7 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
     } finally {
       setPreviewing(false);
     }
-  }, [selectedDate, doctorId, reasonInput, locale, previewOffDay, requestOffDay]);
+  }, [selectedDate, doctorId, reasonInput, t, previewOffDay, requestOffDay]);
 
   /**
    * Step 2: Doctor confirmed → create off day AND cancel affected appointments.
@@ -181,10 +181,7 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
   const days = eachDayOfInterval({ start: monthStart, end: monthEnd });
   const leadingBlanks = (getDay(monthStart) + 6) % 7;
 
-  const DAY_NAMES =
-    locale === 'vi'
-      ? ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
-      : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const DAY_NAMES = Array.from({ length: 7 }, (_, day) => formats.weekday(new Date(2023, 0, 2 + day, 12)));
 
   const isBusy = previewing || savingOffDay;
 
@@ -192,34 +189,34 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
     <div className="space-y-5">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <CalendarBlankIcon size={20} weight="duotone" className="text-[#1392ec]" />
+        <CalendarBlankIcon size={20} className="text-primary" />
         <div>
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">{t('title')}</h2>
-          <p className="text-xs text-slate-500">{t('description')}</p>
+          <h2 className="text-base font-bold text-foreground">{t('title')}</h2>
+          <p className="text-xs text-muted-foreground">{t('description')}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-5">
         {/* Calendar */}
-        <Card className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <Card className="p-4 rounded-2xl border border-border">
           {/* Month nav */}
           <div className="flex items-center justify-between mb-4">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setCurrentMonth((m) => subMonths(m, 1))}
-              className="h-8 w-8 p-0 rounded-lg cursor-pointer hover:bg-slate-100"
+              className="h-8 w-8 p-0 rounded-lg cursor-pointer hover:bg-muted"
             >
               ‹
             </Button>
-            <span className="text-sm font-bold text-slate-800 dark:text-slate-100 capitalize">
-              {format(currentMonth, 'MMMM yyyy', { locale: dateLocale })}
+            <span className="text-sm font-bold text-foreground capitalize">
+              {formats.monthYear(currentMonth)}
             </span>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setCurrentMonth((m) => addMonths(m, 1))}
-              className="h-8 w-8 p-0 rounded-lg cursor-pointer hover:bg-slate-100"
+              className="h-8 w-8 p-0 rounded-lg cursor-pointer hover:bg-muted"
             >
               ›
             </Button>
@@ -228,7 +225,7 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
           {/* Day headers */}
           <div className="grid grid-cols-7 mb-1">
             {DAY_NAMES.map((d) => (
-              <div key={d} className="text-center text-xs font-bold text-slate-400 py-1">
+              <div key={d} className="text-center text-xs font-bold text-muted-foreground py-1">
                 {d}
               </div>
             ))}
@@ -253,20 +250,20 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
                   disabled={isPast || (isOff && od.status === 'APPROVED')}
                   className={cn(
                     'relative mx-auto flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium transition-all cursor-pointer',
-                    isPast && 'text-slate-300 cursor-not-allowed',
+                    isPast && 'text-muted-foreground cursor-not-allowed',
                     isOff && od.status && STATUS_CLASSES[od.status as keyof typeof STATUS_CLASSES].calendar,
-                    !isPast && !isOff && !isSelected && 'hover:bg-slate-100 text-slate-700 dark:text-slate-300 dark:hover:bg-slate-800',
-                    isToday && !isOff && !isSelected && 'ring-2 ring-[#1392ec] text-[#1392ec] font-bold',
-                    isSelected && !isOff && 'bg-[#1392ec] text-white ring-2 ring-[#1392ec] ring-offset-1',
+                    !isPast && !isOff && !isSelected && 'hover:bg-muted text-muted-ink ',
+                    isToday && !isOff && !isSelected && 'ring-2 ring-primary text-primary font-bold',
+                    isSelected && !isOff && 'bg-primary text-primary-foreground ring-2 ring-primary ring-offset-1',
                   )}
                 >
                   {date.getDate()}
                   {isOff && (
                     <span className={cn(
-                      "absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full border border-white",
-                      od.status === "PENDING" && "bg-amber-500",
-                      od.status === "APPROVED" && "bg-emerald-500",
-                      od.status === "REJECTED" && "bg-rose-500",
+                      "absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full border border-card",
+                      od.status === "PENDING" && "bg-warn",
+                      od.status === "APPROVED" && "bg-done",
+                      od.status === "REJECTED" && "bg-destructive",
                     )} />
                   )}
                 </button>
@@ -275,21 +272,21 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
           </div>
 
           {/* Legend */}
-          <div className="flex flex-wrap items-center gap-4 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
-              <span className="h-3 w-3 rounded-full bg-amber-200 border border-amber-400" />
+          <div className="flex flex-wrap items-center gap-4 mt-4 pt-3 border-t border-border">
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="h-3 w-3 rounded-full bg-warn-soft border border-warn" />
               {t('legend.pending')}
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
-              <span className="h-3 w-3 rounded-full bg-emerald-200 border border-emerald-400" />
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="h-3 w-3 rounded-full bg-done-soft border border-done" />
               {t('legend.approved')}
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
-              <span className="h-3 w-3 rounded-full bg-rose-200 border border-rose-400" />
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="h-3 w-3 rounded-full bg-destructive-soft border border-destructive" />
               {t('legend.rejected')}
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
-              <span className="h-3 w-3 rounded-full bg-[#1392ec]" />
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="h-3 w-3 rounded-full bg-primary" />
               {t('legend.selected')}
             </div>
           </div>
@@ -299,11 +296,11 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
         <div className="space-y-4">
           {/* Register form */}
           {selectedDate && !isOffDay(selectedDate) && (
-            <Card className="p-4 rounded-2xl border border-[#1392ec]/30 bg-blue-50/40 dark:bg-blue-950/20">
-              <p className="text-sm font-bold text-slate-800 dark:text-slate-100 mb-3">
+            <Card className="p-4 rounded-2xl border border-primary/25 bg-soft">
+              <p className="text-sm font-bold text-foreground mb-3">
                 {t.rich('form.title', {
-                  date: format(selectedDate, 'dd/MM/yyyy', { locale: dateLocale }),
-                  span: (chunks) => <span className="text-[#1392ec]">{chunks}</span>,
+                  date: formats.date(selectedDate),
+                  span: (chunks) => <span className="text-primary">{chunks}</span>,
                 })}
               </p>
               <textarea
@@ -311,14 +308,14 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
                 onChange={(e) => setReasonInput(e.target.value)}
                 placeholder={t('form.reasonPlaceholder')}
                 rows={2}
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm px-3 py-2 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1392ec]/30 resize-none"
+                className="w-full rounded-lg border border-border bg-card text-sm px-3 py-2 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/25 resize-none"
               />
               <div className="flex gap-2 mt-3">
                 <Button
                   onClick={handleRegisterOffDay}
                   disabled={isBusy}
                   size="sm"
-                  className="flex-1 bg-[#1392ec] hover:bg-[#1180d0] text-white text-xs font-bold rounded-lg cursor-pointer"
+                  className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-lg cursor-pointer"
                 >
                   {isBusy ? (
                     <SpinnerIcon size={14} className="mr-1 animate-spin" />
@@ -328,10 +325,11 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
                   {t('form.submitBtn')}
                 </Button>
                 <Button
+                  aria-label={tIcon('close')}
                   variant="outline"
                   size="sm"
                   onClick={() => { setSelectedDate(null); setReasonInput(''); }}
-                  className="px-3 text-xs rounded-lg cursor-pointer border-slate-200"
+                  className="px-3 text-xs rounded-lg cursor-pointer border-border"
                 >
                   <XIcon size={13} />
                 </Button>
@@ -340,8 +338,8 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
           )}
 
           {/* Off days list */}
-          <Card className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+          <Card className="p-4 rounded-2xl border border-border">
+            <h3 className="text-xs font-medium text-muted-foreground mb-3">
               {t('list.title')}
             </h3>
             {loadingOffDays ? (
@@ -349,7 +347,7 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
                 {[1, 2, 3].map((i) => <Skeleton key={i} className="h-10 w-full rounded-lg" />)}
               </div>
             ) : offDays.length === 0 ? (
-              <p className="text-xs text-slate-400 text-center py-4">{t('list.empty')}</p>
+              <p className="text-xs text-muted-foreground text-center py-4">{t('list.empty')}</p>
             ) : (
               <div className="space-y-2 max-h-[300px] overflow-y-auto">
                 {offDays.map((od) => (
@@ -371,7 +369,7 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
                         <Badge
                           variant="outline"
                           className={cn(
-                            'text-[9px] px-1 h-4 border font-bold capitalize rounded shrink-0',
+                            'text-xs px-1 h-4 border font-bold capitalize rounded shrink-0',
                             od.status && STATUS_CLASSES[od.status as keyof typeof STATUS_CLASSES].badge,
                           )}
                         >
@@ -379,7 +377,7 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
                         </Badge>
                       </div>
                       {od.reason && (
-                        <p className="text-xs text-slate-500 mt-0.5 truncate max-w-[170px]">{od.reason}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5 truncate max-w-[170px]">{od.reason}</p>
                       )}
                     </div>
                     {od.status !== 'REJECTED' && (
@@ -388,10 +386,10 @@ export function DoctorOffDayCalendar({ doctorId }: Props) {
                         size="sm"
                         onClick={() => setDeletingDate(od.date)}
                         disabled={savingOffDay}
-                        className="h-7 w-7 p-0 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer shrink-0"
+                        className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive hover:bg-destructive-soft rounded-lg cursor-pointer shrink-0"
                         title={t('list.cancelBtn')}
                       >
-                        <TrashIcon size={13} weight="bold" />
+                        <TrashIcon size={13} />
                       </Button>
                     )}
                   </div>

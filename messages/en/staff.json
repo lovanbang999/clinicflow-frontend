@@ -5,16 +5,6 @@
   "logout": "Sign out",
   "loadError": "The data could not be loaded.",
   "retry": "Try again",
-  "roles": {
-    "RECEPTIONIST": "Receptionist",
-    "CASHIER": "Cashier",
-    "NURSE": "Nurse",
-    "DOCTOR": "Doctor",
-    "TECHNICIAN": "Technician",
-    "PHARMACIST": "Pharmacist",
-    "CLINICAL_LEAD": "Clinical lead",
-    "OWNER": "Clinic owner"
-  },
   "roleHints": {
     "RECEPTIONIST": "Appointments, check-in, contact details. No medical records.",
     "CASHIER": "Invoices and payments. No medical records.",
@@ -205,5 +195,18 @@
     "resetTitle": "Issue a new password for {name}?",
     "resetDescription": "The old password stops working and this person is signed out on every device.",
     "cancel": "Cancel"
+  },
+  "groups": {
+    "counter": "Counter",
+    "clinical": "Clinical",
+    "management": "Management",
+    "personal": "Personal"
+  },
+  "quickSearch": {
+    "label": "Search screens, patients",
+    "pagesOnly": "Search screens",
+    "shortcut": "Ctrl K",
+    "patient": "Patient",
+    "page": "Screen"
   }
 }

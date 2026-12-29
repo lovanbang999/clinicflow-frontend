@@ -153,7 +153,7 @@
   "deleteDoctor": {
     "title": "Remove Doctor",
     "message": "Are you sure you want to remove {name} from the system? This action will deactivate their account.",
-    "warning": "This is a soft delete — the record will be retained for audit purposes.",
+    "warning": "This is a soft delete, the record will be retained for audit purposes.",
     "cancel": "Cancel",
     "confirm": "Remove Doctor",
     "deleting": "Removing..."

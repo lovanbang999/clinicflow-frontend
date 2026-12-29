@@ -37,7 +37,8 @@
     "bookAppointment": "Book Appointment",
     "viewProfile": "View Profile",
     "bookNow": "Book Now",
-    "fee": "Consultation Fee"
+    "fee": "Consultation Fee",
+    "years": "years of experience"
   },
   "profile": {
     "notFound": "Doctor Profile Not Available",

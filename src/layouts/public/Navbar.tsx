@@ -1,130 +1,99 @@
 'use client';
 
 import { useState } from 'react';
-import { Link } from '@/i18n/navigation';
-import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
-import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import Image from 'next/image';
-import { ListIcon, XIcon } from '@phosphor-icons/react';
+import { useTranslations } from 'next-intl';
+import { ListIcon } from '@phosphor-icons/react';
+import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Link, usePathname } from '@/i18n/navigation';
 import { BRAND_NAME } from '@/lib/seo/site';
+import { cn } from '@/lib/utils';
 
 export function LandingNavbar() {
-  const tLanding = useTranslations('landing');
-  const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const t = useTranslations('landing.navbar');
+  const tUi = useTranslations('ui.menu');
+  const path = usePathname();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const navLinks = [
-    { href: '/', label: tLanding('navbar.home') },
-    { href: '/services', label: tLanding('navbar.findCare') },
-    { href: '/doctors', label: tLanding('navbar.doctors') },
-    { href: '/about', label: tLanding('navbar.about') },
-  ];
-
-  // Strip locale prefix (/en, /vi, ...) before comparing
-  const pathWithoutLocale = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/';
-  const isActive = (href: string) =>
-    pathWithoutLocale === href || pathWithoutLocale.startsWith(href + '/');
+  const links = [
+    { href: '/', label: t('home') },
+    { href: '/services', label: t('findCare') },
+    { href: '/doctors', label: t('doctors') },
+    { href: '/about', label: t('about') },
+  ].map((link) => ({
+    ...link,
+    isActive: path === link.href || (link.href !== '/' && path.startsWith(`${link.href}/`)),
+  }));
 
   return (
-    <nav className="sticky top-0 z-[100] w-full border-b border-white/20 bg-white/80 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 md:gap-3">
-            <Image src="/logo.svg" alt="Logo" width={32} height={32} className="w-8 h-8 md:w-10 md:h-10" />
-            <span className="font-bold text-xl md:text-2xl tracking-tight text-slate-900">{BRAND_NAME}</span>
-          </Link>
-
-          {/* Navigation Links - Desktop */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={`relative text-sm font-semibold transition-colors pb-1 ${
-                  isActive(href)
-                    ? 'text-[#1392ec]'
-                    : 'text-slate-600 hover:text-[#1392ec]'
-                }`}
-              >
-                {label}
-                {/* Active underline indicator */}
-                {isActive(href) && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1392ec] rounded-full" />
-                )}
-              </Link>
-            ))}
-          </div>
-
-          {/* Right Side - Desktop */}
-          <div className="hidden md:flex items-center gap-6">
-            <LanguageSwitcher />
-            <Link href="/login" className="text-sm font-semibold text-slate-600 hover:text-[#1392ec] transition-colors">
-              {tLanding('navbar.login')}
-            </Link>
+    <header className="sticky top-0 z-40 bg-glass backdrop-blur-2xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-1 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="focus-ring mr-auto flex items-center gap-2.5 rounded-xl text-[17px] font-bold tracking-[-0.02em] whitespace-nowrap md:mr-6">
+          <Image src="/logo.svg" alt="" width={32} height={32} priority />
+          {BRAND_NAME}
+        </Link>
+        <nav aria-label={tUi('main')} className="mr-auto flex gap-0.5 max-md:hidden">
+          {links.map(({ href, label, isActive }) => (
             <Link
-              href="/register"
-              className="bg-[#1392ec] hover:bg-[#0d7cd1] text-white px-6 py-3 rounded-xl text-sm font-bold transition-all shadow-xl shadow-[#1392ec]/20 active:scale-95"
+              key={href}
+              href={href}
+              aria-current={isActive ? 'page' : undefined}
+              className={cn(
+                'focus-ring rounded-full px-3.5 py-2 font-medium whitespace-nowrap transition-colors',
+                isActive ? 'bg-soft text-primary' : 'text-muted-ink hover:bg-fill hover:text-foreground',
+              )}
             >
-              {tLanding('navbar.register')}
+              {label}
             </Link>
-          </div>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2 sm:gap-4">
-            <LanguageSwitcher />
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-slate-600 hover:text-[#1392ec] transition-colors p-2"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? <XIcon size={24} weight="bold" /> : <ListIcon size={24} weight="bold" />}
-            </button>
-          </div>
-        </div>
+        <LanguageSwitcher />
+        <Button asChild variant="ghost" className="max-md:hidden">
+          <Link href="/login">{t('login')}</Link>
+        </Button>
+        <Button asChild className="max-md:hidden">
+          <Link href="/register">{t('register')}</Link>
+        </Button>
+
+        <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden" aria-label={tUi('open')}>
+              <Icon icon={ListIcon} size={22} />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="bottom" aria-describedby={undefined}>
+            <SheetTitle>{BRAND_NAME}</SheetTitle>
+            <nav aria-label={tUi('main')} className="mt-4 flex flex-col gap-0.5">
+              {links.map(({ href, label, isActive }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setIsMenuOpen(false)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={cn(
+                    'focus-ring flex min-h-12 items-center rounded-xl px-3 font-medium',
+                    isActive ? 'bg-soft text-primary' : 'text-muted-ink',
+                  )}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <div className="mt-4 grid gap-2">
+              <Button asChild size="lg">
+                <Link href="/register">{t('register')}</Link>
+              </Button>
+              <Button asChild size="lg" variant="secondary">
+                <Link href="/login">{t('login')}</Link>
+              </Button>
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
-
-      {/* Mobile Menu Content */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-slate-100 shadow-xl py-4 px-4 flex flex-col gap-4 animate-in slide-in-from-top-2 duration-200">
-          <div className="flex flex-col gap-2">
-            {navLinks.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`block px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
-                  isActive(href)
-                    ? 'bg-[#1392ec]/10 text-[#1392ec]'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-[#1392ec]'
-                }`}
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
-          
-          <div className="h-px bg-slate-100 my-2" />
-          
-          <div className="flex flex-col gap-3 px-4 pb-2">
-            <Link
-              href="/login"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full py-3 text-center text-sm font-bold text-slate-700 hover:text-[#1392ec] transition-colors rounded-xl border border-slate-200 hover:border-[#1392ec]/30 hover:bg-[#1392ec]/5"
-            >
-              {tLanding('navbar.login')}
-            </Link>
-            <Link
-              href="/register"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full bg-[#1392ec] hover:bg-[#0d7cd1] text-white py-3 rounded-xl text-sm font-bold transition-all shadow-md active:scale-95 text-center"
-            >
-              {tLanding('navbar.register')}
-            </Link>
-          </div>
-        </div>
-      )}
-    </nav>
+    </header>
   );
 }

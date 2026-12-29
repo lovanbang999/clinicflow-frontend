@@ -1,5 +1,7 @@
+import { useTranslations } from 'next-intl';
 import { UseFormReturn } from 'react-hook-form';
 import { EndoscopyFinding } from '@/features/lab/components/forms/types';
+import { useRecordedTexts } from '@/features/lab/hooks/useRecordedTexts';
 import { FormSelect } from '@/features/lab/components/forms/shared/FormSelect';
 
 interface EndoscopyTestFieldsProps {
@@ -8,33 +10,28 @@ interface EndoscopyTestFieldsProps {
 }
 
 export function EndoscopyTestFields({ form, disabled }: EndoscopyTestFieldsProps) {
+  const t = useTranslations('technicianWorklist.forms.fields');
+  const { options } = useRecordedTexts();
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
       <div className="space-y-3">
-        <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">CLO test (H. pylori)</label>
+        <label className="text-xs font-medium text-muted-foreground pl-1">{t('cloTest')}</label>
         <FormSelect
           control={form.control}
           name="cloTest"
           disabled={disabled}
-          placeholder="Chọn kết quả..."
-          options={[
-            { label: 'Không làm', value: 'NOT_DONE' },
-            { label: 'Âm tính (-)', value: 'NEGATIVE' },
-            { label: 'Dương tính (+)', value: 'POSITIVE' },
-          ]}
+          placeholder={t('choose')}
+          options={options('testNotDone', 'testNegative', 'testPositive')}
         />
       </div>
       <div className="space-y-3">
-        <label className="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Sinh thiết</label>
+        <label className="text-xs font-medium text-muted-foreground pl-1">{t('biopsy')}</label>
         <FormSelect
           control={form.control}
           name="biopsy"
           disabled={disabled}
-          placeholder="Chọn trạng thái..."
-          options={[
-            { label: 'Không sinh thiết', value: 'NONE' },
-            { label: 'Có sinh thiết — gửi GPB', value: 'DONE' },
-          ]}
+          placeholder={t('choose')}
+          options={options('biopsyNone', 'biopsyDone')}
         />
       </div>
     </div>

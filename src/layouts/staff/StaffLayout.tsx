@@ -15,7 +15,7 @@ export function StaffLayout({ children }: { children: React.ReactNode }) {
   return (
     <SessionGate accountType="STAFF">
       {(user) => (
-        <div className="flex h-[100dvh] overflow-hidden bg-[#f6f7f8]">
+        <div className="flex h-[100dvh] overflow-hidden bg-canvas print:h-auto print:overflow-visible">
           <StaffSidebar user={user} />
           <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
             <StaffHeader user={user} />

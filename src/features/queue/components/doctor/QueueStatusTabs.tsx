@@ -33,17 +33,17 @@ export function QueueStatusTabs({ active, onChange, stats }: QueueStatusTabsProp
   ];
 
   return (
-    <div className="flex items-center gap-2 p-1 bg-[#f3f4f9] rounded-xl w-fit overflow-x-auto no-scrollbar border border-[#e2e2e9]">
+    <div className="flex items-center gap-2 p-1 bg-muted rounded-xl w-fit overflow-x-auto no-scrollbar border border-border">
       {tabs.map((tab) => (
         <button
           key={tab.id}
           onClick={() => onChange(tab.id as FilterType)}
-          className={`cursor-pointer whitespace-nowrap px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 transition-all ${active === tab.id ? 'bg-white shadow-md text-[#1275e2]' : 'text-[#44474e] hover:bg-white/50'
+          className={`cursor-pointer whitespace-nowrap px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 transition-all ${active === tab.id ? 'bg-card shadow-md text-primary' : 'text-muted-ink hover:bg-card/50'
             }`}
         >
           {tab.label}
           <span
-            className={`flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-md text-[10px] font-bold ${active === tab.id ? 'bg-[#1275e2] text-white' : 'bg-[#e2e2e9] text-[#44474e]'
+            className={`flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-md text-xs font-bold ${active === tab.id ? 'bg-primary text-primary-foreground' : 'bg-fill-strong text-muted-ink'
               }`}
           >
             {tab.count}

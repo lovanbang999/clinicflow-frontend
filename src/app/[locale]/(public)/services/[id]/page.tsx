@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import type { Locale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { ServiceDetailPageContent } from '@/features/services/components/catalog/ServiceDetailPageContent';
 import { createPageMetadata } from '@/lib/seo/metadata';
 
 type Props = {
-  params: Promise<{ locale: string; id: string }>;
+  params: Promise<{ locale: Locale; id: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function ServiceDetailPage() {
   return (
-    <div className="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300 flex flex-col">
+    <div className="bg-surface text-foreground min-h-screen transition-colors duration-300 flex flex-col">
       <ServiceDetailPageContent />
     </div>
   );

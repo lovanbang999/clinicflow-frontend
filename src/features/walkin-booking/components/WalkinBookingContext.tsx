@@ -436,11 +436,11 @@ export function WalkinBookingProvider({ children }: { children: ReactNode }) {
   };
 
   const getStepNumberClass = (step: number) => {
-    const activeColor = 'bg-[#1570EF] text-white border-transparent';
-    const doneColor = 'bg-white text-[#1570EF] border-[#1570EF]';
+    const activeColor = 'bg-primary text-primary-foreground border-transparent';
+    const doneColor = 'bg-card text-primary border-primary';
     if (currentStep === step) return activeColor;
     if (isStepDone(step)) return doneColor;
-    return 'bg-white text-slate-400 border-slate-200';
+    return 'bg-card text-muted-foreground border-border';
   };
 
   const value = useMemo(() => ({

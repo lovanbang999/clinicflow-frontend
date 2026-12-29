@@ -38,7 +38,9 @@
       "saveSuccess": "Thông tin lưu thành công",
       "saveError": "Lỗi khi lưu thông tin",
       "orderSuccess": "Đã lưu cấu hình dịch vụ",
-      "orderError": "Lỗi khi lưu các chỉ định"
+      "orderError": "Lỗi khi lưu các chỉ định",
+      "fetchError": "Chưa tải được bệnh án. Hãy tải lại trang.",
+      "resultReady": "Đã có kết quả {test}"
     },
     "serviceSelection": {
       "title": "Xác định dịch vụ chuyên khoa",
@@ -140,35 +142,7 @@
         "overweight": "Thừa cân",
         "obese": "Béo phì"
       },
-      "quick": {
-        "chief": [
-          "Sốt",
-          "Ho",
-          "Đau đầu",
-          "Đau bụng",
-          "Mệt mỏi",
-          "Khó thở",
-          "Đau họng",
-          "Chảy mũi"
-        ],
-        "other": [
-          "Chóng mặt",
-          "Buồn nôn",
-          "Biếng ăn",
-          "Mất ngủ",
-          "Đau người",
-          "Phát ban",
-          "Táo bón",
-          "Tiêu chảy"
-        ],
-        "findings": [
-          "Tim đều, T1 T2 rõ",
-          "Phổi trong, không rale",
-          "Bụng mềm, không chướng",
-          "Họng đỏ nhẹ",
-          "Amidan không sưng"
-        ]
-      }
+      "quick": {}
     },
     "services": {
       "tooltip": "Bước tùy chọn – Chỉ thêm dịch vụ nếu bệnh nhân cần xét nghiệm, chẩn đoán hình ảnh hoặc thủ thuật. Nếu không cần, nhấn ‘Bỏ qua bước này’ để tiến thẳng sang đọc kết quả và chẩn đoán.",
@@ -219,7 +193,7 @@
       "saveAndNext": "Lưu & Tiếp theo",
       "technician": "KTV thực hiện",
       "technicianInstruction": "Bạn có thể chọn kĩ thuật viên cụ thể hoặc để hệ thống tự phân công.",
-      "selectTechnicianTitle": "Chọn kĩ thuật viên thực hiện (tùy chọn — bỏ trống để tự động phân công):",
+      "selectTechnicianTitle": "Chọn kĩ thuật viên thực hiện (tùy chọn, bỏ trống để tự động phân công):",
       "autoAssign": "Tự động phân công",
       "autoAssignDesc": "Hệ thống phân công theo chuyên môn",
       "noTechnicians": "Chưa có kĩ thuật viên",
@@ -241,28 +215,7 @@
       "treatmentPlaceholder": "Phác đồ điều trị...",
       "doctorAdvice": "Lời dặn cho bệnh nhân",
       "advicePlaceholder": "Bệnh nhân đọc được phần này trong hồ sơ của họ",
-      "suggestions": {
-        "diagnosis": [
-          "Viêm họng cấp",
-          "Viêm mũi dị ứng",
-          "Rối loạn tiêu hóa",
-          "Tăng huyết áp",
-          "ĐTĐ Typ 2",
-          "Suy nhược cơ thể"
-        ],
-        "treatment": [
-          "Uống thuốc theo đơn",
-          "Nghỉ ngơi, ăn nhẹ",
-          "Hạn chế dầu mỡ",
-          "Tái khám nếu sốt cao",
-          "Uống nhiều nước"
-        ],
-        "advice": [
-          "Tránh thức khuya",
-          "Giữ ấm cổ",
-          "Súc họng nước muối"
-        ]
-      },
+      "suggestions": {},
       "followUpDate": "Ngày tái khám",
       "followUpNote": "Hướng dẫn tái khám",
       "followUpNotePlaceholder": "Ghi chú tái khám...",
@@ -331,7 +284,7 @@
       "saving": "Đang lưu...",
       "save": "Hoàn tất & Kết đơn",
       "pendingWarning": "Cần hoàn tất chẩn đoán trước khi kê đơn",
-      "success": "Đã lưu đơn thuốc — lần khám hoàn tất",
+      "success": "Đã lưu đơn thuốc, lần khám hoàn tất",
       "error": "Lỗi lưu đơn thuốc",
       "stickyTitle": "Bước 4/4 - Kê đơn thuốc",
       "back": "Trở lại",
@@ -353,7 +306,7 @@
       "pending": "Đang chờ",
       "printBtn": "In phiếu kết quả",
       "finishBtn": "Hoàn tất khám",
-      "stickyTitle": "Bước kết thúc — Tổng kết cuộc khám",
+      "stickyTitle": "Bước kết thúc: Tổng kết cuộc khám",
       "sections": {
         "symptoms": "Triệu chứng & Sinh hiệu",
         "labResults": "Kết quả Cận lâm sàng",
@@ -408,7 +361,8 @@
         "specialistService": "Dịch vụ chuyên khoa",
         "resultAndAdvice": "Kết quả và khuyến nghị",
         "abnormal": "Phát hiện bất thường"
-      }
+      },
+      "unknownService": "Dịch vụ khác"
     },
     "historyTabButton": "Lịch sử khám",
     "rightPanel": {
@@ -439,7 +393,7 @@
       "useTabPrefix": "Dùng tab",
       "useTabSuffix": "để lưu đơn thuốc và kết thúc buổi khám.",
       "vsoStatus": "Kết quả đã có:",
-      "btnFinish": "Hoàn tất — Về trang chính",
+      "btnFinish": "Hoàn tất: Về trang chính",
       "btnSaveAndFinish": "Lưu chỉ định & Kết thúc",
       "btnBackToList": "Quay về danh sách",
       "performedBy": "BS thực hiện:",
@@ -517,16 +471,16 @@
         "removeError": "Chỉ được xóa khi chỉ định đang ở trạng thái Chờ thanh toán"
       },
       "title": "Chỉ định khám chuyên khoa",
-      "group2": "Nhóm 2 — BS chuyên khoa thực hiện",
+      "group2": "Nhóm 2: BS chuyên khoa thực hiện",
       "description": "Dịch vụ này sẽ được BS chuyên khoa thực hiện tại phòng khám chuyên khoa sau khi bệnh nhân nộp phí tại quầy lễ tân.",
       "emptyList": "Chưa có chỉ định chuyên khoa nào.",
       "draft": "Chưa lưu",
       "discard": "Bỏ nháp",
       "totalOrders": "chỉ định chuyên khoa",
       "totalPrice": "Tổng phí:",
-      "cantRemove": "Không thể xóa — đã thanh toán hoặc đang thực hiện",
+      "cantRemove": "Không thể xóa: đã thanh toán hoặc đang thực hiện",
       "removeOrder": "Xóa chỉ định",
-      "placeholder": "— Chọn dịch vụ chuyên khoa —",
+      "placeholder": "Chọn dịch vụ chuyên khoa",
       "addBtn": "Thêm",
       "selectDoctor": "-- Chọn bác sĩ thực hiện --",
       "performedBy": "BS thực hiện:",
@@ -544,7 +498,6 @@
       "wipFeature": "Tính năng này sẽ được triển khai trong phiên bản sau"
     },
     "prescriptionTab": {
-      "unitPill": "viên",
       "systemMedicine": "Thuốc hệ thống",
       "manualMedicine": "Nhập ngoài danh mục",
       "errors": {
@@ -589,7 +542,12 @@
       "searching": "Đang tìm...",
       "strength": "Hàm lượng",
       "form": "Dạng",
-      "unitLabel": "Đơn vị"
+      "unitLabel": "Đơn vị",
+      "route": "Đường dùng",
+      "frequency": "Số lần dùng",
+      "timing": "Thời điểm",
+      "typed": "Khác, tự ghi",
+      "notStated": "Không ghi"
     },
     "resultsTab": {
       "emptyList": "Không có dữ liệu cận lâm sàng.",
@@ -612,7 +570,8 @@
         "findings": "Hình ảnh ghi nhận",
         "description": "Mô tả",
         "conclusion": "Kết luận"
-      }
+      },
+      "imageAlt": "Ảnh kết quả {number}"
     },
     "specialist": {
       "recordResultTitle": "Ghi nhận kết quả khám chuyên khoa",
@@ -662,10 +621,10 @@
           "title": "Nhãn khoa",
           "subtitle": "Khám mắt, thị lực, nhãn áp, đáy mắt",
           "visualAcuity": "Thị lực",
-          "vaRightNone": "Mắt phải — không kính",
-          "vaRightGlass": "Mắt phải — có kính",
-          "vaLeftNone": "Mắt trái — không kính",
-          "vaLeftGlass": "Mắt trái — có kính",
+          "vaRightNone": "Mắt phải: không kính",
+          "vaRightGlass": "Mắt phải: có kính",
+          "vaLeftNone": "Mắt trái: không kính",
+          "vaLeftGlass": "Mắt trái: có kính",
           "iop": "Nhãn áp (mmHg)",
           "iopRight": "Nhãn áp mắt phải",
           "iopLeft": "Nhãn áp mắt trái",
@@ -681,10 +640,10 @@
           "title": "Răng hàm mặt",
           "subtitle": "Khám nha khoa, sơ đồ răng, chẩn đoán và điều trị",
           "toothChart": "Sơ đồ răng (nhấn để chọn răng có vấn đề)",
-          "upperRight": "Hàm trên — bên phải",
-          "upperLeft": "Hàm trên — bên trái",
-          "lowerRight": "Hàm dưới — bên phải",
-          "lowerLeft": "Hàm dưới — bên trái",
+          "upperRight": "Hàm trên: bên phải",
+          "upperLeft": "Hàm trên: bên trái",
+          "lowerRight": "Hàm dưới: bên phải",
+          "lowerLeft": "Hàm dưới: bên trái",
           "gumStatus": "Tình trạng nướu",
           "bite": "Khớp cắn",
           "oralHygiene": "Vệ sinh răng miệng",
@@ -695,7 +654,8 @@
           "periodontitis": "Viêm quanh răng",
           "hygieneGood": "Tốt",
           "hygieneAvg": "Trung bình",
-          "hygienePoor": "Kém"
+          "hygienePoor": "Kém",
+          "noteExample": "Ví dụ: răng 36 sâu ngà độ II"
         },
         "ENT": {
           "title": "Tai mũi họng",
@@ -721,7 +681,8 @@
           "severeLoss": "Giảm nặng",
           "deviated": "Vẹo",
           "mucous": "Nhầy",
-          "bloody": "Lẫn máu"
+          "bloody": "Lẫn máu",
+          "clear": "Dịch trong"
         },
         "CARDIOLOGY": {
           "title": "Tim mạch",
@@ -750,11 +711,6 @@
           "murmurSystolic": "Tiếng thổi tâm thu",
           "murmurDiastolic": "Tiếng thổi tâm trương",
           "arrhythmic": "Loạn nhịp",
-          "heartSuggestions": [
-            "T1, T2 đều, rõ",
-            "Tiếng thổi tâm thu",
-            "Tiếng thổi tâm trương"
-          ],
           "pulseWeak": "Yếu",
           "edemaMild": "Phù nhẹ",
           "edemaPitting": "Phù ấn lõm"
@@ -769,7 +725,14 @@
           "size": "Kích thước (cm)",
           "quantity": "Số lượng",
           "itchPain": "Ngứa / đau",
-          "hairNail": "Tóc & móng"
+          "hairNail": "Tóc & móng",
+          "types": {
+            "macule": "Dát",
+            "papule": "Sẩn",
+            "plaque": "Mảng",
+            "vesicle": "Mụn nước"
+          },
+          "distributionExample": "Ví dụ: đầu, mặt, tay phải"
         },
         "GYNECOLOGY": {
           "title": "Sản phụ khoa",
@@ -842,17 +805,7 @@
           "biopsy": "Sinh thiết giải phẫu bệnh",
           "wallSoft": "Bụng mềm",
           "wallDistended": "Bụng chướng",
-          "wallTender": "Ấn đau",
-          "liverSuggestions": [
-            "Không sờ thấy",
-            "Dưới bờ sườn 1cm",
-            "Dưới bờ sườn 2cm"
-          ],
-          "spleenSuggestions": [
-            "Không sờ thấy",
-            "Độ I",
-            "Độ II"
-          ]
+          "wallTender": "Ấn đau"
         },
         "ENDOCRINOLOGY": {
           "title": "Nội tiết",
@@ -943,7 +896,7 @@
       "labOrders": "Cận lâm sàng ({count})",
       "labDone": "Đã có KQ",
       "labPending": "Chờ KQ",
-      "abnormal": "⚠ Bất thường",
+      "abnormal": "Bất thường",
       "viewImage": "Xem ảnh kết quả",
       "viewFile": "Xem file kết quả",
       "diagnosis": "Chẩn đoán",
@@ -991,7 +944,8 @@
       "nationalId": "CCCD/CMND",
       "allergyPrefix": "DỊ ỨNG: ",
       "historyListTitle": "Lịch sử khám bệnh",
-      "visitCountPostFix": "lần"
+      "visitCountPostFix": "lần",
+      "days": "{count} ngày"
     },
     "summary": {
       "vitals": "Chỉ số sinh hiệu",
@@ -1044,7 +998,7 @@
     "listTitle": "Danh sách đã chỉ định ({count})",
     "emptyList": "Chưa có chỉ định cận lâm sàng nào.",
     "listTitleShort": "Chỉ định xét nghiệm & kỹ thuật",
-    "group1": "Nhóm 1 — Kỹ thuật viên thực hiện",
+    "group1": "Nhóm 1: Kỹ thuật viên thực hiện",
     "paymentReminder": "Kỹ thuật viên sẽ nhận lệnh tự động sau khi bệnh nhân thanh toán tại quầy lễ tân. Kết quả sẽ tự động thông báo cho bác sĩ khi Lab hoàn tất.",
     "fallbackCategory": "Dịch vụ khác",
     "add": "Thêm",
@@ -1052,7 +1006,7 @@
     "discard": "Bỏ nháp",
     "countUnit": "xét nghiệm",
     "totalFee": "Tổng phí:",
-    "cantDelete": "Không thể xóa — đã thanh toán hoặc đang thực hiện",
+    "cantDelete": "Không thể xóa: đã thanh toán hoặc đang thực hiện",
     "toasts": {
       "deleteSuccess": "Đã xóa xét nghiệm",
       "deleteError": "Chỉ được xóa khi xét nghiệm chưa được thanh toán"
@@ -1170,5 +1124,142 @@
     "recentVisits": "Các lần khám gần đây",
     "noRecentVisits": "Chưa có dữ liệu khám",
     "dr": "BS."
+  },
+  "recorded": {
+    "normal": "Bình thường",
+    "otherAbnormal": "Bất thường khác",
+    "none": "Không có",
+    "liver": "Gan, kích thước (cm)",
+    "gallbladder": "Túi mật",
+    "bileDuct": "Đường mật",
+    "pancreas": "Tụy",
+    "spleen": "Lách",
+    "rightKidney": "Thận phải",
+    "leftKidney": "Thận trái",
+    "ascites": "Dịch ổ bụng",
+    "lungs": "Nhu mô phổi",
+    "pleura": "Màng phổi",
+    "heartShadow": "Bóng tim (CTR)",
+    "mediastinum": "Trung thất",
+    "diaphragm": "Cơ hoành",
+    "bones": "Xương / Cột sống",
+    "lungClear": "Trong sáng đều, bình thường",
+    "lungRight": "Đám mờ phổi phải",
+    "lungLeft": "Đám mờ phổi trái",
+    "emphysema": "Khí phế thũng",
+    "effusionRight": "Tràn dịch phải",
+    "effusionLeft": "Tràn dịch trái",
+    "pleuraThick": "Dày dính",
+    "ctrNormal": "Bình thường < 0.5",
+    "ctrBorderline": "Hơi to 0.5–0.6",
+    "ctrLarge": "To > 0.6",
+    "imageGood": "Tốt, đạt tiêu chuẩn",
+    "imageAcceptable": "Chấp nhận được",
+    "imageRedo": "Cần chụp lại",
+    "wbc": "WBC (Bạch cầu)",
+    "rbc": "RBC (Hồng cầu)",
+    "hgb": "HGB (Huyết sắc tố)",
+    "plt": "PLT (Tiểu cầu)",
+    "egd": "EGD: Thực quản + Dạ dày + Tá tràng",
+    "stomachOnly": "Chỉ dạ dày",
+    "colonoscopy": "Nội soi đại tràng",
+    "prepGood": "Tốt (sạch, quan sát rõ)",
+    "prepFair": "Trung bình",
+    "prepPoor": "Kém, cần nội soi lại",
+    "reflux": "Viêm trào ngược (GERD)",
+    "barrett": "Thực quản Barrett",
+    "oesophagusNarrow": "Hẹp thực quản",
+    "congestion": "Sung huyết lan tỏa",
+    "stomachUlcer": "Loét dạ dày",
+    "atrophy": "Teo niêm mạc",
+    "polyp": "Polyp",
+    "bleeding": "Xuất huyết",
+    "duodenalUlcer": "Loét tá tràng",
+    "duodenitis": "Viêm tá tràng",
+    "stomachNormal": "Dạ dày bình thường",
+    "gastritisHpPositive": "Viêm dạ dày Hp (+)",
+    "gastritisHpNegative": "Viêm dạ dày Hp (-)",
+    "stomachCancer": "Ung thư biểu mô dạ dày",
+    "stomachPolyp": "Polyp dạ dày",
+    "noFollowUp": "Không cần",
+    "month1": "1 tháng",
+    "month3": "3 tháng",
+    "month6": "6 tháng",
+    "testNotDone": "Không làm",
+    "testNegative": "Âm tính (-)",
+    "testPositive": "Dương tính (+)",
+    "biopsyNone": "Không sinh thiết",
+    "biopsyDone": "Có sinh thiết, gửi giải phẫu bệnh",
+    "axisIntermediate": "Trung gian",
+    "axisLeft": "Trái",
+    "axisRight": "Phải",
+    "axisUnknown": "Vô định",
+    "sinusRhythm": "Nhịp xoang đều",
+    "sinusSlow": "Nhịp chậm xoang",
+    "sinusFast": "Nhịp nhanh xoang",
+    "atrialFibrillation": "Rung nhĩ",
+    "extrasystole": "Ngoại tâm thu",
+    "stRaised": "ST chênh lên",
+    "stLowered": "ST chênh xuống",
+    "tNegative": "T âm",
+    "gold1": "GOLD 1: Nhẹ",
+    "gold2": "GOLD 2: Trung bình",
+    "gold3": "GOLD 3: Nặng",
+    "gold4": "GOLD 4: Rất nặng",
+    "fever": "Sốt",
+    "cough": "Ho",
+    "headache": "Đau đầu",
+    "abdominalPain": "Đau bụng",
+    "tiredness": "Mệt mỏi",
+    "shortnessOfBreath": "Khó thở",
+    "soreThroat": "Đau họng",
+    "runnyNose": "Chảy mũi",
+    "dizziness": "Chóng mặt",
+    "nausea": "Buồn nôn",
+    "poorAppetite": "Biếng ăn",
+    "insomnia": "Mất ngủ",
+    "bodyAches": "Đau người",
+    "rash": "Phát ban",
+    "constipation": "Táo bón",
+    "diarrhoea": "Tiêu chảy",
+    "regularHeartRhythmClearS1S2": "Tim đều, T1 T2 rõ",
+    "lungsClearNoCrackles": "Phổi trong, không rale",
+    "abdomenSoftNotDistended": "Bụng mềm, không chướng",
+    "throatSlightlyRed": "Họng đỏ nhẹ",
+    "tonsilsNotSwollen": "Amidan không sưng",
+    "acutePharyngitis": "Viêm họng cấp",
+    "allergicRhinitis": "Viêm mũi dị ứng",
+    "digestiveDisorder": "Rối loạn tiêu hóa",
+    "hypertension": "Tăng huyết áp",
+    "type2Diabetes": "ĐTĐ Typ 2",
+    "bodyAsthenia": "Suy nhược cơ thể",
+    "takeMedicineAsPrescribed": "Uống thuốc theo đơn",
+    "restAndLightDiet": "Nghỉ ngơi, ăn nhẹ",
+    "limitFattyFoods": "Hạn chế dầu mỡ",
+    "followupIfFeverPersists": "Tái khám nếu sốt cao",
+    "drinkPlentyOfWater": "Uống nhiều nước",
+    "avoidStayingUpLate": "Tránh thức khuya",
+    "keepThroatWarm": "Giữ ấm cổ",
+    "gargleWithSaltWater": "Súc họng nước muối",
+    "normalS1S2": "T1, T2 đều, rõ",
+    "systolicMurmur": "Tiếng thổi tâm thu",
+    "diastolicMurmur": "Tiếng thổi tâm trương",
+    "notPalpable": "Không sờ thấy",
+    "_1cmBelowCostalMargin": "Dưới bờ sườn 1cm",
+    "_2cmBelowCostalMargin": "Dưới bờ sườn 2cm",
+    "gradeI": "Độ I",
+    "gradeIi": "Độ II",
+    "stable": "Ổn định",
+    "needsFollowUp": "Cần theo dõi thêm",
+    "referToAHospital": "Chuyển tuyến",
+    "erythema": "Hồng ban",
+    "darkened": "Thâm",
+    "white": "Trắng",
+    "red": "Đỏ",
+    "knee": "Khớp gối",
+    "lowerBack": "Cột sống thắt lưng",
+    "wrist": "Cổ tay",
+    "shoulder": "Vai",
+    "pill": "viên"
   }
 }

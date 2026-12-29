@@ -18,6 +18,8 @@ export interface User {
   /** Only for the person who is signed in. */
   permissions?: Permission[];
   username?: string | null;
+  /** The language of emails, and of the app after signing in. */
+  locale?: string;
   licenseNumber?: string | null;
   licenseIssuedAt?: string | null;
   isActive: boolean;

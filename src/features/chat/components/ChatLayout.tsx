@@ -42,7 +42,7 @@ export default function ChatLayout({ children }: { children: React.ReactNode }) 
         />
 
         {/* Main content area */}
-        <div className="flex-1 flex flex-col overflow-hidden min-w-0 bg-[#f8fafc] dark:bg-slate-950">
+        <div className="flex-1 flex flex-col overflow-hidden min-w-0 bg-surface">
           {children}
         </div>
       </div>

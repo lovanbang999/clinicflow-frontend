@@ -46,13 +46,13 @@ export function ScheduleToolbar({
   const doctorName = useDoctorName();
 
   return (
-    <div className="p-6 border-b border-[#e5e7eb] flex flex-wrap justify-between items-center gap-3 shrink-0">
+    <div className="p-6 border-b border-border flex flex-wrap justify-between items-center gap-3 shrink-0">
       {/* Left: title + view toggle + navigation */}
       <div className="flex items-center gap-3 flex-wrap">
-        <h3 className="text-lg font-bold text-[#111518]">{tMs('title')}</h3>
+        <h3 className="text-lg font-bold text-foreground">{tMs('title')}</h3>
 
         {/* View toggle */}
-        <div className="flex items-center bg-[#f1f5f9] rounded-lg p-1">
+        <div className="flex items-center bg-muted rounded-lg p-1">
           {(['week', 'day'] as ViewMode[]).map((m) => (
             <Button
               key={m}
@@ -62,8 +62,8 @@ export function ScheduleToolbar({
               className={cn(
                 'h-7 px-3 rounded-md text-xs font-bold transition-colors cursor-pointer',
                 viewMode === m
-                  ? 'bg-white shadow-sm text-[#111518] hover:bg-white hover:text-[#111518]'
-                  : 'text-[#64748b] hover:text-[#111518] hover:bg-transparent',
+                  ? 'bg-card shadow-sm text-foreground hover:bg-card hover:text-foreground'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-transparent',
               )}
             >
               {tMs(m)}
@@ -76,9 +76,9 @@ export function ScheduleToolbar({
           <button
             onClick={onGoBack}
             title={viewMode === 'week' ? tMs('prevWeek') : tMs('prevDay')}
-            className="size-8 rounded-lg border border-[#e5e7eb] flex items-center justify-center text-[#64748b] hover:bg-[#f8fafc] hover:text-[#111518] transition-colors cursor-pointer"
+            className="size-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-surface hover:text-foreground transition-colors cursor-pointer"
           >
-            <CaretLeftIcon size={14} weight="bold" />
+            <CaretLeftIcon size={14} />
           </button>
           <button
             onClick={onGoToday}
@@ -86,8 +86,8 @@ export function ScheduleToolbar({
             className={cn(
               'h-8 px-3 rounded-lg border text-xs font-semibold transition-colors cursor-pointer',
               isTodayPeriod
-                ? 'border-transparent text-[#94a3b8] cursor-default'
-                : 'border-[#e5e7eb] text-[#64748b] hover:bg-[#1392ec]/5 hover:text-[#1392ec] hover:border-[#1392ec]',
+                ? 'border-transparent text-muted-foreground cursor-default'
+                : 'border-border text-muted-foreground hover:bg-soft hover:text-primary hover:border-primary',
             )}
           >
             {tMs('today')}
@@ -95,13 +95,13 @@ export function ScheduleToolbar({
           <button
             onClick={onGoNext}
             title={viewMode === 'week' ? tMs('nextWeek') : tMs('nextDay')}
-            className="size-8 rounded-lg border border-[#e5e7eb] flex items-center justify-center text-[#64748b] hover:bg-[#f8fafc] hover:text-[#111518] transition-colors cursor-pointer"
+            className="size-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:bg-surface hover:text-foreground transition-colors cursor-pointer"
           >
-            <CaretRightIcon size={14} weight="bold" />
+            <CaretRightIcon size={14} />
           </button>
         </div>
 
-        <div className="text-sm font-semibold text-[#64748b]">{dateLabel}</div>
+        <div className="text-sm font-semibold text-muted-foreground">{dateLabel}</div>
       </div>
 
       {/* Right: filters + add */}
@@ -114,19 +114,19 @@ export function ScheduleToolbar({
               className={cn(
                 'h-9 px-4 rounded-xl text-sm font-bold transition-all cursor-pointer',
                 filterDoctorId !== 'all'
-                  ? 'border-[#1392ec] text-[#1392ec] bg-[#1392ec]/5 hover:bg-[#1392ec]/10'
-                  : 'text-[#64748b] border-[#e5e7eb] hover:bg-[#f8fafc] hover:text-[#111518]',
+                  ? 'border-primary text-primary bg-soft hover:bg-soft'
+                  : 'text-muted-foreground border-border hover:bg-surface hover:text-foreground',
               )}
             >
-              <FunnelIcon size={16} weight={filterDoctorId !== 'all' ? 'fill' : 'bold'} />
+              <FunnelIcon size={16} weight={filterDoctorId !== 'all' ? 'fill' : 'regular'} />
               {tMs('filterDoctor')}
               {filterDoctorId !== 'all' && (
-                <span className="size-4 rounded-full bg-[#1392ec] text-white text-[10px] flex items-center justify-center font-bold">1</span>
+                <span className="size-4 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center font-bold">1</span>
               )}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel className="text-xs text-[#94a3b8] uppercase tracking-wider font-bold">
+            <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
               {tMs('filterDoctor')}
             </DropdownMenuLabel>
             <DropdownMenuCheckboxItem
@@ -152,7 +152,7 @@ export function ScheduleToolbar({
                 <DropdownMenuSeparator />
                 <button
                   onClick={() => onFilterDoctorChange('all')}
-                  className="w-full text-center text-xs text-[#64748b] hover:text-red-500 py-1.5 transition-colors cursor-pointer font-medium"
+                  className="w-full text-center text-xs text-muted-foreground hover:text-destructive py-1.5 transition-colors cursor-pointer font-medium"
                 >
                   {tMs('clearDoctorFilter')}
                 </button>
@@ -169,19 +169,19 @@ export function ScheduleToolbar({
               className={cn(
                 'h-9 px-4 rounded-xl text-sm font-bold transition-all cursor-pointer',
                 filterStatus !== 'all'
-                  ? 'border-[#1392ec] text-[#1392ec] bg-[#1392ec]/5 hover:bg-[#1392ec]/10'
-                  : 'text-[#64748b] border-[#e5e7eb] hover:bg-[#f8fafc] hover:text-[#111518]',
+                  ? 'border-primary text-primary bg-soft hover:bg-soft'
+                  : 'text-muted-foreground border-border hover:bg-surface hover:text-foreground',
               )}
             >
-              <FunnelIcon size={16} weight={filterStatus !== 'all' ? 'fill' : 'bold'} />
+              <FunnelIcon size={16} weight={filterStatus !== 'all' ? 'fill' : 'regular'} />
               {tMs('filter')}
               {filterStatus !== 'all' && (
-                <span className="size-4 rounded-full bg-[#1392ec] text-white text-[10px] flex items-center justify-center font-bold">1</span>
+                <span className="size-4 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center font-bold">1</span>
               )}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel className="text-xs text-[#94a3b8] uppercase tracking-wider font-bold">
+            <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
               {tMs('status')}
             </DropdownMenuLabel>
             {FILTER_STATUS_VALUES.map((value) => {
@@ -206,7 +206,7 @@ export function ScheduleToolbar({
                 <DropdownMenuSeparator />
                 <button
                   onClick={() => onFilterStatusChange('all')}
-                  className="w-full text-center text-xs text-[#64748b] hover:text-red-500 py-1.5 transition-colors cursor-pointer font-medium"
+                  className="w-full text-center text-xs text-muted-foreground hover:text-destructive py-1.5 transition-colors cursor-pointer font-medium"
                 >
                   {tMs('clearAll')}
                 </button>
@@ -218,9 +218,9 @@ export function ScheduleToolbar({
         {/* Add slot */}
         <Button
           onClick={onAddSlot}
-          className="h-9 px-4 bg-[#1392ec] text-white rounded-xl text-sm font-bold hover:bg-[#1180d0] transition-all shadow-md shadow-[#1392ec]/20 cursor-pointer"
+          className="h-9 px-4 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all shadow-md cursor-pointer"
         >
-          <PlusIcon size={16} weight="bold" /> {tMs('addSlot')}
+          <PlusIcon size={16} /> {tMs('addSlot')}
         </Button>
       </div>
     </div>

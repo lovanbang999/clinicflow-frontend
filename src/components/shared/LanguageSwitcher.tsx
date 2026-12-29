@@ -1,58 +1,64 @@
 'use client';
 
-import { useLocale } from 'next-intl';
-import { useRouter, usePathname } from '@/i18n/navigation';
-import { locales, type Locale } from '@/i18n';
-import { CaretDownIcon } from '@phosphor-icons/react';
-
+import { useLocale, useTranslations } from 'next-intl';
+import { CaretDownIcon, GlobeIcon } from '@phosphor-icons/react';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Icon } from '@/components/ui/icon';
+import { usePathname, useRouter } from '@/i18n/navigation';
+import { PSEUDO_LOCALE, routing } from '@/i18n/routing';
+import { rememberChoice, saveLanguage } from '@/lib/api/locale';
+import { useAuthStore } from '@/lib/store/authStore';
+import { keepTypedText } from '@/lib/typed-text';
+import { languageName } from '@/lib/utils/language-name';
 
-const languageNames: Record<Locale, string> = {
-  vi: 'Tiếng Việt',
-  en: 'English',
-};
+type Locale = (typeof routing.locales)[number];
+
+/** Every language by its own name. */
+function nameOf(locale: Locale) {
+  if (locale === PSEUDO_LOCALE) return 'Pseudo';
+  return languageName(locale, locale);
+}
 
 export function LanguageSwitcher() {
-  const locale = useLocale() as Locale;
+  const t = useTranslations('ui.language');
+  const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
+  const isSignedIn = useAuthStore((state) => state.user !== null);
 
-  const switchLocale = (newLocale: Locale) => {
-    router.replace(pathname, { locale: newLocale });
+  const choose = (next: Locale) => {
+    if (next === locale) return;
+    if (isSignedIn) void saveLanguage(next).catch(() => {});
+    else rememberChoice(next);
+    keepTypedText(next);
+    // The address keeps its query: filters and the page to return to
+    router.replace(pathname + window.location.search, { locale: next, scroll: false });
   };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button
-          className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1392ec]/30 text-[#1392ec] text-sm font-bold tracking-widest uppercase bg-[#1392ec]/5 hover:bg-[#1392ec]/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1392ec]/40 select-none cursor-pointer"
-        >
-          {locale}
-          <CaretDownIcon size={12} className="opacity-60 mt-px" />
-        </button>
+        <Button variant="ghost" className="gap-1.5 px-3 font-medium" aria-label={`${t('label')}: ${nameOf(locale)}`}>
+          <Icon icon={GlobeIcon} />
+          <span className="uppercase">{locale.slice(0, 2)}</span>
+          <CaretDownIcon className="size-3" aria-hidden />
+        </Button>
       </DropdownMenuTrigger>
-
-      <DropdownMenuContent
-        align="end"
-        className="w-36 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-slate-200/60 dark:shadow-slate-900/60 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm z-[200]"
-      >
-        {locales.map((loc) => (
-          <DropdownMenuItem
-            key={loc}
-            onClick={() => switchLocale(loc)}
-            className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors duration-150 text-slate-700 dark:text-slate-200 hover:bg-[#1392ec]/8 hover:text-[#1392ec] dark:hover:bg-[#1392ec]/15 dark:hover:text-[#1392ec] focus:bg-[#1392ec]/8 focus:text-[#1392ec] dark:focus:bg-[#1392ec]/15 dark:focus:text-[#1392ec]"
-          >
-            <span>{languageNames[loc]}</span>
-            {locale === loc && (
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1392ec] flex-shrink-0" />
-            )}
-          </DropdownMenuItem>
-        ))}
+      <DropdownMenuContent align="end">
+        <DropdownMenuRadioGroup value={locale} onValueChange={(next) => choose(next as Locale)}>
+          {routing.locales.map((option) => (
+            <DropdownMenuRadioItem key={option} value={option} lang={option}>
+              {nameOf(option)}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

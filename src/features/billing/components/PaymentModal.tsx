@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { PaymentMethod, Invoice } from '@/features/billing/api/billing';
 import { SpinnerIcon, MoneyIcon } from '@phosphor-icons/react';
 import { useTranslations } from 'next-intl';
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useFormat } from '@/hooks/useFormat';
 
 interface PaymentModalProps {
   isOpen: boolean;
@@ -21,7 +21,9 @@ interface PaymentModalProps {
 }
 
 export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: PaymentModalProps) {
+  const formats = useFormat();
   const t = useTranslations('receptionistBilling.paymentModal');
+  const tMoney = useTranslations('ui.money');
 
   const [amount, setAmount] = useState<number | ''>('');
   const [amountGiven, setAmountGiven] = useState<number | ''>('');
@@ -63,36 +65,35 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
     }
   };
 
-  const formatCurrency = useLocaleCurrency();
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="p-6 max-w-md w-full">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl cursor-default">
-            <MoneyIcon size={24} className="text-[#1392ec]" weight="duotone" />
+            <MoneyIcon size={24} className="text-primary" />
             {t('title')}
           </DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-2">
           {/* Invoice Summary */}
-          <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2">
+          <div className="bg-surface p-4 rounded-xl border border-border space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="text-slate-500">{t('desc')}</span>
-              <span className="font-semibold text-slate-800">#{invoice.invoiceNumber}</span>
+              <span className="text-muted-foreground">{t('desc')}</span>
+              <span className="font-semibold text-foreground">#{invoice.invoiceNumber}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-slate-500">{t('totalAmount')}</span>
-              <span className="font-semibold text-slate-800">{formatCurrency(totalAmount)}</span>
+              <span className="text-muted-foreground">{t('totalAmount')}</span>
+              <span className="font-semibold text-foreground">{formats.money(totalAmount)}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-slate-500">{t('paidAmount')}</span>
-              <span className="font-semibold text-emerald-600">{formatCurrency(paidAmount)}</span>
+              <span className="text-muted-foreground">{t('paidAmount')}</span>
+              <span className="font-semibold text-done">{formats.money(paidAmount)}</span>
             </div>
-            <div className="flex justify-between text-base pt-2 border-t border-slate-200 font-bold">
-              <span className="text-slate-700">{t('remaining')}</span>
-              <span className="text-red-500">{formatCurrency(remainingGlobal)}</span>
+            <div className="flex justify-between text-base pt-2 border-t border-border font-bold">
+              <span className="text-muted-ink">{t('remaining')}</span>
+              <span className="text-destructive">{formats.money(remainingGlobal)}</span>
             </div>
           </div>
 
@@ -100,9 +101,9 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
             {/* Lab order selector */}
             {labItems.length > 0 && (
               <div className="space-y-1">
-                <label className="text-sm font-medium text-slate-700">{t('applyToLabOrderId')}</label>
+                <label className="text-sm font-medium text-muted-ink">{t('applyToLabOrderId')}</label>
                 <select
-                  className="w-full border border-slate-200 rounded-lg p-2.5 text-sm bg-white focus:ring-2 focus:ring-[#1392ec]/20 outline-none cursor-pointer"
+                  className="w-full border border-border rounded-lg p-2.5 text-sm bg-card focus:ring-2 focus:ring-primary/25 outline-none cursor-pointer"
                   value={selectedLabOrderId}
                   onChange={(e) => {
                     setSelectedLabOrderId(e.target.value);
@@ -115,7 +116,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
                   <option value="">{t('selectLabService')}</option>
                   {labItems.map(item => (
                     <option key={item.id} value={item.labOrderId}>
-                      {item.itemName}: {formatCurrency(item.totalPrice)}
+                      {item.itemName}: {formats.money(item.totalPrice)}
                     </option>
                   ))}
                 </select>
@@ -124,9 +125,9 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
 
             {/* Payment method */}
             <div className="space-y-1">
-              <label className="text-sm font-medium text-slate-700">{t('methodLabel')}</label>
+              <label className="text-sm font-medium text-muted-ink">{t('methodLabel')}</label>
               <select
-                className="w-full border border-slate-200 rounded-lg p-2.5 text-sm bg-white focus:ring-2 focus:ring-[#1392ec]/20 outline-none cursor-pointer"
+                className="w-full border border-border rounded-lg p-2.5 text-sm bg-card focus:ring-2 focus:ring-primary/25 outline-none cursor-pointer"
                 value={method}
                 onChange={(e) => setMethod(e.target.value as PaymentMethod)}
               >
@@ -138,7 +139,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
 
             {/* Total amount input */}
             <div className="space-y-1">
-              <label className="text-sm font-medium text-slate-700">
+              <label className="text-sm font-medium text-muted-ink">
                 {t('payAmountLabel')}
               </label>
               <div className="relative">
@@ -161,7 +162,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
                 <button
                   type="button"
                   onClick={handleFillRemaining}
-                  className="absolute right-2 top-1.5 bottom-1.5 px-3 text-xs font-semibold text-[#1392ec] bg-blue-50 hover:bg-blue-100 rounded-md transition-colors cursor-pointer"
+                  className="absolute right-2 top-1.5 bottom-1.5 px-3 text-xs font-semibold text-primary bg-soft hover:bg-soft rounded-md transition-colors cursor-pointer"
                   title={t('fullPaymentHint')}
                 >
                   {t('fullPaymentShortcut')}
@@ -171,26 +172,26 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
 
             {/* Cash Return Calculation */}
             {method === PaymentMethod.CASH && amount !== '' && (
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 mt-2">
+              <div className="bg-surface border border-border rounded-xl p-4 space-y-3 mt-2">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">{t('cashGiven')}</label>
+                  <label className="text-xs font-medium text-muted-ink">{t('cashGiven')}</label>
                   <div className="relative">
                     <Input
                       type="number"
                       value={amountGiven}
                       onChange={(e) => setAmountGiven(e.target.value === '' ? '' : Number(e.target.value))}
                       placeholder={amount.toString()}
-                      className="h-10 text-base font-bold bg-white"
+                      className="h-10 text-base font-bold bg-card"
                     />
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 uppercase">VND</div>
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-muted-foreground">{tMoney('unit')}</div>
                   </div>
                 </div>
 
                 {amountGiven !== '' && Number(amountGiven) > Number(amount) && (
-                  <div className="flex justify-between items-center pt-2 border-t border-slate-200">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">{t('cashChange')}</span>
-                    <span className="text-lg font-black text-emerald-600 tracking-tight">
-                      {formatCurrency(Number(amountGiven) - Number(amount))}
+                  <div className="flex justify-between items-center pt-2 border-t border-border">
+                    <span className="text-xs font-medium text-muted-foreground">{t('cashChange')}</span>
+                    <span className="text-lg font-bold text-done tracking-tight">
+                      {formats.money(Number(amountGiven) - Number(amount))}
                     </span>
                   </div>
                 )}
@@ -198,7 +199,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
             )}
           </div>
 
-          <DialogFooter className="gap-2 pt-4 mt-4 border-t border-slate-100">
+          <DialogFooter className="gap-2 pt-4 mt-4 border-t border-border">
             <Button
               type="button"
               variant="outline"
@@ -210,7 +211,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
             <Button
               type="submit"
               disabled={!amount || amount <= 0 || isSubmitting}
-              className="bg-[#0f75bd] hover:bg-[#0c5f9a] text-white cursor-pointer"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer"
             >
               {isSubmitting && <SpinnerIcon className="animate-spin mr-2" />}
               {isSubmitting ? t('processing') : t('submitBtn')}

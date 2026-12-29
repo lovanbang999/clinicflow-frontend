@@ -4,10 +4,10 @@
   "modeToggle": {
     "consultationTitle": "Khám tư vấn",
     "consultationDesc": "Bệnh nhân chưa biết cần khám gì. BS tư vấn sẽ khám và chỉ định dịch vụ sau.",
-    "consultationTag": "Luồng B1 → B2 → B3",
+    "consultationTag": "Tiếp đón, khám, rồi chỉ định",
     "directServiceTitle": "Đặt thẳng dịch vụ",
     "directServiceDesc": "Bệnh nhân đã biết cần xét nghiệm / khám chuyên khoa gì. Thu tiền & cấp STT ngay.",
-    "directServiceTag": "Luồng B3 → B4"
+    "directServiceTag": "Thanh toán, rồi thực hiện"
   },
   "patient": {
     "title": "Chọn bệnh nhân",
@@ -76,11 +76,11 @@
     "doctorBadge": "BS thực hiện",
     "selectedCount": "{count} dịch vụ đã chọn",
     "dutyDoctorLabel": "BS phụ trách ca",
-    "dutyDoctorNote": "Bệnh nhân không cần gặp trực tiếp — chỉ ký hồ sơ và nhận kết quả",
+    "dutyDoctorNote": "Bệnh nhân không cần gặp trực tiếp, chỉ ký hồ sơ và nhận kết quả",
     "dutyDoctorSelect": "Chọn",
     "dutyDoctorSelected": "Đã chọn",
     "onDutyBadge": "Đang trực",
-    "flowNote": "Thu tiền ngay sau bước này. Tạo Invoice LAB, gán STT, in phiếu. Bệnh nhân đến thẳng phòng thực hiện dịch vụ — không qua BS tư vấn.",
+    "flowNote": "Thu tiền ngay sau bước này. Tạo Invoice LAB, gán STT, in phiếu. Bệnh nhân đến thẳng phòng thực hiện dịch vụ, không qua BS tư vấn.",
     "submitBtn": "Xác nhận & Thu tiền",
     "submitting": "Đang xử lý...",
     "errorSelectServices": "Vui lòng chọn ít nhất 1 dịch vụ",

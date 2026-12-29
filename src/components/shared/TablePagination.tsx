@@ -3,7 +3,7 @@ import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
 const BUTTON_CLASS =
-  'flex items-center gap-1 px-3 py-1.5 border border-[#e5e7eb] rounded-lg text-xs font-medium hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+  'flex items-center gap-1 px-3 py-1.5 border border-border rounded-lg text-xs font-medium hover:bg-surface disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
 
 interface TablePaginationProps {
   page: number;
@@ -17,7 +17,7 @@ interface TablePaginationProps {
 }
 
 export function PaginationValue({ children }: { children: ReactNode }) {
-  return <span className="text-[#111518] font-bold">{children}</span>;
+  return <span className="text-foreground font-bold">{children}</span>;
 }
 
 export function TablePagination({
@@ -32,29 +32,29 @@ export function TablePagination({
   return (
     <div
       className={cn(
-        'px-6 py-4 border-t border-[#e5e7eb] flex items-center justify-between',
+        'px-6 py-4 border-t border-border flex items-center justify-between',
         className,
       )}
     >
-      <p className="text-xs text-[#64748b] font-medium">{children}</p>
+      <p className="text-xs text-muted-foreground font-medium">{children}</p>
       <div className="flex gap-2">
         <button
           type="button"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          className={cn(BUTTON_CLASS, 'text-[#64748b]')}
+          className={cn(BUTTON_CLASS, 'text-muted-foreground')}
         >
-          <CaretLeftIcon size={12} weight="bold" />
+          <CaretLeftIcon size={12} />
           {previousLabel}
         </button>
         <button
           type="button"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
-          className={cn(BUTTON_CLASS, 'text-[#111518]')}
+          className={cn(BUTTON_CLASS, 'text-foreground')}
         >
           {nextLabel}
-          <CaretRightIcon size={12} weight="bold" />
+          <CaretRightIcon size={12} />
         </button>
       </div>
     </div>

@@ -6,15 +6,19 @@ import { bookingsApi } from '@/features/booking/api/bookings';
 import { useQueueSocket } from '@/features/queue/hooks/useQueueSocket';
 import { format } from 'date-fns';
 import { useApiHandler } from '@/hooks/useApiHandler';
+import { useErrorText } from '@/hooks/useErrorText';
+import { useLiveData } from '@/hooks/useLiveData';
 
 export function useQueue(doctorId?: string) {
   const [queueItems, setQueueItems] = useState<QueueRecord[]>([]);
   const [stats, setStats] = useState<QueueStats | null>(null);
-  const { execute: executeFetch, isLoading, error: apiError } = useApiHandler();
+  const { execute: executeFetch, isLoading } = useApiHandler();
   const { execute: executeAction } = useApiHandler();
   const [error, setError] = useState<string | null>(null);
+  const { errorText } = useErrorText();
 
-  const fetchQueueData = useCallback(async () => {
+  /** `quiet` keeps old rows on screen without a message when the reload fails. */
+  const fetchQueueData = useCallback(async ({ quiet = false } = {}) => {
     if (!doctorId) return;
 
     setError(null);
@@ -86,7 +90,10 @@ export function useQueue(doctorId?: string) {
       },
       { 
         errorFallbackMsg: 'fetchQueueDataError',
-        onError: (err) => setError(err.message || 'Fetch error')
+        showErrorToast: !quiet,
+        onError: (err) => {
+          if (!quiet) setError(errorText(err));
+        },
       }
     );
 
@@ -94,9 +101,10 @@ export function useQueue(doctorId?: string) {
       setQueueItems(data.items);
       setStats(data.stats);
     }
-  }, [doctorId, executeFetch]);
+  }, [doctorId, executeFetch, errorText]);
 
-  const { isConnected } = useQueueSocket(doctorId, fetchQueueData);
+  const { isConnected } = useQueueSocket(doctorId, () => void fetchQueueData({ quiet: true }));
+  const { isLost } = useLiveData(isConnected, () => void fetchQueueData({ quiet: true }));
 
   // Initial fetch and fetch when doctor changes
   useEffect(() => {
@@ -144,9 +152,10 @@ export function useQueue(doctorId?: string) {
   return {
     queueItems,
     stats,
-    isLoading,
-    error: error || (apiError ? (apiError.message || 'Error') : null),
+    isLoading: isLoading && queueItems.length === 0,
+    error: error,
     isConnected,
+    isLost,
     fetchQueueData,
     callPatient,
     completeVisit,

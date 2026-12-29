@@ -88,10 +88,10 @@ export default function LabResultWorkspacePage({ params }: PageProps) {
 
   if (isLoading || !order) {
     return (
-      <div className="flex h-screen items-center justify-center bg-slate-50">
+      <div className="flex h-screen items-center justify-center bg-surface">
         <div className="flex flex-col items-center gap-4">
-          <SpinnerIcon size={48} className="animate-spin text-blue-500" />
-          <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">{t('messages.fetchSingleError')}...</p>
+          <SpinnerIcon size={48} className="animate-spin text-primary" />
+          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">{t('messages.fetchSingleError')}...</p>
         </div>
       </div>
     );
@@ -103,7 +103,7 @@ export default function LabResultWorkspacePage({ params }: PageProps) {
   const FormComponent = FORM_COMPONENTS[labFormType] || GeneralForm;
 
   return (
-    <div className="min-h-full bg-[#F8FAFC] flex flex-col font-vietnam transition-all duration-500">
+    <div className="min-h-full bg-surface flex flex-col font-vietnam transition-all duration-500">
       <WorkbenchHeader
         order={order}
         isCompleted={isCompleted}
@@ -126,15 +126,15 @@ export default function LabResultWorkspacePage({ params }: PageProps) {
 
         {/* Form Area */}
         <section className="lg:col-span-10 relative flex flex-col">
-          <div className="flex-1 bg-white rounded-[32px] border border-slate-200 shadow-xl shadow-slate-200/40 overflow-hidden min-h-[600px] flex flex-col relative">
-            <div className="bg-slate-50/50 border-b border-slate-100 px-8 py-5 flex items-center justify-between">
+          <div className="flex-1 bg-card rounded-2xl border border-border shadow-xl overflow-hidden min-h-[600px] flex flex-col relative">
+            <div className="bg-surface/50 border-b border-border px-8 py-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-2 h-6 bg-blue-500 rounded-full" />
-                <h2 className="text-sm font-black text-slate-800 uppercase tracking-tight">{t('workspace.resultEntry')}</h2>
+                <div className="w-2 h-6 bg-primary rounded-full" />
+                <h2 className="text-sm font-bold text-foreground uppercase tracking-tight">{t('workspace.resultEntry')}</h2>
               </div>
               {isReadOnly && (
-                <div className="flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-[10px] font-black uppercase border border-amber-200">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                <div className="flex items-center gap-2 px-3 py-1 bg-warn-soft text-warn rounded-full text-xs font-medium border border-warn/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-warn animate-pulse" />
                   {isCompleted ? t('workspace.status.readOnly') : t('worklist.status.paid')}
                 </div>
               )}
@@ -157,12 +157,12 @@ export default function LabResultWorkspacePage({ params }: PageProps) {
       </main>
 
       {/* Global Action Bar - Sticky within the content area to avoid sidebar overlap */}
-      <div className="sticky bottom-0 z-50 bg-white/80 backdrop-blur-xl border-t border-slate-100 p-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
+      <div className="sticky bottom-0 z-50 bg-card backdrop-blur-xl border-t border-border p-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
         <div className="max-w-[1600px] mx-auto w-full px-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div className="lg:col-start-3 lg:col-span-10 flex items-center justify-end gap-3">
             <button
               onClick={() => router.push('/technician/lab-worklist')}
-              className="px-8 h-12 rounded-[16px] text-[13px] font-bold text-slate-500 border border-slate-200 hover:bg-slate-50 transition-all active:scale-95 cursor-pointer"
+              className="px-8 h-12 rounded-[16px] text-xs font-bold text-muted-foreground border border-border hover:bg-surface transition-all active:scale-95 cursor-pointer"
             >
               {t('workspace.cancel')}
             </button>
@@ -170,7 +170,7 @@ export default function LabResultWorkspacePage({ params }: PageProps) {
             {isPaid && (
               <button
                 onClick={() => setShowConfirmStart(true)}
-                className="px-10 h-12 bg-[#1392ec] hover:bg-[#1392ec]/90 text-white rounded-[16px] shadow-lg shadow-[#1392ec]/20 font-bold text-[13px] transition-all active:scale-95 flex items-center justify-center cursor-pointer"
+                className="px-10 h-12 bg-primary hover:bg-primary/90 text-primary-foreground rounded-[16px] shadow-lg font-bold text-xs transition-all active:scale-95 flex items-center justify-center cursor-pointer"
               >
                 {t('worklist.actions.start')}
               </button>
@@ -181,20 +181,20 @@ export default function LabResultWorkspacePage({ params }: PageProps) {
                 form="clinical-result-form"
                 type="submit"
                 disabled={isSubmitting}
-                className="px-10 h-12 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white rounded-[16px] shadow-lg shadow-emerald-100 font-bold text-[13px] gap-2 transition-all active:scale-95 flex items-center justify-center cursor-pointer"
+                className="px-10 h-12 bg-done hover:bg-done/90 disabled:bg-fill-strong text-card rounded-[16px] shadow-lg font-bold text-xs gap-2 transition-all active:scale-95 flex items-center justify-center cursor-pointer"
               >
                 {isSubmitting ? (
                   <SpinnerIcon size={18} className="animate-spin" />
                 ) : (
-                  <CheckIcon size={18} weight="bold" />
+                  <CheckIcon size={18} />
                 )}
                 {t('workspace.finishBtn')}
               </button>
             )}
 
             {isCompleted && (
-              <div className="px-10 flex items-center justify-center gap-2 text-[13px] font-bold text-emerald-600 bg-emerald-50 h-12 rounded-[16px] border border-emerald-100">
-                <CheckIcon size={20} weight="bold" />
+              <div className="px-10 flex items-center justify-center gap-2 text-xs font-bold text-done bg-done-soft h-12 rounded-[16px] border border-done/25">
+                <CheckIcon size={20} />
                 {t('workspace.status.completed')}
               </div>
             )}
@@ -225,7 +225,7 @@ export default function LabResultWorkspacePage({ params }: PageProps) {
                   setShowConfirmStart(false);
                 }
               }}
-              className="bg-[#1392ec] hover:bg-[#1392ec]/90 text-white"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {t('worklist.actions.start')}
             </AlertDialogAction>

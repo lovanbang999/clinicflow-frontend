@@ -26,6 +26,9 @@ import { adminSchedulesApi } from '@/features/schedules/api/admin-schedules';
 import { adminDoctorsApi } from '@/features/doctors/api/admin-doctors';
 import { adminRoomsApi, AdminRoom } from '@/features/rooms/api/admin-rooms';
 import { BackendUser } from '@/types';
+import { useErrorText } from '@/hooks/useErrorText';
+import { useSpecialtyName } from '@/hooks/useSpecialtyName';
+import { useDoctorName } from '@/hooks/useDoctorName';
 
 // Sub-components
 function Field({
@@ -45,10 +48,10 @@ function Field({
     <div className={cn('flex flex-col gap-1.5', className)}>
       <Label
         htmlFor={htmlFor}
-        className="text-xs font-bold text-[#64748b] uppercase tracking-wider"
+        className="text-xs font-medium text-muted-foreground"
       >
         {label}
-        {required && <span className="text-red-500 ml-0.5">*</span>}
+        {required && <span className="text-destructive ml-0.5">*</span>}
       </Label>
       {children}
     </div>
@@ -94,6 +97,9 @@ const SLOT_TYPES = [
 ] as const;
 
 export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialogProps) {
+  const doctorName = useDoctorName();
+  const specialtyName = useSpecialtyName();
+  const { errorText } = useErrorText();
   const t = useTranslations('adminSchedules.addSlot');
 
   const [form, setForm] = useState<AddSlotForm>(DEFAULT_FORM);
@@ -165,14 +171,13 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
         type: form.type || undefined,
         notes: form.notes || undefined,
       });
-      toast.success('Successfully created slot!');
+      toast.success(t('created'));
       setForm(DEFAULT_FORM);
       setErrors({});
       onOpenChange(false);
       onSuccess?.();
     } catch (err) {
-      const error = err as Error;
-      toast.error(error.message || 'Failed to create slot');
+      toast.error(errorText(err));
     } finally {
       setIsSubmitting(false);
     }
@@ -189,19 +194,19 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
       <DialogContent className="w-full max-w-xl p-0">
         <DialogHeader className="px-6 pt-6 pb-0">
           <div className="flex items-center gap-3 mb-1">
-            <div className="size-9 rounded-xl bg-[#1392ec]/10 text-[#1392ec] flex items-center justify-center shrink-0">
+            <div className="size-9 rounded-xl bg-soft text-primary flex items-center justify-center shrink-0">
               <CalendarPlusIcon size={20} weight="fill" />
             </div>
             <DialogTitle>{t('title')}</DialogTitle>
           </div>
-          <p className="text-xs text-[#94a3b8] ml-12">{t('subtitle')}</p>
+          <p className="text-xs text-muted-foreground ml-12">{t('subtitle')}</p>
         </DialogHeader>
 
         {/* Form body */}
         <div className="px-6 py-5 space-y-5 max-h-[70vh] overflow-y-auto">
           {/* Section: General info */}
           <div className="space-y-3">
-            <p className="text-xs font-bold text-[#1392ec] uppercase tracking-wider">
+            <p className="text-xs font-medium text-primary">
               {t('sectionGeneral')}
             </p>
 
@@ -223,8 +228,8 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
                 <SelectTrigger
                   id="add-slot-doctor"
                   className={cn(
-                    'w-full h-10 rounded-xl border-[#e2e8f0]',
-                    errors.doctorId && 'border-red-400',
+                    'w-full h-10 rounded-xl border-border',
+                    errors.doctorId && 'border-destructive',
                   )}
                 >
                   <SelectValue placeholder={t('doctorPlaceholder')} />
@@ -232,12 +237,12 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
                 <SelectContent>
                   {doctors.map((doc) => (
                     <SelectItem key={doc.id} value={doc.id}>
-                      {doc.fullName} {doc.doctorProfile?.specialties?.length ? `(${doc.doctorProfile.specialties[0]})` : ''}
+                      {doctorName(doc.fullName)} {doc.doctorProfile?.specialties?.length ? `(${specialtyName(doc.doctorProfile.specialties[0])})` : ''}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
-              {errors.doctorId && <p className="text-xs text-red-500 mt-0.5">{errors.doctorId}</p>}
+              {errors.doctorId && <p className="text-xs text-destructive mt-0.5">{errors.doctorId}</p>}
             </Field>
 
             {/* Room + Type */}
@@ -246,7 +251,7 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
                 <Select value={form.roomId} onValueChange={(v) => set('roomId', v)}>
                   <SelectTrigger
                     id="add-slot-room"
-                    className="w-full h-10 rounded-xl border-[#e2e8f0]"
+                    className="w-full h-10 rounded-xl border-border"
                   >
                     <SelectValue placeholder={t('roomPlaceholder')} />
                   </SelectTrigger>
@@ -264,7 +269,7 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
                 <Select value={form.type} onValueChange={(v) => set('type', v)}>
                   <SelectTrigger
                     id="add-slot-type"
-                    className="w-full h-10 rounded-xl border-[#e2e8f0]"
+                    className="w-full h-10 rounded-xl border-border"
                   >
                     <SelectValue placeholder={t('typePlaceholder')} />
                   </SelectTrigger>
@@ -280,11 +285,11 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
             </div>
           </div>
 
-          <div className="border-t border-[#f0f3f4]" />
+          <div className="border-t border-border" />
 
           {/* Section: Slot Details */}
           <div className="space-y-3">
-            <p className="text-xs font-bold text-[#1392ec] uppercase tracking-wider">
+            <p className="text-xs font-medium text-primary">
               {t('sectionDetails')}
             </p>
 
@@ -297,11 +302,11 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
                   value={form.date}
                   onChange={(e) => set('date', e.target.value)}
                   className={cn(
-                    'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20',
-                    errors.date && 'border-red-400 focus-visible:border-red-400',
+                    'h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25',
+                    errors.date && 'border-destructive focus-visible:border-destructive',
                   )}
                 />
-                {errors.date && <p className="text-xs text-red-500 mt-0.5">{errors.date}</p>}
+                {errors.date && <p className="text-xs text-destructive mt-0.5">{errors.date}</p>}
               </Field>
 
               <Field label={t('maxPatients')} htmlFor="add-slot-max" required>
@@ -313,12 +318,12 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
                   value={form.maxPatients}
                   onChange={(e) => set('maxPatients', e.target.value)}
                   className={cn(
-                    'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20',
-                    errors.maxPatients && 'border-red-400',
+                    'h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25',
+                    errors.maxPatients && 'border-destructive',
                   )}
                 />
                 {errors.maxPatients && (
-                  <p className="text-xs text-red-500 mt-0.5">{errors.maxPatients}</p>
+                  <p className="text-xs text-destructive mt-0.5">{errors.maxPatients}</p>
                 )}
               </Field>
             </div>
@@ -332,12 +337,12 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
                   value={form.startTime}
                   onChange={(e) => set('startTime', e.target.value)}
                   className={cn(
-                    'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20',
-                    errors.startTime && 'border-red-400',
+                    'h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25',
+                    errors.startTime && 'border-destructive',
                   )}
                 />
                 {errors.startTime && (
-                  <p className="text-xs text-red-500 mt-0.5">{errors.startTime}</p>
+                  <p className="text-xs text-destructive mt-0.5">{errors.startTime}</p>
                 )}
               </Field>
 
@@ -348,11 +353,11 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
                   value={form.endTime}
                   onChange={(e) => set('endTime', e.target.value)}
                   className={cn(
-                    'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20',
-                    errors.endTime && 'border-red-400',
+                    'h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25',
+                    errors.endTime && 'border-destructive',
                   )}
                 />
-                {errors.endTime && <p className="text-xs text-red-500 mt-0.5">{errors.endTime}</p>}
+                {errors.endTime && <p className="text-xs text-destructive mt-0.5">{errors.endTime}</p>}
               </Field>
             </div>
 
@@ -364,18 +369,18 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
                 placeholder={t('notesPlaceholder')}
                 value={form.notes}
                 onChange={(e) => set('notes', e.target.value)}
-                className="w-full resize-none rounded-xl border border-[#e2e8f0] px-3 py-2 text-sm text-[#111518] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#1392ec] focus:ring-2 focus:ring-[#1392ec]/20 transition"
+                className="w-full resize-none rounded-xl border border-border px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 transition"
               />
             </Field>
           </div>
         </div>
 
         {/* Footer */}
-        <DialogFooter className="px-6 py-4 border-t border-[#f0f3f4]">
+        <DialogFooter className="px-6 py-4 border-t border-border">
           <button
             type="button"
             onClick={handleCancel}
-            className="px-5 py-2 rounded-xl text-sm font-semibold text-[#64748b] border border-[#e5e7eb] hover:bg-gray-50 transition-all cursor-pointer"
+            className="px-5 py-2 rounded-xl text-sm font-semibold text-muted-foreground border border-border hover:bg-surface transition-all cursor-pointer"
           >
             {t('cancel')}
           </button>
@@ -383,11 +388,11 @@ export function AddSlotDialog({ isOpen, onOpenChange, onSuccess }: AddSlotDialog
             type="button"
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex items-center gap-2 px-5 py-2 bg-[#1392ec] text-white rounded-xl text-sm font-semibold hover:bg-[#1180d0] transition-all shadow-sm shadow-[#1392ec]/20 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
           >
             {isSubmitting ? (
               <>
-                <span className="size-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                <span className="size-4 rounded-full border-2 border-card/30 border-t-card animate-spin" />
                 {t('saving')}
               </>
             ) : (

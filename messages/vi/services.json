@@ -62,7 +62,10 @@
       "item2": "Kiểm tra sinh hiệu cơ bản & ECG",
       "item3": "Báo cáo sức khỏe kỹ thuật số",
       "item4": "Quản lý đơn thuốc"
-    }
+    },
+    "defaultOverview": "Bác sĩ hỏi bệnh, khám và giải thích kết quả {name} cho bạn ngay trong buổi khám.",
+    "defaultCare": "Nếu cần làm thêm xét nghiệm, bác sĩ sẽ nói rõ lý do và chi phí trước khi làm.",
+    "specialist": "Bác sĩ chuyên khoa"
   },
   "actions": {
     "bookNow": "Đặt lịch ngay",
@@ -105,5 +108,6 @@
       "price": "150,000đ",
       "duration": "15 phút"
     }
-  }
+  },
+  "defaultDescription": "Khám và tư vấn bởi bác sĩ của phòng khám."
 }

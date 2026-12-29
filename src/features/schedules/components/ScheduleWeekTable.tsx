@@ -8,6 +8,8 @@ import { AdminScheduleSlot } from '@/types';
 import { SlotPopoverCard } from './SlotPopoverCard';
 import { DAY_LABELS, getDoctorColor, VisibleDoctor } from './schedule.types';
 import { useDoctorName } from '@/hooks/useDoctorName';
+import { useCalendarFormat } from '@/hooks/useFormat';
+import { useSpecialtyName } from '@/hooks/useSpecialtyName';
 
 type Props = {
   weekDays: Date[];
@@ -30,6 +32,8 @@ export function ScheduleWeekTable({
   onDelete,
   onRestore,
 }: Props) {
+  const specialtyName = useSpecialtyName();
+  const formats = useCalendarFormat();
   const tMs = useTranslations('adminSchedules.masterSchedule');
   const doctorName = useDoctorName();
 
@@ -37,8 +41,8 @@ export function ScheduleWeekTable({
     <div className="overflow-x-auto">
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="bg-slate-50 border-b border-slate-200">
-            <th className="px-4 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider w-48 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
+          <tr className="bg-surface border-b border-border">
+            <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground w-48 sticky left-0 bg-surface z-10 border-r border-border">
               {tMs('doctors')}
             </th>
             {weekDays.map((day, i) => {
@@ -47,20 +51,20 @@ export function ScheduleWeekTable({
                 <th
                   key={day.toISOString()}
                   className={cn(
-                    'px-3 py-3 text-center text-xs font-bold uppercase tracking-wider border-r border-slate-100 min-w-[120px]',
-                    isTodayDay ? 'text-[#1392ec] bg-blue-50/60' : 'text-slate-500',
+                    'px-3 py-3 text-center text-xs font-medium border-r border-border min-w-[120px]',
+                    isTodayDay ? 'text-primary bg-soft' : 'text-muted-foreground',
                   )}
                 >
                   <div className="font-bold">{DAY_LABELS[i]}</div>
-                  <div className={cn('text-[11px] font-normal mt-0.5', isTodayDay ? 'text-[#1392ec]' : 'text-slate-400')}>
-                    {format(day, 'dd/MM')}
+                  <div className={cn('text-xs font-normal mt-0.5', isTodayDay ? 'text-primary' : 'text-muted-foreground')}>
+                    {formats.dayMonth(day)}
                   </div>
                 </th>
               );
             })}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-border">
           {loadingList ? (
             Array.from({ length: 3 }).map((_, i) => (
               <tr key={i}>
@@ -71,7 +75,7 @@ export function ScheduleWeekTable({
             ))
           ) : visibleDoctors.length === 0 ? (
             <tr>
-              <td colSpan={8} className="px-4 py-10 text-center text-slate-400 text-sm">
+              <td colSpan={8} className="px-4 py-10 text-center text-muted-foreground text-sm">
                 {tMs('noData')}
               </td>
             </tr>
@@ -80,19 +84,19 @@ export function ScheduleWeekTable({
               if (!doc) return null;
               const color = getDoctorColor(doc.id);
               return (
-                <tr key={doc.id} className="hover:bg-slate-50/70 transition-colors">
+                <tr key={doc.id} className="hover:bg-surface/70 transition-colors">
                   {/* Doctor cell */}
-                  <td className="px-4 py-3 sticky left-0 bg-white z-10 border-r border-slate-200">
+                  <td className="px-4 py-3 sticky left-0 bg-card z-10 border-r border-border">
                     <div className="flex items-center gap-2.5">
                       <div className={cn('size-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0', color.bg, color.text)}>
                         {doc.fullName.slice(0, 2).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-semibold text-slate-900 text-sm truncate max-w-[120px]" title={doc.fullName}>
+                        <p className="font-semibold text-foreground text-sm truncate max-w-[120px]" title={doc.fullName}>
                           {doctorName(doc.fullName)}
                         </p>
-                        <p className="text-[11px] text-slate-400 truncate max-w-[120px]">
-                          {(doc as { doctorProfile?: { specialties?: string[] } }).doctorProfile?.specialties?.[0] ?? 'Đa khoa'}
+                        <p className="text-xs text-muted-foreground truncate max-w-[120px]">
+                          {specialtyName((doc as { doctorProfile?: { specialties?: string[] } }).doctorProfile?.specialties?.[0])}
                         </p>
                       </div>
                     </div>
@@ -108,10 +112,10 @@ export function ScheduleWeekTable({
                     return (
                       <td
                         key={day.toISOString()}
-                        className={cn('px-2 py-2 align-top border-r border-slate-100 min-h-[60px]', isTodayDay && 'bg-blue-50/30')}
+                        className={cn('px-2 py-2 align-top border-r border-border min-h-[60px]', isTodayDay && 'bg-soft')}
                       >
                         {daySlots.length === 0 ? (
-                          <span className="text-slate-200 text-xs select-none">—</span>
+                          <span className="text-muted-foreground text-xs select-none">—</span>
                         ) : (
                           <div className="flex flex-col gap-1">
                             {daySlots.map((slot) => (

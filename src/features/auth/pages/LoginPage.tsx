@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { EyeIcon, EyeOffIcon, Mail, Lock, ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon, EnvelopeSimpleIcon, EyeIcon, EyeSlashIcon, LockIcon } from '@phosphor-icons/react';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { Button } from '@/components/ui/button';
@@ -77,7 +77,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-50">
+    <div className="relative min-h-screen overflow-hidden bg-surface">
 
       {/* Language Switcher - Top Right */}
       <div className="absolute top-4 right-4 z-10">
@@ -89,15 +89,15 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={() => router.push('/')}
-          className="flex items-center gap-2 rounded-lg bg-white/80 px-3 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/30 cursor-pointer"
+          className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm font-medium text-muted-ink shadow-sm backdrop-blur hover:bg-card hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/25 cursor-pointer"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeftIcon className="h-4 w-4" />
           {tCommon('backToHome')}
         </button>
       </div>
 
       <div className="relative flex min-h-screen items-center justify-center p-4">
-        <Card className="w-full max-w-md border border-slate-200/70 bg-white/80 shadow-xl backdrop-blur supports-backdrop-filter:bg-white/70">
+        <Card className="w-full max-w-md border border-border bg-card shadow-xl backdrop-blur supports-backdrop-filter:bg-card">
           <CardHeader className="space-y-3 text-center">
             {/* Logo */}
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl">
@@ -124,11 +124,11 @@ export default function LoginPage() {
               {/* Email */}
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-sm font-medium">
-                  {t('email')} <span className="text-red-500">*</span>
+                  {t('email')} <span className="text-destructive">*</span>
                 </Label>
 
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <EnvelopeSimpleIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="email"
                     name="email"
@@ -139,26 +139,26 @@ export default function LoginPage() {
                     disabled={isLoading}
                     className={[
                       'h-11 pl-10',
-                      'bg-white',
-                      'focus-visible:ring-2 focus-visible:ring-blue-600/30',
-                      errors.email ? 'border-red-500 focus-visible:ring-red-500/30' : '',
+                      'bg-card',
+                      'focus-visible:ring-2 focus-visible:ring-primary/25',
+                      errors.email ? 'border-destructive focus-visible:ring-destructive/25' : '',
                     ].join(' ')}
                   />
                 </div>
 
-                {errors.email && <p className="text-sm text-red-500">{errors.email}</p>}
+                {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
               </div>
 
               {/* Password */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="password" className="text-sm font-medium">
-                    {t('password')} <span className="text-red-500">*</span>
+                    {t('password')} <span className="text-destructive">*</span>
                   </Label>
                 </div>
 
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <LockIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="password"
                     name="password"
@@ -169,9 +169,9 @@ export default function LoginPage() {
                     disabled={isLoading}
                     className={[
                       'h-11 pl-10 pr-11',
-                      'bg-white',
-                      'focus-visible:ring-2 focus-visible:ring-blue-600/30',
-                      errors.password ? 'border-red-500 focus-visible:ring-red-500/30' : '',
+                      'bg-card',
+                      'focus-visible:ring-2 focus-visible:ring-primary/25',
+                      errors.password ? 'border-destructive focus-visible:ring-destructive/25' : '',
                     ].join(' ')}
                   />
 
@@ -179,23 +179,23 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-muted-ink focus:outline-none focus:ring-2 focus:ring-primary/25 cursor-pointer"
                     disabled={isLoading}
                   >
                     {showPassword ? (
                       <EyeIcon className="h-5 w-5" />
                     ) : (
-                      <EyeOffIcon className="h-5 w-5" />
+                      <EyeSlashIcon className="h-5 w-5" />
                     )}
                   </button>
                 </div>
                 <div className="flex w-full items-center mt-4">
                   {errors.password && (
-                    <p className="text-sm text-red-500">{errors.password}</p>
+                    <p className="text-sm text-destructive">{errors.password}</p>
                   )}
                   <Link
                     href="/forgot-password"
-                    className="ml-auto text-xs font-medium text-blue-700 hover:underline justify-self-end"
+                    className="ml-auto text-xs font-medium text-primary hover:underline justify-self-end"
                   >
                     {t('forgotPassword')}
                   </Link>
@@ -206,7 +206,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="h-11 w-full rounded-xl bg-blue-600 text-base font-medium shadow-sm hover:bg-blue-700 cursor-pointer"
+                className="h-11 w-full rounded-xl bg-primary text-base font-medium shadow-sm hover:bg-primary/90 cursor-pointer"
               >
                 {isLoading ? (
                   <span className="flex items-center gap-2">
@@ -220,29 +220,29 @@ export default function LoginPage() {
 
               {/* Divider */}
               <div className="relative py-1">
-                <div className="h-px w-full bg-slate-200" />
-                <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-xs text-slate-500">
+                <div className="h-px w-full bg-fill-strong" />
+                <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-2 text-xs text-muted-foreground">
                   {tCommon('or')}
                 </span>
               </div>
 
               {/* Register */}
-              <div className="text-center text-sm text-slate-600">
+              <div className="text-center text-sm text-muted-ink">
                 {t('noAccount')}{' '}
-                <Link href="/register" className="font-semibold text-blue-700 hover:underline">
+                <Link href="/register" className="font-semibold text-primary hover:underline">
                   {t('registerNow')}
                 </Link>
               </div>
             </form>
 
             <p className="mt-3 text-center text-sm">
-              <Link href="/staff/login" className="text-slate-600 hover:underline">
+              <Link href="/staff/login" className="text-muted-ink hover:underline">
                 {t('staffLink')}
               </Link>
             </p>
 
             {/* Footer tiny note */}
-            <p className="mt-5 text-center text-xs text-slate-500">
+            <p className="mt-5 text-center text-xs text-muted-foreground">
               {t('termsPrefix')}{' '}
               <Link href="/terms" className="hover:underline">
                 {t('terms')}

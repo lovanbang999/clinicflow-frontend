@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ArrowLeft, KeyRound, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowLeftIcon, CheckCircleIcon, KeyIcon, ShieldCheckIcon } from '@phosphor-icons/react';
 import { useRouter } from 'next/navigation';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
@@ -25,9 +25,9 @@ import { type Step, STEP_INDEX } from '@/features/auth/components/forgot-passwor
 
 // Back-button shared style
 const BACK_BTN_CLASS =
-  'flex items-center gap-2 rounded-lg bg-white/80 px-3 py-2 text-sm font-medium ' +
-  'text-slate-700 shadow-sm backdrop-blur hover:bg-white hover:text-slate-900 ' +
-  'focus:outline-none focus:ring-2 focus:ring-blue-600/30 cursor-pointer';
+  'flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm font-medium ' +
+  'text-muted-ink shadow-sm backdrop-blur hover:bg-card hover:text-foreground ' +
+  'focus:outline-none focus:ring-2 focus:ring-primary/25 cursor-pointer';
 
 // Page
 export default function ForgotPasswordPage() {
@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
 
   // Render
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-50">
+    <div className="relative min-h-screen overflow-hidden bg-surface">
       {/* Background blobs */}
 
       {/* Language Switcher */}
@@ -65,12 +65,12 @@ export default function ForgotPasswordPage() {
         <div className="absolute top-4 left-4 z-10">
           {step === 'email' ? (
             <button type="button" onClick={() => router.push('/login')} className={BACK_BTN_CLASS}>
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeftIcon className="h-4 w-4" />
               {tCommon('backToLogin')}
             </button>
           ) : (
             <button type="button" onClick={goBack} className={BACK_BTN_CLASS}>
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeftIcon className="h-4 w-4" />
               {tCommon('back')}
             </button>
           )}
@@ -78,17 +78,17 @@ export default function ForgotPasswordPage() {
       )}
 
       <div className="relative flex min-h-screen items-center justify-center p-4">
-        <Card className="w-full max-w-md border border-slate-200/70 bg-white/80 shadow-xl backdrop-blur supports-backdrop-filter:bg-white/70">
+        <Card className="w-full max-w-md border border-border bg-card shadow-xl backdrop-blur supports-backdrop-filter:bg-card">
 
           {/* Card Header */}
           <CardHeader className="space-y-4 text-center pb-4">
             {/* Step icon */}
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-4 ring-blue-100">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-soft ring-4 ring-primary/25">
               {step === 'done'
-                ? <CheckCircle2 className="h-7 w-7 text-green-600" />
+                ? <CheckCircleIcon className="h-7 w-7 text-done" />
                 : step === 'otp'
-                  ? <ShieldCheck className="h-7 w-7 text-blue-600" />
-                  : <KeyRound className="h-7 w-7 text-blue-600" />
+                  ? <ShieldCheckIcon className="h-7 w-7 text-primary" />
+                  : <KeyIcon className="h-7 w-7 text-primary" />
               }
             </div>
 
@@ -107,7 +107,7 @@ export default function ForgotPasswordPage() {
                 {step === 'email' && t('subtitle')}
                 {step === 'otp' && (
                   <>{t('verifyOtpSubtitle')}{' '}
-                    <span className="font-medium text-slate-700 break-all">{email}</span>
+                    <span className="font-medium text-muted-ink break-all">{email}</span>
                   </>
                 )}
                 {step === 'reset' && t('resetSubtitle')}

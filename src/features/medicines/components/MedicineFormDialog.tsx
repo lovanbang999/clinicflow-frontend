@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { PlusIcon, PencilSimpleIcon, Pill } from '@phosphor-icons/react';
+import { PlusIcon, PencilSimpleIcon, PillIcon } from '@phosphor-icons/react';
 import {
   Dialog,
   DialogContent,
@@ -16,6 +16,9 @@ import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { type AdminMedicine, type AdminCreateMedicineDto, type AdminUpdateMedicineDto } from '@/features/medicines/api/admin-medicines';
 import { Textarea } from '@/components/ui/textarea';
+import { officialText } from '@/features/catalogue/api/translations';
+import { useCatalogueTexts } from '@/features/catalogue/hooks/useCatalogueTexts';
+import { TranslationFields } from '@/features/catalogue/components/TranslationFields';
 
 interface MedicineForm {
   code: string;
@@ -71,12 +74,12 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
       onClick={() => onChange(!checked)}
       className={cn(
         'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none',
-        checked ? 'bg-[#1392ec]' : 'bg-[#e2e8f0]',
+        checked ? 'bg-primary' : 'bg-fill-strong',
       )}
     >
       <span
         className={cn(
-          'pointer-events-none inline-block size-5 rounded-full bg-white shadow-sm ring-0 transition-transform duration-200',
+          'pointer-events-none inline-block size-5 rounded-full bg-card shadow-sm ring-0 transition-transform duration-200',
           checked ? 'translate-x-5' : 'translate-x-0',
         )}
       />
@@ -92,11 +95,11 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={htmlFor} className="text-xs font-bold text-[#64748b] uppercase tracking-wider">
-        {label}{required && <span className="text-red-500 ml-0.5">*</span>}
+      <Label htmlFor={htmlFor} className="text-xs font-medium text-muted-foreground">
+        {label}{required && <span className="text-destructive ml-0.5">*</span>}
       </Label>
       {children}
-      {error && <p className="text-xs text-red-500 font-medium mt-0.5">{error}</p>}
+      {error && <p className="text-xs text-destructive font-medium mt-0.5">{error}</p>}
     </div>
   );
 }
@@ -106,11 +109,12 @@ type Props = {
   onOpenChange: (v: boolean) => void;
   /** null = Add mode, AdminMedicine = Edit mode */
   medicine: AdminMedicine | null;
-  onCreate: (dto: AdminCreateMedicineDto) => Promise<void>;
-  onUpdate: (id: string, dto: AdminUpdateMedicineDto) => Promise<void>;
+  onCreate: (dto: AdminCreateMedicineDto) => Promise<{ id: string } | undefined>;
+  onUpdate: (id: string, dto: AdminUpdateMedicineDto) => Promise<{ id: string } | undefined>;
+  onSaved: () => void;
 };
 
-export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onUpdate }: Props) {
+export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onUpdate, onSaved }: Props) {
   const isEdit = medicine !== null;
   const tAdd = useTranslations('adminMedicines.addMedicine');
   const tEdit = useTranslations('adminMedicines.editMedicine');
@@ -119,6 +123,8 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
   const [form, setForm] = useState<MedicineForm>(DEFAULT_MEDICINE_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof MedicineForm, string>>>({});
   const [submitting, setSubmitting] = useState(false);
+  const texts = useCatalogueTexts('medicine');
+  const { load: loadTexts } = texts;
 
   // Populate form when open / medicine changes
   useEffect(() => {
@@ -138,19 +144,20 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
           country: medicine.country ?? '',
           imageUrl: medicine.imageUrl ?? '',
           ingredients: medicine.ingredients ?? '',
-          uses: medicine.uses ?? '',
-          usage: medicine.usage ?? '',
-          sideEffects: medicine.sideEffects ?? '',
-          warnings: medicine.warnings ?? '',
+          uses: officialText(medicine, 'uses'),
+          usage: officialText(medicine, 'usage'),
+          sideEffects: officialText(medicine, 'sideEffects'),
+          warnings: officialText(medicine, 'warnings'),
           notes: medicine.notes ?? '',
           isActive: medicine.isActive,
         });
       } else {
         setForm(DEFAULT_MEDICINE_FORM);
       }
+      loadTexts(medicine);
       setErrors({});
     }
-  }, [open, medicine]);
+  }, [open, medicine, loadTexts]);
 
   const set = <K extends keyof MedicineForm>(k: K, v: MedicineForm[K]) => {
     setForm((p) => ({ ...p, [k]: v }));
@@ -198,14 +205,13 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
         isActive: form.isActive,
       };
 
-      if (isEdit) {
-        await onUpdate(medicine!.id, payload);
-      } else {
-        await onCreate(payload);
-      }
+      const saved = isEdit ? await onUpdate(medicine.id, payload) : await onCreate(payload);
+      if (!saved) return;
+      await texts.save(saved.id);
+      onSaved();
       onOpenChange(false);
     } catch {
-      // Errors are handled by hook/api client
+      // toast already shown by hook
     } finally {
       setSubmitting(false);
     }
@@ -216,44 +222,44 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
       <DialogContent className="w-full max-w-2xl p-0">
         <DialogHeader className="px-6 pt-6 pb-0">
           <div className="flex items-center gap-3 mb-1">
-            <div className="size-9 rounded-xl bg-[#1392ec]/10 text-[#1392ec] flex items-center justify-center shrink-0">
-              {isEdit ? <PencilSimpleIcon size={20} weight="fill" /> : <PlusIcon size={20} weight="bold" />}
+            <div className="size-9 rounded-xl bg-soft text-primary flex items-center justify-center shrink-0">
+              {isEdit ? <PencilSimpleIcon size={20} weight="fill" /> : <PlusIcon size={20} />}
             </div>
             <div>
               <DialogTitle>{t('title')}</DialogTitle>
-              {!isEdit && <p className="text-xs text-[#94a3b8]">{tAdd('subtitle')}</p>}
-              {isEdit && <p className="text-xs text-[#94a3b8]">{medicine?.genericName}</p>}
+              {!isEdit && <p className="text-xs text-muted-foreground">{tAdd('subtitle')}</p>}
+              {isEdit && <p className="text-xs text-muted-foreground">{medicine?.genericName}</p>}
             </div>
           </div>
         </DialogHeader>
 
         <div className="px-6 py-5 space-y-4 max-h-[70vh] overflow-y-auto">
           {/* Medicine Image Section */}
-          <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-slate-50 border border-slate-100 mb-2">
-            <div className="relative size-24 rounded-xl overflow-hidden bg-white border border-slate-200/80 shadow-sm shrink-0 flex items-center justify-center">
+          <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-surface border border-border mb-2">
+            <div className="relative size-24 rounded-xl overflow-hidden bg-card border border-border shadow-sm shrink-0 flex items-center justify-center">
               {form.imageUrl ? (
                 <Image
                   src={form.imageUrl}
-                  alt={form.genericName || 'Medicine'}
+                  alt={form.genericName}
                   fill
                   className="object-contain p-2"
                   unoptimized
                 />
               ) : (
-                <div className="flex flex-col items-center gap-1.5 text-[#94a3b8]">
-                  <Pill size={28} weight="light" className="text-[#94a3b8]" />
-                  <span className="text-[10px] font-bold text-slate-400">{tAdd('noImage')}</span>
+                <div className="flex flex-col items-center gap-1.5 text-muted-foreground">
+                  <PillIcon size={28} className="text-muted-foreground" />
+                  <span className="text-xs font-bold text-muted-foreground">{tAdd('noImage')}</span>
                 </div>
               )}
             </div>
             
             <div className="flex-1 w-full space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="med-image" className="text-xs font-bold text-slate-700">
+                <Label htmlFor="med-image" className="text-xs font-bold text-muted-ink">
                   {t('imageUrl')}
                 </Label>
                 {form.imageUrl && (
-                  <span className="text-[10px] bg-[#1392ec]/10 text-[#1392ec] px-2.5 py-0.5 rounded-full font-bold">
+                  <span className="text-xs bg-soft text-primary px-2.5 py-0.5 rounded-full font-bold">
                     {tAdd('hasImage')}
                   </span>
                 )}
@@ -263,9 +269,9 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('imageUrlPlaceholder')}
                 value={form.imageUrl}
                 onChange={(e) => set('imageUrl', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] bg-white text-xs"
+                className="h-10 rounded-xl border-border focus-visible:border-primary bg-card text-xs"
               />
-              <p className="text-[10px] text-slate-400 leading-normal">
+              <p className="text-xs text-muted-foreground leading-normal">
                 {tAdd('imageHint')}
               </p>
             </div>
@@ -278,7 +284,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('codePlaceholder')}
                 value={form.code}
                 onChange={(e) => set('code', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.code && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.code && 'border-destructive')}
                 disabled={isEdit} // Do not allow changing the unique medicine code on edit
               />
             </Field>
@@ -289,7 +295,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('genericNamePlaceholder')}
                 value={form.genericName}
                 onChange={(e) => set('genericName', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.genericName && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.genericName && 'border-destructive')}
               />
             </Field>
           </div>
@@ -302,7 +308,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('brandNamePlaceholder')}
                 value={form.brandName}
                 onChange={(e) => set('brandName', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]"
+                className="h-10 rounded-xl border-border focus-visible:border-primary"
               />
             </Field>
 
@@ -312,7 +318,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('concentrationPlaceholder')}
                 value={form.concentration}
                 onChange={(e) => set('concentration', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]"
+                className="h-10 rounded-xl border-border focus-visible:border-primary"
               />
             </Field>
           </div>
@@ -325,7 +331,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('dosageFormPlaceholder')}
                 value={form.dosageForm}
                 onChange={(e) => set('dosageForm', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]"
+                className="h-10 rounded-xl border-border focus-visible:border-primary"
               />
             </Field>
 
@@ -335,7 +341,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('defaultUnitPlaceholder')}
                 value={form.defaultUnit}
                 onChange={(e) => set('defaultUnit', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]"
+                className="h-10 rounded-xl border-border focus-visible:border-primary"
               />
             </Field>
           </div>
@@ -350,7 +356,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('defaultPricePlaceholder')}
                 value={form.defaultPrice}
                 onChange={(e) => set('defaultPrice', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.defaultPrice && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.defaultPrice && 'border-destructive')}
               />
             </Field>
 
@@ -362,7 +368,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('stockQuantityPlaceholder')}
                 value={form.stockQuantity}
                 onChange={(e) => set('stockQuantity', e.target.value)}
-                className={cn('h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]', errors.stockQuantity && 'border-red-400')}
+                className={cn('h-10 rounded-xl border-border focus-visible:border-primary', errors.stockQuantity && 'border-destructive')}
               />
             </Field>
           </div>
@@ -375,7 +381,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('registrationNumberPlaceholder')}
                 value={form.registrationNumber}
                 onChange={(e) => set('registrationNumber', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]"
+                className="h-10 rounded-xl border-border focus-visible:border-primary"
               />
             </Field>
 
@@ -385,7 +391,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('manufacturerBrandPlaceholder')}
                 value={form.manufacturerBrand}
                 onChange={(e) => set('manufacturerBrand', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]"
+                className="h-10 rounded-xl border-border focus-visible:border-primary"
               />
             </Field>
 
@@ -395,7 +401,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
                 placeholder={t('countryPlaceholder')}
                 value={form.country}
                 onChange={(e) => set('country', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec]"
+                className="h-10 rounded-xl border-border focus-visible:border-primary"
               />
             </Field>
           </div>
@@ -408,7 +414,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
               placeholder={t('ingredientsPlaceholder')}
               value={form.ingredients}
               onChange={(e) => set('ingredients', e.target.value)}
-              className="resize-none rounded-xl border-[#e2e8f0] focus-visible:ring-[#1392ec]/20"
+              className="resize-none rounded-xl border-border focus-visible:ring-primary/25"
             />
           </Field>
 
@@ -420,7 +426,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
               placeholder={t('usesPlaceholder')}
               value={form.uses}
               onChange={(e) => set('uses', e.target.value)}
-              className="resize-none rounded-xl border-[#e2e8f0] focus-visible:ring-[#1392ec]/20"
+              className="resize-none rounded-xl border-border focus-visible:ring-primary/25"
             />
           </Field>
 
@@ -432,7 +438,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
               placeholder={t('usagePlaceholder')}
               value={form.usage}
               onChange={(e) => set('usage', e.target.value)}
-              className="resize-none rounded-xl border-[#e2e8f0] focus-visible:ring-[#1392ec]/20"
+              className="resize-none rounded-xl border-border focus-visible:ring-primary/25"
             />
           </Field>
 
@@ -444,7 +450,7 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
               placeholder={t('sideEffectsPlaceholder')}
               value={form.sideEffects}
               onChange={(e) => set('sideEffects', e.target.value)}
-              className="resize-none rounded-xl border-[#e2e8f0] focus-visible:ring-[#1392ec]/20"
+              className="resize-none rounded-xl border-border focus-visible:ring-primary/25"
             />
           </Field>
 
@@ -456,9 +462,19 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
               placeholder={t('warningsPlaceholder')}
               value={form.warnings}
               onChange={(e) => set('warnings', e.target.value)}
-              className="resize-none rounded-xl border-[#e2e8f0] focus-visible:ring-[#1392ec]/20"
+              className="resize-none rounded-xl border-border focus-visible:ring-primary/25"
             />
           </Field>
+
+          <TranslationFields
+            texts={texts}
+            fields={[
+              { name: 'uses', label: t('uses'), isLong: true },
+              { name: 'usage', label: t('usage'), isLong: true },
+              { name: 'sideEffects', label: t('sideEffects'), isLong: true },
+              { name: 'warnings', label: t('warnings'), isLong: true },
+            ]}
+          />
 
           {/* Notes */}
           <Field label={t('notes')} htmlFor="med-notes">
@@ -468,34 +484,34 @@ export function MedicineFormDialog({ open, onOpenChange, medicine, onCreate, onU
               placeholder={t('notesPlaceholder')}
               value={form.notes}
               onChange={(e) => set('notes', e.target.value)}
-              className="resize-none rounded-xl border-[#e2e8f0] focus-visible:ring-[#1392ec]/20"
+              className="resize-none rounded-xl border-border focus-visible:ring-primary/25"
             />
           </Field>
 
           {/* Active toggle */}
-          <div className="flex items-center justify-between py-3 px-4 bg-[#f8fafc] rounded-xl border border-[#e5e7eb]">
+          <div className="flex items-center justify-between py-3 px-4 bg-surface rounded-xl border border-border">
             <div>
-              <p className="text-sm font-semibold text-[#111518]">{t('status')}</p>
-              <p className="text-xs text-[#64748b] mt-0.5">{t('statusDesc')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('status')}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{t('statusDesc')}</p>
             </div>
             <Toggle checked={form.isActive} onChange={(v) => set('isActive', v)} />
           </div>
         </div>
 
-        <DialogFooter className="px-6 py-4 border-t border-[#f0f3f4]">
+        <DialogFooter className="px-6 py-4 border-t border-border">
           <button
             onClick={() => onOpenChange(false)}
-            className="px-5 py-2 rounded-xl text-sm font-semibold text-[#64748b] border border-[#e5e7eb] hover:bg-gray-50 transition-all cursor-pointer bg-white"
+            className="px-5 py-2 rounded-xl text-sm font-semibold text-muted-foreground border border-border hover:bg-surface transition-all cursor-pointer bg-card"
           >
             {t('cancel')}
           </button>
           <button
             onClick={handleSubmit}
             disabled={submitting}
-            className="flex items-center gap-2 px-5 py-2 bg-[#1392ec] text-white rounded-xl text-sm font-semibold hover:bg-[#1180d0] transition-all shadow-sm disabled:opacity-60 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-sm disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
-              <><span className="size-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />{t('saving')}</>
+              <><span className="size-4 rounded-full border-2 border-card/30 border-t-card animate-spin" />{t('saving')}</>
             ) : (
               <>{t('save')}</>
             )}

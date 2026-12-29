@@ -20,21 +20,21 @@ export default function ReceptionistQueuePage() {
     <div className="h-full flex flex-col overflow-hidden">
 
       {/* Page header */}
-      <div className="px-6 pt-5 pb-4 shrink-0 flex items-center justify-between border-b border-slate-100 bg-white">
+      <div className="px-6 pt-5 pb-4 shrink-0 flex items-center justify-between border-b border-border bg-card">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center">
-            <UsersThreeIcon size={20} weight="fill" className="text-blue-600" />
+          <div className="w-9 h-9 rounded-xl bg-soft flex items-center justify-center">
+            <UsersThreeIcon size={20} weight="fill" className="text-primary" />
           </div>
           <div>
-            <h1 className="text-lg font-extrabold text-slate-900 leading-tight">{t('title')}</h1>
-            <p className="text-xs text-slate-400 font-medium">{t('overview')}</p>
+            <h1 className="text-lg font-bold text-foreground leading-tight">{t('title')}</h1>
+            <p className="text-xs text-muted-foreground font-medium">{t('overview')}</p>
           </div>
         </div>
 
         {selectedDoctorId && (
-          <div className="flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-xl px-3 py-1.5 animate-in fade-in duration-200">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-bold text-blue-700 max-w-48 truncate">
+          <div className="flex items-center gap-2 bg-soft border border-primary/25 rounded-xl px-3 py-1.5 animate-in fade-in duration-200">
+            <div className="w-2 h-2 rounded-full bg-done animate-pulse" />
+            <span className="text-xs font-bold text-primary max-w-48 truncate">
               {selectedDoctorName}
             </span>
           </div>
@@ -42,13 +42,13 @@ export default function ReceptionistQueuePage() {
       </div>
 
       {/* Body: sidebar + board */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 flex-col overflow-y-auto md:flex-row md:overflow-hidden">
 
         {/* LEFT: Doctor Sidebar — wider for readability */}
-        <div className="w-80 shrink-0 flex flex-col border-r border-slate-100 bg-slate-50/40">
+        <div className="flex max-h-[45vh] shrink-0 flex-col border-b md:max-h-none md:w-80 md:border-b-0 md:border-r border-border bg-surface/40">
           {/* Sidebar label */}
-          <div className="px-4 py-3 border-b border-slate-100">
-            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+          <div className="px-4 py-3 border-b border-border">
+            <p className="text-xs font-medium text-muted-foreground">
               {t('chooseDoctor')}
             </p>
           </div>
@@ -62,7 +62,7 @@ export default function ReceptionistQueuePage() {
         </div>
 
         {/* RIGHT: Queue Board */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 p-4 md:overflow-y-auto md:p-6">
           <QueueBoard
             doctorId={selectedDoctorId}
             doctorName={selectedDoctorName}

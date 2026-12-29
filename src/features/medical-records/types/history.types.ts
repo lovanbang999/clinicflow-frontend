@@ -23,6 +23,9 @@ export interface PatientHistoryItem {
       medicineName: string; 
       dosage: string; 
       frequency: string; 
+      routeCode?: string | null;
+      frequencyCode?: string | null;
+      timingCode?: string | null;
       quantity: number; 
       unit: string; 
       durationDays?: number;
@@ -61,6 +64,7 @@ export type VisitTab = 'summary' | 'labs' | 'prescription';
 export interface VisitLabResult {
   id: string;
   testName: string;
+  service?: { name?: string | null } | null;
   status: string;
   resultText?: string;
   resultFileUrl?: string;

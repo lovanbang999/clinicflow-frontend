@@ -3,18 +3,18 @@
 import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { InvoiceStatus } from '@/features/billing/api/billing';
-import { format } from 'date-fns';
 import {
   ReceiptIcon,
   CaretRightIcon,
 } from '@phosphor-icons/react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useMyInvoices } from '@/features/billing/hooks/useMyInvoices';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Card } from '@/components/ui/card';
-import { useLocaleCurrency } from '@/hooks/useLocaleCurrency';
+import { useFormat } from '@/hooks/useFormat';
 
 export function RecentInvoicesWidget() {
+  const formats = useFormat();
   const t = useTranslations('patientOverview');
   const { invoices, isLoading: loading, fetchMyInvoices } = useMyInvoices();
 
@@ -22,26 +22,25 @@ export function RecentInvoicesWidget() {
     void fetchMyInvoices({ limit: 4 });
   }, [fetchMyInvoices]);
 
-  const formatMoney = useLocaleCurrency();
 
   return (
-    <Card className="bg-white dark:bg-slate-900 rounded-3xl border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-full py-0 gap-0">
-      <div className="p-6 border-b border-slate-50 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900 sticky top-0 z-10">
+    <Card className="bg-card rounded-3xl border-border shadow-sm overflow-hidden flex flex-col h-full py-0 gap-0">
+      <div className="p-6 border-b border-border flex items-center justify-between bg-card sticky top-0 z-10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-emerald-50 dark:bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-600">
-            <ReceiptIcon size={20} weight="duotone" />
+          <div className="w-10 h-10 bg-done-soft rounded-xl flex items-center justify-center text-done">
+            <ReceiptIcon size={20} />
           </div>
           <div>
-            <h3 className="font-bold text-slate-900 dark:text-white leading-none">{t('recentInvoices')}</h3>
-            <p className="text-[11px] font-medium text-slate-400 mt-1 uppercase tracking-wider">{t('billingHistory')}</p>
+            <h3 className="font-bold text-foreground leading-none">{t('recentInvoices')}</h3>
+            <p className="text-xs font-medium text-muted-foreground mt-1">{t('billingHistory')}</p>
           </div>
         </div>
         <Link 
           href="/patient/invoices" 
-          className="text-xs font-bold text-blue-500 hover:text-blue-600 flex items-center gap-1 transition-colors"
+          className="text-xs font-bold text-primary hover:text-primary flex items-center gap-1 transition-colors"
         >
           {t('viewDetail')}
-          <CaretRightIcon weight="bold" />
+          <CaretRightIcon />
         </Link>
       </div>
 
@@ -54,30 +53,30 @@ export function RecentInvoicesWidget() {
           </div>
         ) : invoices.length === 0 ? (
           <div className="py-12 text-center flex flex-col items-center gap-3">
-             <ReceiptIcon size={32} className="text-slate-200" weight="duotone" />
-             <p className="text-xs font-semibold text-slate-400">{t('noInvoices')}</p>
+             <ReceiptIcon size={32} className="text-muted-foreground" />
+             <p className="text-xs font-semibold text-muted-foreground">{t('noInvoices')}</p>
           </div>
         ) : (
           <div className="space-y-1">
             {invoices.map((inv) => (
               <div 
                 key={inv.id}
-                className="group flex items-center justify-between p-4 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all cursor-default"
+                className="group flex items-center justify-between p-4 rounded-2xl hover:bg-surface transition-all cursor-default"
               >
                 <div className="flex items-center gap-4">
-                  <div className={`w-2 h-2 rounded-full ${inv.status === InvoiceStatus.PAID ? 'bg-emerald-500' : 'bg-amber-500'} shadow-lg shadow-current/20`} />
+                  <div className={`w-2 h-2 rounded-full ${inv.status === InvoiceStatus.PAID ? 'bg-done' : 'bg-warn'} shadow-lg shadow-current/20`} />
                   <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">#{inv.invoiceNumber}</p>
-                    <p className="text-[11px] font-semibold text-slate-400 mt-0.5 capitalize">
-                       {inv.invoiceType.toLowerCase()} · {format(new Date(inv.createdAt), 'dd/MM/yyyy')}
+                    <p className="text-sm font-bold text-foreground">#{inv.invoiceNumber}</p>
+                    <p className="text-xs font-semibold text-muted-foreground mt-0.5 capitalize">
+                       {inv.invoiceType.toLowerCase()} · {formats.date(inv.createdAt)}
                     </p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-black text-slate-900 dark:text-white tabular-nums">
-                    {formatMoney(inv.totalAmount)}
+                  <p className="text-sm font-bold text-foreground tabular-nums">
+                    {formats.money(inv.totalAmount)}
                   </p>
-                  <p className={`text-[10px] font-bold mt-0.5 ${inv.status === InvoiceStatus.PAID ? 'text-emerald-500' : 'text-amber-500'}`}>
+                  <p className={`text-xs font-bold mt-0.5 ${inv.status === InvoiceStatus.PAID ? 'text-done' : 'text-warn'}`}>
                     {inv.status === InvoiceStatus.PAID ? t('status.paid') : t('status.pending')}
                   </p>
                 </div>

@@ -25,20 +25,20 @@ export type Doctor = {
 
 // Style maps
 export const SPECIALTY_STYLES: Record<string, string> = {
-  Cardiology:  'bg-blue-50   text-blue-700   border-blue-100',
-  Neurology:   'bg-purple-50 text-purple-700 border-purple-100',
-  Pediatrics:  'bg-pink-50   text-pink-700   border-pink-100',
-  Orthopedics: 'bg-orange-50 text-orange-700 border-orange-100',
-  Emergency:   'bg-red-50    text-red-700    border-red-100',
-  Dermatology: 'bg-teal-50   text-teal-700   border-teal-100',
-  Oncology:    'bg-indigo-50 text-indigo-700 border-indigo-100',
-  Psychiatry:  'bg-violet-50 text-violet-700 border-violet-100',
+  Cardiology:  'bg-soft text-primary border-primary/25',
+  Neurology:   'bg-lab-soft text-lab border-lab/25',
+  Pediatrics:  'bg-destructive-soft text-destructive border-destructive/25',
+  Orthopedics: 'bg-warn-soft text-warn border-warn/25',
+  Emergency:   'bg-destructive-soft text-destructive border-destructive/25',
+  Dermatology: 'bg-soft text-primary border-primary/25',
+  Oncology:    'bg-lab-soft text-lab border-lab/25',
+  Psychiatry:  'bg-lab-soft text-lab border-lab/25',
 };
 
 export const STATUS_STYLES: Record<DoctorStatus, { wrapper: string; dot: string }> = {
-  Active:   { wrapper: 'bg-emerald-50 text-emerald-700 border-emerald-100', dot: 'bg-emerald-500' },
-  OnLeave:  { wrapper: 'bg-amber-50   text-amber-700   border-amber-100',   dot: 'bg-amber-500'   },
-  Inactive: { wrapper: 'bg-gray-100   text-gray-600    border-gray-200',    dot: 'bg-gray-500'    },
+  Active:   { wrapper: 'bg-done-soft text-done border-done/25', dot: 'bg-done' },
+  OnLeave:  { wrapper: 'bg-warn-soft text-warn border-warn/25',   dot: 'bg-warn'   },
+  Inactive: { wrapper: 'bg-muted text-muted-ink border-border',    dot: 'bg-avatar'    },
 };
 
 // Filter constants

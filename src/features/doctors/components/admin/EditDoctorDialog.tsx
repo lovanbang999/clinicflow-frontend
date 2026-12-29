@@ -25,6 +25,9 @@ import { BackendUser } from '@/types';
 import { ALL_SPECIALTIES } from './types';
 import { adminServicesApi, type AdminService } from '@/features/services/api/admin-services';
 import { adminRoomsApi, type AdminRoom } from '@/features/rooms/api/admin-rooms';
+import { officialText, type WithTranslations } from '@/features/catalogue/api/translations';
+import { useCatalogueTexts } from '@/features/catalogue/hooks/useCatalogueTexts';
+import { TranslationFields } from '@/features/catalogue/components/TranslationFields';
 
 // Sub-components
 function Field({
@@ -44,10 +47,10 @@ function Field({
     <div className={cn('flex flex-col gap-1.5', className)}>
       <Label
         htmlFor={htmlFor}
-        className="text-xs font-bold text-[#64748b] uppercase tracking-wider"
+        className="text-xs font-medium text-muted-foreground"
       >
         {label}
-        {required && <span className="text-red-500 ml-0.5">*</span>}
+        {required && <span className="text-destructive ml-0.5">*</span>}
       </Label>
       {children}
     </div>
@@ -69,12 +72,12 @@ function Toggle({
       onClick={() => onChange(!checked)}
       className={cn(
         'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none',
-        checked ? 'bg-[#1392ec]' : 'bg-[#e2e8f0]',
+        checked ? 'bg-primary' : 'bg-fill-strong',
       )}
     >
       <span
         className={cn(
-          'pointer-events-none inline-block size-5 rounded-full bg-white shadow-sm ring-0 transition-transform duration-200',
+          'pointer-events-none inline-block size-5 rounded-full bg-card shadow-sm ring-0 transition-transform duration-200',
           checked ? 'translate-x-5' : 'translate-x-0',
         )}
       />
@@ -128,6 +131,8 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
   });
   const [errors, setErrors] = useState<Partial<Record<keyof EditDoctorForm, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const texts = useCatalogueTexts('doctor');
+  const { load: loadTexts } = texts;
 
   // Fetch services and rooms when open
   useEffect(() => {
@@ -153,15 +158,16 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
         specialty: profile?.specialties?.[0] || '',
         qualifications: profile?.qualifications?.join(', ') || '',
         yearsOfExperience: profile?.yearsOfExperience != null ? String(profile.yearsOfExperience) : '',
-        bio: profile?.bio || '',
+        bio: profile ? officialText(profile, 'bio') : '',
         isActive: doctor.isActive,
         consultationFee: profile?.consultationFee != null ? String(profile.consultationFee) : '0',
         serviceIds: currentServiceIds,
         roomId: profile?.roomId || '',
       });
+      loadTexts(profile as Partial<WithTranslations> | undefined);
       setErrors({});
     }
-  }, [doctor, open]);
+  }, [doctor, open, loadTexts]);
 
   const set = <K extends keyof EditDoctorForm>(key: K, value: EditDoctorForm[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -216,6 +222,7 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
           isActive: form.isActive,
         },
       );
+      await texts.save(doctor.id);
 
       onDoctorUpdated?.();
       onOpenChange(false);
@@ -235,13 +242,13 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
       <DialogContent className="w-full max-w-xl p-0">
         <DialogHeader className="px-6 pt-6 pb-0">
           <div className="flex items-center gap-3 mb-1">
-            <div className="size-9 rounded-xl bg-[#1392ec]/10 text-[#1392ec] flex items-center justify-center shrink-0">
+            <div className="size-9 rounded-xl bg-soft text-primary flex items-center justify-center shrink-0">
               <PencilSimpleIcon size={20} weight="fill" />
             </div>
             <DialogTitle>{t('title')}</DialogTitle>
           </div>
           {doctor && (
-            <p className="text-xs text-[#94a3b8] ml-12">{doctor.fullName}</p>
+            <p className="text-xs text-muted-foreground ml-12">{doctor.fullName}</p>
           )}
         </DialogHeader>
 
@@ -250,7 +257,7 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
 
           {/* Section: Account */}
           <div className="space-y-3">
-            <p className="text-xs font-bold text-[#1392ec] uppercase tracking-wider">{t('sectionAccount')}</p>
+            <p className="text-xs font-medium text-primary">{t('sectionAccount')}</p>
 
             {/* Full Name */}
             <Field label={t('fullName')} htmlFor="edit-doctor-fullname" required>
@@ -260,11 +267,11 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                 value={form.fullName}
                 onChange={(e) => set('fullName', e.target.value)}
                 className={cn(
-                  'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20',
-                  errors.fullName && 'border-red-400 focus-visible:border-red-400',
+                  'h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25',
+                  errors.fullName && 'border-destructive focus-visible:border-destructive',
                 )}
               />
-              {errors.fullName && <p className="text-xs text-red-500 mt-0.5">{errors.fullName}</p>}
+              {errors.fullName && <p className="text-xs text-destructive mt-0.5">{errors.fullName}</p>}
             </Field>
 
             {/* Email + Phone */}
@@ -277,11 +284,11 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                   value={form.email}
                   onChange={(e) => set('email', e.target.value)}
                   className={cn(
-                    'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20',
-                    errors.email && 'border-red-400 focus-visible:border-red-400',
+                    'h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25',
+                    errors.email && 'border-destructive focus-visible:border-destructive',
                   )}
                 />
-                {errors.email && <p className="text-xs text-red-500 mt-0.5">{errors.email}</p>}
+                {errors.email && <p className="text-xs text-destructive mt-0.5">{errors.email}</p>}
               </Field>
 
               <Field label={t('phone')} htmlFor="edit-doctor-phone">
@@ -291,17 +298,17 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                   placeholder={t('phonePlaceholder')}
                   value={form.phone}
                   onChange={(e) => set('phone', e.target.value)}
-                  className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20"
+                  className="h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25"
                 />
               </Field>
             </div>
           </div>
 
-          <div className="border-t border-[#f0f3f4]" />
+          <div className="border-t border-border" />
 
           {/* Section: Profile */}
           <div className="space-y-3">
-            <p className="text-xs font-bold text-[#1392ec] uppercase tracking-wider">{t('sectionProfile')}</p>
+            <p className="text-xs font-medium text-primary">{t('sectionProfile')}</p>
 
             {/* Specialty + Experience */}
             <div className="grid grid-cols-2 gap-4">
@@ -310,8 +317,8 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                   <SelectTrigger
                     id="edit-doctor-specialty"
                     className={cn(
-                      'w-full h-10 rounded-xl border-[#e2e8f0]',
-                      errors.specialty && 'border-red-400',
+                      'w-full h-10 rounded-xl border-border',
+                      errors.specialty && 'border-destructive',
                     )}
                   >
                     <SelectValue placeholder={t('specialtyPlaceholder')} />
@@ -324,7 +331,7 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                     ))}
                   </SelectContent>
                 </Select>
-                {errors.specialty && <p className="text-xs text-red-500 mt-0.5">{errors.specialty}</p>}
+                {errors.specialty && <p className="text-xs text-destructive mt-0.5">{errors.specialty}</p>}
               </Field>
 
               <Field label={t('experience')} htmlFor="edit-doctor-experience">
@@ -337,12 +344,12 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                   value={form.yearsOfExperience}
                   onChange={(e) => set('yearsOfExperience', e.target.value)}
                   className={cn(
-                    'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20',
-                    errors.yearsOfExperience && 'border-red-400',
+                    'h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25',
+                    errors.yearsOfExperience && 'border-destructive',
                   )}
                 />
                 {errors.yearsOfExperience && (
-                  <p className="text-xs text-red-500 mt-0.5">{errors.yearsOfExperience}</p>
+                  <p className="text-xs text-destructive mt-0.5">{errors.yearsOfExperience}</p>
                 )}
               </Field>
 
@@ -356,16 +363,16 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                     value={form.consultationFee}
                     onChange={(e) => set('consultationFee', e.target.value)}
                     className={cn(
-                      'h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20 pr-12',
-                      errors.consultationFee && 'border-red-400',
+                      'h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25 pr-12',
+                      errors.consultationFee && 'border-destructive',
                     )}
                   />
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground">
                     {t('currency')}
                   </div>
                 </div>
                 {errors.consultationFee && (
-                  <p className="text-xs text-red-500 mt-0.5">{errors.consultationFee}</p>
+                  <p className="text-xs text-destructive mt-0.5">{errors.consultationFee}</p>
                 )}
               </Field>
 
@@ -373,7 +380,7 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                 <Select value={form.roomId || 'none'} onValueChange={(v) => set('roomId', v)}>
                   <SelectTrigger
                     id="edit-doctor-room"
-                    className="w-full h-10 rounded-xl border-[#e2e8f0]"
+                    className="w-full h-10 rounded-xl border-border"
                   >
                     <SelectValue placeholder={t('roomPlaceholder')} />
                   </SelectTrigger>
@@ -396,19 +403,19 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                 placeholder={t('qualificationsPlaceholder')}
                 value={form.qualifications}
                 onChange={(e) => set('qualifications', e.target.value)}
-                className="h-10 rounded-xl border-[#e2e8f0] focus-visible:border-[#1392ec] focus-visible:ring-[#1392ec]/20"
+                className="h-10 rounded-xl border-border focus-visible:border-primary focus-visible:ring-primary/25"
               />
-              <p className="text-xs text-[#94a3b8]">{t('qualificationsHint')}</p>
+              <p className="text-xs text-muted-foreground">{t('qualificationsHint')}</p>
             </Field>
 
             {/* Assigned Services */}
             <Field label={t('services')} htmlFor="edit-doctor-services">
-              <div className="grid grid-cols-2 gap-3 border border-[#e2e8f0] rounded-xl p-4 max-h-40 overflow-y-auto bg-slate-50">
+              <div className="grid grid-cols-2 gap-3 border border-border rounded-xl p-4 max-h-40 overflow-y-auto bg-surface">
                 {allServices.length === 0 ? (
-                  <p className="text-xs text-slate-400 col-span-2">{t('servicesPlaceholder')}</p>
+                  <p className="text-xs text-muted-foreground col-span-2">{t('servicesPlaceholder')}</p>
                 ) : (
                   allServices.map((svc) => (
-                    <label key={svc.id} className="flex items-center gap-2 text-xs text-slate-700 font-semibold cursor-pointer">
+                    <label key={svc.id} className="flex items-center gap-2 text-xs text-muted-ink font-semibold cursor-pointer">
                       <input
                         type="checkbox"
                         checked={form.serviceIds.includes(svc.id)}
@@ -419,7 +426,7 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                             set('serviceIds', form.serviceIds.filter((id) => id !== svc.id));
                           }
                         }}
-                        className="rounded border-[#e2e8f0] text-[#1392ec] focus:ring-[#1392ec]/20"
+                        className="rounded border-border text-primary focus:ring-primary/25"
                       />
                       {svc.name}
                     </label>
@@ -436,25 +443,26 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
                 placeholder={t('bioPlaceholder')}
                 value={form.bio}
                 onChange={(e) => set('bio', e.target.value)}
-                className="w-full resize-none rounded-xl border border-[#e2e8f0] px-3 py-2 text-sm text-[#111518] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#1392ec] focus:ring-2 focus:ring-[#1392ec]/20 transition"
+                className="w-full resize-none rounded-xl border border-border px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 transition"
               />
             </Field>
+            <TranslationFields texts={texts} fields={[{ name: 'bio', label: t('bio'), isLong: true }]} />
           </div>
 
-          <div className="border-t border-[#f0f3f4]" />
+          <div className="border-t border-border" />
 
           {/* Account Status */}
-          <div className="flex items-center justify-between py-3 px-4 bg-[#f8fafc] rounded-xl border border-[#e5e7eb]">
+          <div className="flex items-center justify-between py-3 px-4 bg-surface rounded-xl border border-border">
             <div>
-              <p className="text-sm font-semibold text-[#111518]">{t('status')}</p>
-              <p className="text-xs text-[#64748b] mt-0.5">{t('statusDesc')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('status')}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{t('statusDesc')}</p>
             </div>
             <div className="flex items-center gap-3">
               <Toggle checked={form.isActive} onChange={(v) => set('isActive', v)} />
               <span
                 className={cn(
-                  'text-xs font-bold uppercase tracking-wider',
-                  form.isActive ? 'text-[#1392ec]' : 'text-[#94a3b8]',
+                  'text-xs font-medium',
+                  form.isActive ? 'text-primary' : 'text-muted-foreground',
                 )}
               >
                 {form.isActive ? t('statusActive') : t('statusInactive')}
@@ -464,21 +472,21 @@ export function EditDoctorDialog({ doctor, open, onOpenChange, onDoctorUpdated }
         </div>
 
         {/* Footer */}
-        <DialogFooter className="px-6 py-4 border-t border-[#f0f3f4]">
+        <DialogFooter className="px-6 py-4 border-t border-border">
           <button
             onClick={handleCancel}
-            className="px-5 py-2 rounded-xl text-sm font-semibold text-[#64748b] border border-[#e5e7eb] hover:bg-gray-50 transition-all cursor-pointer"
+            className="px-5 py-2 rounded-xl text-sm font-semibold text-muted-foreground border border-border hover:bg-surface transition-all cursor-pointer"
           >
             {t('cancel')}
           </button>
           <button
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex items-center gap-2 px-5 py-2 bg-[#1392ec] text-white rounded-xl text-sm font-semibold hover:bg-[#1180d0] transition-all shadow-sm shadow-[#1392ec]/20 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
           >
             {isSubmitting ? (
               <>
-                <span className="size-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                <span className="size-4 rounded-full border-2 border-card/30 border-t-card animate-spin" />
                 {t('saving')}
               </>
             ) : (

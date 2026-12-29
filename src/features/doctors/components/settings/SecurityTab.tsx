@@ -29,11 +29,11 @@ export function SecurityTab({
   const t = useTranslations('doctorSettings.security');
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-      <h2 className="text-sm font-bold text-slate-700 uppercase tracking-wider">{t('title')}</h2>
+    <div className="bg-card rounded-2xl border border-border shadow-sm p-6 space-y-4">
+      <h2 className="text-sm font-bold text-muted-ink uppercase tracking-wider">{t('title')}</h2>
       <div className="space-y-3">
         <div>
-          <label className="text-xs font-semibold text-slate-500 mb-1.5 block">{t('currentPassword')}</label>
+          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('currentPassword')}</label>
           <Input
             type="password"
             value={currentPassword}
@@ -42,7 +42,7 @@ export function SecurityTab({
           />
         </div>
         <div>
-          <label className="text-xs font-semibold text-slate-500 mb-1.5 block">{t('newPassword')}</label>
+          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('newPassword')}</label>
           <Input
             type="password"
             value={newPassword}
@@ -51,7 +51,7 @@ export function SecurityTab({
           />
         </div>
         <div>
-          <label className="text-xs font-semibold text-slate-500 mb-1.5 block">{t('confirmPassword')}</label>
+          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('confirmPassword')}</label>
           <Input
             type="password"
             value={confirmPassword}
@@ -64,9 +64,9 @@ export function SecurityTab({
         <Button
           onClick={onSave}
           disabled={savingPassword || !currentPassword || !newPassword || !confirmPassword}
-          className="bg-[#1392ec] hover:bg-[#1180d0] text-white cursor-pointer gap-2 rounded-xl"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer gap-2 rounded-xl"
         >
-          <LockSimpleIcon size={16} weight="bold" />
+          <LockSimpleIcon size={16} />
           {savingPassword ? t('saving') : t('saveBtn')}
         </Button>
       </div>

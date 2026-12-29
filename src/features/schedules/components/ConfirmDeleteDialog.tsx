@@ -42,11 +42,11 @@ export function ConfirmDeleteDialog({
     <Dialog open={!!deletingDate} onOpenChange={onClose}>
       <DialogContent className="max-w-md rounded-2xl p-6">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <WarningCircleIcon size={22} weight="duotone" className="text-amber-500" />
+          <DialogTitle className="flex items-center gap-2 text-foreground">
+            <WarningCircleIcon size={22} className="text-warn" />
             {t('cancelModal.title')}
           </DialogTitle>
-          <DialogDescription className="text-sm text-slate-500 pt-2">
+          <DialogDescription className="text-sm text-muted-foreground pt-2">
             {t('cancelModal.description')}
           </DialogDescription>
         </DialogHeader>
@@ -55,19 +55,19 @@ export function ConfirmDeleteDialog({
           <Button
             variant="outline"
             onClick={onClose}
-            className="rounded-xl cursor-pointer border-slate-200 text-slate-600 flex-1 sm:flex-none"
+            className="rounded-xl cursor-pointer border-border text-muted-ink flex-1 sm:flex-none"
           >
             {t('cancelModal.cancelBtn')}
           </Button>
           <Button
             onClick={handleConfirm}
             disabled={isSaving}
-            className="bg-red-600 hover:bg-red-700 text-white rounded-xl cursor-pointer font-semibold gap-2 flex-1 sm:flex-none"
+            className="bg-destructive hover:bg-destructive/90 text-card rounded-xl cursor-pointer font-semibold gap-2 flex-1 sm:flex-none"
           >
             {isSaving ? (
               <SpinnerIcon size={14} className="animate-spin" />
             ) : (
-              <TrashIcon size={16} weight="bold" />
+              <TrashIcon size={16} />
             )}
             {t('cancelModal.confirmBtn')}
           </Button>

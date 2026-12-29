@@ -47,8 +47,6 @@ export const useAuth = () => {
       async () => {
         setLoading(true);
         const response = await authApi.register(data);
-        if (!response.success) throw new Error(response.message || 'Registration failed');
-        
         router.push(`/verify-email?email=${encodeURIComponent(data.email)}`);
         return response;
       },

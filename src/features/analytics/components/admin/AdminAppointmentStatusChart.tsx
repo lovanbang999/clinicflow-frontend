@@ -16,23 +16,23 @@ export function AdminAppointmentStatusChart({ overview, loading }: AdminAppointm
   const t = useTranslations('adminAnalytics');
 
   const data = [
-    { name: t('charts.statusCompleted'), value: overview?.completed ?? 0, color: '#10b981' },
-    { name: t('charts.statusUpcoming'), value: overview?.upcoming ?? 0, color: '#1392ec' },
-    { name: t('charts.statusCancelled'), value: overview?.cancelled ?? 0, color: '#f43f5e' },
-    { name: t('charts.statusInProgress'), value: overview?.inProgress ?? 0, color: '#f59e0b' },
+    { name: t('charts.statusCompleted'), value: overview?.completed ?? 0, color: 'var(--done)' },
+    { name: t('charts.statusUpcoming'), value: overview?.upcoming ?? 0, color: 'var(--primary)' },
+    { name: t('charts.statusCancelled'), value: overview?.cancelled ?? 0, color: 'var(--destructive)' },
+    { name: t('charts.statusInProgress'), value: overview?.inProgress ?? 0, color: 'var(--warn)' },
   ].filter(d => d.value > 0 || !overview);
 
   if (loading || !overview) {
     return (
-      <Card className="rounded-2xl border-slate-200 h-full flex flex-col">
+      <Card className="rounded-2xl border-border h-full flex flex-col">
         <CardHeader>
           <CardTitle className="text-sm font-semibold">{t('charts.appointmentStatus')}</CardTitle>
           <CardDescription className="text-xs">{t('charts.appointmentStatusDesc')}</CardDescription>
         </CardHeader>
         <CardContent className="flex-1 flex items-center justify-center min-h-[300px]">
           <div className="animate-pulse flex flex-col items-center gap-4">
-            <div className="size-32 rounded-full border-4 border-slate-100 animate-spin border-t-emerald-500" />
-            <div className="h-4 w-32 bg-slate-100 rounded-lg" />
+            <div className="size-32 rounded-full border-4 border-border animate-spin border-t-done" />
+            <div className="h-4 w-32 bg-muted rounded-lg" />
           </div>
         </CardContent>
       </Card>
@@ -40,10 +40,10 @@ export function AdminAppointmentStatusChart({ overview, loading }: AdminAppointm
   }
 
   return (
-    <Card className="rounded-2xl border-slate-200 shadow-sm overflow-hidden h-full flex flex-col min-w-0">
+    <Card className="rounded-2xl border-border shadow-sm overflow-hidden h-full flex flex-col min-w-0">
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-semibold text-slate-900">{t('charts.appointmentStatus')}</CardTitle>
-        <CardDescription className="text-[10px] uppercase tracking-wider font-bold text-slate-400">
+        <CardTitle className="text-sm font-semibold text-foreground">{t('charts.appointmentStatus')}</CardTitle>
+        <CardDescription className="text-xs font-medium text-muted-foreground">
           {t('charts.appointmentStatusDesc')}
         </CardDescription>
       </CardHeader>
@@ -83,15 +83,15 @@ export function AdminAppointmentStatusChart({ overview, loading }: AdminAppointm
           </ChartContainer>
         </div>
         
-        <div className="mt-4 flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+        <div className="mt-4 flex items-center justify-between p-3 bg-surface rounded-xl">
           <div className="text-center">
-            <p className="text-[10px] text-slate-400 font-bold uppercase">{t('charts.totalBookings')}</p>
-            <p className="text-lg font-bold text-slate-900">{overview.total}</p>
+            <p className="text-xs text-muted-foreground font-medium">{t('charts.totalBookings')}</p>
+            <p className="text-lg font-bold text-foreground">{overview.total}</p>
           </div>
-          <div className="w-px h-8 bg-slate-200" />
+          <div className="w-px h-8 bg-fill-strong" />
           <div className="text-center">
-            <p className="text-[10px] text-emerald-600 font-bold uppercase">{t('charts.successRate')}</p>
-            <p className="text-lg font-bold text-emerald-600">{overview.completedPct}%</p>
+            <p className="text-xs text-done font-medium">{t('charts.successRate')}</p>
+            <p className="text-lg font-bold text-done">{overview.completedPct}%</p>
           </div>
         </div>
       </CardContent>

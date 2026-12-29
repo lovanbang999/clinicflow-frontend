@@ -18,7 +18,7 @@ export default function BookingsPage() {
   const { bookings, pagination, isLoading, fetchMyBookings, cancelBooking } = useBookings();
 
   const hour = new Date().getHours();
-  let greetingKey = 'pageGreetingMorning';
+  let greetingKey: 'pageGreetingMorning' | 'pageGreetingAfternoon' | 'pageGreetingEvening' = 'pageGreetingMorning';
   if (hour >= 12 && hour < 18) greetingKey = 'pageGreetingAfternoon';
   else if (hour >= 18 || hour < 5) greetingKey = 'pageGreetingEvening';
 
@@ -79,24 +79,24 @@ export default function BookingsPage() {
       {/* Page Header */}
       <div className="flex items-center justify-between gap-4">
         <div className="space-y-0.5 md:space-y-1">
-          <p className="text-xs sm:text-sm text-[#1392ec] font-bold uppercase tracking-wider">{t(greetingKey)}</p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">{t('myAppointments')}</h1>
+          <p className="text-xs sm:text-sm text-primary font-medium">{t(greetingKey)}</p>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-none">{t('myAppointments')}</h1>
         </div>
         <button
           onClick={() => router.push('/patient/book')}
-          className="flex items-center gap-1.5 px-3 py-2 md:px-4 md:py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shadow-sm shrink-0"
+          className="flex items-center gap-1.5 px-3 py-2 md:px-4 md:py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-xl transition-colors cursor-pointer shadow-sm shrink-0"
           aria-label={t('bookNewAppointment')}
         >
-          <PlusIcon size={16} weight="bold" />
+          <PlusIcon size={16} />
           <span className="hidden sm:inline">{t('bookNewAppointment')}</span>
           <span className="sm:hidden">{t('bookNewAppointmentShort')}</span>
         </button>
       </div>
 
       {/* Filter and Search Bar Card */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-4 md:p-5 shadow-xs space-y-4">
+      <div className="bg-card rounded-2xl border border-border p-4 md:p-5 shadow-xs space-y-4">
         <div className="space-y-1.5">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+          <span className="text-xs font-medium text-muted-foreground block">
             {tOverview('filters.statusLabel')}
           </span>
           <BookingFilterTabs
@@ -111,7 +111,7 @@ export default function BookingsPage() {
       {isLoading ? (
         <BookingLoadingSkeleton />
       ) : currentBookings.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-12 text-center shadow-xs">
+        <div className="bg-card rounded-2xl border border-border p-12 text-center shadow-xs">
           <BookingEmptyState activeTab={activeTab} />
         </div>
       ) : (
@@ -134,17 +134,17 @@ export default function BookingsPage() {
               <button
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer border border-transparent disabled:border-transparent hover:border-slate-200 dark:hover:border-slate-700 bg-white dark:bg-slate-900 shadow-sm"
+                className="px-4 py-2 text-sm font-semibold text-muted-ink disabled:opacity-40 disabled:cursor-not-allowed hover:bg-muted rounded-xl transition-colors cursor-pointer border border-transparent disabled:border-transparent hover:border-border bg-card shadow-sm"
               >
                 {t('pagination.previous')}
               </button>
-              <span className="text-sm font-medium text-slate-500">
+              <span className="text-sm font-medium text-muted-foreground">
                 {t('pagination.page')} {currentPage} / {totalPages}
               </span>
               <button
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer border border-transparent disabled:border-transparent hover:border-slate-200 dark:hover:border-slate-700 bg-white dark:bg-slate-900 shadow-sm"
+                className="px-4 py-2 text-sm font-semibold text-muted-ink disabled:opacity-40 disabled:cursor-not-allowed hover:bg-muted rounded-xl transition-colors cursor-pointer border border-transparent disabled:border-transparent hover:border-border bg-card shadow-sm"
               >
                 {t('pagination.next')}
               </button>
