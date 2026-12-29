@@ -16,5 +16,5 @@ test('has title and login options', async ({ page }) => {
   await page.goto('/');
 
   // Check if the page has loaded successfully by verifying URL or title
-  await expect(page).toHaveTitle(/Seedwell Clinic/);
+  await expect(page).toHaveTitle(/SmartClinic/i);
 });

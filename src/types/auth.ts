@@ -1,13 +1,8 @@
 // Import User from user types
-import type { User } from './user';
+import type { User, UserRole } from './user';
 
 export interface LoginRequest {
   email: string;
-  password: string;
-}
-
-export interface StaffLoginRequest {
-  username: string;
   password: string;
 }
 
@@ -16,6 +11,7 @@ export interface LoginResponse {
   data: {
     user: User;
     accessToken: string;
+    refreshToken: string;
   };
   message: string;
   messageCode: string;
@@ -27,6 +23,7 @@ export interface RegisterRequest {
   password: string;
   fullName: string;
   phone?: string;
+  role?: UserRole;
 }
 
 export interface RegisterResponse {

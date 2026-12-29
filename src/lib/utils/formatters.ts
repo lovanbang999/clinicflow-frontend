@@ -27,37 +27,15 @@ export const formatTime = (time: string): string => {
   return time; // Already in HH:mm format
 };
 
-type Numeric = number | string;
-
-const toIntlLocale = (locale: string): string => (locale === 'vi' ? 'vi-VN' : 'en-US');
-
-/** Plain number with thousands separators, e.g. `1.250.000`. */
-export const formatNumber = (value: Numeric, locale = 'vi'): string =>
-  new Intl.NumberFormat(toIntlLocale(locale)).format(Number(value));
-
 /**
  * Format currency to VND
  * @param amount - Amount in VND
  */
-export const formatCurrency = (amount: Numeric): string =>
-  new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(amount));
-
-/**
- * Format a VND amount for the active UI locale. The clinic only charges in VND,
- * so the locale changes the number style, never the currency.
- * In components prefer the `useLocaleCurrency` hook.
- */
-export const formatLocaleCurrency = (amount: Numeric, locale: string): string =>
-  new Intl.NumberFormat(toIntlLocale(locale), { style: 'currency', currency: 'VND' }).format(
-    Number(amount),
-  );
-
-/** Shortened VND for KPI cards, e.g. `1.5M ₫`. */
-export const formatCompactCurrency = (amount: number): string => {
-  if (amount >= 1_000_000_000) return `${(amount / 1_000_000_000).toFixed(1)}B ₫`;
-  if (amount >= 1_000_000) return `${(amount / 1_000_000).toFixed(1)}M ₫`;
-  if (amount >= 1000) return `${(amount / 1000).toFixed(0)}K ₫`;
-  return `${amount} ₫`;
+export const formatCurrency = (amount: number): string => {
+  return new Intl.NumberFormat('vi-VN', {
+    style: 'currency',
+    currency: 'VND',
+  }).format(amount);
 };
 
 /**

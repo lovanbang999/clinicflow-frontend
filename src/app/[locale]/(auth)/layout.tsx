@@ -1,4 +1,4 @@
-import { PublicRoute } from '@/features/auth/components/PublicRoute';
+import { PublicRoute } from '@/components/auth/PublicRoute';
 import { noIndexMetadata } from '@/lib/seo/metadata';
 
 export const metadata = noIndexMetadata;

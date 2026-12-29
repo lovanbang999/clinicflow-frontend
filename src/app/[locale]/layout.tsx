@@ -5,7 +5,6 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Toaster } from 'sonner';
-import { SessionProvider } from '@/features/auth/components/SessionProvider';
 import { routing } from '@/i18n/routing';
 import { createRootMetadata } from '@/lib/seo/metadata';
 import { SITE_THEME_COLOR } from '@/lib/seo/site';
@@ -68,7 +67,7 @@ export default async function LocaleLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased`}>
         <NextIntlClientProvider messages={messages}>
-          <SessionProvider>{children}</SessionProvider>
+          {children}
           <Toaster 
             position="top-center" 
             richColors 

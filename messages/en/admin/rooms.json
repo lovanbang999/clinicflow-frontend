@@ -76,11 +76,5 @@
     "updateSuccess": "Room updated successfully",
     "deleteSuccess": "Room deactivated successfully",
     "error": "An error occurred, please try again"
-  },
-  "messages": {
-    "loadFailed": "Could not load the rooms",
-    "createFailed": "Could not create the room",
-    "updateFailed": "Could not update the room",
-    "closeFailed": "Could not close the room"
   }
 }

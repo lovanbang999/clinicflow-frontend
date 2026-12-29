@@ -4,7 +4,7 @@
   "workspaceSubtitle": "Quản lý thu ngân theo hành trình bệnh nhân.",
   "historySubtitle": "Tra cứu lịch sử hoá đơn và quản lý trạng thái thanh toán chi tiết.",
   "tabs": {
-    "workspace": "Thu ngân",
+    "workspace": "Workspace",
     "history": "Lịch sử hoá đơn"
   },
   "searchPlaceholder": "Tìm Mã Khám / Tên BN...",
@@ -180,9 +180,7 @@
     "labRemaining": "Còn phải thu:",
     "cancelBtn": "Hủy bỏ",
     "submitBtn": "Xác nhận & Ghi nhận",
-    "processing": "Đang xử lý...",
-    "cashGiven": "Khách đưa",
-    "cashChange": "Tiền thừa trả khách"
+    "processing": "Đang xử lý..."
   },
   "messages": {
     "loadListFailed": "Lỗi khi tải danh sách hóa đơn",
@@ -191,8 +189,7 @@
     "paymentSuccess": "Đã ghi nhận thanh toán",
     "finalizeFailed": "Chốt hóa đơn thất bại",
     "finalizeSuccess": "Đã chốt hóa đơn thành công",
-    "errorTitle": "Lỗi thanh toán",
-    "paidInFull": "Đã thu đủ tiền"
+    "errorTitle": "Lỗi thanh toán"
   },
   "bookingInvoices": {
     "title": "Hoá đơn lượt khám",
@@ -260,20 +257,11 @@
       "itemNamePharmacy": "Tên thuốc (Tùy chỉnh)",
       "itemNamePlaceholder": "Nhập tên...",
       "quantity": "Số lượng",
-      "price": "Đơn giá",
+      "price": "Đơn giá (đ)",
       "addBtn": "Thêm vào hóa đơn",
       "cancel": "Hủy",
       "submit": "Tạo hóa đơn",
       "submitting": "Đang tạo..."
-    },
-    "atLabTitle": "Bệnh nhân đang làm xét nghiệm hoặc thủ thuật",
-    "atLabDesc": "Đang chờ kết quả. Hóa đơn thuốc được tạo sau khi bác sĩ kết thúc khám.",
-    "buyMedicineTitle": "Bệnh nhân có muốn mua thuốc tại phòng khám?",
-    "buyMedicineDesc": "Nếu có, tạo hóa đơn thuốc để thu tiền.",
-    "medicineLater": "Hóa đơn thuốc sẽ có sau khi bác sĩ kết thúc khám"
-  },
-  "ticketRooms": {
-    "numbered": "PHÒNG {number}",
-    "technical": "PHÒNG KỸ THUẬT"
+    }
   }
 }

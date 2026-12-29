@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { DoctorProfilePageContent } from '@/features/doctors/components/directory/DoctorProfilePageContent';
+import { DoctorProfilePageContent } from '@/components/patient/doctors/DoctorProfilePageContent';
 import { createPageMetadata } from '@/lib/seo/metadata';
 
 type Props = {

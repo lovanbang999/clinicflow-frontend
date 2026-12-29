@@ -36,7 +36,7 @@
     "phoneLabel": "Phone Number",
     "phonePlaceholder": "0901234567",
     "emailLabel": "Email Address",
-    "emailPlaceholder": "patient@example.com",
+    "emailPlaceholder": "patient@smartclinic.local",
     "dobLabel": "Date of Birth",
     "genderLabel": "Gender",
     "genderMale": "Male",
@@ -50,8 +50,7 @@
     "addressPlaceholder": "House number, street, ward...",
     "submitCreating": "Creating...",
     "submitBtn": "Confirm & Select",
-    "showing": "Showing {start} - {end} of {total}",
-    "ageUnknown": "No date of birth"
+    "showing": "Showing {start} - {end} of {total}"
   },
   "service": {
     "title": "Select Service",
@@ -84,19 +83,7 @@
     "submitBtn": "Confirm & Collect Payment",
     "submitting": "Processing...",
     "errorSelectServices": "Please select at least 1 service",
-    "errorSelectDutyDoctor": "Please select the duty doctor",
-    "performer": "Doctor for each service",
-    "performerDesc": "Choose a doctor for each specialist service",
-    "noPerformer": "No doctor chosen",
-    "searchDoctor": "Search doctor...",
-    "noDoctor": "No matching doctor",
-    "general": "General",
-    "searchDuty": "Search doctor on duty...",
-    "hasShift": "Working today",
-    "nextTime": "Next: choose a time",
-    "serviceCount": "{count, plural, one {# service} other {# services}}",
-    "more": "+{count} more",
-    "change": "Change"
+    "errorSelectDutyDoctor": "Please select the duty doctor"
   },
   "doctor": {
     "title": "Choose Doctor",
@@ -142,10 +129,7 @@
     "selectDoctorFirst": "Please select a doctor first to see available slots",
     "loadingSlots": "Loading available slots...",
     "noSlotsAvailable": "No available time slots",
-    "noSlotsDesc": "The doctor has no schedule or is fully booked for this day. Please try another date.",
-    "submitWalkIn": "Add to the queue",
-    "submitPreBooking": "Confirm the booking",
-    "submitting": "Saving..."
+    "noSlotsDesc": "The doctor has no schedule or is fully booked for this day. Please try another date."
   },
   "summary": {
     "title": "Booking Summary",
@@ -169,17 +153,14 @@
     "modeBDutyDoctorLabel": "Duty Doctor",
     "modeBDutyDoctorNote": "Signs records · Receives results",
     "modeBTotalLabel": "Total",
-    "modeBNote": "Collect payment now. Patient receives queue number and goes directly to the lab / specialist room.",
-    "modeBBadge": "Services only",
-    "consultationFee": "Consultation fee",
-    "free": "Free"
+    "modeBNote": "Collect payment now. Patient receives queue number and goes directly to the lab / specialist room."
   },
   "success": {
     "title": "Booking Successful!",
     "message": "The appointment has been confirmed in the system.",
     "pendingTitle": "Booking Request Recorded!",
     "pendingMessage": "The appointment request is being processed and is pending confirmation.",
-    "clinicName": "{brand}",
+    "clinicName": "Smart Clinic",
     "receiptTitle": "Booking Confirmation Receipt",
     "queueNumber": "Queue Number",
     "patientLabel": "Patient",
@@ -198,9 +179,7 @@
     "billingNote": "Service fees and specialized procedures will be settled after doctor's consultation.",
     "pendingNote": "Please remind the patient to check appointment details via App or SMS.",
     "goToBillingBtn": "Go to Billing",
-    "directServiceNote": "LAB invoice has been created. Please collect payment to issue the queue number.",
-    "doctorAndServices": "Doctor and services",
-    "moreServices": "+{count} more"
+    "directServiceNote": "LAB invoice has been created. Please collect payment to issue the queue number."
   },
   "toasts": {
     "fillAllSteps": "Please complete all steps",

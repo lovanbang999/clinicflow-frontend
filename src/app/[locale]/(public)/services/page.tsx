@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { ServicesPageContent } from '@/features/services/components/catalog/ServicesPageContent';
+import { ServicesPageContent } from '@/components/services/ServicesPageContent';
 import { createPageMetadata } from '@/lib/seo/metadata';
 
 type Props = {

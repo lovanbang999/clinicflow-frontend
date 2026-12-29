@@ -1,6 +1,52 @@
 {
   "addUser": {
-    "button": "Thêm nhân sự"
+    "button": "Thêm nhân sự",
+    "title": "Thêm hồ sơ nhân sự mới",
+    "fullName": "Họ và tên",
+    "fullNamePlaceholder": "vd. BS. Nguyễn Văn A",
+    "email": "Địa chỉ email",
+    "emailPlaceholder": "nguyenvana@clinic.com",
+    "phone": "Số điện thoại",
+    "phonePlaceholder": "+84 123 456 789",
+    "role": "Vai trò",
+    "rolePlaceholder": "Chọn vai trò",
+    "status": "Trạng thái tài khoản",
+    "statusDesc": "Bật hoặc tắt quyền truy cập hệ thống",
+    "password": "Mật khẩu",
+    "passwordPlaceholder": "Tối thiểu 8 ký tự",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "saving": "Đang lưu...",
+    "errors": {
+      "nameRequired": "Vui lòng nhập họ tên",
+      "emailRequired": "Vui lòng nhập email",
+      "emailInvalid": "Địa chỉ email không hợp lệ",
+      "roleRequired": "Vui lòng chọn vai trò",
+      "passwordRequired": "Vui lòng nhập mật khẩu",
+      "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự"
+    }
+  },
+  "editUser": {
+    "title": "Sửa hồ sơ nhân sự",
+    "fullName": "Họ và tên",
+    "fullNamePlaceholder": "vd. BS. Nguyễn Văn A",
+    "email": "Địa chỉ email",
+    "emailPlaceholder": "nguyenvana@clinic.com",
+    "phone": "Số điện thoại",
+    "phonePlaceholder": "+84 123 456 789",
+    "role": "Vai trò",
+    "rolePlaceholder": "Chọn vai trò",
+    "status": "Trạng thái tài khoản",
+    "statusDesc": "Bật hoặc tắt quyền truy cập hệ thống",
+    "cancel": "Hủy",
+    "save": "Lưu thay đổi",
+    "saving": "Đang lưu...",
+    "errors": {
+      "nameRequired": "Vui lòng nhập họ tên",
+      "emailRequired": "Vui lòng nhập email",
+      "emailInvalid": "Địa chỉ email không hợp lệ",
+      "roleRequired": "Vui lòng chọn vai trò"
+    }
   },
   "title": "Quản lý nhân sự",
   "stats": {
@@ -30,6 +76,13 @@
       "status": "Trạng thái",
       "joinedDate": "Ngày tham gia",
       "action": "Thao tác"
+    },
+    "roles": {
+      "Doctor": "Bác sĩ",
+      "Patient": "Bệnh nhân",
+      "Receptionist": "Lễ tân",
+      "Admin": "Quản trị viên",
+      "Technician": "Kỹ thuật viên"
     },
     "statuses": {
       "Active": "Đang hoạt động",

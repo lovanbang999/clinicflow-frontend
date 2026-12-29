@@ -1,8 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { endOfDay, format } from 'date-fns';
-import { CalendarBlankIcon } from '@phosphor-icons/react';
+import { format } from 'date-fns';
+import { Calendar as CalendarIcon } from 'lucide-react';
 import { DateRange } from 'react-day-picker';
 import { useTranslations } from 'next-intl';
 
@@ -42,15 +42,15 @@ export function DateRangePicker({
               !date && 'text-muted-foreground'
             )}
           >
-            <CalendarBlankIcon className="mr-2 h-4 w-4 text-[#1392ec]" />
+            <CalendarIcon className="mr-2 h-4 w-4 text-[#1392ec]" />
             {date?.from ? (
               date.to ? (
                 <>
-                  {format(date.from, 'dd/MM/yyyy')} -{' '}
-                  {format(date.to, 'dd/MM/yyyy')}
+                  {format(date.from, 'LLL dd, y')} -{' '}
+                  {format(date.to, 'LLL dd, y')}
                 </>
               ) : (
-                format(date.from, 'dd/MM/yyyy')
+                format(date.from, 'LLL dd, y')
               )
             ) : (
               <span>{t('filter.pick-date')}</span>
@@ -63,8 +63,7 @@ export function DateRangePicker({
             mode="range"
             defaultMonth={date?.from}
             selected={date}
-            // The calendar gives midnight, which would leave out the last day
-            onSelect={(range) => setDate(range?.to ? { ...range, to: endOfDay(range.to) } : range)}
+            onSelect={setDate}
             numberOfMonths={2}
           />
         </PopoverContent>

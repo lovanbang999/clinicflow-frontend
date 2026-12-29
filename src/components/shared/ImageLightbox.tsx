@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 import { XIcon, MagnifyingGlassPlusIcon, MagnifyingGlassMinusIcon, DownloadSimpleIcon } from '@phosphor-icons/react';
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
 
 interface ImageLightboxProps {
   url: string;
@@ -15,7 +14,6 @@ interface ImageLightboxProps {
 }
 
 export function ImageLightbox({ url, alt = 'Image', isOpen, onClose }: ImageLightboxProps) {
-  const t = useTranslations('common');
   const [scale, setScale] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -81,22 +79,22 @@ export function ImageLightbox({ url, alt = 'Image', isOpen, onClose }: ImageLigh
   return createPortal(
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
       {/* Top action bar */}
-      <div className="absolute top-0 left-0 right-0 p-5 flex items-center justify-between z-10">
+      <div className="absolute top-0 left-0 right-0 p-5 flex items-center justify-between z-10 bg-gradient-to-b from-black/60 to-transparent">
         <button
           onClick={onClose}
           className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md"
-          title={t('close')} aria-label={t('close')}
+          title="Đóng (Esc)"
         >
           <XIcon size={24} weight="bold" />
         </button>
         <div className="flex items-center gap-2">
-          <button onClick={handleZoomOut} className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md" title={t('imageViewer.zoomOut')} aria-label={t('imageViewer.zoomOut')}>
+          <button onClick={handleZoomOut} className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md" title="Thu nhỏ">
             <MagnifyingGlassMinusIcon size={22} weight="bold" />
           </button>
           <span className="text-white text-[15px] font-medium w-14 text-center select-none shadow-sm">
             {Math.round(scale * 100)}%
           </span>
-          <button onClick={handleZoomIn} className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md" title={t('imageViewer.zoomIn')} aria-label={t('imageViewer.zoomIn')}>
+          <button onClick={handleZoomIn} className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md" title="Phóng to">
             <MagnifyingGlassPlusIcon size={22} weight="bold" />
           </button>
           <div className="w-[1.5px] h-6 bg-white/20 mx-2 rounded-full" />
@@ -106,7 +104,7 @@ export function ImageLightbox({ url, alt = 'Image', isOpen, onClose }: ImageLigh
             target="_blank"
             rel="noreferrer"
             className="p-2.5 bg-white/10 hover:bg-white/25 text-white rounded-full transition-colors backdrop-blur-md"
-            title={t('imageViewer.download')} aria-label={t('imageViewer.download')}
+            title="Tải xuống ảnh gốc"
           >
             <DownloadSimpleIcon size={22} weight="bold" />
           </a>

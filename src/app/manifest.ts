@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { BRAND_NAME, BRAND_SHORT_NAME, SITE_THEME_COLOR } from '@/lib/seo/site';
+import { SITE_NAME, SITE_THEME_COLOR } from '@/lib/seo/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: BRAND_NAME,
-    short_name: BRAND_SHORT_NAME,
+    name: SITE_NAME,
+    short_name: 'SmartClinic',
     description: 'Smart medical appointment and clinic queue management system.',
     start_url: '/vi',
     display: 'standalone',

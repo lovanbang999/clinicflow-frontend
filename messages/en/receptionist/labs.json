@@ -10,9 +10,8 @@
     "actions": "Actions"
   },
   "status": {
-    "pending": "Not paid yet",
-    "inProgress": "In progress",
-    "paid": "Paid, waiting for the test"
+    "pending": "PENDING",
+    "inProgress": "IN PROGRESS"
   },
   "actions": {
     "enterResult": "Enter Result"

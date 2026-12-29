@@ -1,23 +1,41 @@
-name: 🚀 Deploy - Seedwell Clinic Frontend
+name: 🚀 CI/CD - SmartClinic Frontend
 
-# Only when development is merged into main. Pull requests run ci.yml.
 on:
   push:
+    branches:
+      - main
+      - master
+  pull_request:
     branches:
       - main
       - master
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository_owner }}/sclinic-frontend
+  IMAGE_NAME: ${{ github.repository_owner }}/smartclinic-frontend
 
 jobs:
   # ============================================================
-  # Job 1: All checks from ci.yml
+  # Job 1: Lint & Type Check
   # ============================================================
-  check:
-    name: 🔍 Checks
-    uses: ./.github/workflows/ci.yml
+  lint:
+    name: 🔍 Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "yarn"
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Run lint
+        run: yarn lint
 
   # ============================================================
   # Job 2: Build & Push Docker Image
@@ -25,7 +43,9 @@ jobs:
   build:
     name: 🐳 Build & Push Docker Image
     runs-on: ubuntu-latest
-    needs: check
+    needs: lint
+    # Chỉ build khi push lên main/master (không build trên PR)
+    if: github.event_name == 'push'
     permissions:
       contents: read
       packages: write
@@ -74,6 +94,7 @@ jobs:
     name: 🚢 Deploy to VPS
     runs-on: ubuntu-latest
     needs: build
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     environment: production
 
     steps:
@@ -97,7 +118,7 @@ jobs:
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
             echo "📦 Pulling latest Docker image..."
-            export FRONTEND_IMAGE=ghcr.io/${{ github.repository_owner }}/sclinic-frontend:latest
+            export FRONTEND_IMAGE=ghcr.io/${{ github.repository_owner }}/smartclinic-frontend:latest
             docker compose pull frontend
 
             echo "🚀 Restarting frontend service..."

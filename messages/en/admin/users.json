@@ -1,6 +1,52 @@
 {
   "addUser": {
-    "button": "Add Staff"
+    "button": "Add Staff",
+    "title": "Add New Staff Profile",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "e.g. Dr. Robert Fox",
+    "email": "Email Address",
+    "emailPlaceholder": "robert.f@clinic.com",
+    "phone": "Phone Number",
+    "phonePlaceholder": "+1 (555) 000-0000",
+    "role": "User Role",
+    "rolePlaceholder": "Select a role",
+    "status": "Account Status",
+    "statusDesc": "Enable or disable system access",
+    "password": "Password",
+    "passwordPlaceholder": "At least 8 characters",
+    "cancel": "Cancel",
+    "save": "Save User",
+    "saving": "Saving...",
+    "errors": {
+      "nameRequired": "Full name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email address",
+      "roleRequired": "Please select a role",
+      "passwordRequired": "Password is required",
+      "passwordTooShort": "Password must be at least 8 characters"
+    }
+  },
+  "editUser": {
+    "title": "Edit Staff Profile",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "e.g. Dr. Robert Fox",
+    "email": "Email Address",
+    "emailPlaceholder": "robert.f@clinic.com",
+    "phone": "Phone Number",
+    "phonePlaceholder": "+1 (555) 000-0000",
+    "role": "User Role",
+    "rolePlaceholder": "Select a role",
+    "status": "Account Status",
+    "statusDesc": "Enable or disable system access",
+    "cancel": "Cancel",
+    "save": "Save Changes",
+    "saving": "Saving...",
+    "errors": {
+      "nameRequired": "Full name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email address",
+      "roleRequired": "Please select a role"
+    }
   },
   "title": "Staff Management",
   "stats": {
@@ -30,6 +76,13 @@
       "status": "Status",
       "joinedDate": "Joined Date",
       "action": "Action"
+    },
+    "roles": {
+      "Doctor": "Doctor",
+      "Patient": "Patient",
+      "Receptionist": "Receptionist",
+      "Admin": "Admin",
+      "Technician": "Technician"
     },
     "statuses": {
       "Active": "Active",

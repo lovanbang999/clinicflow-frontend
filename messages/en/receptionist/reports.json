@@ -51,13 +51,13 @@
     "pdf": "Print Report (PDF)"
   },
   "print": {
-    "clinicName": "{brand}",
+    "clinicName": "SMART CLINIC - INTELLECTUAL POLYCLINIC",
     "systemName": "Comprehensive Clinic Management System",
     "reportTitle": "Clinic Revenue & Operations Report",
     "period": "Reporting period:"
   },
   "csvReport": {
-    "header": "REVENUE REPORT - {brand}",
+    "header": "CLINIC REVENUE REPORT (SMART CLINIC)",
     "period": "Reporting period:",
     "totalRevenue": "Total Revenue:",
     "checkIns": "Check-ins:",

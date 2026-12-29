@@ -10,9 +10,8 @@
     "actions": "Thao tác"
   },
   "status": {
-    "pending": "Chưa thu tiền",
-    "inProgress": "Đang thực hiện",
-    "paid": "Đã thu, chờ thực hiện"
+    "pending": "CHỜ KẾT QUẢ",
+    "inProgress": "ĐANG THỰC HIỆN"
   },
   "actions": {
     "enterResult": "Nhập Kết Quả"
