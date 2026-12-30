@@ -1,0 +1,77 @@
+{
+  "subtitle": "Visit {code}, {date}",
+  "back": "Back",
+  "print": "Print",
+  "export": "Export JSON",
+  "exported": "JSON file exported",
+  "open": "Open the consultation",
+  "tabs": {
+    "record": "Record",
+    "prescription": "Prescription",
+    "summary": "Summary",
+    "transfer": "Transfer letter",
+    "log": "Access history"
+  },
+  "paper": "Paper: {name}",
+  "noPrescription": "Nothing was prescribed in this visit.",
+  "status": {
+    "title": "State of the record",
+    "writing": "Not signed yet",
+    "incomplete": "Signed, details missing",
+    "complete": "Signed and complete",
+    "signer": "Signed by",
+    "signedAt": "Signed at",
+    "hash": "Seal",
+    "keep": "Kept until",
+    "notSigned": "Not signed"
+  },
+  "versions": {
+    "title": "Versions of the prescription",
+    "current": "In use",
+    "replaced": "Replaced",
+    "why": "Replaced because: {reason}",
+    "view": "View",
+    "viewLabel": "View prescription {code}",
+    "shown": "Shown"
+  },
+  "missing": {
+    "title": "Missing",
+    "fill": "Complete the details",
+    "desk": "Reception completes these."
+  },
+  "addendum": {
+    "button": "Add",
+    "title": "Add or correct",
+    "text": "The signed part stays as it is. The new text goes below it, with your name and the time.",
+    "kind": "Why?",
+    "kinds": {
+      "more": "More information",
+      "correction": "Correction",
+      "late": "Late result"
+    },
+    "content": "Text",
+    "sign": "Sign",
+    "done": "Addition signed"
+  },
+  "replace": {
+    "button": "Replace",
+    "title": "Replace the prescription",
+    "text": "Prescription {code} is no longer valid, but stays in the record.",
+    "asked": "The pharmacy asks: {question}",
+    "reason": "Why it is replaced",
+    "given": "The old medicine was already handed out.",
+    "told": "The patient was told to stop the old medicine",
+    "tellFirst": "Tell the patient to stop the old medicine first.",
+    "needOne": "A prescription needs at least one medicine.",
+    "incomplete": "{name}: say how to take it.",
+    "same": "Nothing changed yet.",
+    "sign": "Sign",
+    "done": "Prescription replaced",
+    "paid": "The old medicine was paid for. The cashier refunds it and charges the new one."
+  },
+  "log": {
+    "time": "Time",
+    "who": "Who",
+    "what": "What"
+  }
+}

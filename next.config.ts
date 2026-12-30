@@ -22,7 +22,36 @@ const getApiUploadPattern = () => {
 
 const apiUploadPattern = getApiUploadPattern();
 
+/** Old staff addresses, which people bookmarked and emails still contain. */
+const MOVED: [from: string, to: string][] = [
+  ['/receptionist', '/staff/reception'],
+  ['/receptionist/check-in', '/staff/reception'],
+  ['/receptionist/queue', '/staff/reception'],
+  ['/receptionist/walkin-booking', '/staff/reception'],
+  ['/receptionist/labs', '/staff/reception'],
+  ['/receptionist/patients', '/staff/patients'],
+  ['/receptionist/reports', '/staff'],
+  ['/receptionist/billing/:rest*', '/staff/cashier'],
+  ['/doctor', '/staff/doctor'],
+  ['/doctor/consultation/:id', '/staff/doctor'],
+  ['/doctor/examination/:id', '/staff/doctor'],
+  ['/doctor/schedule', '/staff/schedule'],
+  ['/technician', '/staff/lab'],
+  ['/technician/lab-worklist/:rest*', '/staff/lab'],
+  ['/technician/history', '/staff/lab'],
+  ['/admin/patients', '/staff/patients'],
+  ['/admin/schedules', '/staff/schedule'],
+  ['/admin/invoices/:rest*', '/staff/cashier'],
+];
+
 const nextConfig: NextConfig = {
+  redirects: async () =>
+    MOVED.map(([from, to]) => ({
+      source: `/:locale(vi|en|en-XA)${from}`,
+      destination: `/:locale${to}`,
+      // Browsers keep a permanent one, also after the next move
+      permanent: false,
+    })),
   output: 'standalone',
   reactCompiler: true,
   images: {

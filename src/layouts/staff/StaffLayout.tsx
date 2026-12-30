@@ -1,6 +1,7 @@
 'use client';
 
 import { SessionGate } from '@/features/auth/components/SessionGate';
+import { SafetyAlerts } from '@/features/safety/components/SafetyAlerts';
 import { usePathname } from '@/i18n/navigation';
 import { IdleLogout } from './IdleLogout';
 import { PageDenied } from './PageDenied';
@@ -20,6 +21,7 @@ export function StaffLayout({ children }: { children: React.ReactNode }) {
           <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
             <StaffHeader user={user} />
             <main className="flex-1 overflow-y-auto">
+              <SafetyAlerts />
               {canOpenPage(user, path) ? children : <PageDenied key={path} user={user} path={path} />}
             </main>
           </div>

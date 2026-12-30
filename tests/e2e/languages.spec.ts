@@ -5,14 +5,24 @@ import { signInAs } from '../fixtures/signed-in';
 // en-XA is English made 40% longer. It only exists in development, like the test server
 const LOCALES = ['vi', 'en', 'en-XA'] as const;
 const VIETNAMESE = /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
+/** The currency sign is Vietnamese in every language. */
+const withoutCurrency = (text: string) => text.replace(/\d\sđ/g, '');
 
 const PUBLIC_PAGES = ['', '/services', '/doctors', '/about', '/login', '/register', '/staff/login'];
 const STAFF_PAGES: [StaffRole, string][] = [
-  ['RECEPTIONIST', '/receptionist'],
-  ['RECEPTIONIST', '/receptionist/walkin-booking'],
-  ['CASHIER', '/receptionist/billing'],
-  ['DOCTOR', '/doctor'],
-  ['TECHNICIAN', '/technician/lab-worklist'],
+  ['RECEPTIONIST', '/staff/reception'],
+  ['RECEPTIONIST', '/staff/requests'],
+  ['RECEPTIONIST', '/staff/calendar'],
+  ['RECEPTIONIST', '/staff/calls'],
+  ['RECEPTIONIST', '/staff/schedule'],
+  ['RECEPTIONIST', '/staff/patients'],
+  ['CASHIER', '/staff/cashier'],
+  ['NURSE', '/staff/vitals'],
+  ['NURSE', '/staff/procedures'],
+  ['DOCTOR', '/staff/doctor'],
+  ['TECHNICIAN', '/staff/lab'],
+  ['PHARMACIST', '/staff/pharmacy'],
+  ['OWNER', '/staff/approvals'],
   ['OWNER', '/admin/services'],
 ];
 
@@ -70,7 +80,7 @@ for (const locale of LOCALES) {
           await signInAs(page, role);
           await open(page, `/${locale}${path}`);
           await expectNothingCut(page);
-          if (locale === 'en') expect(await page.locator('main').innerText()).not.toMatch(VIETNAMESE);
+          if (locale === 'en') expect(withoutCurrency(await page.locator('main').innerText())).not.toMatch(VIETNAMESE);
           await attachScreenshot(page, info);
         });
       }

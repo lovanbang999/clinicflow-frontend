@@ -1,0 +1,6225 @@
+{
+ "reception": {
+  "/appointments": {
+   "doctors": [
+    {
+     "id": "52304c43-6623-4263-932e-54eafc851782",
+     "fullName": "BS. Bùi Tiến Dũng",
+     "doctorProfile": {
+      "specialties": [
+       "Phục hồi chức năng"
+      ],
+      "consultationFee": "250000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "1a4bbab3-3ec5-4327-83b1-8696adefe7a7",
+     "fullName": "BS. Đặng Minh Thư",
+     "doctorProfile": {
+      "specialties": [
+       "Nhi khoa"
+      ],
+      "consultationFee": "0"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "2e99b6cb-72e6-4363-8c07-bdc6c81b1609",
+     "fullName": "BS. Đỗ Lan Anh",
+     "doctorProfile": {
+      "specialties": [
+       "Dị ứng",
+       "Miễn dịch lâm sàng"
+      ],
+      "consultationFee": "250000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý",
+     "doctorProfile": {
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "consultationFee": "400000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "9ad52bae-95a0-4fa9-9a7e-c0f5b8076b78",
+     "fullName": "BS. Lê Hữu Phước",
+     "doctorProfile": {
+      "specialties": [
+       "Tai Mũi Họng"
+      ],
+      "consultationFee": "0"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "4ed241ba-9990-4134-a90a-098c71a59cb6",
+     "fullName": "BS. Lê Thảo Nguyên",
+     "doctorProfile": {
+      "specialties": [
+       "Hô hấp"
+      ],
+      "consultationFee": "300000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "099e2edf-2714-4480-8398-3e23d955b66e",
+     "fullName": "BS. Lê Thị Bình",
+     "doctorProfile": {
+      "specialties": [
+       "Nội khoa",
+       "Tim mạch"
+      ],
+      "consultationFee": "300000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "df3bb8b1-c751-42e0-9eed-be03b8a19214",
+     "fullName": "BS. Ngô Minh Quân",
+     "doctorProfile": {
+      "specialties": [
+       "Thần kinh"
+      ],
+      "consultationFee": "450000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "c42df699-b398-4539-abae-41007d31afac",
+     "fullName": "BS. Nguyễn Hoàng Nam",
+     "doctorProfile": {
+      "specialties": [
+       "Nha khoa"
+      ],
+      "consultationFee": "300000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "8a67aa1b-0b20-40e5-95b9-7d04dc758a7a",
+     "fullName": "BS. Nguyễn Thanh Hà",
+     "doctorProfile": {
+      "specialties": [
+       "Nội tiết",
+       "Tiểu đường"
+      ],
+      "consultationFee": "350000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "7de3e5ae-1f16-408a-be27-6dcea0894eda",
+     "fullName": "BS. Nguyễn Văn An",
+     "doctorProfile": {
+      "specialties": [
+       "Nội khoa",
+       "Khám sức khỏe tổng quát"
+      ],
+      "consultationFee": "0"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "53d8a7b5-175f-4452-af2e-ae5b037c8139",
+     "fullName": "BS. Phạm Gia Bảo",
+     "doctorProfile": {
+      "specialties": [
+       "Tiêu hóa",
+       "Gan mật"
+      ],
+      "consultationFee": "250000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "39445ba4-93df-443e-a006-8351ff058cc8",
+     "fullName": "BS. Phan Ngọc Mai",
+     "doctorProfile": {
+      "specialties": [
+       "Da liễu",
+       "Thẩm mỹ"
+      ],
+      "consultationFee": "350000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "765e3414-38e0-423d-9bd9-669d1d99a670",
+     "fullName": "BS. Trần Quang Huy",
+     "doctorProfile": {
+      "specialties": [
+       "Tâm lý lâm sàng",
+       "Sức khỏe tâm thần"
+      ],
+      "consultationFee": "500000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "ea54a545-be12-4799-afcb-9da64886e866",
+     "fullName": "BS. Trịnh Thu Hương",
+     "doctorProfile": {
+      "specialties": [
+       "Dinh dưỡng"
+      ],
+      "consultationFee": "200000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "2bc9dac2-2ec2-4b8d-abdd-0094c474cf28",
+     "fullName": "BS. Trương Mỹ Linh",
+     "doctorProfile": {
+      "specialties": [
+       "Nhãn khoa"
+      ],
+      "consultationFee": "250000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    },
+    {
+     "id": "9895373a-5575-4822-8c66-a92cb421d269",
+     "fullName": "BS. Vương Tuyết Mai",
+     "doctorProfile": {
+      "specialties": [
+       "Sản phụ khoa"
+      ],
+      "consultationFee": "300000"
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00",
+       "breakStartTime": null,
+       "breakEndTime": null
+      }
+     ],
+     "offDays": [],
+     "breakTimes": []
+    }
+   ],
+   "bookings": []
+  },
+  "/boards/day": [
+   {
+    "id": "c2cc1265-617a-499e-a7bf-3a75d7e68a59",
+    "code": "V-20261230-0001",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T10:00:34.986Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:34.986Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "4bc3097a-018a-4986-a0f6-f272387bd85f",
+     "patientCode": "BN-2026-0005",
+     "fullName": "Trần Văn Hùng",
+     "dateOfBirth": "1968-04-12T00:00:00.000Z",
+     "gender": "MALE",
+     "phone": "0903111201"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "854441ee-0306-4e9a-9c6d-483489523b77",
+    "code": "V-20261230-0002",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T10:00:35.115Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.115Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "e92487ff-94c9-4dda-81ab-ff2750865deb",
+     "patientCode": "BN-2026-0006",
+     "fullName": "Lê Thu Hằng",
+     "dateOfBirth": "1994-09-02T00:00:00.000Z",
+     "gender": "FEMALE",
+     "phone": "0903111202"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "b40f24b5-579e-4caf-bea8-e8b5375f70cc",
+    "code": "V-20261230-0003",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T10:00:35.314Z",
+    "urgent": false,
+    "priorityReason": "UNDER_6",
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.314Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "c2f18387-b8db-45c0-9df2-d5c36d47d167",
+     "patientCode": "BN-2026-0007",
+     "fullName": "Phạm Gia Bảo",
+     "dateOfBirth": "2023-05-20T00:00:00.000Z",
+     "gender": "MALE",
+     "phone": "0903111203"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "80b2ca27-ccfd-4abf-908b-07ddaa85fddb",
+    "code": "V-20261230-0004",
+    "bookingId": null,
+    "status": "CLINICALLY_FINISHED",
+    "station": "CHECKOUT",
+    "stationSince": "2026-12-30T11:11:49.443Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.476Z",
+    "seenAt": "2026-12-30T11:08:54.914Z",
+    "signedAt": "2026-12-30T11:11:49.443Z",
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "ac8613bc-4c08-49bc-ac28-7d5f66ab82a7",
+     "patientCode": "BN-2026-0008",
+     "fullName": "Đỗ Thị Nga",
+     "dateOfBirth": "1955-11-30T00:00:00.000Z",
+     "gender": "FEMALE",
+     "phone": "0903111204"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "SIGNED",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": "WAITING"
+   },
+   {
+    "id": "44995137-96b8-4814-affc-a969d04745ec",
+    "code": "V-20261230-0005",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_DOCTOR",
+    "stationSince": "2026-12-30T10:00:35.831Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.680Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "b4875099-a48e-401f-8c82-96a356253423",
+     "patientCode": "BN-2026-0009",
+     "fullName": "Vũ Quốc Anh",
+     "dateOfBirth": "1987-01-15T00:00:00.000Z",
+     "gender": "MALE",
+     "phone": "0903111205"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "00a59a5d-047a-4115-9096-ed514991c2bc",
+    "code": "V-20261230-0006",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "DIAGNOSTICS",
+    "stationSince": "2026-12-30T10:00:36.151Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": false,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.880Z",
+    "seenAt": "2026-12-30T10:00:36.071Z",
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "18d7e85c-ef22-4a47-9518-096007d6a4c9",
+     "patientCode": "BN-2026-0010",
+     "fullName": "Hoàng Kim Oanh",
+     "dateOfBirth": "1979-07-07T00:00:00.000Z",
+     "gender": "FEMALE",
+     "phone": "0903111206"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [
+     {
+      "id": "573d1a7a-07f5-4dc1-9b5f-c58c53abb50b",
+      "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+      "serviceName": "Đường huyết đói (FBS)",
+      "progress": "IN_PROGRESS",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     },
+     {
+      "id": "43fbcff0-4ab4-4708-8cce-2dcbb3a3af45",
+      "serviceId": "c69d5ce0-8b53-4894-b839-454fb0a16d29",
+      "serviceName": "Tổng phân tích tế bào máu (CBC)",
+      "progress": "ORDERED",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     },
+     {
+      "id": "16664ac4-de38-4d78-8fa3-5df3f9318f42",
+      "serviceId": "0d7df83a-1608-4c50-941c-c5831454fabe",
+      "serviceName": "Tiêm bắp",
+      "progress": "ORDERED",
+      "performerType": "DOCTOR",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": true,
+       "preparationNotes": null
+      }
+     },
+     {
+      "id": "d09ba5a9-5b82-429e-8754-4c77d9e72a13",
+      "serviceId": "2b1596f9-619a-4749-9c34-9d88e6d2f1f5",
+      "serviceName": "X-quang ngực thẳng",
+      "progress": "ORDERED",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     }
+    ],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "1389b7d7-5995-45b2-a79b-f69b28806172",
+    "code": "V-20261230-0007",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WITH_DOCTOR",
+    "stationSince": "2026-12-30T10:00:36.543Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:36.382Z",
+    "seenAt": "2026-12-30T10:00:36.543Z",
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "099e2edf-2714-4480-8398-3e23d955b66e",
+    "currentDoctorId": "099e2edf-2714-4480-8398-3e23d955b66e",
+    "doctor": {
+     "id": "099e2edf-2714-4480-8398-3e23d955b66e",
+     "fullName": "BS. Lê Thị Bình"
+    },
+    "currentDoctor": {
+     "id": "099e2edf-2714-4480-8398-3e23d955b66e",
+     "fullName": "BS. Lê Thị Bình"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "3813f663-5a99-4554-bd0f-b6c79d0e5b1b",
+     "patientCode": "BN-2026-0011",
+     "fullName": "Bùi Đức Thắng",
+     "dateOfBirth": "1990-03-03T00:00:00.000Z",
+     "gender": "MALE",
+     "phone": "0903111207"
+    },
+    "doctors": [
+     {
+      "doctorId": "099e2edf-2714-4480-8398-3e23d955b66e",
+      "role": "IN_CHARGE",
+      "status": "EXAMINING",
+      "doctor": {
+       "id": "099e2edf-2714-4480-8398-3e23d955b66e",
+       "fullName": "BS. Lê Thị Bình"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+    "code": "V-20261230-0008",
+    "bookingId": null,
+    "status": "CLOSED",
+    "station": "GONE_HOME",
+    "stationSince": "2026-12-30T11:08:41.135Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:36.592Z",
+    "seenAt": "2026-12-30T10:00:36.732Z",
+    "signedAt": "2026-12-30T10:00:36.891Z",
+    "endedAt": "2026-12-30T11:08:41.135Z",
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "9599955e-2d8e-4f06-a56e-3fd014afde1b",
+     "patientCode": "BN-2026-0012",
+     "fullName": "Ngô Thanh Vân",
+     "dateOfBirth": "2001-12-24T00:00:00.000Z",
+     "gender": "FEMALE",
+     "phone": "0903111208"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "SIGNED",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": "DISPENSED"
+   },
+   {
+    "id": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+    "code": "V-20261230-0009",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "DIAGNOSTICS",
+    "stationSince": "2026-12-30T10:00:37.210Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:37.035Z",
+    "seenAt": "2026-12-30T10:00:37.170Z",
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "a79a2f65-10d6-472a-9601-8274cc658cc3",
+     "patientCode": "BN-2026-0013",
+     "fullName": "Đặng Hải Yến",
+     "dateOfBirth": "1984-06-18T00:00:00.000Z",
+     "gender": "FEMALE",
+     "phone": "0903111209"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [
+     {
+      "id": "afa6b02a-5e2c-4813-aa34-a8e3dacf2df1",
+      "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+      "serviceName": "Đường huyết đói (FBS)",
+      "progress": "AWAITING_APPROVAL",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     },
+     {
+      "id": "77cc8fe9-6830-477d-88ae-f8f6e1b6c11c",
+      "serviceId": "d1167682-d7b3-44c9-9a4d-757cc021c749",
+      "serviceName": "Chức năng thận (Ure, Creatinin)",
+      "progress": "ORDERED",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     }
+    ],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "727443a9-b058-4b50-a743-d607f7d21fbd",
+    "code": "V-20261230-0010",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T10:00:37.436Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:37.436Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "5b674e3f-eacb-481e-829b-79eb15829c71",
+     "patientCode": "BN-2026-0014",
+     "fullName": "Mai Tiến Dũng",
+     "dateOfBirth": "1972-10-10T00:00:00.000Z",
+     "gender": "MALE",
+     "phone": "0903111210"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": true,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "24501ac7-c609-4eac-a647-f05085141dde",
+    "code": "V-20261230-0011",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T11:08:41.769Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T11:08:41.769Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": "Ho khan 3 ngày",
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "968653bd-1a91-438b-b267-4897741e2dc8",
+     "patientCode": "BN-2026-0015",
+     "fullName": "Trần Hùng Văn",
+     "dateOfBirth": "1968-04-12T00:00:00.000Z",
+     "gender": "MALE",
+     "phone": "0903111211"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "owes": true,
+    "getsBack": false,
+    "medicineStep": null
+   }
+  ],
+  "/users/public/doctors": {
+   "users": [
+    {
+     "id": "2e99b6cb-72e6-4363-8c07-bdc6c81b1609",
+     "email": "bs.lananh@clinic.com",
+     "fullName": "BS. Đỗ Lan Anh",
+     "phone": "0901112223",
+     "avatar": "/images/avatar-seed/bs-do-lan-anh.webp",
+     "dateOfBirth": null,
+     "gender": "FEMALE",
+     "address": null,
+     "roles": [
+      "DOCTOR"
+     ],
+     "isActive": true,
+     "createdAt": "2026-12-30T09:44:05.736Z",
+     "updatedAt": "2026-12-30T09:44:05.736Z",
+     "doctorProfile": {
+      "specialties": [
+       "Dị ứng",
+       "Miễn dịch lâm sàng"
+      ],
+      "qualifications": [
+       "Thạc sĩ Y khoa"
+      ],
+      "yearsOfExperience": 7,
+      "bio": "Chuyên điều trị các bệnh dị ứng, hen suyễn và các vấn đề miễn dịch hệ thống.",
+      "consultationFee": "250000",
+      "rating": "4.82",
+      "reviewCount": 43,
+      "services": []
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ],
+     "offDays": []
+    },
+    {
+     "id": "staff-1",
+     "email": "bs.hoangquy@clinic.com",
+     "fullName": "BS. Hoàng Quý",
+     "phone": "0903333444",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "dateOfBirth": null,
+     "gender": "MALE",
+     "address": null,
+     "roles": [
+      "DOCTOR"
+     ],
+     "isActive": true,
+     "createdAt": "2026-12-30T09:44:04.799Z",
+     "updatedAt": "2026-12-30T10:58:15.272Z",
+     "doctorProfile": {
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "qualifications": [
+       "Bác sĩ CK2"
+      ],
+      "yearsOfExperience": 20,
+      "bio": "Chuyên gia đầu ngành về chấn thương chỉnh hình với hơn 20 năm kinh nghiệm phẫu thuật.",
+      "consultationFee": "400000",
+      "rating": "4.96",
+      "reviewCount": 129,
+      "services": [
+       {
+        "service": {
+         "id": "98dd140a-7373-40c5-a6d7-42d643c5a570",
+         "name": "Khám xương khớp",
+         "categoryId": "cb72ba8e-0e2f-4793-bdff-299f65274da6",
+         "durationMinutes": 30,
+         "price": "400000"
+        }
+       }
+      ]
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ],
+     "offDays": []
+    }
+   ],
+   "pagination": {
+    "total": 17,
+    "page": 1,
+    "limit": 100,
+    "totalPages": 1
+   }
+  },
+  "/patients": [
+   {
+    "id": "3813f663-5a99-4554-bd0f-b6c79d0e5b1b",
+    "patientCode": "BN-2026-0011",
+    "fullName": "Bùi Đức Thắng",
+    "dateOfBirth": "1990-03-03T00:00:00.000Z",
+    "gender": "MALE",
+    "phone": "0903111207",
+    "nationalId": null,
+    "address": null,
+    "isGuest": true,
+    "createdAt": "2026-12-30T10:00:34.827Z",
+    "lastVisit": "2026-12-30T00:00:00.000Z",
+    "oldCodes": []
+   }
+  ]
+ },
+ "cashier": {
+  "/cash-shifts/current": {
+   "shift": {
+    "id": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "number": "CA261230-0001",
+    "cashierId": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "status": "OPEN",
+    "openedAt": "2026-12-30T10:00:34.946Z",
+    "openingCash": 0,
+    "expectedOpening": 0,
+    "openingNote": "Đầu ca",
+    "closedAt": null,
+    "denominations": null,
+    "countedCash": null,
+    "expectedCash": null,
+    "countedTransfer": null,
+    "expectedTransfer": null,
+    "countedCard": null,
+    "expectedCard": null,
+    "differenceReason": null,
+    "leftInDrawer": null,
+    "receiverId": null,
+    "receivedAt": null
+   },
+   "totals": {
+    "cash": 4202000,
+    "transfer": 0,
+    "card": 0,
+    "payments": 13,
+    "refunds": 0
+   },
+   "expectedCash": 4202000,
+   "expectedOpening": 0
+  },
+  "/tax-invoices": [],
+  "/cash-shifts/receipts": [
+   {
+    "id": "4a3fdb7e-c4e6-412b-a138-267277cf74d0",
+    "number": "PT261230-0013",
+    "visitId": "80b2ca27-ccfd-4abf-908b-07ddaa85fddb",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 20000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T11:12:37.824Z",
+    "idempotencyKey": "9f965245-e4a3-4dce-913c-218896121aa1",
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 500000,
+    "lines": [
+     {
+      "id": "06fe3974-be1f-4a71-b286-6783f85ecf60",
+      "receiptId": "4a3fdb7e-c4e6-412b-a138-267277cf74d0",
+      "chargeId": "daca5b14-553c-4859-a7a2-9fe9dd7cd428",
+      "name": "Paracetamol 500mg",
+      "quantity": 10,
+      "listPrice": 20000,
+      "discount": 0,
+      "amount": 20000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "80b2ca27-ccfd-4abf-908b-07ddaa85fddb",
+     "code": "V-20261230-0004",
+     "patientProfile": {
+      "fullName": "Đỗ Thị Nga",
+      "patientCode": "BN-2026-0008"
+     }
+    },
+    "printCount": 1
+   },
+   {
+    "id": "c87cf454-8a6d-4796-ac40-67b0ea04cb40",
+    "number": "PT261230-0012",
+    "visitId": "c2cc1265-617a-499e-a7bf-3a75d7e68a59",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 400000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T11:08:41.176Z",
+    "idempotencyKey": "70b3fe2d-00ee-4eab-bfd5-efa8d7242728",
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 500000,
+    "lines": [
+     {
+      "id": "627080ee-1b40-4c1d-8cc9-fb64b373b8ea",
+      "receiptId": "c87cf454-8a6d-4796-ac40-67b0ea04cb40",
+      "chargeId": "d729a447-2c4b-4c62-8048-352e7c6b9978",
+      "name": "Phí khám",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "c2cc1265-617a-499e-a7bf-3a75d7e68a59",
+     "code": "V-20261230-0001",
+     "patientProfile": {
+      "fullName": "Trần Văn Hùng",
+      "patientCode": "BN-2026-0005"
+     }
+    },
+    "printCount": 1
+   },
+   {
+    "id": "928fe4bb-aaf3-422f-ba66-9b9468b99244",
+    "number": "PT261230-0011",
+    "visitId": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 240000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:37.275Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "13c81469-e535-4488-806a-6ab762f82165",
+      "receiptId": "928fe4bb-aaf3-422f-ba66-9b9468b99244",
+      "chargeId": "9f80c1ac-3483-4bc3-9248-b3fb3bb16e83",
+      "name": "Đường huyết đói (FBS)",
+      "quantity": 1,
+      "listPrice": 80000,
+      "discount": 0,
+      "amount": 80000,
+      "taxLine": null
+     },
+     {
+      "id": "6d976c31-9990-4fc9-8901-026cdd791784",
+      "receiptId": "928fe4bb-aaf3-422f-ba66-9b9468b99244",
+      "chargeId": "43e59d58-a793-4103-bb6d-bbfded030e0c",
+      "name": "Chức năng thận (Ure, Creatinin)",
+      "quantity": 1,
+      "listPrice": 160000,
+      "discount": 0,
+      "amount": 160000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+     "code": "V-20261230-0009",
+     "patientProfile": {
+      "fullName": "Đặng Hải Yến",
+      "patientCode": "BN-2026-0013"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "1d3bfcee-7599-4a4e-8852-58aa2e63cd0d",
+    "number": "PT261230-0010",
+    "visitId": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 400000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:37.090Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "8f613b70-266f-4b8f-b9cc-521bed2835a1",
+      "receiptId": "1d3bfcee-7599-4a4e-8852-58aa2e63cd0d",
+      "chargeId": "08d001ad-0389-475c-bc1c-a1ed7a92acae",
+      "name": "Phí khám",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+     "code": "V-20261230-0009",
+     "patientProfile": {
+      "fullName": "Đặng Hải Yến",
+      "patientCode": "BN-2026-0013"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "00fbd686-c1bf-4d97-8424-76a27e6afc7b",
+    "number": "PT261230-0009",
+    "visitId": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 12000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:36.995Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "fac5ecef-591a-4117-9b86-2e85b4240dd0",
+      "receiptId": "00fbd686-c1bf-4d97-8424-76a27e6afc7b",
+      "chargeId": "431af1e0-afe2-4214-acef-e47c4cb64e1f",
+      "name": "Paracetamol 500mg",
+      "quantity": 6,
+      "listPrice": 12000,
+      "discount": 0,
+      "amount": 12000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+     "code": "V-20261230-0008",
+     "patientProfile": {
+      "fullName": "Ngô Thanh Vân",
+      "patientCode": "BN-2026-0012"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "5e6d594a-c286-46d9-ae3f-590edf2992bf",
+    "number": "PT261230-0008",
+    "visitId": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 400000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:36.650Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "f8503c5e-d846-4829-b92d-fff559ad0a2c",
+      "receiptId": "5e6d594a-c286-46d9-ae3f-590edf2992bf",
+      "chargeId": "c11bb8bf-d9d3-494a-994e-402f0de0b215",
+      "name": "Phí khám",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+     "code": "V-20261230-0008",
+     "patientProfile": {
+      "fullName": "Ngô Thanh Vân",
+      "patientCode": "BN-2026-0012"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "3b908824-2049-4a99-afa1-c3b96848ea03",
+    "number": "PT261230-0007",
+    "visitId": "1389b7d7-5995-45b2-a79b-f69b28806172",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 300000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:36.453Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "85c81df1-8d61-431f-adf9-c69a1a4720f0",
+      "receiptId": "3b908824-2049-4a99-afa1-c3b96848ea03",
+      "chargeId": "e8a80626-2f62-488e-b074-14f4105bf924",
+      "name": "Phí khám",
+      "quantity": 1,
+      "listPrice": 300000,
+      "discount": 0,
+      "amount": 300000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "1389b7d7-5995-45b2-a79b-f69b28806172",
+     "code": "V-20261230-0007",
+     "patientProfile": {
+      "fullName": "Bùi Đức Thắng",
+      "patientCode": "BN-2026-0011"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "55151907-2f91-4187-9dbb-c50f0467aa31",
+    "number": "PT261230-0006",
+    "visitId": "00a59a5d-047a-4115-9096-ed514991c2bc",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 430000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:36.300Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "fe148d9d-f004-47b8-b6bb-c21472f45c16",
+      "receiptId": "55151907-2f91-4187-9dbb-c50f0467aa31",
+      "chargeId": "26228ef6-ded4-4501-864b-301e8f316b34",
+      "name": "Đường huyết đói (FBS)",
+      "quantity": 1,
+      "listPrice": 80000,
+      "discount": 0,
+      "amount": 80000,
+      "taxLine": null
+     },
+     {
+      "id": "d30c0f30-3692-425e-ad8d-01c3d5a1518b",
+      "receiptId": "55151907-2f91-4187-9dbb-c50f0467aa31",
+      "chargeId": "0cb1e5a0-6679-4163-922f-00bb0bd11293",
+      "name": "Tổng phân tích tế bào máu (CBC)",
+      "quantity": 1,
+      "listPrice": 150000,
+      "discount": 0,
+      "amount": 150000,
+      "taxLine": null
+     },
+     {
+      "id": "2986f666-0dbc-427b-af62-6ae50bc164ef",
+      "receiptId": "55151907-2f91-4187-9dbb-c50f0467aa31",
+      "chargeId": "85e9596c-13af-4025-8ca7-299f2c62530f",
+      "name": "Tiêm bắp",
+      "quantity": 1,
+      "listPrice": 50000,
+      "discount": 0,
+      "amount": 50000,
+      "taxLine": null
+     },
+     {
+      "id": "6268313e-c31f-4c9d-b8b9-81a183db24e2",
+      "receiptId": "55151907-2f91-4187-9dbb-c50f0467aa31",
+      "chargeId": "47b13e15-d843-4dd6-8b16-45d74e055943",
+      "name": "X-quang ngực thẳng",
+      "quantity": 1,
+      "listPrice": 150000,
+      "discount": 0,
+      "amount": 150000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "00a59a5d-047a-4115-9096-ed514991c2bc",
+     "code": "V-20261230-0006",
+     "patientProfile": {
+      "fullName": "Hoàng Kim Oanh",
+      "patientCode": "BN-2026-0010"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "63b0956d-545b-4332-a183-ba92b9c5c75f",
+    "number": "PT261230-0005",
+    "visitId": "00a59a5d-047a-4115-9096-ed514991c2bc",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 400000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:35.961Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "790e499a-1077-4da1-ab46-ea8ad338c384",
+      "receiptId": "63b0956d-545b-4332-a183-ba92b9c5c75f",
+      "chargeId": "985add7d-ba26-4e4f-8de1-dcf6fd962a03",
+      "name": "Phí khám",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "00a59a5d-047a-4115-9096-ed514991c2bc",
+     "code": "V-20261230-0006",
+     "patientProfile": {
+      "fullName": "Hoàng Kim Oanh",
+      "patientCode": "BN-2026-0010"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "fb274b19-a80c-4cd2-b133-4cab61556c41",
+    "number": "PT261230-0004",
+    "visitId": "44995137-96b8-4814-affc-a969d04745ec",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 400000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:35.758Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "0ecb2606-cda1-426d-b85b-88314b093c61",
+      "receiptId": "fb274b19-a80c-4cd2-b133-4cab61556c41",
+      "chargeId": "e33ba95b-52d1-4cf3-8645-e117d7b20fe0",
+      "name": "Phí khám",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "44995137-96b8-4814-affc-a969d04745ec",
+     "code": "V-20261230-0005",
+     "patientProfile": {
+      "fullName": "Vũ Quốc Anh",
+      "patientCode": "BN-2026-0009"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "d8efe3f7-ea6d-47f7-b461-333e9ce15a7d",
+    "number": "PT261230-0003",
+    "visitId": "80b2ca27-ccfd-4abf-908b-07ddaa85fddb",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 400000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:35.557Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "c931779d-3acb-4706-835b-8295d2addf5b",
+      "receiptId": "d8efe3f7-ea6d-47f7-b461-333e9ce15a7d",
+      "chargeId": "b5e54cff-ed79-4082-915f-cad0e0c07492",
+      "name": "Phí khám",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "80b2ca27-ccfd-4abf-908b-07ddaa85fddb",
+     "code": "V-20261230-0004",
+     "patientProfile": {
+      "fullName": "Đỗ Thị Nga",
+      "patientCode": "BN-2026-0008"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "b1c226ed-e605-46cf-9f7e-1d8c8ab20028",
+    "number": "PT261230-0002",
+    "visitId": "b40f24b5-579e-4caf-bea8-e8b5375f70cc",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 400000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:35.423Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "2350dd55-a37d-4ac8-917f-b1baba0dc04f",
+      "receiptId": "b1c226ed-e605-46cf-9f7e-1d8c8ab20028",
+      "chargeId": "07e2ccc7-2ca8-4dd6-8f4b-f6cc6194dcf6",
+      "name": "Phí khám",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "b40f24b5-579e-4caf-bea8-e8b5375f70cc",
+     "code": "V-20261230-0003",
+     "patientProfile": {
+      "fullName": "Phạm Gia Bảo",
+      "patientCode": "BN-2026-0007"
+     }
+    },
+    "printCount": 0
+   },
+   {
+    "id": "9919e0a6-91db-4c85-ad1b-048dce295862",
+    "number": "PT261230-0001",
+    "visitId": "854441ee-0306-4e9a-9c6d-483489523b77",
+    "kind": "PAYMENT",
+    "method": "CASH",
+    "amount": 400000,
+    "transactionRef": null,
+    "note": null,
+    "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "createdAt": "2026-12-30T10:00:35.247Z",
+    "idempotencyKey": null,
+    "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "cashGiven": 2000000,
+    "lines": [
+     {
+      "id": "24621d88-4cc8-4bf1-bbd4-8ff5e836ccb0",
+      "receiptId": "9919e0a6-91db-4c85-ad1b-048dce295862",
+      "chargeId": "1c8920cf-0d1a-428d-8c52-ff8efd449dbd",
+      "name": "Phí khám",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "taxLine": null
+     }
+    ],
+    "createdBy": {
+     "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "fullName": "Phạm Thu Hà"
+    },
+    "visit": {
+     "id": "854441ee-0306-4e9a-9c6d-483489523b77",
+     "code": "V-20261230-0002",
+     "patientProfile": {
+      "fullName": "Lê Thu Hằng",
+      "patientCode": "BN-2026-0006"
+     }
+    },
+    "printCount": 0
+   }
+  ],
+  "/cash-shifts": [
+   {
+    "id": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+    "number": "CA261230-0001",
+    "cashierId": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+    "status": "OPEN",
+    "openedAt": "2026-12-30T10:00:34.946Z",
+    "openingCash": 0,
+    "expectedOpening": 0,
+    "openingNote": "Đầu ca",
+    "closedAt": null,
+    "denominations": null,
+    "countedCash": null,
+    "expectedCash": null,
+    "countedTransfer": null,
+    "expectedTransfer": null,
+    "countedCard": null,
+    "expectedCard": null,
+    "differenceReason": null,
+    "leftInDrawer": null,
+    "receiverId": null,
+    "receivedAt": null,
+    "cashier": "Phạm Thu Hà",
+    "receiver": null
+   }
+  ],
+  "/boards/cashier": [
+   {
+    "id": "727443a9-b058-4b50-a743-d607f7d21fbd",
+    "code": "V-20261230-0010",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T10:00:37.436Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:37.436Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "5b674e3f-eacb-481e-829b-79eb15829c71",
+     "patientCode": "BN-2026-0014",
+     "fullName": "Mai Tiến Dũng",
+     "dateOfBirth": "1972-10-10T00:00:00.000Z",
+     "gender": "MALE"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "dueAmount": 200000,
+    "refundAmount": 0,
+    "owes": true,
+    "getsBack": false,
+    "medicineStep": null,
+    "discountRequests": []
+   },
+   {
+    "id": "24501ac7-c609-4eac-a647-f05085141dde",
+    "code": "V-20261230-0011",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T11:08:41.769Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T11:08:41.769Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "968653bd-1a91-438b-b267-4897741e2dc8",
+     "patientCode": "BN-2026-0015",
+     "fullName": "Trần Hùng Văn",
+     "dateOfBirth": "1968-04-12T00:00:00.000Z",
+     "gender": "MALE"
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {},
+    "dueAmount": 400000,
+    "refundAmount": 0,
+    "owes": true,
+    "getsBack": false,
+    "medicineStep": null,
+    "discountRequests": []
+   }
+  ],
+  "/visits/flow-config": {
+   "payBefore": true,
+   "vitals": true,
+   "approveResults": true,
+   "pharmacy": true,
+   "procedures": true,
+   "outsideLab": true,
+   "followUpFeePercent": 50,
+   "followUpGraceDays": 3,
+   "secondDoctorFeePercent": 100,
+   "cashierMaxDiscount": 20
+  },
+  "/visits/24501ac7-c609-4eac-a647-f05085141dde": {
+   "id": "24501ac7-c609-4eac-a647-f05085141dde",
+   "code": "V-20261230-0011",
+   "bookingId": null,
+   "patientProfileId": "968653bd-1a91-438b-b267-4897741e2dc8",
+   "doctorId": "staff-1",
+   "currentDoctorId": "staff-1",
+   "visitDate": "2026-12-30T00:00:00.000Z",
+   "status": "OPEN",
+   "station": "WAITING_VITALS",
+   "stationSince": "2026-12-30T11:08:41.769Z",
+   "urgent": false,
+   "priorityReason": null,
+   "pausedAt": null,
+   "missedCalls": 0,
+   "directService": false,
+   "arrivedAt": "2026-12-30T11:08:41.769Z",
+   "seenAt": null,
+   "signedAt": null,
+   "endedAt": null,
+   "endReason": null,
+   "version": 0,
+   "createdById": "e8a38ae9-4fe9-4e78-ba6d-4ee8b69324cc",
+   "createdAt": "2026-12-30T11:08:41.769Z",
+   "updatedAt": "2026-12-30T11:08:41.769Z",
+   "doctor": {
+    "id": "staff-1",
+    "fullName": "BS. Hoàng Quý"
+   },
+   "currentDoctor": {
+    "id": "staff-1",
+    "fullName": "BS. Hoàng Quý"
+   },
+   "booking": null,
+   "patientProfile": {
+    "id": "968653bd-1a91-438b-b267-4897741e2dc8",
+    "patientCode": "BN-2026-0015",
+    "fullName": "Trần Hùng Văn",
+    "dateOfBirth": "1968-04-12T00:00:00.000Z",
+    "gender": "MALE",
+    "allergiesAskedAt": null
+   },
+   "doctors": [
+    {
+     "id": "ec9a5ac5-ecdb-4c0f-a66a-29010a8e8714",
+     "visitId": "24501ac7-c609-4eac-a647-f05085141dde",
+     "doctorId": "staff-1",
+     "role": "IN_CHARGE",
+     "status": "WAITING",
+     "seen": false,
+     "invitedById": null,
+     "signedAt": null,
+     "createdAt": "2026-12-30T11:08:41.774Z",
+     "updatedAt": "2026-12-30T11:08:41.774Z",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     }
+    }
+   ],
+   "orders": [],
+   "discountRequests": [],
+   "medicineQuestions": [],
+   "charges": [
+    {
+     "id": "40a8d7fd-c4c2-40a7-971a-410468afb4f8",
+     "visitId": "24501ac7-c609-4eac-a647-f05085141dde",
+     "kind": "CONSULTATION",
+     "refId": "staff-1",
+     "name": "Phí khám",
+     "quantity": 1,
+     "listPrice": 400000,
+     "discount": 0,
+     "discountReason": null,
+     "discountById": null,
+     "amount": 400000,
+     "status": "UNPAID",
+     "refundDue": false,
+     "invoiceItemId": "5d918041-184d-458c-8457-077b5abbfcf5",
+     "createdAt": "2026-12-30T11:08:41.777Z",
+     "updatedAt": "2026-12-30T11:08:41.807Z"
+    }
+   ],
+   "receipts": [],
+   "medicalRecord": {
+    "id": "6f63f991-cb37-44e6-9156-29c5bba73060",
+    "bookingId": null,
+    "visitId": "24501ac7-c609-4eac-a647-f05085141dde",
+    "patientProfileId": "968653bd-1a91-438b-b267-4897741e2dc8",
+    "doctorId": "staff-1",
+    "visitStep": "SYMPTOMS_TAKEN",
+    "version": 0,
+    "symptomsAt": null,
+    "followUpDate": null,
+    "orderedAt": null,
+    "diagnosedAt": null,
+    "prescribedAt": null,
+    "isFinalized": false,
+    "createdAt": "2026-12-30T11:08:41.772Z",
+    "updatedAt": "2026-12-30T11:08:41.772Z",
+    "retention": "ORDINARY",
+    "signedAt": null,
+    "signedById": null,
+    "retainUntil": null,
+    "allPrescriptions": []
+   }
+  }
+ },
+ "vitals": {
+  "/visits/flow-config": {
+   "payBefore": true,
+   "vitals": true,
+   "approveResults": true,
+   "pharmacy": true,
+   "procedures": true,
+   "outsideLab": true,
+   "followUpFeePercent": 50,
+   "followUpGraceDays": 3,
+   "secondDoctorFeePercent": 100,
+   "cashierMaxDiscount": 20
+  },
+  "/boards/day": [
+   {
+    "id": "c2cc1265-617a-499e-a7bf-3a75d7e68a59",
+    "code": "V-20261230-0001",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T10:00:34.986Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:34.986Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "4bc3097a-018a-4986-a0f6-f272387bd85f",
+     "patientCode": "BN-2026-0005",
+     "fullName": "Trần Văn Hùng",
+     "dateOfBirth": "1968-04-12T00:00:00.000Z",
+     "gender": "MALE",
+     "allergyStatus": "UNKNOWN",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": null,
+     "diastolic": null,
+     "heartRate": null,
+     "temperature": null,
+     "spO2": null,
+     "respiratoryRate": null,
+     "weightKg": null,
+     "heightCm": null
+    },
+    "unusualVitals": [],
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "854441ee-0306-4e9a-9c6d-483489523b77",
+    "code": "V-20261230-0002",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T10:00:35.115Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.115Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "e92487ff-94c9-4dda-81ab-ff2750865deb",
+     "patientCode": "BN-2026-0006",
+     "fullName": "Lê Thu Hằng",
+     "dateOfBirth": "1994-09-02T00:00:00.000Z",
+     "gender": "FEMALE",
+     "allergyStatus": "NONE",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": null,
+     "diastolic": null,
+     "heartRate": null,
+     "temperature": null,
+     "spO2": null,
+     "respiratoryRate": null,
+     "weightKg": null,
+     "heightCm": null
+    },
+    "unusualVitals": [],
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "b40f24b5-579e-4caf-bea8-e8b5375f70cc",
+    "code": "V-20261230-0003",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T10:00:35.314Z",
+    "urgent": false,
+    "priorityReason": "UNDER_6",
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.314Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "c2f18387-b8db-45c0-9df2-d5c36d47d167",
+     "patientCode": "BN-2026-0007",
+     "fullName": "Phạm Gia Bảo",
+     "dateOfBirth": "2023-05-20T00:00:00.000Z",
+     "gender": "MALE",
+     "allergyStatus": "UNKNOWN",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": null,
+     "diastolic": null,
+     "heartRate": null,
+     "temperature": null,
+     "spO2": null,
+     "respiratoryRate": null,
+     "weightKg": null,
+     "heightCm": null
+    },
+    "unusualVitals": [],
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "80b2ca27-ccfd-4abf-908b-07ddaa85fddb",
+    "code": "V-20261230-0004",
+    "bookingId": null,
+    "status": "CLINICALLY_FINISHED",
+    "station": "CHECKOUT",
+    "stationSince": "2026-12-30T11:11:49.443Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.476Z",
+    "seenAt": "2026-12-30T11:08:54.914Z",
+    "signedAt": "2026-12-30T11:11:49.443Z",
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "ac8613bc-4c08-49bc-ac28-7d5f66ab82a7",
+     "patientCode": "BN-2026-0008",
+     "fullName": "Đỗ Thị Nga",
+     "dateOfBirth": "1955-11-30T00:00:00.000Z",
+     "gender": "FEMALE",
+     "allergyStatus": "KNOWN",
+     "allergyList": [
+      {
+       "substance": "Penicillin",
+       "reaction": "Nổi mẩn"
+      }
+     ]
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "SIGNED",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": 168,
+     "diastolic": 96,
+     "heartRate": 76,
+     "temperature": "36.7",
+     "spO2": 98,
+     "respiratoryRate": 16,
+     "weightKg": "62",
+     "heightCm": "165"
+    },
+    "unusualVitals": [
+     "systolic",
+     "diastolic"
+    ],
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": "WAITING"
+   },
+   {
+    "id": "44995137-96b8-4814-affc-a969d04745ec",
+    "code": "V-20261230-0005",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_DOCTOR",
+    "stationSince": "2026-12-30T10:00:35.831Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.680Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "b4875099-a48e-401f-8c82-96a356253423",
+     "patientCode": "BN-2026-0009",
+     "fullName": "Vũ Quốc Anh",
+     "dateOfBirth": "1987-01-15T00:00:00.000Z",
+     "gender": "MALE",
+     "allergyStatus": "NONE",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": 122,
+     "diastolic": 78,
+     "heartRate": 76,
+     "temperature": "36.7",
+     "spO2": 98,
+     "respiratoryRate": 16,
+     "weightKg": "62",
+     "heightCm": "165"
+    },
+    "unusualVitals": [],
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "00a59a5d-047a-4115-9096-ed514991c2bc",
+    "code": "V-20261230-0006",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "DIAGNOSTICS",
+    "stationSince": "2026-12-30T10:00:36.151Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": false,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:35.880Z",
+    "seenAt": "2026-12-30T10:00:36.071Z",
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "18d7e85c-ef22-4a47-9518-096007d6a4c9",
+     "patientCode": "BN-2026-0010",
+     "fullName": "Hoàng Kim Oanh",
+     "dateOfBirth": "1979-07-07T00:00:00.000Z",
+     "gender": "FEMALE",
+     "allergyStatus": "NONE",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [
+     {
+      "id": "573d1a7a-07f5-4dc1-9b5f-c58c53abb50b",
+      "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+      "serviceName": "Đường huyết đói (FBS)",
+      "progress": "IN_PROGRESS",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     },
+     {
+      "id": "43fbcff0-4ab4-4708-8cce-2dcbb3a3af45",
+      "serviceId": "c69d5ce0-8b53-4894-b839-454fb0a16d29",
+      "serviceName": "Tổng phân tích tế bào máu (CBC)",
+      "progress": "ORDERED",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     },
+     {
+      "id": "16664ac4-de38-4d78-8fa3-5df3f9318f42",
+      "serviceId": "0d7df83a-1608-4c50-941c-c5831454fabe",
+      "serviceName": "Tiêm bắp",
+      "progress": "ORDERED",
+      "performerType": "DOCTOR",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": true,
+       "preparationNotes": null
+      }
+     },
+     {
+      "id": "d09ba5a9-5b82-429e-8754-4c77d9e72a13",
+      "serviceId": "2b1596f9-619a-4749-9c34-9d88e6d2f1f5",
+      "serviceName": "X-quang ngực thẳng",
+      "progress": "ORDERED",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     }
+    ],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": 122,
+     "diastolic": 78,
+     "heartRate": 76,
+     "temperature": "36.7",
+     "spO2": 98,
+     "respiratoryRate": 16,
+     "weightKg": "62",
+     "heightCm": "165"
+    },
+    "unusualVitals": [],
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "1389b7d7-5995-45b2-a79b-f69b28806172",
+    "code": "V-20261230-0007",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WITH_DOCTOR",
+    "stationSince": "2026-12-30T10:00:36.543Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:36.382Z",
+    "seenAt": "2026-12-30T10:00:36.543Z",
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "099e2edf-2714-4480-8398-3e23d955b66e",
+    "currentDoctorId": "099e2edf-2714-4480-8398-3e23d955b66e",
+    "doctor": {
+     "id": "099e2edf-2714-4480-8398-3e23d955b66e",
+     "fullName": "BS. Lê Thị Bình"
+    },
+    "currentDoctor": {
+     "id": "099e2edf-2714-4480-8398-3e23d955b66e",
+     "fullName": "BS. Lê Thị Bình"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "3813f663-5a99-4554-bd0f-b6c79d0e5b1b",
+     "patientCode": "BN-2026-0011",
+     "fullName": "Bùi Đức Thắng",
+     "dateOfBirth": "1990-03-03T00:00:00.000Z",
+     "gender": "MALE",
+     "allergyStatus": "NONE",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "099e2edf-2714-4480-8398-3e23d955b66e",
+      "role": "IN_CHARGE",
+      "status": "EXAMINING",
+      "doctor": {
+       "id": "099e2edf-2714-4480-8398-3e23d955b66e",
+       "fullName": "BS. Lê Thị Bình"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": 122,
+     "diastolic": 78,
+     "heartRate": 76,
+     "temperature": "36.7",
+     "spO2": 98,
+     "respiratoryRate": 16,
+     "weightKg": "62",
+     "heightCm": "165"
+    },
+    "unusualVitals": [],
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+    "code": "V-20261230-0008",
+    "bookingId": null,
+    "status": "CLOSED",
+    "station": "GONE_HOME",
+    "stationSince": "2026-12-30T11:08:41.135Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:36.592Z",
+    "seenAt": "2026-12-30T10:00:36.732Z",
+    "signedAt": "2026-12-30T10:00:36.891Z",
+    "endedAt": "2026-12-30T11:08:41.135Z",
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "9599955e-2d8e-4f06-a56e-3fd014afde1b",
+     "patientCode": "BN-2026-0012",
+     "fullName": "Ngô Thanh Vân",
+     "dateOfBirth": "2001-12-24T00:00:00.000Z",
+     "gender": "FEMALE",
+     "allergyStatus": "NONE",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "SIGNED",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": 122,
+     "diastolic": 78,
+     "heartRate": 76,
+     "temperature": "36.7",
+     "spO2": 98,
+     "respiratoryRate": 16,
+     "weightKg": "62",
+     "heightCm": "165"
+    },
+    "unusualVitals": [],
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": "DISPENSED"
+   },
+   {
+    "id": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+    "code": "V-20261230-0009",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "DIAGNOSTICS",
+    "stationSince": "2026-12-30T10:00:37.210Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:37.035Z",
+    "seenAt": "2026-12-30T10:00:37.170Z",
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "a79a2f65-10d6-472a-9601-8274cc658cc3",
+     "patientCode": "BN-2026-0013",
+     "fullName": "Đặng Hải Yến",
+     "dateOfBirth": "1984-06-18T00:00:00.000Z",
+     "gender": "FEMALE",
+     "allergyStatus": "NONE",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [
+     {
+      "id": "afa6b02a-5e2c-4813-aa34-a8e3dacf2df1",
+      "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+      "serviceName": "Đường huyết đói (FBS)",
+      "progress": "AWAITING_APPROVAL",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     },
+     {
+      "id": "77cc8fe9-6830-477d-88ae-f8f6e1b6c11c",
+      "serviceId": "d1167682-d7b3-44c9-9a4d-757cc021c749",
+      "serviceName": "Chức năng thận (Ure, Creatinin)",
+      "progress": "ORDERED",
+      "performerType": "TECHNICIAN",
+      "sentOutTo": null,
+      "expectedAt": null,
+      "service": {
+       "isProcedure": false,
+       "preparationNotes": null
+      }
+     }
+    ],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": 122,
+     "diastolic": 78,
+     "heartRate": 76,
+     "temperature": "36.7",
+     "spO2": 98,
+     "respiratoryRate": 16,
+     "weightKg": "62",
+     "heightCm": "165"
+    },
+    "unusualVitals": [],
+    "owes": false,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "727443a9-b058-4b50-a743-d607f7d21fbd",
+    "code": "V-20261230-0010",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T10:00:37.436Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T10:00:37.436Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": null,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "5b674e3f-eacb-481e-829b-79eb15829c71",
+     "patientCode": "BN-2026-0014",
+     "fullName": "Mai Tiến Dũng",
+     "dateOfBirth": "1972-10-10T00:00:00.000Z",
+     "gender": "MALE",
+     "allergyStatus": "UNKNOWN",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": null,
+     "diastolic": null,
+     "heartRate": null,
+     "temperature": null,
+     "spO2": null,
+     "respiratoryRate": null,
+     "weightKg": null,
+     "heightCm": null
+    },
+    "unusualVitals": [],
+    "owes": true,
+    "getsBack": false,
+    "medicineStep": null
+   },
+   {
+    "id": "24501ac7-c609-4eac-a647-f05085141dde",
+    "code": "V-20261230-0011",
+    "bookingId": null,
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "stationSince": "2026-12-30T11:08:41.769Z",
+    "urgent": false,
+    "priorityReason": null,
+    "pregnant": null,
+    "pausedAt": null,
+    "missedCalls": 0,
+    "directService": false,
+    "arrivedAt": "2026-12-30T11:08:41.769Z",
+    "seenAt": null,
+    "signedAt": null,
+    "endedAt": null,
+    "endReason": null,
+    "patientNotes": "Ho khan 3 ngày",
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "doctorId": "staff-1",
+    "currentDoctorId": "staff-1",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "currentDoctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "booking": null,
+    "patientProfile": {
+     "id": "968653bd-1a91-438b-b267-4897741e2dc8",
+     "patientCode": "BN-2026-0015",
+     "fullName": "Trần Hùng Văn",
+     "dateOfBirth": "1968-04-12T00:00:00.000Z",
+     "gender": "MALE",
+     "allergyStatus": "UNKNOWN",
+     "allergyList": []
+    },
+    "doctors": [
+     {
+      "doctorId": "staff-1",
+      "role": "IN_CHARGE",
+      "status": "WAITING",
+      "doctor": {
+       "id": "staff-1",
+       "fullName": "BS. Hoàng Quý"
+      }
+     }
+    ],
+    "orders": [],
+    "medicineQuestions": [],
+    "vitals": {
+     "systolic": null,
+     "diastolic": null,
+     "heartRate": null,
+     "temperature": null,
+     "spO2": null,
+     "respiratoryRate": null,
+     "weightKg": null,
+     "heightCm": null
+    },
+    "unusualVitals": [],
+    "owes": true,
+    "getsBack": false,
+    "medicineStep": null
+   }
+  ]
+ },
+ "queue": {
+  "/safety/alerts": {
+   "critical": [
+    {
+     "id": "2786f8f2-a790-498f-b5df-9038dacdaf64",
+     "orderId": "afa6b02a-5e2c-4813-aa34-a8e3dacf2df1",
+     "visitId": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+     "doctorId": "staff-1",
+     "finding": "Glucose: 1.9 mmol/L",
+     "raisedAt": "2026-12-30T10:00:37.381Z",
+     "raisedById": "b65e8f06-ae57-4ea3-a37a-fe9d93c2cf62",
+     "calledAt": null,
+     "calledById": null,
+     "calledTo": null,
+     "calledHow": null,
+     "readBack": false,
+     "acknowledgedAt": null,
+     "acknowledgedById": null,
+     "action": null,
+     "escalatedAt": "2026-12-30T10:11:00.003Z",
+     "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+     "serviceName": "Đường huyết đói (FBS)",
+     "patientName": "Đặng Hải Yến",
+     "isMine": true
+    }
+   ],
+   "diseases": [
+    {
+     "id": "49e1055a-e69e-435b-9f28-733657d3094f",
+     "visitId": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+     "code": "A97.9",
+     "name": "Sốt xuất huyết Dengue",
+     "detectedById": "staff-1",
+     "reportedAt": null,
+     "reportedById": null,
+     "reportedHow": null,
+     "withdrawnAt": null,
+     "visit": {
+      "id": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+      "code": "V-20261230-0008",
+      "doctorId": "staff-1",
+      "patientProfile": {
+       "id": "9599955e-2d8e-4f06-a56e-3fd014afde1b",
+       "fullName": "Ngô Thanh Vân",
+       "patientCode": "BN-2026-0012"
+      }
+     },
+     "detectedAt": "2026-12-30T10:00:36.924Z",
+     "dueAt": "2026-12-31T10:00:36.924Z",
+     "isUrgent": false
+    }
+   ],
+   "severeIncidents": []
+  },
+  "/service-requests/to-review": [],
+  "/boards/doctor": {
+   "visits": [
+    {
+     "id": "b40f24b5-579e-4caf-bea8-e8b5375f70cc",
+     "code": "V-20261230-0003",
+     "bookingId": null,
+     "status": "OPEN",
+     "station": "WAITING_VITALS",
+     "stationSince": "2026-12-30T10:00:35.314Z",
+     "urgent": false,
+     "priorityReason": "UNDER_6",
+     "pregnant": null,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T10:00:35.314Z",
+     "seenAt": null,
+     "signedAt": null,
+     "endedAt": null,
+     "endReason": null,
+     "patientNotes": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "c2f18387-b8db-45c0-9df2-d5c36d47d167",
+      "patientCode": "BN-2026-0007",
+      "fullName": "Phạm Gia Bảo",
+      "dateOfBirth": "2023-05-20T00:00:00.000Z",
+      "gender": "MALE",
+      "phone": "0903111203",
+      "allergyStatus": "UNKNOWN",
+      "allergyList": []
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "WAITING",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": null,
+      "diastolic": null,
+      "heartRate": null,
+      "temperature": null,
+      "spO2": null,
+      "respiratoryRate": null,
+      "weightKg": null,
+      "heightCm": null
+     },
+     "unusualVitals": [],
+     "dueAmount": 0,
+     "refundAmount": 0,
+     "owes": false,
+     "getsBack": false,
+     "medicineStep": null,
+     "place": 0
+    },
+    {
+     "id": "c2cc1265-617a-499e-a7bf-3a75d7e68a59",
+     "code": "V-20261230-0001",
+     "bookingId": null,
+     "status": "OPEN",
+     "station": "WAITING_VITALS",
+     "stationSince": "2026-12-30T10:00:34.986Z",
+     "urgent": false,
+     "priorityReason": null,
+     "pregnant": null,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T10:00:34.986Z",
+     "seenAt": null,
+     "signedAt": null,
+     "endedAt": null,
+     "endReason": null,
+     "patientNotes": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "4bc3097a-018a-4986-a0f6-f272387bd85f",
+      "patientCode": "BN-2026-0005",
+      "fullName": "Trần Văn Hùng",
+      "dateOfBirth": "1968-04-12T00:00:00.000Z",
+      "gender": "MALE",
+      "phone": "0903111201",
+      "allergyStatus": "UNKNOWN",
+      "allergyList": []
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "WAITING",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": null,
+      "diastolic": null,
+      "heartRate": null,
+      "temperature": null,
+      "spO2": null,
+      "respiratoryRate": null,
+      "weightKg": null,
+      "heightCm": null
+     },
+     "unusualVitals": [],
+     "dueAmount": 0,
+     "refundAmount": 0,
+     "owes": false,
+     "getsBack": false,
+     "medicineStep": null,
+     "place": 1
+    },
+    {
+     "id": "854441ee-0306-4e9a-9c6d-483489523b77",
+     "code": "V-20261230-0002",
+     "bookingId": null,
+     "status": "OPEN",
+     "station": "WAITING_VITALS",
+     "stationSince": "2026-12-30T10:00:35.115Z",
+     "urgent": false,
+     "priorityReason": null,
+     "pregnant": null,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T10:00:35.115Z",
+     "seenAt": null,
+     "signedAt": null,
+     "endedAt": null,
+     "endReason": null,
+     "patientNotes": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "e92487ff-94c9-4dda-81ab-ff2750865deb",
+      "patientCode": "BN-2026-0006",
+      "fullName": "Lê Thu Hằng",
+      "dateOfBirth": "1994-09-02T00:00:00.000Z",
+      "gender": "FEMALE",
+      "phone": "0903111202",
+      "allergyStatus": "NONE",
+      "allergyList": []
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "WAITING",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": null,
+      "diastolic": null,
+      "heartRate": null,
+      "temperature": null,
+      "spO2": null,
+      "respiratoryRate": null,
+      "weightKg": null,
+      "heightCm": null
+     },
+     "unusualVitals": [],
+     "dueAmount": 0,
+     "refundAmount": 0,
+     "owes": false,
+     "getsBack": false,
+     "medicineStep": null,
+     "place": 2
+    },
+    {
+     "id": "00a59a5d-047a-4115-9096-ed514991c2bc",
+     "code": "V-20261230-0006",
+     "bookingId": null,
+     "status": "OPEN",
+     "station": "DIAGNOSTICS",
+     "stationSince": "2026-12-30T10:00:36.151Z",
+     "urgent": false,
+     "priorityReason": null,
+     "pregnant": false,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T10:00:35.880Z",
+     "seenAt": "2026-12-30T10:00:36.071Z",
+     "signedAt": null,
+     "endedAt": null,
+     "endReason": null,
+     "patientNotes": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "18d7e85c-ef22-4a47-9518-096007d6a4c9",
+      "patientCode": "BN-2026-0010",
+      "fullName": "Hoàng Kim Oanh",
+      "dateOfBirth": "1979-07-07T00:00:00.000Z",
+      "gender": "FEMALE",
+      "phone": "0903111206",
+      "allergyStatus": "NONE",
+      "allergyList": []
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "WAITING",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [
+      {
+       "id": "573d1a7a-07f5-4dc1-9b5f-c58c53abb50b",
+       "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+       "serviceName": "Đường huyết đói (FBS)",
+       "progress": "IN_PROGRESS",
+       "performerType": "TECHNICIAN",
+       "sentOutTo": null,
+       "expectedAt": null,
+       "service": {
+        "isProcedure": false,
+        "preparationNotes": null
+       }
+      },
+      {
+       "id": "43fbcff0-4ab4-4708-8cce-2dcbb3a3af45",
+       "serviceId": "c69d5ce0-8b53-4894-b839-454fb0a16d29",
+       "serviceName": "Tổng phân tích tế bào máu (CBC)",
+       "progress": "ORDERED",
+       "performerType": "TECHNICIAN",
+       "sentOutTo": null,
+       "expectedAt": null,
+       "service": {
+        "isProcedure": false,
+        "preparationNotes": null
+       }
+      },
+      {
+       "id": "16664ac4-de38-4d78-8fa3-5df3f9318f42",
+       "serviceId": "0d7df83a-1608-4c50-941c-c5831454fabe",
+       "serviceName": "Tiêm bắp",
+       "progress": "ORDERED",
+       "performerType": "DOCTOR",
+       "sentOutTo": null,
+       "expectedAt": null,
+       "service": {
+        "isProcedure": true,
+        "preparationNotes": null
+       }
+      },
+      {
+       "id": "d09ba5a9-5b82-429e-8754-4c77d9e72a13",
+       "serviceId": "2b1596f9-619a-4749-9c34-9d88e6d2f1f5",
+       "serviceName": "X-quang ngực thẳng",
+       "progress": "ORDERED",
+       "performerType": "TECHNICIAN",
+       "sentOutTo": null,
+       "expectedAt": null,
+       "service": {
+        "isProcedure": false,
+        "preparationNotes": null
+       }
+      }
+     ],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": 122,
+      "diastolic": 78,
+      "heartRate": 76,
+      "temperature": "36.7",
+      "spO2": 98,
+      "respiratoryRate": 16,
+      "weightKg": "62",
+      "heightCm": "165"
+     },
+     "unusualVitals": [],
+     "dueAmount": 0,
+     "refundAmount": 0,
+     "owes": false,
+     "getsBack": false,
+     "medicineStep": null,
+     "place": 3
+    },
+    {
+     "id": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+     "code": "V-20261230-0009",
+     "bookingId": null,
+     "status": "OPEN",
+     "station": "DIAGNOSTICS",
+     "stationSince": "2026-12-30T10:00:37.210Z",
+     "urgent": false,
+     "priorityReason": null,
+     "pregnant": null,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T10:00:37.035Z",
+     "seenAt": "2026-12-30T10:00:37.170Z",
+     "signedAt": null,
+     "endedAt": null,
+     "endReason": null,
+     "patientNotes": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "a79a2f65-10d6-472a-9601-8274cc658cc3",
+      "patientCode": "BN-2026-0013",
+      "fullName": "Đặng Hải Yến",
+      "dateOfBirth": "1984-06-18T00:00:00.000Z",
+      "gender": "FEMALE",
+      "phone": "0903111209",
+      "allergyStatus": "NONE",
+      "allergyList": []
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "WAITING",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [
+      {
+       "id": "afa6b02a-5e2c-4813-aa34-a8e3dacf2df1",
+       "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+       "serviceName": "Đường huyết đói (FBS)",
+       "progress": "AWAITING_APPROVAL",
+       "performerType": "TECHNICIAN",
+       "sentOutTo": null,
+       "expectedAt": null,
+       "service": {
+        "isProcedure": false,
+        "preparationNotes": null
+       }
+      },
+      {
+       "id": "77cc8fe9-6830-477d-88ae-f8f6e1b6c11c",
+       "serviceId": "d1167682-d7b3-44c9-9a4d-757cc021c749",
+       "serviceName": "Chức năng thận (Ure, Creatinin)",
+       "progress": "ORDERED",
+       "performerType": "TECHNICIAN",
+       "sentOutTo": null,
+       "expectedAt": null,
+       "service": {
+        "isProcedure": false,
+        "preparationNotes": null
+       }
+      }
+     ],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": 122,
+      "diastolic": 78,
+      "heartRate": 76,
+      "temperature": "36.7",
+      "spO2": 98,
+      "respiratoryRate": 16,
+      "weightKg": "62",
+      "heightCm": "165"
+     },
+     "unusualVitals": [],
+     "dueAmount": 0,
+     "refundAmount": 0,
+     "owes": false,
+     "getsBack": false,
+     "medicineStep": null,
+     "place": 4
+    },
+    {
+     "id": "727443a9-b058-4b50-a743-d607f7d21fbd",
+     "code": "V-20261230-0010",
+     "bookingId": null,
+     "status": "OPEN",
+     "station": "WAITING_VITALS",
+     "stationSince": "2026-12-30T10:00:37.436Z",
+     "urgent": false,
+     "priorityReason": null,
+     "pregnant": null,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T10:00:37.436Z",
+     "seenAt": null,
+     "signedAt": null,
+     "endedAt": null,
+     "endReason": null,
+     "patientNotes": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "5b674e3f-eacb-481e-829b-79eb15829c71",
+      "patientCode": "BN-2026-0014",
+      "fullName": "Mai Tiến Dũng",
+      "dateOfBirth": "1972-10-10T00:00:00.000Z",
+      "gender": "MALE",
+      "phone": "0903111210",
+      "allergyStatus": "UNKNOWN",
+      "allergyList": []
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "WAITING",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": null,
+      "diastolic": null,
+      "heartRate": null,
+      "temperature": null,
+      "spO2": null,
+      "respiratoryRate": null,
+      "weightKg": null,
+      "heightCm": null
+     },
+     "unusualVitals": [],
+     "dueAmount": 200000,
+     "refundAmount": 0,
+     "owes": true,
+     "getsBack": false,
+     "medicineStep": null,
+     "place": 5
+    },
+    {
+     "id": "24501ac7-c609-4eac-a647-f05085141dde",
+     "code": "V-20261230-0011",
+     "bookingId": null,
+     "status": "OPEN",
+     "station": "WAITING_VITALS",
+     "stationSince": "2026-12-30T11:08:41.769Z",
+     "urgent": false,
+     "priorityReason": null,
+     "pregnant": null,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T11:08:41.769Z",
+     "seenAt": null,
+     "signedAt": null,
+     "endedAt": null,
+     "endReason": null,
+     "patientNotes": "Ho khan 3 ngày",
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "968653bd-1a91-438b-b267-4897741e2dc8",
+      "patientCode": "BN-2026-0015",
+      "fullName": "Trần Hùng Văn",
+      "dateOfBirth": "1968-04-12T00:00:00.000Z",
+      "gender": "MALE",
+      "phone": "0903111211",
+      "allergyStatus": "UNKNOWN",
+      "allergyList": []
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "WAITING",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": null,
+      "diastolic": null,
+      "heartRate": null,
+      "temperature": null,
+      "spO2": null,
+      "respiratoryRate": null,
+      "weightKg": null,
+      "heightCm": null
+     },
+     "unusualVitals": [],
+     "dueAmount": 400000,
+     "refundAmount": 0,
+     "owes": true,
+     "getsBack": false,
+     "medicineStep": null,
+     "place": 6
+    },
+    {
+     "id": "80b2ca27-ccfd-4abf-908b-07ddaa85fddb",
+     "code": "V-20261230-0004",
+     "bookingId": null,
+     "status": "CLINICALLY_FINISHED",
+     "station": "CHECKOUT",
+     "stationSince": "2026-12-30T11:11:49.443Z",
+     "urgent": false,
+     "priorityReason": null,
+     "pregnant": null,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T10:00:35.476Z",
+     "seenAt": "2026-12-30T11:08:54.914Z",
+     "signedAt": "2026-12-30T11:11:49.443Z",
+     "endedAt": null,
+     "endReason": null,
+     "patientNotes": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "ac8613bc-4c08-49bc-ac28-7d5f66ab82a7",
+      "patientCode": "BN-2026-0008",
+      "fullName": "Đỗ Thị Nga",
+      "dateOfBirth": "1955-11-30T00:00:00.000Z",
+      "gender": "FEMALE",
+      "phone": "0903111204",
+      "allergyStatus": "KNOWN",
+      "allergyList": [
+       {
+        "substance": "Penicillin",
+        "reaction": "Nổi mẩn"
+       }
+      ]
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "SIGNED",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": 168,
+      "diastolic": 96,
+      "heartRate": 76,
+      "temperature": "36.7",
+      "spO2": 98,
+      "respiratoryRate": 16,
+      "weightKg": "62",
+      "heightCm": "165"
+     },
+     "unusualVitals": [
+      "systolic",
+      "diastolic"
+     ],
+     "dueAmount": 0,
+     "refundAmount": 0,
+     "owes": false,
+     "getsBack": false,
+     "medicineStep": "WAITING",
+     "place": 7
+    },
+    {
+     "id": "44995137-96b8-4814-affc-a969d04745ec",
+     "code": "V-20261230-0005",
+     "bookingId": null,
+     "status": "OPEN",
+     "station": "WITH_DOCTOR",
+     "stationSince": "2026-12-30T11:12:43.911Z",
+     "urgent": false,
+     "priorityReason": null,
+     "pregnant": null,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T10:00:35.680Z",
+     "seenAt": "2026-12-30T11:12:43.911Z",
+     "signedAt": null,
+     "endedAt": null,
+     "endReason": null,
+     "patientNotes": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "b4875099-a48e-401f-8c82-96a356253423",
+      "patientCode": "BN-2026-0009",
+      "fullName": "Vũ Quốc Anh",
+      "dateOfBirth": "1987-01-15T00:00:00.000Z",
+      "gender": "MALE",
+      "phone": "0903111205",
+      "allergyStatus": "NONE",
+      "allergyList": []
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "EXAMINING",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": 122,
+      "diastolic": 78,
+      "heartRate": 76,
+      "temperature": "36.7",
+      "spO2": 98,
+      "respiratoryRate": 16,
+      "weightKg": "62",
+      "heightCm": "165"
+     },
+     "unusualVitals": [],
+     "dueAmount": 0,
+     "refundAmount": 0,
+     "owes": false,
+     "getsBack": false,
+     "medicineStep": null,
+     "place": 8
+    },
+    {
+     "id": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+     "code": "V-20261230-0008",
+     "bookingId": null,
+     "status": "CLOSED",
+     "station": "GONE_HOME",
+     "stationSince": "2026-12-30T11:08:41.135Z",
+     "urgent": false,
+     "priorityReason": null,
+     "pregnant": null,
+     "pausedAt": null,
+     "missedCalls": 0,
+     "directService": false,
+     "arrivedAt": "2026-12-30T10:00:36.592Z",
+     "seenAt": "2026-12-30T10:00:36.732Z",
+     "signedAt": "2026-12-30T10:00:36.891Z",
+     "endedAt": "2026-12-30T11:08:41.135Z",
+     "endReason": null,
+     "patientNotes": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "doctorId": "staff-1",
+     "currentDoctorId": "staff-1",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "currentDoctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "booking": null,
+     "patientProfile": {
+      "id": "9599955e-2d8e-4f06-a56e-3fd014afde1b",
+      "patientCode": "BN-2026-0012",
+      "fullName": "Ngô Thanh Vân",
+      "dateOfBirth": "2001-12-24T00:00:00.000Z",
+      "gender": "FEMALE",
+      "phone": "0903111208",
+      "allergyStatus": "NONE",
+      "allergyList": []
+     },
+     "doctors": [
+      {
+       "doctorId": "staff-1",
+       "role": "IN_CHARGE",
+       "status": "SIGNED",
+       "doctor": {
+        "id": "staff-1",
+        "fullName": "BS. Hoàng Quý"
+       }
+      }
+     ],
+     "orders": [],
+     "medicineQuestions": [],
+     "vitals": {
+      "systolic": 122,
+      "diastolic": 78,
+      "heartRate": 76,
+      "temperature": "36.7",
+      "spO2": 98,
+      "respiratoryRate": 16,
+      "weightKg": "62",
+      "heightCm": "165"
+     },
+     "unusualVitals": [],
+     "dueAmount": 0,
+     "refundAmount": 0,
+     "owes": false,
+     "getsBack": false,
+     "medicineStep": "DISPENSED",
+     "place": null
+    }
+   ],
+   "lateResults": [],
+   "alerts": [
+    {
+     "id": "2786f8f2-a790-498f-b5df-9038dacdaf64",
+     "orderId": "afa6b02a-5e2c-4813-aa34-a8e3dacf2df1",
+     "visitId": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+     "finding": "Glucose: 1.9 mmol/L",
+     "raisedAt": "2026-12-30T10:00:37.381Z"
+    }
+   ]
+  },
+  "/visits/44995137-96b8-4814-affc-a969d04745ec": {
+   "id": "44995137-96b8-4814-affc-a969d04745ec",
+   "code": "V-20261230-0005",
+   "bookingId": null,
+   "patientProfileId": "b4875099-a48e-401f-8c82-96a356253423",
+   "doctorId": "staff-1",
+   "currentDoctorId": "staff-1",
+   "visitDate": "2026-12-30T00:00:00.000Z",
+   "status": "OPEN",
+   "station": "WITH_DOCTOR",
+   "stationSince": "2026-12-30T11:12:43.911Z",
+   "urgent": false,
+   "priorityReason": null,
+   "pregnant": null,
+   "pausedAt": null,
+   "missedCalls": 0,
+   "patientNotes": null,
+   "directService": false,
+   "arrivedAt": "2026-12-30T10:00:35.680Z",
+   "seenAt": "2026-12-30T11:12:43.911Z",
+   "signedAt": null,
+   "endedAt": null,
+   "endReason": null,
+   "version": 3,
+   "createdById": "e8a38ae9-4fe9-4e78-ba6d-4ee8b69324cc",
+   "createdAt": "2026-12-30T10:00:35.680Z",
+   "updatedAt": "2026-12-30T11:12:43.911Z",
+   "doctor": {
+    "id": "staff-1",
+    "fullName": "BS. Hoàng Quý"
+   },
+   "currentDoctor": {
+    "id": "staff-1",
+    "fullName": "BS. Hoàng Quý"
+   },
+   "booking": null,
+   "patientProfile": {
+    "id": "b4875099-a48e-401f-8c82-96a356253423",
+    "patientCode": "BN-2026-0009",
+    "fullName": "Vũ Quốc Anh",
+    "dateOfBirth": "1987-01-15T00:00:00.000Z",
+    "gender": "MALE",
+    "phone": "0903111205",
+    "address": null,
+    "nationalId": null,
+    "occupation": null,
+    "ethnicity": null,
+    "familyHistory": null,
+    "nationality": null,
+    "relatives": [],
+    "allergyStatus": "NONE",
+    "allergiesAskedAt": "2026-12-30T10:00:35.795Z",
+    "allergyList": []
+   },
+   "doctors": [
+    {
+     "id": "cfd79985-4d2a-41b5-abe1-b24608c91ce2",
+     "visitId": "44995137-96b8-4814-affc-a969d04745ec",
+     "doctorId": "staff-1",
+     "role": "IN_CHARGE",
+     "status": "EXAMINING",
+     "seen": true,
+     "invitedById": null,
+     "signedAt": null,
+     "createdAt": "2026-12-30T10:00:35.683Z",
+     "updatedAt": "2026-12-30T11:12:43.916Z",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "referralQuestion": null,
+     "opinion": null
+    }
+   ],
+   "orders": [],
+   "discountRequests": [],
+   "diseaseReports": [],
+   "medicineQuestions": [],
+   "charges": [
+    {
+     "id": "e33ba95b-52d1-4cf3-8645-e117d7b20fe0",
+     "visitId": "44995137-96b8-4814-affc-a969d04745ec",
+     "kind": "CONSULTATION",
+     "refId": "staff-1",
+     "name": "Phí khám",
+     "quantity": 1,
+     "listPrice": 400000,
+     "discount": 0,
+     "discountReason": null,
+     "discountById": null,
+     "amount": 400000,
+     "status": "PAID",
+     "refundDue": false,
+     "invoiceItemId": "e36245cc-953a-4460-97c2-93d6035571d7",
+     "createdAt": "2026-12-30T10:00:35.685Z",
+     "updatedAt": "2026-12-30T10:00:35.752Z"
+    }
+   ],
+   "receipts": [
+    {
+     "id": "fb274b19-a80c-4cd2-b133-4cab61556c41",
+     "number": "PT261230-0004",
+     "visitId": "44995137-96b8-4814-affc-a969d04745ec",
+     "kind": "PAYMENT",
+     "method": "CASH",
+     "amount": 400000,
+     "transactionRef": null,
+     "note": null,
+     "createdById": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+     "createdAt": "2026-12-30T10:00:35.758Z",
+     "idempotencyKey": null,
+     "shiftId": "bd04d2fb-7846-4ff9-9806-1ba46ec8b51b",
+     "cashGiven": 2000000,
+     "lines": [
+      {
+       "id": "0ecb2606-cda1-426d-b85b-88314b093c61",
+       "receiptId": "fb274b19-a80c-4cd2-b133-4cab61556c41",
+       "chargeId": "e33ba95b-52d1-4cf3-8645-e117d7b20fe0",
+       "name": "Phí khám",
+       "quantity": 1,
+       "listPrice": 400000,
+       "discount": 0,
+       "amount": 400000
+      }
+     ],
+     "createdBy": {
+      "id": "f5d22f16-2fd2-47e7-a87a-776f2e113b12",
+      "fullName": "Phạm Thu Hà"
+     },
+     "_count": {
+      "prints": 0
+     }
+    }
+   ],
+   "medicalRecord": {
+    "id": "d86f7ac8-7ad4-4482-9bab-d4413588a793",
+    "bookingId": null,
+    "visitId": "44995137-96b8-4814-affc-a969d04745ec",
+    "patientProfileId": "b4875099-a48e-401f-8c82-96a356253423",
+    "doctorId": "staff-1",
+    "visitStep": "SYMPTOMS_TAKEN",
+    "version": 0,
+    "bloodPressure": "122/78",
+    "heartRate": 76,
+    "temperature": "36.7",
+    "spO2": 98,
+    "weightKg": "62",
+    "heightCm": "165",
+    "bmi": "22.8",
+    "chiefComplaint": null,
+    "additionalSymptoms": null,
+    "clinicalFindings": null,
+    "doctorNotes": null,
+    "medicalHistory": null,
+    "allergies": null,
+    "symptomsAt": null,
+    "diagnosisCode": null,
+    "diagnosisName": null,
+    "treatmentPlan": null,
+    "followUpDate": null,
+    "followUpNote": null,
+    "orderedAt": null,
+    "diagnosedAt": null,
+    "prescribedAt": null,
+    "isFinalized": false,
+    "createdAt": "2026-12-30T10:00:35.681Z",
+    "updatedAt": "2026-12-30T10:00:35.845Z",
+    "illnessHistory": null,
+    "familyHistory": null,
+    "respiratoryRate": 16,
+    "organExam": null,
+    "preliminaryDiagnosis": null,
+    "secondaryDiagnoses": null,
+    "advice": null,
+    "outcome": null,
+    "transferTo": null,
+    "transferReason": null,
+    "retention": "ORDINARY",
+    "signedAt": null,
+    "signedById": null,
+    "retainUntil": null,
+    "systolic": 122,
+    "diastolic": 78,
+    "transferLetter": null,
+    "prescription": null,
+    "snapshot": null,
+    "addenda": [],
+    "allPrescriptions": []
+   },
+   "unusualVitals": []
+  },
+  "/medical-records/patient/b4875099-a48e-401f-8c82-96a356253423/history": {
+   "patientProfile": {
+    "id": "b4875099-a48e-401f-8c82-96a356253423",
+    "patientCode": "BN-2026-0009",
+    "fullName": "Vũ Quốc Anh",
+    "dateOfBirth": "1987-01-15T00:00:00.000Z",
+    "gender": "MALE",
+    "phone": "0903111205",
+    "bloodType": null,
+    "allergies": null,
+    "chronicConditions": null
+   },
+   "visits": [
+    {
+     "id": "d86f7ac8-7ad4-4482-9bab-d4413588a793",
+     "bookingId": null,
+     "visitId": "44995137-96b8-4814-affc-a969d04745ec",
+     "patientProfileId": "b4875099-a48e-401f-8c82-96a356253423",
+     "doctorId": "staff-1",
+     "visitStep": "SYMPTOMS_TAKEN",
+     "version": 0,
+     "bloodPressure": "122/78",
+     "heartRate": 76,
+     "temperature": "36.7",
+     "spO2": 98,
+     "weightKg": "62",
+     "heightCm": "165",
+     "bmi": "22.8",
+     "chiefComplaint": null,
+     "additionalSymptoms": null,
+     "clinicalFindings": null,
+     "doctorNotes": null,
+     "medicalHistory": null,
+     "allergies": null,
+     "symptomsAt": null,
+     "diagnosisCode": null,
+     "diagnosisName": null,
+     "treatmentPlan": null,
+     "followUpDate": null,
+     "followUpNote": null,
+     "orderedAt": null,
+     "diagnosedAt": null,
+     "prescribedAt": null,
+     "isFinalized": false,
+     "createdAt": "2026-12-30T10:00:35.681Z",
+     "updatedAt": "2026-12-30T10:00:35.845Z",
+     "illnessHistory": null,
+     "familyHistory": null,
+     "respiratoryRate": 16,
+     "organExam": null,
+     "preliminaryDiagnosis": null,
+     "secondaryDiagnoses": null,
+     "advice": null,
+     "outcome": null,
+     "transferTo": null,
+     "transferReason": null,
+     "retention": "ORDINARY",
+     "signedAt": null,
+     "signedById": null,
+     "retainUntil": null,
+     "systolic": 122,
+     "diastolic": 78,
+     "transferLetter": null,
+     "booking": null,
+     "visitServiceOrders": [],
+     "prescription": null,
+     "labOrders": []
+    }
+   ],
+   "pagination": {
+    "total": 1,
+    "page": 1,
+    "limit": 4,
+    "totalPages": 1
+   },
+   "items": [
+    {
+     "id": "d86f7ac8-7ad4-4482-9bab-d4413588a793",
+     "bookingId": null,
+     "visitId": "44995137-96b8-4814-affc-a969d04745ec",
+     "patientProfileId": "b4875099-a48e-401f-8c82-96a356253423",
+     "doctorId": "staff-1",
+     "visitStep": "SYMPTOMS_TAKEN",
+     "version": 0,
+     "bloodPressure": "122/78",
+     "heartRate": 76,
+     "temperature": "36.7",
+     "spO2": 98,
+     "weightKg": "62",
+     "heightCm": "165",
+     "bmi": "22.8",
+     "chiefComplaint": null,
+     "additionalSymptoms": null,
+     "clinicalFindings": null,
+     "doctorNotes": null,
+     "medicalHistory": null,
+     "allergies": null,
+     "symptomsAt": null,
+     "diagnosisCode": null,
+     "diagnosisName": null,
+     "treatmentPlan": null,
+     "followUpDate": null,
+     "followUpNote": null,
+     "orderedAt": null,
+     "diagnosedAt": null,
+     "prescribedAt": null,
+     "isFinalized": false,
+     "createdAt": "2026-12-30T10:00:35.681Z",
+     "updatedAt": "2026-12-30T10:00:35.845Z",
+     "illnessHistory": null,
+     "familyHistory": null,
+     "respiratoryRate": 16,
+     "organExam": null,
+     "preliminaryDiagnosis": null,
+     "secondaryDiagnoses": null,
+     "advice": null,
+     "outcome": null,
+     "transferTo": null,
+     "transferReason": null,
+     "retention": "ORDINARY",
+     "signedAt": null,
+     "signedById": null,
+     "retainUntil": null,
+     "systolic": 122,
+     "diastolic": 78,
+     "transferLetter": null,
+     "booking": null,
+     "visitServiceOrders": [],
+     "prescription": null,
+     "labOrders": []
+    }
+   ]
+  },
+  "/visits/44995137-96b8-4814-affc-a969d04745ec/missing": {
+   "required": [
+    "chiefComplaint",
+    "illnessHistory",
+    "exam",
+    "diagnosis",
+    "outcome"
+   ],
+   "advised": [
+    "nationalId",
+    "address",
+    "medicalHistory",
+    "treatmentPlan"
+   ],
+   "interactions": [],
+   "notifiable": []
+  },
+  "/medical-records/medicines": [
+   {
+    "id": "4149acf4-7d93-44f5-ac92-55ed49c49729",
+    "code": "MED-PARA-500",
+    "genericName": "Paracetamol",
+    "brandName": "Hapacol 500mg",
+    "concentration": "500mg",
+    "dosageForm": "Viên nén",
+    "defaultUnit": "viên",
+    "defaultPrice": "2000",
+    "isActive": true,
+    "stockQuantity": 994,
+    "notes": null,
+    "registrationNumber": null,
+    "ingredients": null,
+    "sideEffects": null,
+    "warnings": null,
+    "manufacturerBrand": null,
+    "country": null,
+    "imagePath": null,
+    "imageUrl": null,
+    "sourceUrl": null,
+    "sourceSite": null,
+    "usage": null,
+    "uses": null,
+    "createdAt": "2026-12-30T09:44:10.067Z",
+    "updatedAt": "2026-12-30T09:44:10.067Z"
+   }
+  ],
+  "/medical-records/icd10": [
+   {
+    "id": "f4d737f6-5a0e-4b42-8dab-b7be2b9418ed",
+    "code": "J02.9",
+    "name": "Viêm họng cấp, không đặc hiệu",
+    "nameEn": "Acute pharyngitis, unspecified",
+    "createdAt": "2026-12-30T09:44:09.941Z",
+    "updatedAt": "2026-12-30T09:44:09.941Z"
+   }
+  ]
+ },
+ "pharmacy": {
+  "/safety/alerts": {
+   "critical": [],
+   "diseases": [],
+   "severeIncidents": []
+  },
+  "/stock": [
+   {
+    "id": "5823e390-89e7-41cb-92a9-7d246f2324c8",
+    "code": "MED-AML-5",
+    "genericName": "Amlodipine",
+    "brandName": "Amlor",
+    "concentration": "5mg",
+    "defaultUnit": "viên",
+    "batches": [
+     {
+      "id": "35bc5ecb-84c1-43f4-a4b0-dc4897520898",
+      "medicineId": "5823e390-89e7-41cb-92a9-7d246f2324c8",
+      "lot": "S0001",
+      "expiry": "2027-02-03T00:00:00.000Z",
+      "quantity": 40,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.108Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "SOON"
+     },
+     {
+      "id": "ae2f73dc-102d-4ac6-8b70-43eebef59a5e",
+      "medicineId": "5823e390-89e7-41cb-92a9-7d246f2324c8",
+      "lot": "A0001",
+      "expiry": "2028-02-23T00:00:00.000Z",
+      "quantity": 400,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.069Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "OK"
+     }
+    ],
+    "usable": 440,
+    "isLow": false
+   },
+   {
+    "id": "053f1ad6-49d8-4252-bf1b-538a8581c610",
+    "code": "MED-AMOX-500",
+    "genericName": "Amoxicillin",
+    "brandName": "Amoxicillin 500mg",
+    "concentration": "500mg",
+    "defaultUnit": "viên",
+    "batches": [
+     {
+      "id": "c16b6ca1-087c-4cd7-aade-d2837cb88c54",
+      "medicineId": "053f1ad6-49d8-4252-bf1b-538a8581c610",
+      "lot": "A0002",
+      "expiry": "2028-02-24T00:00:00.000Z",
+      "quantity": 500,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.069Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "OK"
+     }
+    ],
+    "usable": 500,
+    "isLow": false
+   },
+   {
+    "id": "cf8c7156-c7c7-4011-b34a-c59d630a1f27",
+    "code": "MED-IBU-400",
+    "genericName": "Ibuprofen",
+    "brandName": "Gofen 400",
+    "concentration": "400mg",
+    "defaultUnit": "viên",
+    "batches": [
+     {
+      "id": "6e716eff-1f8d-419f-ada5-ff20bd13caea",
+      "medicineId": "cf8c7156-c7c7-4011-b34a-c59d630a1f27",
+      "lot": "A0003",
+      "expiry": "2028-02-25T00:00:00.000Z",
+      "quantity": 300,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.069Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "OK"
+     }
+    ],
+    "usable": 300,
+    "isLow": false
+   },
+   {
+    "id": "e9a74fb3-bcbc-4480-9116-73d2b2618eb6",
+    "code": "MED-MET-500",
+    "genericName": "Metformin",
+    "brandName": "Glucophage",
+    "concentration": "500mg",
+    "defaultUnit": "viên",
+    "batches": [
+     {
+      "id": "56fa61aa-6763-4608-8a96-c0e1e9bd2f03",
+      "medicineId": "e9a74fb3-bcbc-4480-9116-73d2b2618eb6",
+      "lot": "S0004",
+      "expiry": "2027-02-06T00:00:00.000Z",
+      "quantity": 40,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.126Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "SOON"
+     },
+     {
+      "id": "28381a9a-91f2-441b-b5a1-22ba7607171c",
+      "medicineId": "e9a74fb3-bcbc-4480-9116-73d2b2618eb6",
+      "lot": "A0004",
+      "expiry": "2028-02-26T00:00:00.000Z",
+      "quantity": 600,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.069Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "OK"
+     }
+    ],
+    "usable": 640,
+    "isLow": false
+   },
+   {
+    "id": "efed4c78-1bff-40cb-960a-bdd94ae521fe",
+    "code": "MED-OME-20",
+    "genericName": "Omeprazole",
+    "brandName": "Losec",
+    "concentration": "20mg",
+    "defaultUnit": "viên",
+    "batches": [
+     {
+      "id": "532726e8-b052-4b11-aff1-7016693f9b35",
+      "medicineId": "efed4c78-1bff-40cb-960a-bdd94ae521fe",
+      "lot": "A0005",
+      "expiry": "2028-02-27T00:00:00.000Z",
+      "quantity": 200,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.069Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "OK"
+     }
+    ],
+    "usable": 200,
+    "isLow": false
+   },
+   {
+    "id": "4149acf4-7d93-44f5-ac92-55ed49c49729",
+    "code": "MED-PARA-500",
+    "genericName": "Paracetamol",
+    "brandName": "Hapacol 500mg",
+    "concentration": "500mg",
+    "defaultUnit": "viên",
+    "batches": [
+     {
+      "id": "4862e4c5-8f0f-450f-83fe-8267ff65769c",
+      "medicineId": "4149acf4-7d93-44f5-ac92-55ed49c49729",
+      "lot": "A0006",
+      "expiry": "2028-02-28T00:00:00.000Z",
+      "quantity": 994,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.069Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "OK"
+     }
+    ],
+    "usable": 994,
+    "isLow": false
+   },
+   {
+    "id": "684fda49-4229-4f12-8608-e8b5a6471cd4",
+    "code": "MED-SAL-2",
+    "genericName": "Salbutamol",
+    "brandName": "Ventolin",
+    "concentration": "2mg",
+    "defaultUnit": "viên",
+    "batches": [
+     {
+      "id": "7d43095a-d115-48c1-8776-34af06adb33e",
+      "medicineId": "684fda49-4229-4f12-8608-e8b5a6471cd4",
+      "lot": "S0007",
+      "expiry": "2027-02-09T00:00:00.000Z",
+      "quantity": 40,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.141Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "SOON"
+     },
+     {
+      "id": "cbf98277-a8eb-4ef9-ab5b-9890f5f3ae4b",
+      "medicineId": "684fda49-4229-4f12-8608-e8b5a6471cd4",
+      "lot": "A0007",
+      "expiry": "2028-02-29T00:00:00.000Z",
+      "quantity": 250,
+      "supplierBill": null,
+      "receivedAt": "2026-12-30T09:44:10.069Z",
+      "receivedById": null,
+      "heldAt": null,
+      "heldById": null,
+      "holdReason": null,
+      "holdDocument": null,
+      "state": "OK"
+     }
+    ],
+    "usable": 290,
+    "isLow": false
+   }
+  ],
+  "/boards/pharmacy": [
+   {
+    "id": "6a1c372a-abf4-44ed-91ac-bfc61458ee19",
+    "code": "V-20261230-0008",
+    "status": "CLOSED",
+    "urgent": false,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "signedAt": "2026-12-30T10:00:36.891Z",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "patientProfile": {
+     "id": "9599955e-2d8e-4f06-a56e-3fd014afde1b",
+     "patientCode": "BN-2026-0012",
+     "fullName": "Ngô Thanh Vân",
+     "dateOfBirth": "2001-12-24T00:00:00.000Z",
+     "gender": "FEMALE",
+     "allergyStatus": "NONE",
+     "allergyList": []
+    },
+    "medicineQuestions": [],
+    "prescription": {
+     "id": "d76fe8f2-0983-45ca-9f5d-26b98d0bc30a",
+     "medicalRecordId": "9750e14c-670c-4615-a44a-fff2adda602e",
+     "recordId": "9750e14c-670c-4615-a44a-fff2adda602e",
+     "patientProfileId": "9599955e-2d8e-4f06-a56e-3fd014afde1b",
+     "doctorId": "staff-1",
+     "notes": null,
+     "isPrinted": false,
+     "printedAt": null,
+     "isFulfilledInternally": true,
+     "fulfilledAt": "2026-12-30T11:08:41.143Z",
+     "pharmacyInvoiceId": null,
+     "createdAt": "2026-12-30T10:00:36.836Z",
+     "updatedAt": "2026-12-30T11:08:41.144Z",
+     "code": "00001cwmo0wt-C",
+     "dispenseStatus": "DISPENSED",
+     "signedAt": "2026-12-30T10:00:36.924Z",
+     "signedById": "staff-1",
+     "replacesId": null,
+     "replaceReason": null,
+     "ageMonths": null,
+     "accompaniedBy": null,
+     "items": [
+      {
+       "id": "7bf25e04-23e6-4b76-bcf4-624f66e0fe36",
+       "prescriptionId": "d76fe8f2-0983-45ca-9f5d-26b98d0bc30a",
+       "visitServiceOrderId": null,
+       "labOrderId": null,
+       "medicineName": "Paracetamol 500mg",
+       "dosage": "1 viên",
+       "frequency": "2 lần/ngày",
+       "routeCode": "ORAL",
+       "frequencyCode": "TWICE_DAILY",
+       "timingCode": null,
+       "durationDays": 3,
+       "quantity": 6,
+       "unit": "viên",
+       "instructions": null,
+       "sortOrder": 0,
+       "createdAt": "2026-12-30T10:00:36.839Z",
+       "medicineId": "4149acf4-7d93-44f5-ac92-55ed49c49729",
+       "unitPrice": "2000",
+       "allergyReason": null,
+       "interactionReason": null,
+       "dispensed": [
+        {
+         "quantity": -6,
+         "batch": {
+          "lot": "A0006",
+          "expiry": "2028-02-28T00:00:00.000Z"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "isPaid": true
+   },
+   {
+    "id": "80b2ca27-ccfd-4abf-908b-07ddaa85fddb",
+    "code": "V-20261230-0004",
+    "status": "CLINICALLY_FINISHED",
+    "urgent": false,
+    "visitDate": "2026-12-30T00:00:00.000Z",
+    "signedAt": "2026-12-30T11:11:49.443Z",
+    "doctor": {
+     "id": "staff-1",
+     "fullName": "BS. Hoàng Quý"
+    },
+    "patientProfile": {
+     "id": "ac8613bc-4c08-49bc-ac28-7d5f66ab82a7",
+     "patientCode": "BN-2026-0008",
+     "fullName": "Đỗ Thị Nga",
+     "dateOfBirth": "1955-11-30T00:00:00.000Z",
+     "gender": "FEMALE",
+     "allergyStatus": "KNOWN",
+     "allergyList": [
+      {
+       "substance": "Penicillin",
+       "reaction": "Nổi mẩn"
+      }
+     ]
+    },
+    "medicineQuestions": [],
+    "prescription": {
+     "id": "bafb0118-c0e8-4b88-96ae-3d0563968550",
+     "medicalRecordId": "fe8258ec-9585-442e-a1a2-5550ba421924",
+     "recordId": "fe8258ec-9585-442e-a1a2-5550ba421924",
+     "patientProfileId": "ac8613bc-4c08-49bc-ac28-7d5f66ab82a7",
+     "doctorId": "staff-1",
+     "notes": null,
+     "isPrinted": false,
+     "printedAt": null,
+     "isFulfilledInternally": null,
+     "fulfilledAt": null,
+     "pharmacyInvoiceId": null,
+     "createdAt": "2026-12-30T11:11:29.416Z",
+     "updatedAt": "2026-12-30T11:11:49.493Z",
+     "code": "000012i7w4ua-C",
+     "dispenseStatus": "WAITING",
+     "signedAt": "2026-12-30T11:11:49.492Z",
+     "signedById": "staff-1",
+     "replacesId": null,
+     "replaceReason": null,
+     "ageMonths": null,
+     "accompaniedBy": null,
+     "items": [
+      {
+       "id": "c504220d-2913-4d4a-87f4-512f92d35fbf",
+       "prescriptionId": "bafb0118-c0e8-4b88-96ae-3d0563968550",
+       "visitServiceOrderId": null,
+       "labOrderId": null,
+       "medicineName": "Paracetamol 500mg",
+       "dosage": "1 viên",
+       "frequency": "Ngày 2 lần",
+       "routeCode": "ORAL",
+       "frequencyCode": "TWICE_DAILY",
+       "timingCode": null,
+       "durationDays": 5,
+       "quantity": 10,
+       "unit": "viên",
+       "instructions": null,
+       "sortOrder": 0,
+       "createdAt": "2026-12-30T11:11:29.418Z",
+       "medicineId": "4149acf4-7d93-44f5-ac92-55ed49c49729",
+       "unitPrice": "2000",
+       "allergyReason": null,
+       "interactionReason": null,
+       "dispensed": []
+      }
+     ]
+    },
+    "isPaid": true
+   }
+  ],
+  "/boards/batches": [
+   {
+    "id": "4862e4c5-8f0f-450f-83fe-8267ff65769c",
+    "medicineId": "4149acf4-7d93-44f5-ac92-55ed49c49729",
+    "lot": "A0006",
+    "expiry": "2028-02-28T00:00:00.000Z",
+    "quantity": 994
+   }
+  ]
+ },
+ "lab": {
+  "/safety/alerts": {
+   "critical": [
+    {
+     "id": "2786f8f2-a790-498f-b5df-9038dacdaf64",
+     "orderId": "afa6b02a-5e2c-4813-aa34-a8e3dacf2df1",
+     "visitId": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+     "doctorId": "staff-1",
+     "finding": "Glucose: 1.9 mmol/L",
+     "raisedAt": "2026-12-30T10:00:37.381Z",
+     "raisedById": "b65e8f06-ae57-4ea3-a37a-fe9d93c2cf62",
+     "calledAt": null,
+     "calledById": null,
+     "calledTo": null,
+     "calledHow": null,
+     "readBack": false,
+     "acknowledgedAt": null,
+     "acknowledgedById": null,
+     "action": null,
+     "escalatedAt": "2026-12-30T10:11:00.003Z",
+     "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+     "serviceName": "Đường huyết đói (FBS)",
+     "patientName": "Đặng Hải Yến",
+     "isMine": false
+    }
+   ],
+   "diseases": [],
+   "severeIncidents": []
+  },
+  "/boards/lab": [
+   {
+    "id": "573d1a7a-07f5-4dc1-9b5f-c58c53abb50b",
+    "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+    "serviceName": "Đường huyết đói (FBS)",
+    "progress": "IN_PROGRESS",
+    "performerType": "TECHNICIAN",
+    "performedBy": "b65e8f06-ae57-4ea3-a37a-fe9d93c2cf62",
+    "performer": {
+     "id": "b65e8f06-ae57-4ea3-a37a-fe9d93c2cf62",
+     "fullName": "KTV. Trần Thị Phương"
+    },
+    "repeatReason": null,
+    "radiationReason": null,
+    "redoReason": null,
+    "sampleCode": "S261230-0002",
+    "sampledAt": "2026-12-30T11:08:41.210Z",
+    "sentOutTo": null,
+    "sentOutAt": null,
+    "carrier": null,
+    "expectedAt": null,
+    "startedAt": "2026-12-30T11:08:41.145Z",
+    "completedAt": null,
+    "approvedAt": null,
+    "createdAt": "2026-12-30T10:00:36.147Z",
+    "orderedBy": "staff-1",
+    "resultText": null,
+    "specialistNote": null,
+    "isAbnormal": null,
+    "resultFileUrl": null,
+    "files": [],
+    "values": [],
+    "previousResults": null,
+    "resultById": null,
+    "approvedById": null,
+    "alert": null,
+    "procedure": null,
+    "service": {
+     "isProcedure": false,
+     "needsSample": true,
+     "radiation": false,
+     "invasive": false,
+     "usesMedicine": false,
+     "observeMinutes": 0,
+     "fastingHours": 8,
+     "preparationNotes": null,
+     "parameters": [
+      {
+       "id": "5d66e84e-2707-4267-8cd2-21afa5376d15",
+       "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+       "code": "GLU",
+       "name": "Glucose",
+       "nameEn": "Glucose",
+       "unit": "mmol/L",
+       "low": "3.9",
+       "high": "6.4",
+       "criticalLow": "2.8",
+       "criticalHigh": "25",
+       "sortOrder": 0
+      }
+     ]
+    },
+    "orderNote": null,
+    "visit": {
+     "id": "00a59a5d-047a-4115-9096-ed514991c2bc",
+     "code": "V-20261230-0006",
+     "status": "OPEN",
+     "urgent": false,
+     "pregnant": false,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "priorityReason": null,
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "patientProfile": {
+      "id": "18d7e85c-ef22-4a47-9518-096007d6a4c9",
+      "patientCode": "BN-2026-0010",
+      "fullName": "Hoàng Kim Oanh",
+      "dateOfBirth": "1979-07-07T00:00:00.000Z",
+      "gender": "FEMALE"
+     }
+    },
+    "isPaid": true,
+    "orderedByName": "BS. Hoàng Quý",
+    "resultBy": null,
+    "approvedBy": null
+   },
+   {
+    "id": "43fbcff0-4ab4-4708-8cce-2dcbb3a3af45",
+    "serviceId": "c69d5ce0-8b53-4894-b839-454fb0a16d29",
+    "serviceName": "Tổng phân tích tế bào máu (CBC)",
+    "progress": "ORDERED",
+    "performerType": "TECHNICIAN",
+    "performedBy": null,
+    "performer": null,
+    "repeatReason": null,
+    "radiationReason": null,
+    "redoReason": null,
+    "sampleCode": null,
+    "sampledAt": null,
+    "sentOutTo": null,
+    "sentOutAt": null,
+    "carrier": null,
+    "expectedAt": null,
+    "startedAt": null,
+    "completedAt": null,
+    "approvedAt": null,
+    "createdAt": "2026-12-30T10:00:36.148Z",
+    "orderedBy": "staff-1",
+    "resultText": null,
+    "specialistNote": null,
+    "isAbnormal": null,
+    "resultFileUrl": null,
+    "files": [],
+    "values": [],
+    "previousResults": null,
+    "resultById": null,
+    "approvedById": null,
+    "alert": null,
+    "procedure": null,
+    "service": {
+     "isProcedure": false,
+     "needsSample": true,
+     "radiation": false,
+     "invasive": false,
+     "usesMedicine": false,
+     "observeMinutes": 0,
+     "fastingHours": 0,
+     "preparationNotes": null,
+     "parameters": [
+      {
+       "id": "77b4b1bf-4a77-40c4-9423-cb3cf73ba8a9",
+       "serviceId": "c69d5ce0-8b53-4894-b839-454fb0a16d29",
+       "code": "WBC",
+       "name": "Bạch cầu",
+       "nameEn": "White blood cells",
+       "unit": "G/L",
+       "low": "4",
+       "high": "10",
+       "criticalLow": "2",
+       "criticalHigh": "30",
+       "sortOrder": 0
+      },
+      {
+       "id": "690cb09d-8e64-4138-ab6e-02f7cf291644",
+       "serviceId": "c69d5ce0-8b53-4894-b839-454fb0a16d29",
+       "code": "HGB",
+       "name": "Huyết sắc tố",
+       "nameEn": "Haemoglobin",
+       "unit": "g/L",
+       "low": "120",
+       "high": "170",
+       "criticalLow": "70",
+       "criticalHigh": "200",
+       "sortOrder": 1
+      },
+      {
+       "id": "6802c5ae-22c4-48ad-8c72-ff64755ab2d1",
+       "serviceId": "c69d5ce0-8b53-4894-b839-454fb0a16d29",
+       "code": "PLT",
+       "name": "Tiểu cầu",
+       "nameEn": "Platelets",
+       "unit": "G/L",
+       "low": "150",
+       "high": "400",
+       "criticalLow": "50",
+       "criticalHigh": "1000",
+       "sortOrder": 2
+      }
+     ]
+    },
+    "orderNote": null,
+    "visit": {
+     "id": "00a59a5d-047a-4115-9096-ed514991c2bc",
+     "code": "V-20261230-0006",
+     "status": "OPEN",
+     "urgent": false,
+     "pregnant": false,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "priorityReason": null,
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "patientProfile": {
+      "id": "18d7e85c-ef22-4a47-9518-096007d6a4c9",
+      "patientCode": "BN-2026-0010",
+      "fullName": "Hoàng Kim Oanh",
+      "dateOfBirth": "1979-07-07T00:00:00.000Z",
+      "gender": "FEMALE"
+     }
+    },
+    "isPaid": true,
+    "orderedByName": "BS. Hoàng Quý",
+    "resultBy": null,
+    "approvedBy": null
+   },
+   {
+    "id": "d09ba5a9-5b82-429e-8754-4c77d9e72a13",
+    "serviceId": "2b1596f9-619a-4749-9c34-9d88e6d2f1f5",
+    "serviceName": "X-quang ngực thẳng",
+    "progress": "ORDERED",
+    "performerType": "TECHNICIAN",
+    "performedBy": null,
+    "performer": null,
+    "repeatReason": null,
+    "radiationReason": "Ho kéo dài",
+    "redoReason": null,
+    "sampleCode": null,
+    "sampledAt": null,
+    "sentOutTo": null,
+    "sentOutAt": null,
+    "carrier": null,
+    "expectedAt": null,
+    "startedAt": null,
+    "completedAt": null,
+    "approvedAt": null,
+    "createdAt": "2026-12-30T10:00:36.150Z",
+    "orderedBy": "staff-1",
+    "resultText": null,
+    "specialistNote": null,
+    "isAbnormal": null,
+    "resultFileUrl": null,
+    "files": [],
+    "values": [],
+    "previousResults": null,
+    "resultById": null,
+    "approvedById": null,
+    "alert": null,
+    "procedure": null,
+    "service": {
+     "isProcedure": false,
+     "needsSample": false,
+     "radiation": true,
+     "invasive": false,
+     "usesMedicine": false,
+     "observeMinutes": 0,
+     "fastingHours": 0,
+     "preparationNotes": null,
+     "parameters": []
+    },
+    "orderNote": null,
+    "visit": {
+     "id": "00a59a5d-047a-4115-9096-ed514991c2bc",
+     "code": "V-20261230-0006",
+     "status": "OPEN",
+     "urgent": false,
+     "pregnant": false,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "priorityReason": null,
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "patientProfile": {
+      "id": "18d7e85c-ef22-4a47-9518-096007d6a4c9",
+      "patientCode": "BN-2026-0010",
+      "fullName": "Hoàng Kim Oanh",
+      "dateOfBirth": "1979-07-07T00:00:00.000Z",
+      "gender": "FEMALE"
+     }
+    },
+    "isPaid": true,
+    "orderedByName": "BS. Hoàng Quý",
+    "resultBy": null,
+    "approvedBy": null
+   },
+   {
+    "id": "afa6b02a-5e2c-4813-aa34-a8e3dacf2df1",
+    "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+    "serviceName": "Đường huyết đói (FBS)",
+    "progress": "AWAITING_APPROVAL",
+    "performerType": "TECHNICIAN",
+    "performedBy": "b65e8f06-ae57-4ea3-a37a-fe9d93c2cf62",
+    "performer": {
+     "id": "b65e8f06-ae57-4ea3-a37a-fe9d93c2cf62",
+     "fullName": "KTV. Trần Thị Phương"
+    },
+    "repeatReason": null,
+    "radiationReason": null,
+    "redoReason": null,
+    "sampleCode": "S261230-0001",
+    "sampledAt": "2026-12-30T10:00:37.350Z",
+    "sentOutTo": null,
+    "sentOutAt": null,
+    "carrier": null,
+    "expectedAt": null,
+    "startedAt": "2026-12-30T10:00:37.332Z",
+    "completedAt": null,
+    "approvedAt": null,
+    "createdAt": "2026-12-30T10:00:37.208Z",
+    "orderedBy": "staff-1",
+    "resultText": "Glucose: 1.9 mmol/L",
+    "specialistNote": null,
+    "isAbnormal": true,
+    "resultFileUrl": null,
+    "files": [],
+    "values": [
+     {
+      "id": "27591dca-c917-42ad-9dd7-729a589fcb33",
+      "orderId": "afa6b02a-5e2c-4813-aa34-a8e3dacf2df1",
+      "code": "GLU",
+      "name": "Glucose",
+      "nameEn": "Glucose",
+      "unit": "mmol/L",
+      "low": "3.9",
+      "high": "6.4",
+      "value": "1.9",
+      "flag": "CRITICAL_LOW",
+      "sortOrder": 0
+     }
+    ],
+    "previousResults": null,
+    "resultById": "b65e8f06-ae57-4ea3-a37a-fe9d93c2cf62",
+    "approvedById": null,
+    "alert": {
+     "id": "2786f8f2-a790-498f-b5df-9038dacdaf64",
+     "orderId": "afa6b02a-5e2c-4813-aa34-a8e3dacf2df1",
+     "visitId": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+     "doctorId": "staff-1",
+     "finding": "Glucose: 1.9 mmol/L",
+     "raisedAt": "2026-12-30T10:00:37.381Z",
+     "raisedById": "b65e8f06-ae57-4ea3-a37a-fe9d93c2cf62",
+     "calledAt": null,
+     "calledById": null,
+     "calledTo": null,
+     "calledHow": null,
+     "readBack": false,
+     "acknowledgedAt": null,
+     "acknowledgedById": null,
+     "action": null,
+     "escalatedAt": "2026-12-30T10:11:00.003Z"
+    },
+    "procedure": null,
+    "service": {
+     "isProcedure": false,
+     "needsSample": true,
+     "radiation": false,
+     "invasive": false,
+     "usesMedicine": false,
+     "observeMinutes": 0,
+     "fastingHours": 8,
+     "preparationNotes": null,
+     "parameters": [
+      {
+       "id": "5d66e84e-2707-4267-8cd2-21afa5376d15",
+       "serviceId": "d6aae7c8-c4f2-4c69-85a6-0911df2883b5",
+       "code": "GLU",
+       "name": "Glucose",
+       "nameEn": "Glucose",
+       "unit": "mmol/L",
+       "low": "3.9",
+       "high": "6.4",
+       "criticalLow": "2.8",
+       "criticalHigh": "25",
+       "sortOrder": 0
+      }
+     ]
+    },
+    "orderNote": null,
+    "visit": {
+     "id": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+     "code": "V-20261230-0009",
+     "status": "OPEN",
+     "urgent": false,
+     "pregnant": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "priorityReason": null,
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "patientProfile": {
+      "id": "a79a2f65-10d6-472a-9601-8274cc658cc3",
+      "patientCode": "BN-2026-0013",
+      "fullName": "Đặng Hải Yến",
+      "dateOfBirth": "1984-06-18T00:00:00.000Z",
+      "gender": "FEMALE"
+     }
+    },
+    "isPaid": true,
+    "orderedByName": "BS. Hoàng Quý",
+    "resultBy": "KTV. Trần Thị Phương",
+    "approvedBy": null
+   },
+   {
+    "id": "77cc8fe9-6830-477d-88ae-f8f6e1b6c11c",
+    "serviceId": "d1167682-d7b3-44c9-9a4d-757cc021c749",
+    "serviceName": "Chức năng thận (Ure, Creatinin)",
+    "progress": "ORDERED",
+    "performerType": "TECHNICIAN",
+    "performedBy": null,
+    "performer": null,
+    "repeatReason": null,
+    "radiationReason": null,
+    "redoReason": null,
+    "sampleCode": null,
+    "sampledAt": null,
+    "sentOutTo": null,
+    "sentOutAt": null,
+    "carrier": null,
+    "expectedAt": null,
+    "startedAt": null,
+    "completedAt": null,
+    "approvedAt": null,
+    "createdAt": "2026-12-30T10:00:37.209Z",
+    "orderedBy": "staff-1",
+    "resultText": null,
+    "specialistNote": null,
+    "isAbnormal": null,
+    "resultFileUrl": null,
+    "files": [],
+    "values": [],
+    "previousResults": null,
+    "resultById": null,
+    "approvedById": null,
+    "alert": null,
+    "procedure": null,
+    "service": {
+     "isProcedure": false,
+     "needsSample": true,
+     "radiation": false,
+     "invasive": false,
+     "usesMedicine": false,
+     "observeMinutes": 0,
+     "fastingHours": 0,
+     "preparationNotes": null,
+     "parameters": [
+      {
+       "id": "0bee33c8-724e-4a26-b68d-e5068d6f0350",
+       "serviceId": "d1167682-d7b3-44c9-9a4d-757cc021c749",
+       "code": "URE",
+       "name": "Ure",
+       "nameEn": "Urea",
+       "unit": "mmol/L",
+       "low": "2.5",
+       "high": "7.5",
+       "criticalLow": null,
+       "criticalHigh": "35",
+       "sortOrder": 0
+      },
+      {
+       "id": "d77261be-e6dc-4336-9eaf-c4faa3fafd56",
+       "serviceId": "d1167682-d7b3-44c9-9a4d-757cc021c749",
+       "code": "CRE",
+       "name": "Creatinin",
+       "nameEn": "Creatinine",
+       "unit": "µmol/L",
+       "low": "53",
+       "high": "106",
+       "criticalLow": null,
+       "criticalHigh": "650",
+       "sortOrder": 1
+      }
+     ]
+    },
+    "orderNote": null,
+    "visit": {
+     "id": "67c225d9-4580-4306-8de1-8acfaa4759f5",
+     "code": "V-20261230-0009",
+     "status": "OPEN",
+     "urgent": false,
+     "pregnant": null,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "priorityReason": null,
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "patientProfile": {
+      "id": "a79a2f65-10d6-472a-9601-8274cc658cc3",
+      "patientCode": "BN-2026-0013",
+      "fullName": "Đặng Hải Yến",
+      "dateOfBirth": "1984-06-18T00:00:00.000Z",
+      "gender": "FEMALE"
+     }
+    },
+    "isPaid": true,
+    "orderedByName": "BS. Hoàng Quý",
+    "resultBy": null,
+    "approvedBy": null
+   }
+  ]
+ },
+ "procedures": {
+  "/visits/flow-config": {
+   "payBefore": true,
+   "vitals": true,
+   "approveResults": true,
+   "pharmacy": true,
+   "procedures": true,
+   "outsideLab": true,
+   "followUpFeePercent": 50,
+   "followUpGraceDays": 3,
+   "secondDoctorFeePercent": 100,
+   "cashierMaxDiscount": 20
+  },
+  "/safety/alerts": {
+   "critical": [],
+   "diseases": [],
+   "severeIncidents": []
+  },
+  "/boards/procedures": [
+   {
+    "id": "16664ac4-de38-4d78-8fa3-5df3f9318f42",
+    "serviceId": "0d7df83a-1608-4c50-941c-c5831454fabe",
+    "serviceName": "Tiêm bắp",
+    "progress": "ORDERED",
+    "performerType": "DOCTOR",
+    "performedBy": null,
+    "performer": null,
+    "repeatReason": null,
+    "radiationReason": null,
+    "redoReason": null,
+    "sampleCode": null,
+    "sampledAt": null,
+    "sentOutTo": null,
+    "sentOutAt": null,
+    "carrier": null,
+    "expectedAt": null,
+    "startedAt": null,
+    "completedAt": null,
+    "approvedAt": null,
+    "createdAt": "2026-12-30T10:00:36.149Z",
+    "orderedBy": "staff-1",
+    "resultById": null,
+    "approvedById": null,
+    "procedure": null,
+    "service": {
+     "isProcedure": true,
+     "needsSample": false,
+     "radiation": false,
+     "invasive": true,
+     "usesMedicine": true,
+     "observeMinutes": 30,
+     "fastingHours": 0,
+     "preparationNotes": null,
+     "parameters": []
+    },
+    "orderNote": null,
+    "visit": {
+     "id": "00a59a5d-047a-4115-9096-ed514991c2bc",
+     "code": "V-20261230-0006",
+     "status": "OPEN",
+     "urgent": false,
+     "pregnant": false,
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "priorityReason": null,
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "patientProfile": {
+      "id": "18d7e85c-ef22-4a47-9518-096007d6a4c9",
+      "patientCode": "BN-2026-0010",
+      "fullName": "Hoàng Kim Oanh",
+      "dateOfBirth": "1979-07-07T00:00:00.000Z",
+      "gender": "FEMALE",
+      "allergyStatus": "NONE",
+      "allergyList": []
+     }
+    },
+    "isPaid": true,
+    "orderedByName": "BS. Hoàng Quý",
+    "resultBy": null,
+    "approvedBy": null
+   }
+  ]
+ },
+ "requests": {
+  "/safety/alerts": {
+   "critical": [],
+   "diseases": [],
+   "severeIncidents": []
+  },
+  "/service-requests": [
+   {
+    "id": "e0f22711-2eb2-48a4-9862-19e8ea4f343a",
+    "bookingId": "19eda7bd-d963-4d7b-a1b0-66ff8caddc3c",
+    "patientProfileId": "31e43c42-1a19-40f4-9215-2e62fa078aea",
+    "hasSymptoms": false,
+    "mayBePregnant": null,
+    "hasDiabetes": null,
+    "note": "Muốn kiểm tra định kỳ",
+    "status": "WAITING",
+    "confirmedAt": null,
+    "confirmedById": null,
+    "callNote": null,
+    "cancelReason": null,
+    "createdAt": "2026-12-30T10:00:37.968Z",
+    "items": [
+     {
+      "id": "fd3b99e4-bc8c-43b9-a4e2-19ccbd2cd2f7",
+      "requestId": "e0f22711-2eb2-48a4-9862-19e8ea4f343a",
+      "serviceId": "d1167682-d7b3-44c9-9a4d-757cc021c749",
+      "name": "Chức năng thận (Ure, Creatinin)",
+      "price": 160000,
+      "decision": "WAITING",
+      "changedToServiceId": null,
+      "changedToName": null,
+      "reason": null,
+      "decidedById": null,
+      "decidedAt": null
+     },
+     {
+      "id": "21a556e1-83ef-40a5-b2a3-62f5314f3c4d",
+      "requestId": "e0f22711-2eb2-48a4-9862-19e8ea4f343a",
+      "serviceId": "c69d5ce0-8b53-4894-b839-454fb0a16d29",
+      "name": "Tổng phân tích tế bào máu (CBC)",
+      "price": 150000,
+      "decision": "WAITING",
+      "changedToServiceId": null,
+      "changedToName": null,
+      "reason": null,
+      "decidedById": null,
+      "decidedAt": null
+     }
+    ],
+    "booking": {
+     "id": "19eda7bd-d963-4d7b-a1b0-66ff8caddc3c",
+     "bookingCode": "BK-20270106-0001",
+     "bookingDate": "2027-01-06T00:00:00.000Z",
+     "startTime": "15:00",
+     "doctorId": "099e2edf-2714-4480-8398-3e23d955b66e",
+     "status": "PENDING",
+     "doctor": {
+      "id": "099e2edf-2714-4480-8398-3e23d955b66e",
+      "fullName": "BS. Lê Thị Bình"
+     },
+     "patientProfile": {
+      "id": "31e43c42-1a19-40f4-9215-2e62fa078aea",
+      "patientCode": "BN-2026-0002",
+      "fullName": "Lê Thị Linh",
+      "dateOfBirth": null,
+      "gender": "FEMALE",
+      "phone": "0989999999",
+      "userId": "2c808d41-3fb1-40ab-8bfd-8c452d96a45b"
+     },
+     "visit": null
+    },
+    "callReasons": []
+   },
+   {
+    "id": "6fac5021-8e72-4ade-914b-d660cc7cc2db",
+    "bookingId": "54950bc5-ee0b-400d-8870-fb2dc84549a1",
+    "patientProfileId": "31e43c42-1a19-40f4-9215-2e62fa078aea",
+    "hasSymptoms": true,
+    "mayBePregnant": null,
+    "hasDiabetes": null,
+    "note": "Muốn kiểm tra định kỳ",
+    "status": "WAITING",
+    "confirmedAt": null,
+    "confirmedById": null,
+    "callNote": null,
+    "cancelReason": null,
+    "createdAt": "2026-12-30T10:00:37.915Z",
+    "items": [
+     {
+      "id": "95696c47-f72f-4fc6-b0c5-a43f0d871aef",
+      "requestId": "6fac5021-8e72-4ade-914b-d660cc7cc2db",
+      "serviceId": "d1167682-d7b3-44c9-9a4d-757cc021c749",
+      "name": "Chức năng thận (Ure, Creatinin)",
+      "price": 160000,
+      "decision": "WAITING",
+      "changedToServiceId": null,
+      "changedToName": null,
+      "reason": null,
+      "decidedById": null,
+      "decidedAt": null
+     },
+     {
+      "id": "87fa26db-639f-4e51-8b8d-f1e7a776a5cd",
+      "requestId": "6fac5021-8e72-4ade-914b-d660cc7cc2db",
+      "serviceId": "c69d5ce0-8b53-4894-b839-454fb0a16d29",
+      "name": "Tổng phân tích tế bào máu (CBC)",
+      "price": 150000,
+      "decision": "WAITING",
+      "changedToServiceId": null,
+      "changedToName": null,
+      "reason": null,
+      "decidedById": null,
+      "decidedAt": null
+     }
+    ],
+    "booking": {
+     "id": "54950bc5-ee0b-400d-8870-fb2dc84549a1",
+     "bookingCode": "BK-20270103-0001",
+     "bookingDate": "2027-01-03T00:00:00.000Z",
+     "startTime": "15:00",
+     "doctorId": "staff-1",
+     "status": "PENDING",
+     "doctor": {
+      "id": "staff-1",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "patientProfile": {
+      "id": "31e43c42-1a19-40f4-9215-2e62fa078aea",
+      "patientCode": "BN-2026-0002",
+      "fullName": "Lê Thị Linh",
+      "dateOfBirth": null,
+      "gender": "FEMALE",
+      "phone": "0989999999",
+      "userId": "2c808d41-3fb1-40ab-8bfd-8c452d96a45b"
+     },
+     "visit": null
+    },
+    "callReasons": [
+     "SYMPTOMS"
+    ]
+   }
+  ]
+ },
+ "calls": {
+  "/clinic-profile": {},
+  "/safety/alerts": {
+   "critical": [],
+   "diseases": [],
+   "severeIncidents": []
+  },
+  "/calls": [
+   {
+    "id": "20ccbd9c-430a-4a40-8f47-8f2e139d2878",
+    "kind": "DOCTOR_AWAY",
+    "key": "DOCTOR_AWAY:c6e38e27-32ed-4258-adf9-7305d97567e9:c46333eb-70f3-419e-8771-d500e071a3f3",
+    "patientProfileId": "ac8613bc-4c08-49bc-ac28-7d5f66ab82a7",
+    "bookingId": "c6e38e27-32ed-4258-adf9-7305d97567e9",
+    "doctorId": "staff-1",
+    "leaveId": "c46333eb-70f3-419e-8771-d500e071a3f3",
+    "dueDate": "2026-12-30T00:00:00.000Z",
+    "doneAt": null,
+    "result": null,
+    "createdAt": "2026-12-30T10:00:37.822Z",
+    "patient": {
+     "id": "ac8613bc-4c08-49bc-ac28-7d5f66ab82a7",
+     "patientCode": "BN-2026-0008",
+     "fullName": "Đỗ Thị Nga",
+     "dateOfBirth": "1955-11-30T00:00:00.000Z",
+     "phone": "0903111204",
+     "allowsReminders": false,
+     "relatives": []
+    },
+    "booking": {
+     "id": "c6e38e27-32ed-4258-adf9-7305d97567e9",
+     "bookingDate": "2026-12-31T00:00:00.000Z",
+     "startTime": "09:00",
+     "appointment": "BOOKED",
+     "serviceId": null,
+     "doctorId": "staff-1"
+    },
+    "doctorName": "BS. Hoàng Quý",
+    "results": [
+     "RESCHEDULED",
+     "CANCELLED",
+     "NO_ANSWER"
+    ],
+    "attempts": []
+   },
+   {
+    "id": "ddfe120f-cc0b-45dc-88fe-a6a5d000f60e",
+    "kind": "DOCTOR_AWAY",
+    "key": "DOCTOR_AWAY:bffa6551-c6ee-41a0-8ac6-425552166283:c46333eb-70f3-419e-8771-d500e071a3f3",
+    "patientProfileId": "b4875099-a48e-401f-8c82-96a356253423",
+    "bookingId": "bffa6551-c6ee-41a0-8ac6-425552166283",
+    "doctorId": "staff-1",
+    "leaveId": "c46333eb-70f3-419e-8771-d500e071a3f3",
+    "dueDate": "2026-12-30T00:00:00.000Z",
+    "doneAt": null,
+    "result": null,
+    "createdAt": "2026-12-30T10:00:37.822Z",
+    "patient": {
+     "id": "b4875099-a48e-401f-8c82-96a356253423",
+     "patientCode": "BN-2026-0009",
+     "fullName": "Vũ Quốc Anh",
+     "dateOfBirth": "1987-01-15T00:00:00.000Z",
+     "phone": "0903111205",
+     "allowsReminders": false,
+     "relatives": []
+    },
+    "booking": {
+     "id": "bffa6551-c6ee-41a0-8ac6-425552166283",
+     "bookingDate": "2026-12-31T00:00:00.000Z",
+     "startTime": "09:30",
+     "appointment": "BOOKED",
+     "serviceId": null,
+     "doctorId": "staff-1"
+    },
+    "doctorName": "BS. Hoàng Quý",
+    "results": [
+     "RESCHEDULED",
+     "CANCELLED",
+     "NO_ANSWER"
+    ],
+    "attempts": []
+   },
+   {
+    "id": "fa5eb26d-c572-4612-8e2b-41e13425e3e6",
+    "kind": "FOLLOW_UP",
+    "key": "FOLLOW_UP:9750e14c-670c-4615-a44a-fff2adda602e",
+    "patientProfileId": "9599955e-2d8e-4f06-a56e-3fd014afde1b",
+    "bookingId": null,
+    "doctorId": "staff-1",
+    "leaveId": null,
+    "dueDate": "2026-12-30T00:00:00.000Z",
+    "doneAt": null,
+    "result": null,
+    "createdAt": "2026-12-30T10:00:38.117Z",
+    "patient": {
+     "id": "9599955e-2d8e-4f06-a56e-3fd014afde1b",
+     "patientCode": "BN-2026-0012",
+     "fullName": "Ngô Thanh Vân",
+     "dateOfBirth": "2001-12-24T00:00:00.000Z",
+     "phone": "0903111208",
+     "allowsReminders": false,
+     "relatives": []
+    },
+    "booking": null,
+    "doctorName": "BS. Hoàng Quý",
+    "results": [
+     "BOOKED",
+     "WILL_CALL",
+     "NO_THANKS",
+     "STOP_CALLING",
+     "NO_ANSWER",
+     "TEXT_SENT"
+    ],
+    "attempts": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+  "title": "Thủ thuật, tiêm",
+  "subtitle": "Đối chiếu, xin đồng ý, làm, rồi theo dõi",
+  "off": "Mục này đang tắt trong thiết lập của phòng khám.",
+  "tabs": {
+    "todo": "Cần làm",
+    "watching": "Đang theo dõi",
+    "done": "Đã xong"
+  },
+  "none": {
+    "todo": "Không có thủ thuật nào cần làm.",
+    "watching": "Không có ai đang theo dõi.",
+    "done": "Chưa có thủ thuật nào xong."
+  },
+  "do": "Làm",
+  "end": "Kết thúc theo dõi",
+  "view": "Xem",
+  "unpaid": "Chưa thu tiền",
+  "reaction": "Có phản ứng",
+  "left": "Còn {minutes} phút",
+  "enough": "Đã đủ thời gian",
+  "over": "{name} đã đủ thời gian theo dõi",
+  "request": "Yêu cầu của bác sĩ",
+  "consent": {
+    "title": "Đồng ý trước khi làm",
+    "who": "Ai đồng ý?",
+    "PATIENT": "Người bệnh",
+    "GUARDIAN": "Người đại diện",
+    "LEAD": "Phụ trách chuyên môn quyết định",
+    "leadHint": "Chỉ khi cấp cứu và không có người đại diện.",
+    "name": "Họ tên người đồng ý",
+    "text": "Người đồng ý đã được giải thích thủ thuật, rủi ro và cách khác.",
+    "needed": "Chưa có đồng ý thì chưa được làm."
+  },
+  "medicine": {
+    "title": "Thuốc đã dùng",
+    "name": "Tên thuốc, hàm lượng",
+    "dose": "Số lượng",
+    "lot": "Số lô",
+    "expiry": "Hạn dùng",
+    "needed": "Ghi đủ tên, số lượng, số lô và hạn dùng."
+  },
+  "supplies": "Vật tư khác, nếu có",
+  "what": "Đã làm gì, ở vị trí nào",
+  "observe": "Theo dõi sau khi làm",
+  "minutes": "phút",
+  "observeRange": "Từ 0 đến 240 phút.",
+  "finish": "Đã làm xong",
+  "finishObserve": "Đã làm, bắt đầu theo dõi",
+  "saved": "Đã ghi {name}",
+  "ending": {
+    "question": "Người bệnh thế nào?",
+    "ok": "Ổn định",
+    "bad": "Có phản ứng",
+    "what": "Phản ứng gì, đã xử lý thế nào",
+    "early": "Vì sao kết thúc sớm?",
+    "choose": "Chọn tình trạng người bệnh.",
+    "save": "Ghi lại",
+    "saved": "Đã kết thúc theo dõi",
+    "told": "Đã báo bác sĩ"
+  },
+  "facts": {
+    "by": "Người làm",
+    "at": "Lúc",
+    "consent": "Đồng ý",
+    "medicines": "Thuốc",
+    "early": "Kết thúc sớm vì"
+  }
+}

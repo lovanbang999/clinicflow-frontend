@@ -9,6 +9,12 @@ export interface Service {
   price: number;
   maxSlotsPerHour: number;
   performerType?: PerformerType;
+  isProcedure?: boolean;
+  /** Uses X-rays. */
+  radiation?: boolean;
+  /** The patient has to agree in writing. */
+  invasive?: boolean;
+  fastingHours?: number;
   categoryId?: string;
   category?: {
     id: string;

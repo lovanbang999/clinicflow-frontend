@@ -59,7 +59,8 @@
   "notifications": {
     "open": "Notifications",
     "openUnread": "Notifications, {count} unread",
-    "unread": "Unread"
+    "unread": "Unread",
+    "openTask": "Open"
   },
   "iconButtons": {
     "close": "Close",

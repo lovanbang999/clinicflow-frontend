@@ -59,7 +59,8 @@
   "notifications": {
     "open": "Thông báo",
     "openUnread": "Thông báo, {count} chưa đọc",
-    "unread": "Chưa đọc"
+    "unread": "Chưa đọc",
+    "openTask": "Mở"
   },
   "iconButtons": {
     "close": "Đóng",

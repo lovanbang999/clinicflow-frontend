@@ -1,4 +1,5 @@
 import api from "@/lib/api/client";
+import { dataOf } from "@/lib/api/data";
 
 export interface InAppNotification {
   id: string;
@@ -20,25 +21,14 @@ export interface InAppNotification {
 }
 
 export const notificationsApi = {
-  getMyNotifications: async () => {
-    const { data } = await api.get<{
-      notifications: InAppNotification[];
-      unreadCount: number;
-    }>("/notifications/me");
-    return data;
-  },
+  getMyNotifications: () =>
+    dataOf<{ notifications: InAppNotification[]; unreadCount: number }>(
+      api.get("/notifications/me"),
+    ),
 
-  markAsRead: async (id: string) => {
-    const { data } = await api.patch<{ success: boolean }>(
-      `/notifications/${id}/read`,
-    );
-    return data;
-  },
+  markAsRead: (id: string) =>
+    dataOf<{ success: boolean }>(api.patch(`/notifications/${id}/read`)),
 
-  markAllAsRead: async () => {
-    const { data } = await api.patch<{ success: boolean }>(
-      "/notifications/read-all",
-    );
-    return data;
-  },
+  markAllAsRead: () =>
+    dataOf<{ success: boolean }>(api.patch("/notifications/read-all")),
 };

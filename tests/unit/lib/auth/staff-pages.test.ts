@@ -7,13 +7,15 @@ import { STAFF_ROLES } from '@/lib/auth/permissions';
 import { canOpenPage, menuFor, STAFF_PAGES, staffHome } from '@/lib/auth/staff-pages';
 import { patientUser, staffUser } from '../../../fixtures/users';
 
+const needsId = (href: string) => (/\/(consult|record)$/.test(href) ? '/[id]' : '');
+
 const keys = (...roles: Parameters<typeof staffUser>) =>
   menuFor(staffUser(...roles)).map((page) => page.key);
 
 describe('staff pages', () => {
   it('all exist and have a label in both languages', () => {
     for (const { href, key } of STAFF_PAGES) {
-      expect(existsSync(`src/app/[locale]/(dashboard)/(staff)${href}/page.tsx`), href).toBe(true);
+      expect(existsSync(`src/app/[locale]/(dashboard)/(staff)${href}${needsId(href)}/page.tsx`), href).toBe(true);
       expect(vi.nav, key).toHaveProperty(key);
       expect(en.nav, key).toHaveProperty(key);
     }
@@ -24,13 +26,13 @@ describe('staff pages', () => {
       STAFF_ROLES.map((role) => [role, staffHome(staffUser(role))]),
     );
     expect(homes).toEqual({
-      RECEPTIONIST: '/receptionist',
-      CASHIER: '/receptionist/billing',
-      NURSE: '/receptionist/queue',
-      DOCTOR: '/doctor',
-      TECHNICIAN: '/technician',
-      PHARMACIST: '/staff',
-      CLINICAL_LEAD: '/admin/patients',
+      RECEPTIONIST: '/staff/reception',
+      CASHIER: '/staff/cashier',
+      NURSE: '/staff/vitals',
+      DOCTOR: '/staff/doctor',
+      TECHNICIAN: '/staff/lab',
+      PHARMACIST: '/staff/pharmacy',
+      CLINICAL_LEAD: '/staff/emergency-review',
       OWNER: '/admin',
     });
     for (const role of STAFF_ROLES) {
@@ -39,42 +41,44 @@ describe('staff pages', () => {
   });
 
   it('keeps records and money apart', () => {
-    expect(canOpenPage(staffUser('OWNER'), '/admin/patients')).toBe(false);
+    expect(canOpenPage(staffUser('OWNER'), '/staff/patients')).toBe(false);
     expect(canOpenPage(staffUser('CLINICAL_LEAD'), '/admin/revenue-report')).toBe(false);
-    expect(canOpenPage(staffUser('RECEPTIONIST'), '/receptionist/billing')).toBe(false);
-    expect(canOpenPage(staffUser('CASHIER'), '/receptionist/patients')).toBe(false);
+    expect(canOpenPage(staffUser('RECEPTIONIST'), '/staff/cashier')).toBe(false);
+    expect(canOpenPage(staffUser('CASHIER'), '/staff/patients')).toBe(false);
+    expect(canOpenPage(staffUser('PHARMACIST'), '/staff/record/visit-1')).toBe(false);
+    expect(canOpenPage(staffUser('OWNER'), '/staff/record/visit-1')).toBe(false);
     expect(canOpenPage(staffUser('OWNER'), '/staff/access-log')).toBe(false);
   });
 
   it('judges a page inside another by the longest match, and closes unknown ones', () => {
-    expect(canOpenPage(staffUser('CASHIER'), '/receptionist/billing/booking-1')).toBe(true);
+    expect(canOpenPage(staffUser('DOCTOR'), '/staff/consult/visit-1')).toBe(true);
     expect(canOpenPage(staffUser('OWNER'), '/adminish')).toBe(false);
     expect(canOpenPage(staffUser('OWNER'), '/patient')).toBe(false);
   });
 
   it('adds up the menus of several roles without repeating a page', () => {
     const menu = keys('RECEPTIONIST', 'CASHIER');
-    expect(menu).toEqual(expect.arrayContaining(['checkIn', 'patients', 'billing', 'invoices']));
+    expect(menu).toEqual(expect.arrayContaining(['reception', 'patients', 'cashier']));
     expect(new Set(menu).size).toBe(menu.length);
     expect(keys('DOCTOR', 'CLINICAL_LEAD')).toEqual(
-      expect.arrayContaining(['examinations', 'records', 'accessLog']),
+      expect.arrayContaining(['doctorDesk', 'patients', 'accessLog', 'incidents']),
     );
   });
 
   it('shows a doctor one queue and no lab worklist', () => {
-    expect(keys('DOCTOR')).not.toEqual(expect.arrayContaining(['queue']));
-    expect(keys('DOCTOR')).not.toEqual(expect.arrayContaining(['labWorklist']));
+    expect(keys('DOCTOR')).not.toContain('vitals');
+    expect(keys('DOCTOR')).not.toContain('lab');
   });
 });
 
 describe('landingPath', () => {
   it('returns to the page asked for, without its locale', () => {
-    expect(landingPath(staffUser('DOCTOR'), '/en/doctor/schedule?week=2')).toBe('/doctor/schedule?week=2');
+    expect(landingPath(staffUser('DOCTOR'), '/en/staff/schedule?week=2')).toBe('/staff/schedule?week=2');
     expect(landingPath(patientUser, '/patient/bookings')).toBe('/patient/bookings');
   });
 
   it('goes home when the page belongs to somebody else', () => {
-    expect(landingPath(staffUser('CASHIER'), '/vi/admin/users')).toBe('/receptionist/billing');
+    expect(landingPath(staffUser('CASHIER'), '/vi/admin/users')).toBe('/staff/cashier');
     expect(landingPath(patientUser, '/doctor')).toBe('/patient');
     expect(landingPath(staffUser('OWNER'), '/patient')).toBe('/admin');
   });
@@ -86,6 +90,6 @@ describe('landingPath', () => {
 
   it('asks for a new password first', () => {
     const user = { ...staffUser('DOCTOR'), isPasswordTemp: true };
-    expect(landingPath(user, '/doctor/schedule')).toBe('/change-password');
+    expect(landingPath(user, '/staff/schedule')).toBe('/change-password');
   });
 });

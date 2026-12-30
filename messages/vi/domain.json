@@ -74,7 +74,9 @@
     "leave": {
       "PENDING": "Chờ duyệt",
       "APPROVED": "Đã duyệt",
-      "REJECTED": "Không duyệt"
+      "REJECTED": "Không duyệt",
+      "REFUSED": "Không duyệt",
+      "WITHDRAWN": "Đã rút"
     },
     "visit": {
       "PAYMENT": "Chờ thu phí khám",
@@ -85,7 +87,52 @@
       "CONCLUSION": "Chờ kết luận",
       "PHARMACY": "Thuốc và ra về",
       "DONE": "Đã xong",
-      "LEFT": "Bỏ về"
+      "LEFT": "Bỏ về",
+      "DUE": "Chờ thu tiền"
+    },
+    "progress": {
+      "UNPAID": "Chưa thu tiền",
+      "ORDERED": "Chờ làm",
+      "IN_PROGRESS": "Đang làm",
+      "SENT_OUT": "Đã gửi ngoài",
+      "AWAITING_APPROVAL": "Chờ duyệt",
+      "APPROVED": "Có kết quả",
+      "SEEN": "Bác sĩ đã xem",
+      "NOT_DONE": "Không làm"
+    },
+    "appointment": {
+      "BOOKED": "Đã hẹn",
+      "ARRIVED": "Đã đến",
+      "CANCELLED": "Đã hủy",
+      "NO_SHOW": "Không đến"
+    },
+    "request": {
+      "WAITING": "Chờ xác nhận",
+      "CONFIRMED": "Đã xác nhận",
+      "REVIEWED": "Bác sĩ đã duyệt",
+      "CANCELLED": "Đã hủy"
+    },
+    "medicine": {
+      "WAITING": "Chờ giao",
+      "READY": "Đã soạn",
+      "DISPENSED": "Đã giao",
+      "ELSEWHERE": "Mua nơi khác"
+    },
+    "taxInvoice": {
+      "WAITING": "Chờ gửi",
+      "SENT": "Đã gửi",
+      "REPLACED": "Đã thay thế"
+    },
+    "shift": {
+      "OPEN": "Đang mở",
+      "CLOSED": "Chờ nhận tiền",
+      "HANDED_OVER": "Đã bàn giao"
+    },
+    "batch": {
+      "OK": "Dùng được",
+      "SOON": "Sắp hết hạn",
+      "EXPIRED": "Hết hạn",
+      "HELD": "Đang thu hồi"
     }
   },
   "priority": {

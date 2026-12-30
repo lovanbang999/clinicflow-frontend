@@ -5,7 +5,7 @@ import { bookingsApi, ReceptionistStatsResponse } from '@/features/booking/api/b
 import { queueApi, QueueRecord } from '@/features/queue/api/queue';
 import { Booking, BookingStatus } from '@/types';
 import { useApiHandler } from '@/hooks/useApiHandler';
-import { useNotifications } from '@/features/notifications/hooks/useNotifications';
+import { NEWS_EVENT } from '@/lib/utils/news';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
 
 const FINISHED = [BookingStatus.COMPLETED, BookingStatus.CANCELLED, BookingStatus.NO_SHOW];
@@ -118,16 +118,10 @@ export const useReceptionistDashboard = () => {
     void fetchQueue();
   }, [fetchStats, fetchUpcoming, fetchQueue]);
 
-  // WebSocket Notifications for auto-refresh
-  const { onNewNotification } = useNotifications();
   useEffect(() => {
-    const unsub = onNewNotification(() => {
-      // Refresh relevant data based on notification type if needed
-      // For now, refresh all for simplicity when receptionist gets a notification
-      refreshAll();
-    });
-    return unsub;
-  }, [onNewNotification, refreshAll]);
+    window.addEventListener(NEWS_EVENT, refreshAll);
+    return () => window.removeEventListener(NEWS_EVENT, refreshAll);
+  }, [refreshAll]);
 
   // Initial load and auto-refresh every 60 seconds
   useEffect(() => {

@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { SearchBox, type Suggestion } from '@/components/ui/search-box';
-import { usersApi } from '@/features/users/api/users';
+import { patientsDeskApi } from '@/features/patients/api/patients-desk';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useRouter } from '@/i18n/navigation';
-import { can } from '@/lib/auth/permissions';
 import { canOpenPage, menuFor } from '@/lib/auth/staff-pages';
 import { cn } from '@/lib/utils';
 import { withoutAccents } from '@/lib/utils/helpers';
@@ -16,7 +15,7 @@ interface Hit extends Suggestion {
   href: string;
 }
 
-const PATIENT_PAGES = ['/receptionist/patients', '/admin/patients'];
+const PATIENTS = '/staff/patients';
 const MAX_PATIENTS = 5;
 
 /** Jumps to any screen in the person's own menu, and to patients when their role lists them. */
@@ -28,9 +27,7 @@ export function QuickSearch({ user, onDone, className }: { user: User; onDone?: 
   const [patients, setPatients] = useState<{ for: string; hits: Hit[] }>({ for: '', hits: [] });
   const asked = useDebounce(query.trim(), 250);
 
-  const patientPage = can(user, 'patient.list', 'appointment.manage')
-    ? PATIENT_PAGES.find((path) => canOpenPage(user, path))
-    : undefined;
+  const findsPatients = canOpenPage(user, PATIENTS);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -43,18 +40,16 @@ export function QuickSearch({ user, onDone, className }: { user: User; onDone?: 
   }, []);
 
   useEffect(() => {
-    if (!patientPage || asked.length < 2) return;
+    if (!findsPatients || asked.length < 2) return;
     let isCurrent = true;
-    usersApi
-      .getReceptionistPatients({ search: asked, page: 1, limit: MAX_PATIENTS })
-      .then(({ users }) =>
-        users.map((patient) => ({
+    patientsDeskApi
+      .search(asked)
+      .then((patients) =>
+        patients.slice(0, MAX_PATIENTS).map((patient) => ({
           id: patient.id,
           label: patient.fullName,
-          detail: [t('quickSearch.patient'), patient.patientProfile?.patientCode, patient.phone]
-            .filter(Boolean)
-            .join(', '),
-          href: `${patientPage}?search=${encodeURIComponent(patient.phone || patient.fullName)}`,
+          detail: [t('quickSearch.patient'), patient.patientCode, patient.phone].filter(Boolean).join(', '),
+          href: `${PATIENTS}?id=${patient.id}`,
         })),
       )
       .catch(() => [])
@@ -62,17 +57,17 @@ export function QuickSearch({ user, onDone, className }: { user: User; onDone?: 
     return () => {
       isCurrent = false;
     };
-  }, [asked, patientPage, t]);
+  }, [asked, findsPatients, t]);
 
   const pages: Hit[] = menuFor(user)
     .map(({ key, href }) => ({ id: href.slice(1).replaceAll('/', '-'), label: t(`nav.${key}`), detail: t('quickSearch.page'), href }))
     .filter(({ label }) => withoutAccents(label).includes(withoutAccents(query.trim())));
-  const isLoading = Boolean(patientPage) && query.trim().length > 1 && patients.for !== query.trim();
+  const isLoading = findsPatients && query.trim().length > 1 && patients.for !== query.trim();
 
   return (
     <div ref={box} className={cn('relative', className)}>
       <SearchBox
-        label={t(patientPage ? 'quickSearch.label' : 'quickSearch.pagesOnly')}
+        label={t(findsPatients ? 'quickSearch.label' : 'quickSearch.pagesOnly')}
         value={query}
         onValueChange={setQuery}
         suggestions={[...pages, ...(isLoading ? [] : patients.hits)]}

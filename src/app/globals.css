@@ -314,3 +314,22 @@
     print-color-adjust: exact !important;
   }
 }
+
+/* Label of a sample tube. Measured in millimetres, because it is printed. */
+.tube-label {
+  width: 50mm;
+  height: 30mm;
+  padding: 1.5mm 2mm;
+  overflow: hidden;
+  font-size: 2.9mm;
+  line-height: 1.35;
+}
+.tube-label > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tube-label > :first-child {
+  font-size: 4mm;
+}
