@@ -22,7 +22,7 @@ export const MESSAGE_SCOPES = {
     'receptionistBilling',
   ],
   // The staff frame, which stays while people move between the parts below
-  staff: [...BASE, 'auth', 'staff', 'emr', 'doctorPatients', 'receptionistSettings'],
+  staff: [...BASE, 'auth', 'staff', 'emr', 'doctorPatients', 'receptionistSettings', 'care', 'patientDesk', 'reception', 'appointments', 'rota', 'cashier', 'vitalsDesk', 'doctorDesk', 'procedures', 'safety', 'dispensary', 'labDesk', 'consult', 'emrRecord'],
   admin: [
     ...BASE,
     'auth',

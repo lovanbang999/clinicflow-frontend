@@ -1,0 +1,69 @@
+{
+  "title": "Procedures",
+  "subtitle": "Check who it is, ask for consent, do it, then observe",
+  "off": "This is switched off in the clinic settings.",
+  "tabs": {
+    "todo": "To do",
+    "watching": "Observing",
+    "done": "Done"
+  },
+  "none": {
+    "todo": "Nothing to do.",
+    "watching": "Nobody is being observed.",
+    "done": "Nothing done yet."
+  },
+  "do": "Do it",
+  "end": "End observation",
+  "view": "View",
+  "unpaid": "Not paid",
+  "reaction": "Reaction",
+  "left": "{minutes} min left",
+  "enough": "Time is up",
+  "over": "{name} has been observed long enough",
+  "request": "What the doctor asked",
+  "consent": {
+    "title": "Consent before it starts",
+    "who": "Who agrees?",
+    "PATIENT": "The patient",
+    "GUARDIAN": "A representative",
+    "LEAD": "The clinical lead decides",
+    "leadHint": "Only in an emergency with no representative.",
+    "name": "Name",
+    "text": "They were told about the procedure, its risks and other options.",
+    "needed": "Not without consent."
+  },
+  "medicine": {
+    "title": "Medicine used",
+    "name": "Name and strength",
+    "dose": "Amount",
+    "lot": "Batch",
+    "expiry": "Use by",
+    "needed": "Enter name, amount, batch and date."
+  },
+  "supplies": "Other supplies",
+  "what": "What was done and where",
+  "observe": "Observe afterwards",
+  "minutes": "min",
+  "observeRange": "From 0 to 240 minutes.",
+  "finish": "Done",
+  "finishObserve": "Done, start observing",
+  "saved": "{name} saved",
+  "ending": {
+    "question": "How is the patient?",
+    "ok": "Stable",
+    "bad": "Reaction",
+    "what": "What happened and what was done",
+    "early": "Why does it end early?",
+    "choose": "Choose how the patient is.",
+    "save": "Save",
+    "saved": "Observation ended",
+    "told": "The doctor was told"
+  },
+  "facts": {
+    "by": "Done by",
+    "at": "At",
+    "consent": "Consent",
+    "medicines": "Medicine",
+    "early": "Ended early because"
+  }
+}

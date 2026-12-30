@@ -1,0 +1,157 @@
+{
+  "calendar": {
+    "title": "Lịch hẹn",
+    "subtitle": "{count} lịch trong ngày",
+    "day": "Ngày",
+    "previous": "Ngày trước",
+    "next": "Ngày sau",
+    "today": "Hôm nay",
+    "book": "Đặt lịch hộ khách",
+    "none": "Ngày này chưa có lịch hẹn.",
+    "rest": "Không khám",
+    "lunch": "Nghỉ trưa",
+    "off": "Bác sĩ nghỉ",
+    "late": "Trễ {count} phút",
+    "mustMove": "Bác sĩ nghỉ, cần dời",
+    "unconfirmed": "Chờ xác nhận",
+    "requested": "Đặt trước dịch vụ",
+    "grid": "Lịch theo bác sĩ",
+    "now": "Bây giờ"
+  },
+  "details": "Lịch hẹn {code}",
+  "move": {
+    "title": "Đổi ngày giờ",
+    "now": "Đang hẹn {time}, {date}.",
+    "submit": "Đổi lịch",
+    "done": "Đã đổi lịch",
+    "pick": "Chọn giờ mới."
+  },
+  "cancel": {
+    "title": "Hủy lịch này?",
+    "reason": "Lý do",
+    "reasonHint": "Người bệnh đọc được lý do này.",
+    "submit": "Hủy lịch",
+    "done": "Đã hủy lịch"
+  },
+  "book": {
+    "title": "Đặt lịch hộ khách",
+    "submit": "Đặt lịch",
+    "done": "Đã đặt {time}, {date}",
+    "emergency": "Khó thở, đau ngực dữ dội, co giật hoặc chảy máu nhiều: bảo khách gọi 115, không đặt lịch.",
+    "reason": "Lý do khám",
+    "fee": "Phí khám {amount}",
+    "pick": "Chọn giờ khám."
+  },
+  "slots": {
+    "doctor": "Bác sĩ",
+    "day": "Ngày",
+    "time": "Giờ khám",
+    "morning": "Buổi sáng",
+    "afternoon": "Buổi chiều",
+    "none": "Ngày này không còn giờ trống.",
+    "loading": "Đang tìm giờ trống"
+  },
+  "requests": {
+    "title": "Đặt trước online",
+    "subtitle": "Xác nhận giờ hẹn. Bác sĩ duyệt dịch vụ khi người bệnh đến",
+    "tabs": {
+      "waiting": "Chờ xác nhận",
+      "confirmed": "Đã xác nhận",
+      "arrived": "Đã đến",
+      "cancelled": "Đã hủy"
+    },
+    "columns": {
+      "time": "Giờ hẹn",
+      "services": "Dịch vụ",
+      "attention": "Cần lưu ý"
+    },
+    "none": "Không có yêu cầu nào ở mục này.",
+    "services": "{count} dịch vụ",
+    "needsCall": "Cần gọi",
+    "called": "Đã gọi",
+    "nothing": "Không có",
+    "confirm": "Xác nhận",
+    "confirmTitle": "Xác nhận lịch hẹn",
+    "confirmed": "Đã xác nhận lịch {code}",
+    "holdOnly": "Đây chỉ là giữ giờ, chưa phải chỉ định của bác sĩ.",
+    "callTitle": "Cần gọi trước khi xác nhận",
+    "callReasons": {
+      "SYMPTOMS": "Người bệnh báo đang có triệu chứng. Hỏi có dấu hiệu nguy hiểm không.",
+      "PREGNANT": "Có thể đang mang thai. Dặn báo lại với bác sĩ.",
+      "DIABETES": "Có tiểu đường. Dặn cách nhịn ăn an toàn."
+    },
+    "callNote": "Đã gọi và dặn gì?",
+    "decline": "Không nhận",
+    "declineTitle": "Không nhận lịch này?",
+    "declineText": "Người bệnh sẽ thấy lý do bạn ghi.",
+    "declined": "Đã báo không nhận",
+    "cancel": "Hủy lịch",
+    "move": "Đổi giờ",
+    "wanted": "Dịch vụ người bệnh chọn",
+    "patientNote": "Người bệnh ghi",
+    "reason": "Lý do hủy",
+    "decision": {
+      "WAITING": "Chờ bác sĩ duyệt",
+      "APPROVED": "Duyệt",
+      "CHANGED": "Đổi",
+      "POSTPONED": "Để sau",
+      "DECLINED": "Không làm"
+    },
+    "details": "Chi tiết yêu cầu"
+  },
+  "calls": {
+    "title": "Cần gọi",
+    "subtitle": "Lịch hẹn ngày làm việc tới, tái khám đến hạn, lịch phải dời",
+    "tabs": {
+      "todo": "Cần gọi",
+      "done": "Đã liên hệ"
+    },
+    "columns": {
+      "task": "Việc",
+      "last": "Lần liên hệ gần nhất"
+    },
+    "kind": {
+      "DOCTOR_AWAY": "Bác sĩ nghỉ, cần dời lịch",
+      "REMINDER": "Nhắc lịch hẹn",
+      "FOLLOW_UP": "Đến hạn tái khám",
+      "NO_SHOW": "Không đến khám"
+    },
+    "say": {
+      "DOCTOR_AWAY": "Bác sĩ nghỉ vào giờ đã hẹn. Xin lỗi người bệnh và mời chọn giờ khác.",
+      "REMINDER": "Nhắc giờ hẹn, mang toa thuốc và kết quả cũ. Nếu có xét nghiệm thì nhắc nhịn ăn.",
+      "FOLLOW_UP": "Bác sĩ dặn khám lại. Hỏi người bệnh muốn đặt giờ nào.",
+      "NO_SHOW": "Hỏi thăm lý do không đến, mời đặt lịch khác."
+    },
+    "result": {
+      "WILL_COME": "Sẽ đến",
+      "RESCHEDULED": "Đổi giờ",
+      "CANCELLED": "Hủy lịch",
+      "BOOKED": "Đặt lịch ngay",
+      "WILL_CALL": "Sẽ tự gọi lại",
+      "NO_THANKS": "Không khám nữa",
+      "STOP_CALLING": "Xin đừng gọi nữa",
+      "NO_ANSWER": "Không nghe máy",
+      "TEXT_SENT": "Đã nhắn tin"
+    },
+    "due": "Hẹn khoảng {date}",
+    "never": "Chưa liên hệ",
+    "times": "{count} lần",
+    "record": "Ghi cuộc gọi",
+    "again": "Gọi lại",
+    "text": "Nhắn tin",
+    "textTitle": "Nhắn tin?",
+    "textDone": "Ghi đã nhắn",
+    "textNote": "Chưa nối dịch vụ tin nhắn. Bấm chỉ để ghi lại là đã nhắn từ điện thoại của quầy.",
+    "sms": {
+      "REMINDER": "{clinic}: bạn có lịch hẹn lúc {time} ngày {date}. Cần đổi giờ, gọi {phone}.",
+      "FOLLOW_UP": "{clinic}: bạn có hẹn khám lại khoảng ngày {date}. Đặt lịch, gọi {phone}."
+    },
+    "saved": "Đã lưu cuộc gọi",
+    "outcome": "Kết quả",
+    "chooseResult": "Chọn kết quả cuộc gọi.",
+    "guardian": "Gọi {name}, {relation}",
+    "consentNote": "Chỉ nhắn tin cho người đã đồng ý nhận tin. Người chưa đồng ý thì gọi điện.",
+    "noneTodo": "Không còn ai cần gọi.",
+    "noneDone": "Chưa liên hệ ai."
+  }
+}

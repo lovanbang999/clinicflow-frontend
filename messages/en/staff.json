@@ -48,7 +48,22 @@
     "clinicSettings": "Clinic settings",
     "home": "Home",
     "notifications": "Notifications",
-    "account": "My account"
+    "account": "My account",
+    "reception": "In the clinic",
+    "requests": "Online requests",
+    "calendar": "Appointments",
+    "calls": "Calls to make",
+    "doctorSchedules": "Doctor schedules",
+    "cashier": "Cashier",
+    "vitals": "Vital signs",
+    "doctorDesk": "Waiting patients",
+    "consult": "Consultation",
+    "record": "Medical record",
+    "lab": "Tests and imaging",
+    "procedures": "Procedures",
+    "pharmacy": "Pharmacy",
+    "approvals": "To approve",
+    "incidents": "Medical incidents"
   },
   "login": {
     "title": "Staff sign-in",
@@ -208,5 +223,6 @@
     "shortcut": "Ctrl K",
     "patient": "Patient",
     "page": "Screen"
-  }
+  },
+  "reportIncident": "Report a medical incident"
 }

@@ -64,7 +64,11 @@
     "CHARGE_NOT_FOUND": "This charge was not found.",
     "AMOUNT_CHANGED": "The full amount of {amount, number} VND has to be paid. Reload the page.",
     "MADE_BY_VISIT": "This charge comes from the visit and cannot be changed here.",
-    "RECEIPT_NOT_FOUND": "This receipt was not found."
+    "RECEIPT_NOT_FOUND": "This receipt was not found.",
+    "CASH_SHORT": "The cash given is less than the total.",
+    "DISCOUNT_PENDING": "The owner has not answered about the discount yet. Wait, or drop the request.",
+    "KEY_REUSED": "This payment belongs to another visit. Open the bill again.",
+    "REQUEST_DECIDED": "Somebody has already decided this request."
   },
   "BOOKING": {
     "NOT_FOUND": "The appointment was not found.",
@@ -88,7 +92,8 @@
     "DOCTOR_BUSY": "The doctor is with another patient.",
     "INVALID_STATUS": "This booking cannot be checked in.",
     "DOCTOR_NOT_FOUND": "No active doctor was found.",
-    "ALREADY_IN_QUEUE": "The patient is already in the queue."
+    "ALREADY_IN_QUEUE": "The patient is already in the queue.",
+    "SLOT_TAKEN": "The doctor is not free at this time. Choose another time."
   },
   "CATALOGUE": {
     "UNKNOWN_LANGUAGE": "The system does not have this language.",
@@ -116,7 +121,8 @@
     "ORDER_FINISHED": "This order is already finished.",
     "ORDER_CANCELLED": "This order was cancelled.",
     "RECORD_INCOMPLETE": "The record is not complete, so it cannot be signed yet.",
-    "NOT_SIGNED": "The record is not signed yet. Edit it directly."
+    "NOT_SIGNED": "The record is not signed yet. Edit it directly.",
+    "VERSION_CONFLICT": "Somebody else has just changed this record. Load it again before you go on."
   },
   "LAB": {
     "ORDER_NOT_FOUND": "The test order was not found.",
@@ -139,7 +145,15 @@
     "NOT_FOUND": "The patient was not found.",
     "CREATE": {
       "EXISTS": "There is already a patient with this email or phone number."
-    }
+    },
+    "CANNOT_MERGE": "Only two profiles that are both in use can be merged.",
+    "CHECK_PAPERS": "Compare the identity papers first.",
+    "HAS_OPEN_VISIT": "The patient is at the clinic now. Merge after the visit.",
+    "MERGE_NOT_FOUND": "There is nothing to undo.",
+    "SAME_NATIONAL_ID": "This national ID belongs to {patientCode}, {fullName}.",
+    "SAME_PERSON": "A profile with this name and date of birth exists: {patientCode}, {fullName}.",
+    "SAME_PHONE": "This phone number belongs to {patientCode}, {fullName}.",
+    "TWO_ACCOUNTS": "Both profiles have an account to sign in with, so they cannot be merged."
   },
   "PRESCRIPTION": {
     "NOT_FOUND": "The doctor has not written a prescription yet.",
@@ -147,7 +161,12 @@
     "NOT_SIGNED": "The record is not signed, so medicine cannot be handed out.",
     "NOT_IN_CATALOGUE": "{medicine} is not in the medicine list. Choose it from the list.",
     "ALLERGY": "The patient is allergic to {substance}. Change {medicine}, or say why it is still given.",
-    "TOO_LONG": "{medicine}: at most {max} days."
+    "TOO_LONG": "{medicine}: at most {max} days.",
+    "ANSWERED": "This question is already answered.",
+    "IDENTITY_FIRST": "Check the name and date of birth before handing out medicine.",
+    "INTERACTION": "{medicine} does not go together with {other}. Change it, or say why it is still needed.",
+    "NOT_WAITING": "This prescription is no longer waiting at the pharmacy.",
+    "TOO_OLD": "The prescription is used up. The patient needs a new visit."
   },
   "QUEUE": {
     "FULL": "This doctor already has the maximum of {max, plural, one {# walk-in} other {# walk-ins}} today.",
@@ -179,7 +198,10 @@
     "SLOT_LOCKED": "Somebody else is holding this time. Try again in a few minutes.",
     "START_AFTER_END": "The start has to be before the end.",
     "OFF_DAY_PROCESSED": "This time-off request was already handled.",
-    "BREAK_OUTSIDE_HOURS": "The break has to be within working hours."
+    "BREAK_OUTSIDE_HOURS": "The break has to be within working hours.",
+    "LEAVE_DECIDED": "Somebody has already decided this.",
+    "LEAVE_OVERLAP": "There is already leave on these days.",
+    "WRONG_PERIOD": "The last day must be after the first, {days} days at most."
   },
   "SERVICE": {
     "NOT_FOUND": "The service was not found or is no longer offered.",
@@ -292,9 +314,75 @@
     "PROCEDURES_OFF": "Procedures are switched off in the settings.",
     "OUTSIDE_LAB_OFF": "Outside laboratories are switched off in the settings.",
     "REASON_NEEDED": "Give a reason.",
-    "NOTES_NEEDED": "Write the specialist notes first."
+    "NOTES_NEEDED": "Write the specialist notes first.",
+    "PREGNANCY_NEEDED": "Ask whether the patient is pregnant before an X-ray.",
+    "REPEAT_REASON": "{service} is already ordered in this visit. Say why it is done again.",
+    "XRAY_REASON": "The patient is pregnant. Say why the X-ray is still needed.",
+    "PART_CLOSED": "This part is already signed, or is not yours."
   },
   "ALLERGY": {
     "SUBSTANCE_NEEDED": "Say what the patient is allergic to."
+  },
+  "CALL": {
+    "DONE": "Somebody has already made this call.",
+    "NO_CONSENT": "The patient has not agreed to messages. Please call.",
+    "WRONG_RESULT": "This result does not fit the reason of the call."
+  },
+  "CASHIER": {
+    "DIFFERENCE_REASON": "The count differs from the receipts. Say why.",
+    "LEFT_TOO_MUCH": "More would stay in the drawer than there is.",
+    "NOT_RECEIVER": "This shift is not waiting for you.",
+    "NO_SHIFT": "Open a shift before taking or giving back cash.",
+    "OPENING_NOTE": "The last shift left {amount, number} ₫. Say why it differs.",
+    "SHIFT_OPEN": "You already have an open shift.",
+    "WRONG_RECEIVER": "Hand over to the owner or another cashier."
+  },
+  "DISEASE": {
+    "REPORTED": "This was already reported."
+  },
+  "INCIDENT": {
+    "MEDICINE_NEEDED": "Write the name and batch of the medicine."
+  },
+  "INVOICE": {
+    "CANNOT_REPLACE": "Only an invoice for one patient can be replaced.",
+    "NOTHING_LEFT": "Everything is on an invoice already.",
+    "NOT_IN_USE": "This invoice is no longer in use.",
+    "ONE_PATIENT": "One invoice is for one visit."
+  },
+  "PROCEDURE": {
+    "ALLERGIES_FIRST": "Ask about allergies before using medicine.",
+    "CONSENT_NEEDED": "Nobody has agreed to the procedure yet.",
+    "EARLY_REASON": "The observation time is not over. Say why it ends early.",
+    "EXPIRED": "The medicine is past its date.",
+    "IDENTITY_FIRST": "Check the name and date of birth first.",
+    "MEDICINE_NEEDED": "Write the name, batch and expiry date of the medicine.",
+    "NOT_OBSERVING": "Nobody is being watched for this procedure.",
+    "RECALLED": "This batch is recalled."
+  },
+  "REQUEST": {
+    "CALL_FIRST": "Call the patient first and write down what they said.",
+    "HANDLED": "Somebody has already handled this request.",
+    "NOTHING_TO_ORDER": "Everything that was approved is already ordered.",
+    "NOT_FOUND": "This request was not found.",
+    "NO_XRAY": "A doctor has to see you before ordering {service}.",
+    "REASON_NEEDED": "Tell the patient why."
+  },
+  "RESULT": {
+    "CALL_DOCTOR_FIRST": "Dangerous result: call the doctor before approving it.",
+    "EMPTY": "Enter the result first.",
+    "NO_ALERT": "Nothing dangerous is open for this order.",
+    "READ_BACK": "Ask the doctor to read the result back.",
+    "VALUE_MISSING": "{name} is missing."
+  },
+  "STOCK": {
+    "COUNT_REASON": "The books say {expected}, you counted {counted}. Say why.",
+    "EXPIRED": "This batch is past its date.",
+    "HELD": "Batch {lot} is recalled. Keep it apart.",
+    "NOT_FOUND": "Medicine or batch not found.",
+    "OTHER_EXPIRY": "Batch {lot} was received with another date. Check the box."
+  },
+  "VITALS": {
+    "CONFIRM": "Some values are unusual. Measure again or confirm them.",
+    "WEIGHT_NEEDED": "A child under 6 has to be weighed."
   }
 }

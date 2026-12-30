@@ -1,0 +1,26 @@
+{
+  "title": "Đo sinh hiệu",
+  "subtitle": "Đo, hỏi dị ứng, rồi chuyển sang chờ khám",
+  "off": "Trạm này đang tắt. Bác sĩ tự đo trong màn khám.",
+  "tabs": {
+    "todo": "Chờ đo",
+    "done": "Đã đo"
+  },
+  "none": {
+    "todo": "Không có ai chờ đo.",
+    "done": "Hôm nay chưa đo cho ai."
+  },
+  "measure": "Đo",
+  "signed": "Bệnh án đã ký",
+  "unpaid": "Chưa thu phí khám",
+  "save": "Lưu sinh hiệu",
+  "saveAnyway": "Đã đo lại, vẫn lưu",
+  "saved": "Đã lưu sinh hiệu của {name}",
+  "unusual": "Số đo khác thường: {list}",
+  "unusualText": "Xem lại số vừa nhập hoặc đo lại. Nếu đúng thì lưu.",
+  "atLeastOne": "Nhập ít nhất mạch hoặc nhiệt độ.",
+  "bothPressures": "Huyết áp cần đủ hai số.",
+  "pressureOrder": "Số trên phải lớn hơn số dưới.",
+  "range": "{name} phải từ {min} đến {max}.",
+  "selfReported": "Hỏi lại dị ứng dù hồ sơ đã có."
+}

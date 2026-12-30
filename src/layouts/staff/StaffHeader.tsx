@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ListIcon, SidebarSimpleIcon, UserCircleIcon } from '@phosphor-icons/react';
+import { ListIcon, SidebarSimpleIcon, UserCircleIcon, WarningIcon } from '@phosphor-icons/react';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -53,13 +53,16 @@ export function StaffHeader({ user }: { user: User }) {
       </Button>
       <p className="min-w-0 flex-1 truncate font-semibold">{page && t(`nav.${page.key}`)}</p>
 
-      <QuickSearch user={user} className="w-[280px] max-lg:hidden" />
+      <QuickSearch user={user} className="w-[300px] max-lg:hidden" />
       <LanguageSwitcher />
       <NotificationBell />
       <AccountMenu
         name={user.fullName}
         detail={user.roles.map((role) => tRole(role)).join(', ')}
-        links={account ? [{ href: account.href, label: t('nav.account'), icon: UserCircleIcon }] : []}
+        links={[
+          ...(account ? [{ href: account.href, label: t('nav.account'), icon: UserCircleIcon }] : []),
+          { href: '/staff/incidents', label: t('reportIncident'), icon: WarningIcon },
+        ]}
       />
     </header>
   );

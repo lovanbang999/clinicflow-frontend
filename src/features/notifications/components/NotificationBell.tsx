@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/popover";
 import { Link } from "@/i18n/navigation";
 import { useAuthStore } from "@/lib/store/authStore";
+import { useNotificationFeed } from "../hooks/useNotificationFeed";
 import { useNotifications } from "../hooks/useNotifications";
 import { NotificationList } from "./NotificationList";
 
@@ -37,6 +38,7 @@ function BellWithCount({ count }: { count: number }) {
 export function NotificationBell() {
   const t = useTranslations("common.notifications");
   const tUi = useTranslations("ui.notifications");
+  useNotificationFeed();
   const { notifications, unreadCount, markAsRead, markAllAsRead, loading } =
     useNotifications();
   const isStaff = useAuthStore((state) => state.user?.accountType === "STAFF");
@@ -91,6 +93,7 @@ export function NotificationBell() {
               notifications={notifications.slice(0, SHOWN)}
               markAsRead={markAsRead}
               isLoading={loading}
+              onOpen={() => setIsOpen(false)}
             />
           </div>
           {notifications.length > 0 && (

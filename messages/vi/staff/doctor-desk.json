@@ -1,0 +1,71 @@
+{
+  "title": "Hàng chờ khám",
+  "subtitle": "{count} người đang chờ",
+  "queue": "Hàng chờ",
+  "none": "Không có ai chờ.",
+  "waiting": "chờ {minutes} phút",
+  "now": "Đang khám",
+  "openRecord": "Mở bệnh án",
+  "pause": "Tạm dừng",
+  "paused": "Đã tạm dừng, phần đã ghi được giữ nguyên",
+  "call": "Gọi",
+  "called": "Đã gọi {name}",
+  "absent": "Vắng",
+  "absentDone": "Giữ chỗ ở cuối danh sách",
+  "enter": "Vào phòng",
+  "busy": "Kết thúc hoặc tạm dừng lượt đang khám trước.",
+  "badges": {
+    "paused": "Đang khám dở",
+    "conclusion": "Đủ kết quả",
+    "missed": "Vắng khi gọi",
+    "vitals": "Chưa đo sinh hiệu",
+    "fee": "Chưa thu phí khám",
+    "booked": "Có dịch vụ đặt trước"
+  },
+  "notMeasured": "Chưa đo",
+  "urgent": {
+    "take": "Nhận ca khẩn",
+    "title": "Nhận ca khẩn?",
+    "text": "Lượt của {name} sẽ tạm dừng. Phần đã ghi được giữ nguyên."
+  },
+  "tests": {
+    "title": "Đang làm cận lâm sàng, thủ thuật",
+    "none": "Không có ai.",
+    "withdraw": "Rút",
+    "withdrawLabel": "Rút {name}",
+    "early": "Kết luận trước",
+    "earlyText": "Các kết quả còn lại sẽ báo cho bạn sau."
+  },
+  "away": {
+    "title": "Đang ở chuyên khoa khác",
+    "drop": "Rút"
+  },
+  "withdraw": {
+    "title": "Rút {name}?",
+    "text": "Nếu đã thu tiền, thu ngân sẽ hoàn lại.",
+    "reason": "Vì sao không làm?",
+    "notAgree": "Người bệnh không đồng ý",
+    "later": "Để hôm khác",
+    "notNeeded": "Bác sĩ thấy không cần nữa",
+    "done": "Đã rút chỉ định",
+    "submit": "Rút chỉ định"
+  },
+  "medicine": {
+    "title": "Nhà thuốc hỏi về {medicine} của {name}",
+    "answer": "Trả lời",
+    "replace": "Kê đơn thay thế",
+    "yourAnswer": "Câu trả lời",
+    "answered": "Đã trả lời nhà thuốc"
+  },
+  "late": {
+    "title": "Kết quả về sau khi {name} đã khám xong",
+    "handle": "Đã xem và xử lý",
+    "dialog": "Đã xử lý kết quả này?",
+    "explain": "Giải thích cho người bệnh",
+    "explainHint": "Người bệnh đọc được lời này cùng với kết quả.",
+    "done": "Đã ghi nhận"
+  },
+  "requests": "{count} yêu cầu đặt trước chờ bạn duyệt",
+  "review": "Xem và duyệt",
+  "handleCritical": "Nhận và xử trí"
+}

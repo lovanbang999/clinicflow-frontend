@@ -74,7 +74,9 @@
     "leave": {
       "PENDING": "Awaiting approval",
       "APPROVED": "Approved",
-      "REJECTED": "Not approved"
+      "REJECTED": "Not approved",
+      "REFUSED": "Refused",
+      "WITHDRAWN": "Withdrawn"
     },
     "visit": {
       "PAYMENT": "Awaiting payment",
@@ -85,7 +87,52 @@
       "CONCLUSION": "Awaiting conclusion",
       "PHARMACY": "Medicines and leaving",
       "DONE": "Done",
-      "LEFT": "Left early"
+      "LEFT": "Left early",
+      "DUE": "Payment due"
+    },
+    "progress": {
+      "UNPAID": "Not paid",
+      "ORDERED": "To do",
+      "IN_PROGRESS": "In progress",
+      "SENT_OUT": "Sent out",
+      "AWAITING_APPROVAL": "To approve",
+      "APPROVED": "Result ready",
+      "SEEN": "Seen by doctor",
+      "NOT_DONE": "Not done"
+    },
+    "appointment": {
+      "BOOKED": "Booked",
+      "ARRIVED": "Arrived",
+      "CANCELLED": "Cancelled",
+      "NO_SHOW": "No show"
+    },
+    "request": {
+      "WAITING": "To confirm",
+      "CONFIRMED": "Confirmed",
+      "REVIEWED": "Reviewed",
+      "CANCELLED": "Cancelled"
+    },
+    "medicine": {
+      "WAITING": "Waiting",
+      "READY": "Ready",
+      "DISPENSED": "Handed out",
+      "ELSEWHERE": "Bought elsewhere"
+    },
+    "taxInvoice": {
+      "WAITING": "To send",
+      "SENT": "Sent",
+      "REPLACED": "Replaced"
+    },
+    "shift": {
+      "OPEN": "Open",
+      "CLOSED": "Waiting for handover",
+      "HANDED_OVER": "Handed over"
+    },
+    "batch": {
+      "OK": "Usable",
+      "SOON": "Expires soon",
+      "EXPIRED": "Expired",
+      "HELD": "Recalled"
     }
   },
   "priority": {

@@ -47,6 +47,20 @@ export const MESSAGE_FILES = {
   emr: 'emr/index',
   technicianWorklist: 'technician/worklist',
   chat: 'chat',
+  care: 'staff/care',
+  patientDesk: 'staff/patient-desk',
+  reception: 'staff/reception',
+  appointments: 'staff/appointments',
+  rota: 'staff/rota',
+  cashier: 'staff/cashier',
+  vitalsDesk: 'staff/vitals',
+  doctorDesk: 'staff/doctor-desk',
+  procedures: 'staff/procedures',
+  safety: 'staff/safety',
+  dispensary: 'staff/pharmacy',
+  labDesk: 'staff/lab',
+  consult: 'staff/consult',
+  emrRecord: 'staff/record',
   staff: 'staff',
 } as const;
 
@@ -95,6 +109,20 @@ export interface AppMessages {
   emr: (typeof import('../../messages/vi/emr/index.json'));
   technicianWorklist: (typeof import('../../messages/vi/technician/worklist.json'));
   chat: (typeof import('../../messages/vi/chat.json'));
+  care: (typeof import('../../messages/vi/staff/care.json'));
+  patientDesk: (typeof import('../../messages/vi/staff/patient-desk.json'));
+  reception: (typeof import('../../messages/vi/staff/reception.json'));
+  appointments: (typeof import('../../messages/vi/staff/appointments.json'));
+  rota: (typeof import('../../messages/vi/staff/rota.json'));
+  cashier: (typeof import('../../messages/vi/staff/cashier.json'));
+  vitalsDesk: (typeof import('../../messages/vi/staff/vitals.json'));
+  doctorDesk: (typeof import('../../messages/vi/staff/doctor-desk.json'));
+  procedures: (typeof import('../../messages/vi/staff/procedures.json'));
+  safety: (typeof import('../../messages/vi/staff/safety.json'));
+  dispensary: (typeof import('../../messages/vi/staff/pharmacy.json'));
+  labDesk: (typeof import('../../messages/vi/staff/lab.json'));
+  consult: (typeof import('../../messages/vi/staff/consult.json'));
+  emrRecord: (typeof import('../../messages/vi/staff/record.json'));
   staff: (typeof import('../../messages/vi/staff.json'));
 }
 

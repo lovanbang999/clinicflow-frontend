@@ -48,7 +48,22 @@
     "clinicSettings": "Cài đặt phòng khám",
     "home": "Trang chính",
     "notifications": "Thông báo",
-    "account": "Tài khoản của tôi"
+    "account": "Tài khoản của tôi",
+    "reception": "Trong phòng khám",
+    "requests": "Đặt trước online",
+    "calendar": "Lịch hẹn",
+    "calls": "Cần gọi",
+    "doctorSchedules": "Lịch bác sĩ",
+    "cashier": "Thu ngân",
+    "vitals": "Đo sinh hiệu",
+    "doctorDesk": "Hàng chờ khám",
+    "consult": "Khám bệnh",
+    "record": "Bệnh án",
+    "lab": "Cận lâm sàng",
+    "procedures": "Thủ thuật, tiêm",
+    "pharmacy": "Nhà thuốc",
+    "approvals": "Chờ duyệt",
+    "incidents": "Sự cố y khoa"
   },
   "login": {
     "title": "Đăng nhập nhân viên",
@@ -208,5 +223,6 @@
     "shortcut": "Ctrl K",
     "patient": "Bệnh nhân",
     "page": "Màn hình"
-  }
+  },
+  "reportIncident": "Báo sự cố y khoa"
 }

@@ -1,0 +1,85 @@
+{
+  "critical": {
+    "result": "Kết quả nguy hiểm",
+    "line": "{name}: {finding}",
+    "escalated": "Quá 10 phút chưa ai nhận",
+    "handle": "Nhận và xử trí",
+    "called": "Đã gọi {to} lúc {time}",
+    "dialog": "Nhận kết quả nguy hiểm",
+    "action": "Xử trí",
+    "actionHint": "Ví dụ: gọi vào khám lại ngay, chuyển viện",
+    "first": "Đưa lên đầu hàng chờ",
+    "save": "Ghi đã nhận",
+    "saved": "Đã ghi nhận"
+  },
+  "disease": {
+    "line": "{disease}: báo trạm y tế trước {time}",
+    "late": "Quá hạn báo",
+    "report": "Ghi đã báo",
+    "how": "Đã báo cho ai, bằng cách nào",
+    "howHint": "Ví dụ: gọi trạm y tế phường, gặp ai",
+    "saved": "Đã ghi việc báo bệnh"
+  },
+  "severe": {
+    "line": "Sự cố nặng {number}, mức {level}",
+    "open": "Xem sự cố",
+    "call": "Gọi ngay phụ trách chuyên môn",
+    "callText": "Sự cố nặng phải báo bằng điện thoại trong 1 giờ từ lúc phát hiện."
+  },
+  "more": "Còn {count} việc khẩn nữa",
+  "incidents": {
+    "title": "Sự cố y khoa",
+    "subtitle": "Ghi việc đã xảy ra, không cần ghi lỗi của ai",
+    "report": "Báo sự cố",
+    "none": "Chưa có sự cố nào được báo.",
+    "number": "Số",
+    "what": "Chuyện gì đã xảy ra",
+    "level": "Mức",
+    "when": "Lúc",
+    "status": {
+      "OPEN": "Chờ xem xét",
+      "CLOSED": "Đã xem xét"
+    }
+  },
+  "form": {
+    "title": "Báo sự cố y khoa",
+    "intro": "Ghi việc đã xảy ra. Phụ trách chuyên môn sẽ xem.",
+    "send": "Gửi báo cáo",
+    "sent": "Đã gửi báo cáo {number}",
+    "kind": "Loại việc",
+    "level": "Mức ảnh hưởng",
+    "place": "Nơi xảy ra",
+    "when": "Lúc",
+    "medicine": "Thuốc và số lô",
+    "what": "Chuyện gì đã xảy ra",
+    "action": "Đã xử lý thế nào",
+    "idea": "Đề xuất để không lặp lại",
+    "told": "Đã báo cho",
+    "toldDoctor": "Bác sĩ điều trị",
+    "toldPatient": "Người bệnh",
+    "toldFamily": "Người nhà",
+    "witness": "Người chứng kiến",
+    "chooseBoth": "Chọn loại việc và mức ảnh hưởng.",
+    "severe": "Mức này phải báo. Cấp cứu người bệnh trước, rồi gọi ngay phụ trách chuyên môn."
+  },
+  "kinds": {
+    "DRUG_REACTION": "Phản ứng có hại của thuốc",
+    "MEDICATION_ERROR": "Sai sót về thuốc",
+    "WRONG_IDENTITY": "Nhầm người bệnh",
+    "PROCEDURE": "Thủ thuật",
+    "FALL": "Té ngã",
+    "EQUIPMENT": "Thiết bị",
+    "OTHER": "Khác"
+  },
+  "levels": {
+    "A": "A. Suýt xảy ra",
+    "B": "B. Đã xảy ra, chưa tới người bệnh",
+    "C": "C. Tới người bệnh, chưa gây hại",
+    "D": "D. Phải theo dõi, không gây hại",
+    "E": "E. Hại tạm thời, phải điều trị",
+    "F": "F. Hại tạm thời, phải nằm viện",
+    "G": "G. Hại kéo dài",
+    "H": "H. Phải hồi sức tích cực",
+    "I": "I. Góp phần gây tử vong"
+  }
+}

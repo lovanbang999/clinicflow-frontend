@@ -1,0 +1,71 @@
+{
+  "title": "Waiting patients",
+  "subtitle": "{count, plural, one {# person} other {# people}} waiting",
+  "queue": "Queue",
+  "none": "Nobody is waiting.",
+  "waiting": "waiting {minutes} min",
+  "now": "In consultation",
+  "openRecord": "Open record",
+  "pause": "Pause",
+  "paused": "Paused. What was written is kept",
+  "call": "Call",
+  "called": "{name} called",
+  "absent": "Absent",
+  "absentDone": "Moved to the end of the list",
+  "enter": "Start",
+  "busy": "Finish or pause the current patient first.",
+  "badges": {
+    "paused": "Paused",
+    "conclusion": "Results are in",
+    "missed": "Absent when called",
+    "vitals": "Not measured yet",
+    "fee": "Fee not paid",
+    "booked": "Services booked"
+  },
+  "notMeasured": "Not measured",
+  "urgent": {
+    "take": "Take emergency",
+    "title": "Take the emergency?",
+    "text": "The visit of {name} is paused. What was written is kept."
+  },
+  "tests": {
+    "title": "At tests and procedures",
+    "none": "Nobody.",
+    "withdraw": "Withdraw",
+    "withdrawLabel": "Withdraw {name}",
+    "early": "Conclude early",
+    "earlyText": "The other results reach you later."
+  },
+  "away": {
+    "title": "With another specialty",
+    "drop": "Take back"
+  },
+  "withdraw": {
+    "title": "Withdraw {name}?",
+    "text": "If it was paid, the cashier gives the money back.",
+    "reason": "Why not?",
+    "notAgree": "The patient does not agree",
+    "later": "Another day",
+    "notNeeded": "No longer needed",
+    "done": "Order withdrawn",
+    "submit": "Withdraw"
+  },
+  "medicine": {
+    "title": "The pharmacy asks about {medicine} for {name}",
+    "answer": "Answer",
+    "replace": "New prescription",
+    "yourAnswer": "Your answer",
+    "answered": "Answer sent"
+  },
+  "late": {
+    "title": "A result came in after {name} had finished",
+    "handle": "Read and handled",
+    "dialog": "Is this result handled?",
+    "explain": "Explain it to the patient",
+    "explainHint": "The patient sees this with the result.",
+    "done": "Saved"
+  },
+  "requests": "{count, plural, one {# online request needs} other {# online requests need}} your review",
+  "review": "Review",
+  "handleCritical": "Take over"
+}

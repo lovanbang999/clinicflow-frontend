@@ -1,0 +1,129 @@
+{
+  "title": "Lab and imaging",
+  "subtitle": "Do it, enter the result, approve it. Then the doctor sees it",
+  "tabs": {
+    "todo": "To do",
+    "approve": "To approve",
+    "done": "Reported",
+    "out": "Sent out"
+  },
+  "none": {
+    "todo": "Nothing is waiting.",
+    "approve": "No result to approve.",
+    "done": "No result reported today.",
+    "out": "No sample is out."
+  },
+  "sample": "Take sample",
+  "start": "Start",
+  "enter": "Enter result",
+  "check": "Check",
+  "see": "View",
+  "label": "Print label",
+  "sendOut": "Send out",
+  "correct": "Correct result",
+  "code": "Sample {code}",
+  "unpaid": "Not paid",
+  "late": "Overdue",
+  "left": "Left",
+  "redone": "Redo: {reason}",
+  "sentTo": "{place}, due {date}",
+  "alert": {
+    "call": "Tell the doctor",
+    "notCalled": "Dangerous, call now",
+    "called": "Told at {time}, waiting for the doctor",
+    "known": "The doctor knows",
+    "raised": "{name}, {doctor}. Entered at {time}, nobody has called yet."
+  },
+  "startDialog": {
+    "sampleTitle": "Take sample: {service}",
+    "startTitle": "Start: {service}",
+    "identity": "The patient said the right name and date of birth",
+    "fasting": "Needs {hours} hours without food. The patient was asked.",
+    "fastingFirst": "Ask whether the patient has fasted.",
+    "notPregnant": "Asked again: not pregnant",
+    "pregnancyFirst": "Ask again about pregnancy.",
+    "pregnant": "Pregnant or maybe pregnant. The doctor still wants it: {reason}. Shield the patient.",
+    "pregnantNoReason": "Pregnant or maybe pregnant, and the doctor gave no reason. Call the doctor first.",
+    "note": "From the doctor: {note}",
+    "started": "Started",
+    "sampled": "Sample {code} taken"
+  },
+  "labelDialog": {
+    "title": "Tube label",
+    "hint": "50 x 30 mm. Stick it on the tube in front of the patient."
+  },
+  "result": {
+    "read": "Sample {code}, {name}. Read the code on the tube before you type.",
+    "outside": "Copy it from the report of {place}.",
+    "text": "Findings and conclusion",
+    "remark": "Remark, if any",
+    "abnormal": "Something is abnormal",
+    "critical": "Dangerous, the doctor must know now",
+    "criticalWhat": "What is it?",
+    "criticalValue": "{list}: dangerous. Check what you typed, send it, then call the doctor at once.",
+    "files": "Pictures or report",
+    "addFile": "Add file",
+    "removeFile": "Remove file {number}",
+    "uploading": "Uploading",
+    "fillAll": "Enter a number for every value.",
+    "fillText": "Describe what you see.",
+    "fillCritical": "Say what is dangerous.",
+    "send": "Send for approval",
+    "sent": "Sent for approval",
+    "corrected": "Result corrected"
+  },
+  "approveDialog": {
+    "title": "Approve {service}",
+    "approve": "Approve",
+    "approved": "Result reported",
+    "callFirst": "Tell the doctor first.",
+    "compare": "Compare sample and name once more.",
+    "redo": "Send back",
+    "enteredBy": "Entered by {name}"
+  },
+  "redoDialog": {
+    "title": "Redo {service}?",
+    "reason": "Why",
+    "reasons": {
+      "HAEMOLYSED": "Sample haemolysed",
+      "CLOTTED": "Sample clotted",
+      "TOO_LITTLE": "Not enough sample",
+      "MIXED_UP": "Suspected mix-up",
+      "NO_MATCH": "Does not match the patient",
+      "UNCLEAR": "Picture not clear"
+    },
+    "sample": "Sample",
+    "same": "Same sample",
+    "new": "New sample",
+    "done": "Sent back",
+    "choose": "Choose why.",
+    "submit": "Send back"
+  },
+  "callDialog": {
+    "title": "Tell the doctor now",
+    "text": "{doctor} already sees an alert. You still have to call.",
+    "to": "Who took the message",
+    "how": "How",
+    "PHONE": "By phone",
+    "IN_PERSON": "In person",
+    "readBack": "They read back the name and the result correctly",
+    "readBackFirst": "Ask them to read it back.",
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "outDialog": {
+    "title": "Send sample {code} out",
+    "text": "The patient goes back to the doctor and does not wait. Enter the result under Sent out when it arrives.",
+    "place": "Which lab",
+    "carrier": "Who takes it there",
+    "due": "Due",
+    "send": "Send",
+    "sent": "Saved"
+  },
+  "info": {
+    "previous": "Earlier attempts",
+    "enteredBy": "Entered by",
+    "approvedBy": "Approved by",
+    "at": "At"
+  }
+}
