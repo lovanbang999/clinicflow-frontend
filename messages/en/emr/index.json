@@ -1,7 +1,6 @@
 {
   "visit": {
     "loading": "Loading medical record...",
-    "backToExam": "Back to Exam",
     "timeline": {
       "noDiagnosis": "No confirmed diagnosis",
       "doctor": "Doctor",
@@ -11,12 +10,10 @@
       "pulse": "Pulse",
       "temp": "Temp"
     },
-    "generalExam": "General Exam",
     "shared": {
       "back": "Back",
       "readOnly": "READ ONLY"
     },
-    "unlockTitle": "Complete previous step to unlock",
     "tabLabels": {
       "symptoms": "Symptoms",
       "services": "Service Orders",
@@ -378,7 +375,6 @@
       },
       "unknownService": "Other service"
     },
-    "historyTabButton": "Visit History",
     "rightPanel": {
       "statusTitle": "Consultation Status",
       "workflow": {
@@ -470,7 +466,6 @@
     "patientInfo": {
       "yearsOld": "yrs"
     },
-    "pageTitle": "Consultation",
     "servicesTab": {
       "statuses": {
         "pendingPayment": "Awaiting Payment",
@@ -909,79 +904,26 @@
     }
   },
   "history": {
-    "title": "Visit History ({count})",
-    "loading": "Loading history...",
-    "empty": "No visit history data available",
-    "noRecord": "No diagnosis",
-    "completed": "Completed",
-    "dateColumn": "Visit\nDate",
-    "rxLabel": "meds",
     "generalVisit": "General Visit / Consultation",
-    "detail": {
-      "title": "Visit Details",
-      "info": "Visit Information",
-      "doctor": "Doctor",
-      "service": "Service",
-      "date": "Visit Date",
-      "reason": "Reason for Visit",
-      "symptoms": "Symptoms & Clinical Findings",
-      "chiefComplaint": "Chief Complaint",
-      "clinicalFindings": "Clinical Findings",
-      "vitals": "Vitals",
-      "vitalBP": "Blood Pressure",
-      "vitalHR": "Heart Rate",
-      "vitalTemp": "Temperature",
-      "vitalWeight": "Weight",
-      "vitalHeight": "Height",
-      "labOrders": "Lab Orders ({count})",
-      "labDone": "Result Ready",
-      "labPending": "Pending",
-      "abnormal": "Abnormal",
-      "viewImage": "View Image",
-      "viewFile": "View File",
-      "diagnosis": "Diagnosis",
-      "treatmentPlan": "Treatment Plan",
-      "followUp": "Follow-up",
-      "prescription": "Prescription ({count} items)",
-      "rxDosage": "Dosage",
-      "rxFrequency": "Frequency",
-      "rxDays": "days",
-      "rxQty": "Qty",
-      "noDetailYet": "No detailed information available for this visit yet"
-    },
     "timeline": {
       "booking": "Booking",
-      "bookingOffline": "Walk-in",
-      "bookingOnline": "Online Booking",
+      "walkIn": "Walked in",
       "checkIn": "Check-in",
       "checkInDesc": "Checked in at reception",
       "symptoms": "Symptoms & Vitals",
-      "services": "Service Orders",
       "laboratory": "Lab Results & Imaging",
       "diagnosis": "Diagnosis",
       "prescription": "Prescription",
-      "btnViewProfile": "View Profile",
-      "btnViewFile": "View File/Image",
-      "vitals": {
-        "hr": "HR: {value} bpm",
-        "bp": "BP: {value}",
-        "temp": "Temp: {value}°C",
-        "spo2": "SpO2: {value}%"
-      },
       "completed": "Completed",
-      "pending": "Pending",
       "cancelled": "Cancelled",
       "noPrescription": "No prescription found",
       "noDiagnosis": "No confirmed diagnosis",
-      "loadError": "Could not load medical history",
-      "transactionEnded": "Transaction Ended",
+      "leftEarly": "Left early",
+      "inProgress": "In progress",
       "reasonForVisit": "Reason for visit",
       "serviceDone": "Done",
       "servicePending": "Waiting",
-      "modalTitle": "Patient Medical Record",
-      "modalDesc": "View detailed health records and visit history. Click on each visit to view the detailed timeline.",
       "bloodType": "Blood Type",
-      "nationalId": "National ID",
       "allergyPrefix": "ALLERGY: ",
       "historyListTitle": "Visit History",
       "visitCountPostFix": "visits",
@@ -1025,145 +967,6 @@
       "previous": "Previous",
       "next": "Next"
     }
-  },
-  "lab": {
-    "createOrder": "New Lab Order",
-    "testName": "Test Name / Service (*)",
-    "testNamePlaceholder": "E.g. Thyroid ultrasound...",
-    "selectService": "-- Select Lab/Clinical Service --",
-    "customService": "Other (Enter custom test name)",
-    "description": "Notes / Description",
-    "descriptionPlaceholder": "e.g. Check left lobe carefully...",
-    "submitBtn": "Order",
-    "listTitle": "Ordered Tests ({count})",
-    "emptyList": "No lab orders created yet.",
-    "paymentReminder": "Please remind the patient to pay at the reception desk before testing.",
-    "status": {
-      "pending": "Pending",
-      "paid": "Paid (Ready to Perform)",
-      "inProgress": "In Progress",
-      "completed": "Result Available",
-      "cancelled": "Cancelled"
-    },
-    "deleteAction": "Cancel order",
-    "listTitleShort": "Lab & Imaging Orders",
-    "group1": "Group 1: Performed by Technician",
-    "fallbackCategory": "Other Services",
-    "add": "Add",
-    "draft": "Unsaved",
-    "discard": "Discard",
-    "countUnit": "test(s)",
-    "totalFee": "Total Fee:",
-    "cantDelete": "Cannot delete: already paid or in progress",
-    "toasts": {
-      "deleteSuccess": "Lab order removed",
-      "deleteError": "Can only remove unpaid orders"
-    },
-    "autoAssign": "Assign automatically",
-    "loadingTechnicians": "Loading...",
-    "noTechnicians": "No matching technician",
-    "technician": "Technician"
-  },
-  "prescription": {
-    "title": "Prescription",
-    "addMedicine": "Add Medicine",
-    "emptyList": "No medicines prescribed yet. Click \"Add Medicine\" to start.",
-    "deleteAction": "Remove from prescription",
-    "medicineName": "Medicine Name (*)",
-    "medicinePlaceholder": "e.g. Paracetamol 500mg",
-    "dosage": "Dosage (*)",
-    "dosagePlaceholder": "e.g. 1 pill",
-    "frequency": "Frequency (*)",
-    "frequencyPlaceholder": "e.g. Morning 1, Evening 1",
-    "durationDays": "Duration (Days)",
-    "durationPlaceholder": "Days",
-    "quantity": "Qty (*)",
-    "quantityPlaceholder": "Qty",
-    "unit": "Unit (*)",
-    "unitPlaceholder": "Pill",
-    "instructionsPlaceholder": "Additional notes (e.g. After meal)...",
-    "printBtn": "Print Prescription",
-    "printTitle": "PRESCRIPTION",
-    "confirmBtn": "Confirm Add",
-    "editAction": "Edit"
-  },
-  "form": {
-    "title": "Consultation Result",
-    "chiefComplaint": "Reason for Visit (Chief Complaint)",
-    "clinicalFindings": "Clinical Results & Findings",
-    "diagnosis": "Diagnosis (ICD-10 Code)",
-    "treatmentPlan": "Treatment Plan / Prescriptions",
-    "followUpDate": "Follow-up Date",
-    "placeholders": {
-      "chiefComplaint": "Patient presents with...",
-      "clinicalFindings": "Vitals stable. Throat shows mild erythema...",
-      "diagnosis": "Search ICD-10... e.g., J00",
-      "treatmentPlan": "Rest, fluids, Paracetamol 500mg prn...",
-      "doctorNotes": "Notes for doctor only...",
-      "selectDate": "Select date..."
-    },
-    "actions": {
-      "saveDraft": "Save Draft",
-      "finishVisit": "Finish & Generate Invoice",
-      "callNext": "Call Next Patient",
-      "print": "Print",
-      "share": "Share",
-      "finishAndNext": "Complete & Call Next"
-    },
-    "sections": {
-      "clinicalExam": "Clinical Examination",
-      "instructionsNotes": "Instructions & Notes",
-      "diagnosis": "Diagnosis",
-      "followUp": "Follow-up Appointment"
-    },
-    "fields": {
-      "chiefComplaint": "Reason for Visit & Clinical Findings",
-      "clinicalFindings": "Clinical Results",
-      "treatmentPlan": "Treatment Instructions",
-      "internalNotes": "Internal Notes",
-      "icd10": "ICD-10 Code",
-      "confirmedDiagnosis": "Confirmed Diagnosis",
-      "appointmentDate": "Appointment Date"
-    },
-    "labels": {
-      "diagnosisTemplate": "Diagnosis Template",
-      "lastVisit": "Last visit ({date}): {diagnosis}",
-      "days7": "7 Days",
-      "days14": "14 Days",
-      "days30": "30 Days"
-    },
-    "messages": {
-      "visitCompleted": "Visit completed successfully!",
-      "savedDraft": "Draft saved successfully!",
-      "saveError": "Failed to save medical record.",
-      "noHistoryMsg": "The patient currently has no prior visits recorded in the system.",
-      "pharmacyInvoiceCreated": "Pharmacy Invoice Created",
-      "pharmacyInvoiceDesc": "The system automatically created a Pharmacy Invoice for this prescription. The receptionist should collect payment from the patient."
-    }
-  },
-  "shared": {
-    "status": {
-      "pending": "Pending",
-      "inProgress": "In Progress",
-      "completed": "Results Ready",
-      "cancelled": "Cancelled"
-    },
-    "remove": "Remove",
-    "abnormal": "Abnormal",
-    "emptyResult": "No text content for result",
-    "viewFile": "View result file",
-    "back": "Back"
-  },
-  "patientInfo": {
-    "noData": "No patient selected",
-    "yearsOld": "years old",
-    "medicalHistory": "Medical History",
-    "allergies": "Prominent Allergies",
-    "noneReported": "None reported",
-    "chronicConditions": "Chronic Conditions",
-    "recentVisits": "Recent Visits",
-    "noRecentVisits": "No recent visits",
-    "dr": "Dr."
   },
   "recorded": {
     "normal": "Normal",

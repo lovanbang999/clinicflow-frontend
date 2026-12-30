@@ -1,12 +1,10 @@
 {
   "close": "Đóng",
   "cancel": "Hủy",
-  "confirm": "Xác nhận",
   "loading": "Đang tải",
   "search": "Tìm kiếm",
   "clearSearch": "Xóa ô tìm",
   "noMatch": "Không tìm thấy \"{query}\".",
-  "actions": "Thao tác",
   "states": {
     "emptyTitle": "Chưa có gì ở đây",
     "errorTitle": "Chưa tải được dữ liệu",
@@ -35,13 +33,6 @@
     "year": "Năm",
     "invalid": "Ngày sinh không đúng."
   },
-  "pages": {
-    "previous": "Trang trước",
-    "next": "Trang sau"
-  },
-  "calendar": {
-    "choose": "Chọn ngày"
-  },
   "notFound": {
     "title": "Không tìm thấy trang",
     "description": "Địa chỉ này không có hoặc đã được đổi.",
@@ -64,55 +55,27 @@
   },
   "iconButtons": {
     "close": "Đóng",
-    "remove": "Bỏ",
     "previous": "Trước",
     "next": "Sau",
     "back": "Quay lại",
-    "delete": "Xóa",
-    "edit": "Sửa",
-    "view": "Xem",
     "changePhoto": "Đổi ảnh",
-    "reload": "Tải lại",
     "bookAgain": "Đặt lại",
     "send": "Gửi",
-    "increase": "Tăng",
-    "decrease": "Giảm",
     "newChat": "Cuộc trò chuyện mới",
     "more": "Thêm",
     "openChat": "Mở trợ lý"
   },
   "terms": {
-    "number": "STT",
-    "hotline": "Đường dây nóng",
     "doctorPhoto": "Ảnh bác sĩ",
     "previousMonth": "Tháng trước",
     "nextMonth": "Tháng sau",
     "photo": "Ảnh đại diện",
     "loading": "Đang tải",
-    "findings": "Mô tả kết quả",
-    "preview": "Ảnh xem trước",
-    "nonContact": "Không tiếp xúc",
-    "retinopathy": "Bệnh võng mạc đái tháo đường",
-    "macular": "Thoái hóa hoàng điểm",
-    "haemorrhage": "Xuất huyết",
     "heartRate": "Mạch",
     "bloodPressure": "Huyết áp",
     "temperature": "Nhiệt độ",
     "plan": "Hướng điều trị",
-    "dose": "Liều",
-    "frequency": "Số lần",
-    "attention": "Cần chú ý",
-    "clearStatus": "Bỏ lọc trạng thái",
-    "active": "Đang dùng",
-    "inactive": "Ngừng dùng",
-    "clinicPhoto": "Bên trong phòng khám",
-    "loadPatientFailed": "Không tải được hồ sơ bệnh nhân",
-    "taxCodeExample": "Ví dụ: 0101234567",
-    "addressExample": "Ví dụ: 123 Xã Đàn, Đống Đa, Hà Nội",
-    "code": "Mã",
-    "phone": "Điện thoại",
-    "printedOn": "Ngày in",
-    "recordId": "Mã"
+    "clinicPhoto": "Bên trong phòng khám"
   },
   "translations": {
     "hint": "Để trống thì hiện bản tiếng Việt.",

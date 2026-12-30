@@ -44,14 +44,3 @@ export interface VerifyEmailRequest {
   email: string;
   code: string;
 }
-
-export interface AuthError {
-  success: false;
-  error: {
-    code: string;
-    message: string;
-    details?: unknown;
-  };
-  messageCode: string;
-  timestamp: string;
-}

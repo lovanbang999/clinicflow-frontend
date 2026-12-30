@@ -19,23 +19,6 @@ export interface WorkingHours {
   breakEndTime?: string | null;
 }
 
-export interface BreakTime {
-  id: string;
-  doctorId: string;
-  date: string;
-  startTime: string;
-  endTime: string;
-  reason?: string;
-}
-
-export interface OffDay {
-  id: string;
-  doctorId: string;
-  date: string;
-  reason?: string;
-  status?: 'PENDING' | 'APPROVED' | 'REJECTED';
-}
-
 export interface TimeSlot {
   time: string;
   available: boolean;

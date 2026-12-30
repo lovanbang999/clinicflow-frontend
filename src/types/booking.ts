@@ -1,3 +1,5 @@
+import type { VisitPatient } from './visit';
+
 export enum BookingStatus {
   PENDING = 'PENDING',
   CONFIRMED = 'CONFIRMED',
@@ -146,22 +148,15 @@ export interface CreateBookingDto {
   source?: 'ONLINE' | 'RECEPTIONIST' | 'WALK_IN';
 }
 
-export interface UpdateBookingStatusDto {
-  status: BookingStatus;
-  reason?: string;
-  doctorNotes?: string;
-}
-
 export interface DoctorPatientSummary {
   id: string; // patientProfileId
   patientCode: string;
   fullName: string;
-  phone: string;
-  gender: string;
+  phone: string | null;
+  gender: VisitPatient['gender'];
   dateOfBirth: string | null;
-  bloodType: string | null;
-  allergies: string | null;
+  /** Visits to this doctor, with or without an appointment. */
   totalVisits: number;
-  lastVisitDate: string | null;
-  lastServiceName: string | null;
+  lastVisitDate: string;
+  lastDiagnosis: string | null;
 }

@@ -14,17 +14,19 @@ export interface PaperTexts {
 /** Loads what a medical paper needs in a language that may not be the one on screen. */
 export async function loadPaperTexts(language: Locale): Promise<PaperTexts> {
   const folder = language === PSEUDO_LOCALE ? 'en' : language;
-  const [common, ui, domain, emr] = await Promise.all([
+  const [common, ui, domain, emr, safety] = await Promise.all([
     import(`../../../messages/${folder}/common.json`),
     import(`../../../messages/${folder}/ui.json`),
     import(`../../../messages/${folder}/domain.json`),
     import(`../../../messages/${folder}/emr/index.json`),
+    import(`../../../messages/${folder}/staff/safety.json`),
   ]);
   const messages = withBrand({
     common: common.default,
     ui: ui.default,
     domain: domain.default,
     emr: emr.default,
+    safety: safety.default,
   }) as Partial<AppMessages>;
   return { language, messages };
 }

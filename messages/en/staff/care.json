@@ -17,18 +17,14 @@
     "amount": "Amount",
     "actions": "Actions",
     "phone": "Phone",
-    "date": "Date",
     "time": "Time"
   },
   "facts": {
     "code": "Code",
     "born": "Date of birth",
-    "gender": "Sex",
     "phone": "Phone",
     "doctor": "Doctor",
     "reason": "Reason",
-    "nationalId": "National ID",
-    "address": "Address",
     "arrived": "Arrived at",
     "appointment": "Appointment"
   },
@@ -42,7 +38,6 @@
     "spO2": "SpO2",
     "weightKg": "Weight",
     "heightCm": "Height",
-    "bmi": "BMI",
     "perMinute": "per min",
     "high": "high",
     "low": "low",
@@ -74,7 +69,6 @@
   "open": "Open",
   "required": "Please fill this in.",
   "tooShort": "Write at least {min} characters.",
-  "optional": "Optional",
   "yes": "Yes",
   "no": "No",
   "reason": "Reason",
@@ -89,7 +83,6 @@
     "KNOWN": "Has allergies",
     "substance": "Allergic to",
     "reaction": "Reaction",
-    "reactionHint": "For example: rash, trouble breathing",
     "add": "Add another",
     "remove": "Remove {name}",
     "chooseFirst": "Choose yes or no.",
@@ -106,14 +99,12 @@
     "answered": "Answer saved"
   },
   "pickPatient": {
-    "label": "Find a patient",
     "hint": "Name, phone, code or national ID",
     "change": "Choose somebody else"
   },
   "pickDoctor": "Doctor",
   "chooseDoctor": "Choose a doctor",
   "print": "Print",
-  "popupBlocked": "The browser blocked the print window. Allow it and print again.",
   "result": {
     "file": "File {number}",
     "critical": "Dangerous: {finding}",

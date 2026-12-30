@@ -20,24 +20,13 @@
     "clearFilters": "Xóa bộ lọc"
   },
   "specialties": {
-    "all": "Tất cả",
-    "general": "Nội tổng quát",
-    "cardiology": "Tim mạch",
-    "dermatology": "Da liễu",
-    "dental": "Răng hàm mặt",
-    "ophthalmology": "Mắt",
-    "ent": "Tai mũi họng",
-    "obstetrics": "Sản phụ khoa"
+    "all": "Tất cả"
   },
   "card": {
     "yearsExperience": "{years} năm kinh nghiệm",
     "reviews": "{count} đánh giá",
-    "specialties": "Chuyên khoa",
-    "qualifications": "Bằng cấp",
-    "bookAppointment": "Đặt lịch khám",
     "viewProfile": "Xem hồ sơ",
     "bookNow": "Đặt lịch ngay",
-    "fee": "Phí khám",
     "years": "năm kinh nghiệm"
   },
   "profile": {
@@ -45,7 +34,6 @@
     "notFoundDesc": "Hồ sơ bạn đang tìm kiếm có thể đã bị di chuyển, xóa hoặc tạm thời không khả dụng. Hãy để chúng tôi giúp bạn tìm một chuyên gia khác.",
     "browseAllDoctors": "Xem tất cả Bác sĩ",
     "returnToHome": "Về trang chủ",
-    "backToList": "Quay lại danh sách",
     "generalPractice": "Nội tổng quát",
     "reviews": "Đánh giá",
     "bookAppointment": "Đặt lịch hẹn",

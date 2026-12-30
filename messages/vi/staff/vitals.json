@@ -21,6 +21,5 @@
   "atLeastOne": "Nhập ít nhất mạch hoặc nhiệt độ.",
   "bothPressures": "Huyết áp cần đủ hai số.",
   "pressureOrder": "Số trên phải lớn hơn số dưới.",
-  "range": "{name} phải từ {min} đến {max}.",
-  "selfReported": "Hỏi lại dị ứng dù hồ sơ đã có."
+  "range": "{name} phải từ {min} đến {max}."
 }

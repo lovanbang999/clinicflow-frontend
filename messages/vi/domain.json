@@ -135,11 +135,6 @@
       "HELD": "Đang thu hồi"
     }
   },
-  "priority": {
-    "NORMAL": "Thường",
-    "URGENT": "Ưu tiên",
-    "EMERGENCY": "Khẩn"
-  },
   "payment": {
     "CASH": "Tiền mặt",
     "BANK_TRANSFER": "Chuyển khoản",
@@ -163,12 +158,6 @@
     "translation": "Bản dịch để tham khảo",
     "notOfficial": "Bản chính bằng tiếng Việt. Bản dịch này không có chữ ký và không dùng thay bản chính.",
     "page": "In"
-  },
-  "queue": {
-    "title": "Mời vào khám",
-    "nowServing": "Đang mời",
-    "next": "Tiếp theo",
-    "none": "Chưa có ai chờ"
   },
   "prescription": {
     "route": {
@@ -250,5 +239,11 @@
     "cap-cuu": "Cấp cứu",
     "ung-buou": "Ung bướu",
     "tam-than": "Tâm thần"
+  },
+  "queue": {
+    "title": "Mời vào khám",
+    "nowServing": "Đang mời",
+    "next": "Tiếp theo",
+    "none": "Chưa có ai chờ"
   }
 }

@@ -13,8 +13,11 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Icon } from '@/components/ui/icon';
 import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
+import { can } from '@/lib/auth/permissions';
+import { useAuthStore } from '@/lib/store/authStore';
 import { safetyApi, type Incident } from '../api/safety';
 import { IncidentDialog, SEVERE_LEVELS } from '../components/IncidentDialog';
+import { IncidentsToReview } from '../components/IncidentsToReview';
 
 /** Reports of what went wrong. Everybody may send one, the clinical lead sees them all. */
 export default function IncidentsPage() {
@@ -22,6 +25,7 @@ export default function IncidentsPage() {
   const format = useFormat();
   const [isReporting, setIsReporting] = useState(false);
   const [sent, setSent] = useState<Incident | null>(null);
+  const isLead = can(useAuthStore((state) => state.user), 'emergency.review');
   const board = useBoard(() => safetyApi.incidents());
 
   const columns: Column<Incident>[] = [
@@ -65,7 +69,7 @@ export default function IncidentsPage() {
   return (
     <StaffPage
       title={t('incidents.title')}
-      subtitle={t('incidents.subtitle')}
+      subtitle={t(isLead ? 'incidents.leadSubtitle' : 'incidents.subtitle')}
       actions={
         <Button onClick={() => setIsReporting(true)}>
           <Icon icon={PlusIcon} size={18} />
@@ -84,11 +88,17 @@ export default function IncidentsPage() {
           {SEVERE_LEVELS.includes(sent.level) && t('severe.callText')}
         </Notice>
       )}
-      <Panel isFlush>
-        <DataState {...board} onRetry={board.reload} empty={<EmptyState title={t('incidents.none')} />}>
-          {(rows) => <ListTable label={t('incidents.title')} columns={columns} rows={rows} />}
+      {isLead ? (
+        <DataState {...board} onRetry={board.reload} isEmpty={() => false}>
+          {(incidents) => <IncidentsToReview incidents={incidents} onDone={() => void board.reload()} />}
         </DataState>
-      </Panel>
+      ) : (
+        <Panel isFlush>
+          <DataState {...board} onRetry={board.reload} empty={<EmptyState title={t('incidents.none')} />}>
+            {(rows) => <ListTable label={t('incidents.title')} columns={columns} rows={rows} />}
+          </DataState>
+        </Panel>
+      )}
       {isReporting && (
         <IncidentDialog
           onClose={() => setIsReporting(false)}

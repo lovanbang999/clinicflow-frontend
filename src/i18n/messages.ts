@@ -15,37 +15,13 @@ export const MESSAGE_FILES = {
   doctors: 'doctors',
   booking: 'booking',
   services: 'services',
-  adminLayout: 'admin/layout',
-  adminOverview: 'admin/overview',
-  adminUsers: 'admin/users',
-  adminDoctors: 'admin/doctors',
-  adminPatients: 'admin/patients',
-  adminCategories: 'admin/categories',
-  adminServices: 'admin/services',
-  adminSchedules: 'admin/schedules',
-  adminInvoices: 'admin/invoices',
-  adminAnalytics: 'admin/analytics',
-  adminSettings: 'admin/settings',
-  adminRooms: 'admin/rooms',
-  adminRevenueReport: 'admin/revenue-report',
-  adminMedicines: 'admin/medicines',
-  doctorLayout: 'doctor/layout',
   doctorWorkspace: 'doctor/workspace',
   doctorPatients: 'doctor/patients',
-  doctorSchedule: 'doctor/schedule',
   doctorSettings: 'doctor/settings',
-  receptionistOverview: 'receptionist/overview',
-  receptionistCheckIn: 'receptionist/check-in',
-  receptionistQueue: 'receptionist/queue',
-  receptionistPatients: 'receptionist/patients',
-  receptionistWalkinBooking: 'receptionist/walkin-booking',
   receptionistBilling: 'receptionist/billing',
-  receptionistLabs: 'receptionist/labs',
-  receptionistReports: 'receptionist/reports',
   receptionistSettings: 'receptionist/settings',
   patientOverview: 'patient/overview',
   emr: 'emr/index',
-  technicianWorklist: 'technician/worklist',
   chat: 'chat',
   care: 'staff/care',
   patientDesk: 'staff/patient-desk',
@@ -61,6 +37,14 @@ export const MESSAGE_FILES = {
   labDesk: 'staff/lab',
   consult: 'staff/consult',
   emrRecord: 'staff/record',
+  overview: 'staff/overview',
+  reports: 'staff/reports',
+  team: 'staff/team',
+  catalog: 'staff/catalog',
+  clinic: 'staff/clinic',
+  review: 'staff/review',
+  diseases: 'staff/diseases',
+  compliance: 'staff/compliance',
   staff: 'staff',
 } as const;
 
@@ -77,37 +61,13 @@ export interface AppMessages {
   doctors: (typeof import('../../messages/vi/doctors.json'));
   booking: (typeof import('../../messages/vi/booking.json'));
   services: (typeof import('../../messages/vi/services.json'));
-  adminLayout: (typeof import('../../messages/vi/admin/layout.json'));
-  adminOverview: (typeof import('../../messages/vi/admin/overview.json'));
-  adminUsers: (typeof import('../../messages/vi/admin/users.json'));
-  adminDoctors: (typeof import('../../messages/vi/admin/doctors.json'));
-  adminPatients: (typeof import('../../messages/vi/admin/patients.json'));
-  adminCategories: (typeof import('../../messages/vi/admin/categories.json'));
-  adminServices: (typeof import('../../messages/vi/admin/services.json'));
-  adminSchedules: (typeof import('../../messages/vi/admin/schedules.json'));
-  adminInvoices: (typeof import('../../messages/vi/admin/invoices.json'));
-  adminAnalytics: (typeof import('../../messages/vi/admin/analytics.json'));
-  adminSettings: (typeof import('../../messages/vi/admin/settings.json'));
-  adminRooms: (typeof import('../../messages/vi/admin/rooms.json'));
-  adminRevenueReport: (typeof import('../../messages/vi/admin/revenue-report.json'));
-  adminMedicines: (typeof import('../../messages/vi/admin/medicines.json'));
-  doctorLayout: (typeof import('../../messages/vi/doctor/layout.json'));
   doctorWorkspace: (typeof import('../../messages/vi/doctor/workspace.json'));
   doctorPatients: (typeof import('../../messages/vi/doctor/patients.json'));
-  doctorSchedule: (typeof import('../../messages/vi/doctor/schedule.json'));
   doctorSettings: (typeof import('../../messages/vi/doctor/settings.json'));
-  receptionistOverview: (typeof import('../../messages/vi/receptionist/overview.json'));
-  receptionistCheckIn: (typeof import('../../messages/vi/receptionist/check-in.json'));
-  receptionistQueue: (typeof import('../../messages/vi/receptionist/queue.json'));
-  receptionistPatients: (typeof import('../../messages/vi/receptionist/patients.json'));
-  receptionistWalkinBooking: (typeof import('../../messages/vi/receptionist/walkin-booking.json'));
   receptionistBilling: (typeof import('../../messages/vi/receptionist/billing.json'));
-  receptionistLabs: (typeof import('../../messages/vi/receptionist/labs.json'));
-  receptionistReports: (typeof import('../../messages/vi/receptionist/reports.json'));
   receptionistSettings: (typeof import('../../messages/vi/receptionist/settings.json'));
   patientOverview: (typeof import('../../messages/vi/patient/overview.json'));
   emr: (typeof import('../../messages/vi/emr/index.json'));
-  technicianWorklist: (typeof import('../../messages/vi/technician/worklist.json'));
   chat: (typeof import('../../messages/vi/chat.json'));
   care: (typeof import('../../messages/vi/staff/care.json'));
   patientDesk: (typeof import('../../messages/vi/staff/patient-desk.json'));
@@ -123,6 +83,14 @@ export interface AppMessages {
   labDesk: (typeof import('../../messages/vi/staff/lab.json'));
   consult: (typeof import('../../messages/vi/staff/consult.json'));
   emrRecord: (typeof import('../../messages/vi/staff/record.json'));
+  overview: (typeof import('../../messages/vi/staff/overview.json'));
+  reports: (typeof import('../../messages/vi/staff/reports.json'));
+  team: (typeof import('../../messages/vi/staff/team.json'));
+  catalog: (typeof import('../../messages/vi/staff/catalog.json'));
+  clinic: (typeof import('../../messages/vi/staff/clinic.json'));
+  review: (typeof import('../../messages/vi/staff/review.json'));
+  diseases: (typeof import('../../messages/vi/staff/diseases.json'));
+  compliance: (typeof import('../../messages/vi/staff/compliance.json'));
   staff: (typeof import('../../messages/vi/staff.json'));
 }
 

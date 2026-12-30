@@ -1,5 +1,4 @@
 {
-  "nav": "Cài đặt",
   "title": "Cài đặt tài khoản",
   "subtitle": "Quản lý thông tin cá nhân và bảo mật tài khoản.",
   "tabs": {
@@ -17,9 +16,7 @@
     "address": "Địa chỉ",
     "addressPlaceholder": "VD: 123 Đường ABC, Quận 1...",
     "saveBtn": "Lưu thay đổi",
-    "savingBtn": "Đang lưu...",
-    "successToast": "Đã cập nhật hồ sơ!",
-    "errorToast": "Lỗi cập nhật hồ sơ"
+    "savingBtn": "Đang lưu..."
   },
   "security": {
     "title": "Đổi mật khẩu",
@@ -30,8 +27,6 @@
     "passwordMinLength": "Mật khẩu phải có ít nhất 6 ký tự",
     "passwordMismatch": "Mật khẩu xác nhận không khớp",
     "saveBtn": "Cập nhật mật khẩu",
-    "savingBtn": "Đang cập nhật...",
-    "successToast": "Đổi mật khẩu thành công!",
-    "errorToast": "Lỗi đổi mật khẩu"
+    "savingBtn": "Đang cập nhật..."
   }
 }

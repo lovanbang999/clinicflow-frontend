@@ -1,5 +1,6 @@
 import { apiClient } from '@/lib/api/client';
-import { ApiResponse } from '@/types';
+import { dataOf } from '@/lib/api/data';
+import type { ApiResponse, FlowConfig } from '@/types';
 
 export interface ClinicProfile {
   name: string;
@@ -8,6 +9,10 @@ export interface ClinicProfile {
   email: string;
   taxId: string;
   logoUrl: string;
+  licenseNumber: string;
+  facilityCode: string;
+  healthStationName: string;
+  healthStationPhone: string;
 }
 
 export interface BookingRules {
@@ -29,6 +34,7 @@ export interface NotificationConfig {
 
 export interface AdminSettings {
   clinic: ClinicProfile;
+  flow: FlowConfig;
   booking: BookingRules;
   notification: NotificationConfig;
   security: Record<string, unknown>;
@@ -55,15 +61,6 @@ export const settingsApi = {
     return response.data.data;
   },
 
-  updateBookingRules: async (data: Partial<BookingRules>): Promise<BookingRules> => {
-    const response = await apiClient.patch<ApiResponse<BookingRules>>('/admin/settings/booking-rules', data);
-    if (!response.data.data) throw new Error('Failed to update booking rules');
-    return response.data.data;
-  },
-
-  updateNotifications: async (data: Partial<NotificationConfig>): Promise<NotificationConfig> => {
-    const response = await apiClient.patch<ApiResponse<NotificationConfig>>('/admin/settings/notifications', data);
-    if (!response.data.data) throw new Error('Failed to update notifications');
-    return response.data.data;
-  },
+  updateFlow: (change: Partial<FlowConfig>) =>
+    dataOf<FlowConfig>(apiClient.patch('/admin/settings/flow', change)),
 };

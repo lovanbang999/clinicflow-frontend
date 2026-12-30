@@ -45,20 +45,6 @@ export interface EndoscopyFinding {
   abnormalNote?: string;
 }
 
-export interface EchoFinding {
-  device?: string;
-  probe?: string;
-  organs: {
-    label: string;
-    finding: string;
-    description?: string;
-    measurements?: string;
-  }[];
-  description: string;
-  conclusion: string;
-  abnormalNote?: string;
-}
-
 export interface EcgFinding {
   heartRate?: number;
   prInterval?: number;

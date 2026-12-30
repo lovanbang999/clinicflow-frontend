@@ -1,64 +1,14 @@
 {
   "navbar": {
     "home": "Trang chủ",
-    "services": "Dịch vụ",
     "doctors": "Bác sĩ",
-    "contact": "Liên hệ",
     "login": "Đăng nhập",
     "register": "Đặt lịch ngay",
     "findCare": "Tìm dịch vụ",
-    "specialties": "Chuyên khoa",
-    "forProviders": "Cho bác sĩ",
     "about": "Giới thiệu"
   },
   "servicesPage": {
-    "title": "Dịch vụ khám bệnh",
-    "subtitle": "Chọn dịch vụ phù hợp với nhu cầu của bạn",
-    "searchPlaceholder": "Tìm kiếm dịch vụ...",
-    "filterAll": "Tất cả",
-    "filterGeneral": "Khám tổng quát",
-    "filterSpecialist": "Khám chuyên khoa",
-    "bookNow": "Đặt lịch ngay",
-    "duration": "Thời lượng",
-    "price": "Giá"
-  },
-  "servicesList": {
-    "general": {
-      "name": "Khám tổng quát",
-      "description": "Khám sức khỏe định kỳ, tư vấn các vấn đề sức khỏe chung",
-      "price": "200,000đ",
-      "duration": "30 phút"
-    },
-    "cardiology": {
-      "name": "Khám tim mạch",
-      "description": "Siêu âm tim, điện tâm đồ, tư vấn điều trị bệnh tim mạch",
-      "price": "300,000đ",
-      "duration": "45 phút"
-    },
-    "dermatology": {
-      "name": "Khám da liễu",
-      "description": "Điều trị mụn, nám, viêm da, dị ứng da",
-      "price": "250,000đ",
-      "duration": "30 phút"
-    },
-    "dental": {
-      "name": "Khám răng hàm mặt",
-      "description": "Khám tổng quát, lấy cao răng, nhổ răng, trám răng",
-      "price": "350,000đ",
-      "duration": "45 phút"
-    },
-    "ophthalmology": {
-      "name": "Khám mắt",
-      "description": "Đo thị lực, khám bệnh về mắt, kê đơn kính",
-      "price": "200,000đ",
-      "duration": "30 phút"
-    },
-    "laboratory": {
-      "name": "Xét nghiệm",
-      "description": "Xét nghiệm máu, nước tiểu, các xét nghiệm chuyên sâu",
-      "price": "150,000đ",
-      "duration": "15 phút"
-    }
+    "searchPlaceholder": "Tìm kiếm dịch vụ..."
   },
   "hero": {
     "badge": "Chăm sóc sức khỏe hiện đại cho gia đình bạn",
@@ -74,7 +24,6 @@
     "rating": "4.9/5 Đánh giá",
     "ratingQuote": "\"Dịch vụ xuất sắc và cơ sở vật chất rất sạch sẽ.\"",
     "searchPlaceholder": "Bệnh, Bác sĩ, hoặc Chuyên khoa",
-    "locationPlaceholder": "Mã bưu điện hoặc Thành phố",
     "datePlaceholder": "Hôm nay",
     "searchBtn": "Tìm kiếm",
     "stat1": "Chuyên Gia",
@@ -107,26 +56,6 @@
     "subtitle": "Chăm sóc toàn diện phù hợp với nhu cầu cụ thể của bạn.",
     "viewAll": "Xem tất cả khoa",
     "badgePrimary": "Cơ bản",
-    "badgeSpecialty": "Chuyên khoa",
-    "badgeFamily": "Gia đình",
-    "general": {
-      "name": "Khám Tổng Quát",
-      "description": "Khám sức khỏe định kỳ, chăm sóc phòng ngừa và tư vấn chung cho nhu cầu sức khỏe hàng ngày.",
-      "price": "Từ 200,000đ",
-      "duration": "30 phút"
-    },
-    "cardiology": {
-      "name": "Tim Mạch",
-      "description": "Chăm sóc tim mạch nâng cao bao gồm ECG, siêu âm tim và tư vấn với chuyên gia tim mạch.",
-      "price": "Từ 300,000đ",
-      "duration": "45 phút"
-    },
-    "pediatrics": {
-      "name": "Nhi Khoa",
-      "description": "Chăm sóc toàn diện cho trẻ sơ sinh, trẻ em và thanh thiếu niên trong môi trường thân thiện.",
-      "price": "Từ 250,000đ",
-      "duration": "30 phút"
-    },
     "priceFrom": "Từ {price}",
     "none": "Hiện chưa có dịch vụ nào đang mở."
   },
@@ -139,22 +68,10 @@
   "footer": {
     "tagline": "Phòng khám tư nhân đa khoa. Đặt lịch trước, khám đúng giờ, biết giá trước khi làm.",
     "copyright": "© {year} {brand}. Tất cả quyền được bảo lưu.",
-    "patients": "Bệnh nhân",
     "findDoctor": "Tìm bác sĩ",
     "bookAppointment": "Đặt lịch khám",
     "patientPortal": "Cổng bệnh nhân",
-    "insurance": "Bảo hiểm được chấp nhận",
-    "aboutUs": "Về chúng tôi",
     "ourStory": "Câu chuyện của chúng tôi",
-    "careers": "Tuyển dụng",
-    "press": "Tin tức & Báo chí",
-    "contact": "Liên hệ",
-    "legal": "Pháp lý",
-    "privacyPolicy": "Chính sách bảo mật",
-    "termsOfService": "Điều khoản dịch vụ",
-    "hipaaCompliance": "Tuân thủ HIPAA",
-    "cookiePolicy": "Chính sách cookie",
-    "emergency": "Trường hợp khẩn cấp, gọi 115",
     "services": "Dịch vụ"
   },
   "specialists": {

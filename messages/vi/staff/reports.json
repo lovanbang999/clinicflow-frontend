@@ -1,0 +1,83 @@
+{
+  "title": "Báo cáo",
+  "paper": "Báo cáo doanh thu",
+  "span": "{from} đến {to}",
+  "untilNow": "hôm nay tính đến {time}",
+  "period": "Khoảng thời gian",
+  "periods": {
+    "TODAY": "Hôm nay",
+    "YESTERDAY": "Hôm qua",
+    "WEEK": "7 ngày qua",
+    "MONTH": "Tháng này",
+    "LAST_MONTH": "Tháng trước",
+    "YEAR": "Năm nay",
+    "CUSTOM": "Tự chọn"
+  },
+  "from": "Từ ngày",
+  "to": "Đến ngày",
+  "order": "Từ ngày phải trước đến ngày.",
+  "print": "In",
+  "file": "Xuất tệp Excel",
+  "exported": "Đã xuất tệp",
+  "figures": {
+    "net": "Thực thu",
+    "visits": "Lượt khám",
+    "average": "Trung bình mỗi lượt",
+    "discount": "Đã giảm cho khách"
+  },
+  "delta": {
+    "up": "Tăng {percent}% so với kỳ trước",
+    "down": "Giảm {percent}% so với kỳ trước",
+    "same": "Bằng kỳ trước",
+    "ofPrice": "{percent}% giá gốc"
+  },
+  "chart": {
+    "day": "Thực thu theo ngày",
+    "month": "Thực thu theo tháng",
+    "label": "Biểu đồ thực thu, số liệu đầy đủ ở bảng bên dưới",
+    "visits": "{count} lượt"
+  },
+  "views": "Xem báo cáo",
+  "tabs": {
+    "days": "Theo ngày",
+    "months": "Theo tháng",
+    "doctors": "Theo bác sĩ",
+    "services": "Theo dịch vụ",
+    "methods": "Cách trả tiền"
+  },
+  "columns": {
+    "day": "Ngày",
+    "month": "Tháng",
+    "doctor": "Bác sĩ",
+    "service": "Dịch vụ",
+    "method": "Hình thức",
+    "kind": "Nhóm",
+    "visits": "Lượt",
+    "count": "Số lần",
+    "payments": "Số khoản",
+    "consultation": "Phí khám",
+    "services": "Dịch vụ",
+    "ordered": "Dịch vụ đã chỉ định",
+    "medicine": "Thuốc",
+    "other": "Khác",
+    "discount": "Đã giảm",
+    "refunded": "Đã hoàn",
+    "net": "Thực thu",
+    "share": "Tỷ trọng"
+  },
+  "total": "Cộng",
+  "without": {
+    "MEDICINE": "Thuốc, không tính theo bác sĩ",
+    "OTHER": "Khoản khác, không có bác sĩ"
+  },
+  "kinds": {
+    "CONSULTATION": "Phí khám",
+    "SERVICE": "Cận lâm sàng",
+    "PROCEDURE": "Thủ thuật",
+    "MEDICINE": "Thuốc",
+    "OTHER": "Khác"
+  },
+  "none": "Khoảng này chưa thu khoản nào.",
+  "before": "Kỳ trước là {from} đến {to}.",
+  "note": "Mọi cột đã trừ khoản hoàn. Tiền hoàn tính vào ngày hoàn."
+}

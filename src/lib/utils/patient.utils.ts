@@ -17,29 +17,6 @@ export function calcAge(dateOfBirth?: string | Date | null, now = new Date()): n
   return now.getFullYear() - birth.getUTCFullYear() - (birthdayToCome ? 1 : 0);
 }
 
-/**
- * Format patient gender string using translation keys.
- * Accepts a translation function and returns the localized gender label.
- */
-export function formatGender(
-  gender?: string,
-  labels?: { male: string; female: string; other: string },
-): string {
-  const { male = 'Male', female = 'Female', other = 'Other' } = labels ?? {};
-  if (gender === 'MALE') return male;
-  if (gender === 'FEMALE') return female;
-  if (gender === 'OTHER') return other;
-  return '--';
-}
-
-/**
- * Format patient code with a prefix for display.
- * Returns '--' if patientCode is not provided.
- */
-export function formatPatientCode(patientCode?: string): string {
-  return patientCode ?? '--';
-}
-
 const MONTHS_UNTIL = 72;
 
 /** Age in years, or in months below 72 months, where doses depend on it. */

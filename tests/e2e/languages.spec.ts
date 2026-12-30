@@ -22,8 +22,18 @@ const STAFF_PAGES: [StaffRole, string][] = [
   ['DOCTOR', '/staff/doctor'],
   ['TECHNICIAN', '/staff/lab'],
   ['PHARMACIST', '/staff/pharmacy'],
-  ['OWNER', '/staff/approvals'],
-  ['OWNER', '/admin/services'],
+  ['DOCTOR', '/staff/my-patients'],
+  ['DOCTOR', '/staff/my-report'],
+  ['DOCTOR', '/staff/profile'],
+  ['OWNER', '/staff/overview'],
+  ['OWNER', '/staff/reports'],
+  ['OWNER', '/staff/team'],
+  ['OWNER', '/staff/catalog'],
+  ['OWNER', '/staff/settings'],
+  ['OWNER', '/staff/compliance'],
+  ['CLINICAL_LEAD', '/staff/review'],
+  ['CLINICAL_LEAD', '/staff/incidents'],
+  ['CLINICAL_LEAD', '/staff/report'],
 ];
 
 /** Nothing is wider than the page, and no button cuts its own text. */

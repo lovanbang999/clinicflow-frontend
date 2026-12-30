@@ -3,7 +3,6 @@
   "subtitle": "Manage your profile information",
   "tabs": {
     "personalInfo": "Personal Info",
-    "professionalProfile": "Professional Profile",
     "security": "Security"
   },
   "personal": {
@@ -15,21 +14,6 @@
     "saving": "Saving...",
     "saveBtn": "Save Changes"
   },
-  "professional": {
-    "title": "Professional Profile",
-    "specialties": "Specialties",
-    "experience": "Years of Experience",
-    "experiencePlaceholder": "e.g., 5",
-    "qualifications": "Qualifications",
-    "qualificationsPlaceholder": "e.g., MD, Specialist Level II...",
-    "addQualification": "Add",
-    "bio": "About Yourself",
-    "bioPlaceholder": "Describe your experience, approach to care, strengths...",
-    "saving": "Saving...",
-    "saveBtn": "Save Profile",
-    "successToast": "Professional profile updated successfully",
-    "errorToast": "Failed to update profile"
-  },
   "security": {
     "title": "Change Password",
     "currentPassword": "Current Password *",
@@ -39,61 +23,5 @@
     "saveBtn": "Change Password",
     "passwordMismatch": "New passwords do not match",
     "passwordLength": "New password must be at least 8 characters"
-  },
-  "workingHours": {
-    "title": "Weekly Working Hours",
-    "subtitle": "Configure working hours for each day. Save changes individually or all at once.",
-    "unsavedDays": "unsaved days",
-    "saveAll": "Save All",
-    "invalidTimeError": "Start time must be before end time",
-    "breakTimeOrderError": "Break start time must be before break end time",
-    "breakTimeRangeError": "Break time must be within working hours",
-    "invalidWorkingHoursFor": "Invalid working hours for {day}",
-    "invalidBreakTimeFor": "Invalid break time for {day}",
-    "breakTimeRangeErrorFor": "Break time must be within working hours of {day}",
-    "noChangesError": "No changes to save",
-    "from": "From",
-    "to": "to",
-    "invalidHours": "Invalid hours",
-    "saveThisDay": "Save this day",
-    "deleteThisDay": "Delete this day's shift",
-    "turnOffDay": "Turn off this day",
-    "turnOnDay": "Turn on this day",
-    "daysPerWeek": "working days/week",
-    "total": "Total",
-    "perWeek": "/week",
-    "rememberToSave": "Remember to save before leaving!",
-    "hourShort": "h",
-    "minuteShort": "m",
-    "headers": {
-      "day": "Day",
-      "status": "On/Off",
-      "workingHours": "Working Hours",
-      "breakTime": "Break Time",
-      "duration": "Duration",
-      "actions": "Actions"
-    },
-    "breakTypes": {
-      "none": "No Break",
-      "lunch_90": "Lunch Break 1.5h (12:00 - 13:30)",
-      "lunch_30": "Lunch Break 30m (12:00 - 12:30)",
-      "custom": "Custom..."
-    },
-    "days": {
-      "MONDAY": "Monday",
-      "TUESDAY": "Tuesday",
-      "WEDNESDAY": "Wednesday",
-      "THURSDAY": "Thursday",
-      "FRIDAY": "Friday",
-      "SATURDAY": "Saturday",
-      "SUNDAY": "Sunday",
-      "mon": "Mon",
-      "tue": "Tue",
-      "wed": "Wed",
-      "thu": "Thu",
-      "fri": "Fri",
-      "sat": "Sat",
-      "sun": "Sun"
-    }
   }
 }

@@ -1,0 +1,82 @@
+{
+  "title": "Records to review",
+  "subtitle": "You look and remind, the doctor completes the record",
+  "views": "Records",
+  "tabs": {
+    "findings": "To review",
+    "signed": "Signed",
+    "limits": "Alarm limits",
+    "limitsWaiting": "Alarm limits, not signed"
+  },
+  "columns": {
+    "patient": "Patient",
+    "finding": "What to look at",
+    "who": "Doctor or staff",
+    "when": "Date",
+    "diagnosis": "Diagnosis",
+    "signedBy": "Signed by"
+  },
+  "none": "There is nothing left to review.",
+  "noneSigned": "No record has been signed yet.",
+  "open": "Open",
+  "openRecord": "Open record",
+  "seen": "Reviewed",
+  "seenDone": "Marked as reviewed",
+  "finding": {
+    "SEAL_BROKEN": "The record was changed after it was signed",
+    "NOT_SIGNED": "The doctor has not signed the record",
+    "RESULT_CRITICAL": "Nobody has taken on a dangerous result",
+    "RESULT_UNSEEN": "The doctor has not seen a result",
+    "PATIENT_DETAILS": "Patient details missing: {fields}",
+    "CORRECTED": "A correction was added after signing",
+    "PRESCRIPTION_REPLACED": "A signed prescription was replaced",
+    "SECTIONS": "Sections missing in the record: {fields}",
+    "EMERGENCY": "Emergency access"
+  },
+  "field": {
+    "dateOfBirth": "date of birth",
+    "gender": "gender",
+    "phone": "phone",
+    "nationalId": "national ID",
+    "address": "address",
+    "occupation": "occupation",
+    "ethnicity": "ethnicity",
+    "dataNoticeAt": "consent to data use",
+    "medicalHistory": "medical history",
+    "treatmentPlan": "treatment plan"
+  },
+  "page": "Page {page} of {totalPages}, {total} records",
+  "previous": "Previous",
+  "next": "Next",
+  "limits": {
+    "signed": "Signed by {name} at {time}.",
+    "waiting": "{count, plural, one {# value has} other {# values have}} no signed limits",
+    "waitingText": "Limits raise no alarm until they are signed. Check every number, then sign.",
+    "none": "No service has results in numbers yet.",
+    "columns": {
+      "name": "Value",
+      "normal": "Normal range",
+      "low": "Alarm below",
+      "high": "Alarm above",
+      "state": "Status"
+    },
+    "range": "{low} to {high}",
+    "from": "from {low}",
+    "upTo": "up to {high}",
+    "notSet": "Not set",
+    "isSigned": "Signed",
+    "notSigned": "Not signed",
+    "edit": "Edit and sign",
+    "title": "Limits that alarm the doctor",
+    "text": "Leave it empty when a value needs no limit.",
+    "below": "Below",
+    "above": "Above",
+    "number": "{name}: enter a number.",
+    "sign": "Sign",
+    "done": "Limits signed"
+  },
+  "emergency": {
+    "title": "Emergency access to the record of {name}",
+    "opened": "{name} opened it at {time}"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Hồ sơ cần xem lại",
+  "subtitle": "Bạn chỉ xem và nhắc, bác sĩ khám tự bổ sung",
+  "views": "Hồ sơ",
+  "tabs": {
+    "findings": "Cần xem",
+    "signed": "Đã ký",
+    "limits": "Ngưỡng báo ngay",
+    "limitsWaiting": "Ngưỡng báo ngay, chưa duyệt"
+  },
+  "columns": {
+    "patient": "Người bệnh",
+    "finding": "Cần xem gì",
+    "who": "Bác sĩ, nhân viên",
+    "when": "Ngày",
+    "diagnosis": "Chẩn đoán",
+    "signedBy": "Bác sĩ ký"
+  },
+  "none": "Không còn hồ sơ nào cần xem.",
+  "noneSigned": "Chưa có bệnh án nào được ký.",
+  "open": "Mở",
+  "openRecord": "Mở bệnh án",
+  "seen": "Đã xem",
+  "seenDone": "Đã ghi là đã xem",
+  "finding": {
+    "SEAL_BROKEN": "Bệnh án bị sửa sau khi ký",
+    "NOT_SIGNED": "Bác sĩ chưa ký bệnh án",
+    "RESULT_CRITICAL": "Kết quả nguy hiểm chưa ai nhận",
+    "RESULT_UNSEEN": "Có kết quả bác sĩ chưa xem",
+    "PATIENT_DETAILS": "Thiếu thông tin hành chính: {fields}",
+    "CORRECTED": "Bệnh án đã ký có bổ sung",
+    "PRESCRIPTION_REPLACED": "Đơn thuốc đã ký được thay",
+    "SECTIONS": "Bệnh án thiếu mục: {fields}",
+    "EMERGENCY": "Mở khẩn hồ sơ"
+  },
+  "field": {
+    "dateOfBirth": "ngày sinh",
+    "gender": "giới tính",
+    "phone": "điện thoại",
+    "nationalId": "số CCCD",
+    "address": "địa chỉ",
+    "occupation": "nghề nghiệp",
+    "ethnicity": "dân tộc",
+    "dataNoticeAt": "đồng ý xử lý dữ liệu",
+    "medicalHistory": "tiền sử",
+    "treatmentPlan": "hướng điều trị"
+  },
+  "page": "Trang {page}/{totalPages}, {total} bệnh án",
+  "previous": "Trước",
+  "next": "Tiếp",
+  "limits": {
+    "signed": "{name} ký duyệt lúc {time}.",
+    "waiting": "Còn {count} chỉ số chưa ai duyệt",
+    "waitingText": "Ngưỡng chưa ký thì không báo động. Xem từng số rồi ký duyệt trước khi dùng.",
+    "none": "Chưa có dịch vụ nào trả kết quả bằng số.",
+    "columns": {
+      "name": "Chỉ số",
+      "normal": "Khoảng tham khảo",
+      "low": "Báo ngay khi dưới",
+      "high": "Báo ngay khi trên",
+      "state": "Tình trạng"
+    },
+    "range": "{low} đến {high}",
+    "from": "từ {low}",
+    "upTo": "đến {high}",
+    "notSet": "Không đặt",
+    "isSigned": "Đã ký",
+    "notSigned": "Chưa ký",
+    "edit": "Sửa và ký duyệt",
+    "title": "Ngưỡng phải báo bác sĩ ngay",
+    "text": "Để trống nếu chỉ số đó không cần ngưỡng.",
+    "below": "Dưới",
+    "above": "Trên",
+    "number": "{name}: nhập bằng số.",
+    "sign": "Ký duyệt",
+    "done": "Đã ký duyệt ngưỡng"
+  },
+  "emergency": {
+    "title": "Mở khẩn hồ sơ của {name}",
+    "opened": "{name} mở lúc {time}"
+  }
+}

@@ -46,25 +46,12 @@ export interface ServiceRequest {
   };
 }
 
-export interface Decision {
-  itemId: string;
-  decision: Exclude<RequestDecision, 'WAITING'>;
-  changedToServiceId?: string;
-  reason?: string;
-}
-
 export const requestsApi = {
   list: (status?: ServiceRequest['status']) =>
     dataOf<ServiceRequest[]>(apiClient.get('service-requests', { params: { status } })),
   toReview: () => dataOf<ServiceRequest[]>(apiClient.get('service-requests/to-review')),
-  ofVisit: (visitId: string) =>
-    dataOf<ServiceRequest | null>(apiClient.get(`service-requests/visit/${visitId}`)),
   confirm: (id: string, callNote?: string) =>
     dataOf<unknown>(apiClient.post(`service-requests/${id}/confirm`, { callNote })),
   decline: (id: string, reason: string) =>
     dataOf<unknown>(apiClient.post(`service-requests/${id}/decline`, { reason })),
-  review: (id: string, items: Decision[]) =>
-    dataOf<unknown>(apiClient.post(`service-requests/${id}/review`, { items })),
-  /** Orders what was approved, in the visit that is open now. */
-  order: (id: string) => dataOf<unknown>(apiClient.post(`service-requests/${id}/order`)),
 };

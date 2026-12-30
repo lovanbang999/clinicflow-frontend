@@ -1,64 +1,14 @@
 {
   "navbar": {
     "home": "Home",
-    "services": "Services",
     "doctors": "Doctors",
-    "contact": "Contact",
     "login": "Login",
     "register": "Book Now",
     "findCare": "Find Care",
-    "specialties": "Specialties",
-    "forProviders": "For Providers",
     "about": "About"
   },
   "servicesPage": {
-    "title": "Medical Services",
-    "subtitle": "Choose the service that best suits your needs",
-    "searchPlaceholder": "Search services...",
-    "filterAll": "All",
-    "filterGeneral": "General Checkup",
-    "filterSpecialist": "Specialist Care",
-    "bookNow": "Book Now",
-    "duration": "Duration",
-    "price": "Price"
-  },
-  "servicesList": {
-    "general": {
-      "name": "General Checkup",
-      "description": "Routine health checkups and general health consultation",
-      "price": "200,000 VND",
-      "duration": "30 mins"
-    },
-    "cardiology": {
-      "name": "Cardiology",
-      "description": "Echocardiogram, ECG, and cardiovascular consultation",
-      "price": "300,000 VND",
-      "duration": "45 mins"
-    },
-    "dermatology": {
-      "name": "Dermatology",
-      "description": "Acne treatment, melasma, dermatitis, and skin allergies",
-      "price": "250,000 VND",
-      "duration": "30 mins"
-    },
-    "dental": {
-      "name": "Dental",
-      "description": "General dental checkup, scaling, tooth extraction, and fillings",
-      "price": "350,000 VND",
-      "duration": "45 mins"
-    },
-    "ophthalmology": {
-      "name": "Ophthalmology",
-      "description": "Vision tests, eye examinations, and glasses prescriptions",
-      "price": "200,000 VND",
-      "duration": "30 mins"
-    },
-    "laboratory": {
-      "name": "Laboratory Tests",
-      "description": "Blood tests, urinalysis, and advanced diagnostic tests",
-      "price": "150,000 VND",
-      "duration": "15 mins"
-    }
+    "searchPlaceholder": "Search services..."
   },
   "hero": {
     "badge": "Modern Healthcare for Your Family",
@@ -74,7 +24,6 @@
     "rating": "4.9/5 Rating",
     "ratingQuote": "\"Exceptional care and very clean facilities.\"",
     "searchPlaceholder": "Condition, Doctor, or Specialist",
-    "locationPlaceholder": "Zip code or City",
     "datePlaceholder": "Today",
     "searchBtn": "Search",
     "stat1": "Specialists",
@@ -107,26 +56,6 @@
     "subtitle": "Comprehensive care tailored to your specific needs.",
     "viewAll": "View all departments",
     "badgePrimary": "Primary",
-    "badgeSpecialty": "Specialty",
-    "badgeFamily": "Family",
-    "general": {
-      "name": "General Practice",
-      "description": "Routine health checkups, preventive care, and general consultation for everyday health needs.",
-      "price": "From 200,000 VND",
-      "duration": "30 mins"
-    },
-    "cardiology": {
-      "name": "Cardiology",
-      "description": "Advanced heart care including ECG, echocardiograms, and consultation with heart specialists.",
-      "price": "From 300,000 VND",
-      "duration": "45 mins"
-    },
-    "pediatrics": {
-      "name": "Pediatrics",
-      "description": "Comprehensive care for infants, children, and adolescents in a friendly environment.",
-      "price": "From 250,000 VND",
-      "duration": "30 mins"
-    },
     "priceFrom": "From {price}",
     "none": "No services are open right now."
   },
@@ -139,22 +68,10 @@
   "footer": {
     "tagline": "A private outpatient clinic. Book ahead, be seen on time, know the price first.",
     "copyright": "© {year} {brand}. All rights reserved.",
-    "patients": "Patients",
     "findDoctor": "Find a Doctor",
     "bookAppointment": "Book Appointment",
     "patientPortal": "Patient Portal",
-    "insurance": "Insurance Accepted",
-    "aboutUs": "About Us",
     "ourStory": "Our Story",
-    "careers": "Careers",
-    "press": "News & Press",
-    "contact": "Contact",
-    "legal": "Legal",
-    "privacyPolicy": "Privacy Policy",
-    "termsOfService": "Terms of Service",
-    "hipaaCompliance": "HIPAA Compliance",
-    "cookiePolicy": "Cookie Policy",
-    "emergency": "In case of emergency, dial 115",
     "services": "Services"
   },
   "specialists": {

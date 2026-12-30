@@ -1,0 +1,115 @@
+{
+  "title": "Infectious disease reports",
+  "subtitle": "Tell the health station within 24 hours, even when it is only suspected",
+  "views": "Cases",
+  "tabs": {
+    "open": "To do",
+    "done": "Done",
+    "list": "Diseases to report",
+    "listWaiting": "Diseases to report, not signed"
+  },
+  "columns": {
+    "patient": "Patient",
+    "disease": "Disease",
+    "progress": "Progress",
+    "code": "Code"
+  },
+  "noneOpen": "There is nothing left to report.",
+  "noneDone": "There are no cases yet.",
+  "left": "{hours} h {minutes} min left",
+  "over": "{hours} h {minutes} min overdue",
+  "due": "Before {time}",
+  "late": "Reported late",
+  "step": {
+    "CASE_CODE": "Station knows, not in the system yet",
+    "DONE": "Fully reported",
+    "WITHDRAWN": "Withdrawn, diagnosis changed",
+    "CORRECTED": "Corrected"
+  },
+  "see": "View",
+  "more": "More for the case of {name}",
+  "report": {
+    "action": "Report",
+    "title": "Report to the health station",
+    "call": "Call and read out what is below.",
+    "noStation": "There is no number of the health station. The owner adds it in the clinic settings.",
+    "onset": "First day of illness",
+    "certainty": "Classification",
+    "exposure": "Contacts, travel, cases at home or at school",
+    "how": "Reported by",
+    "to": "Who took the report",
+    "needOnset": "Choose the first day of illness.",
+    "needCertainty": "Choose suspected or confirmed.",
+    "needTo": "Write who took the report.",
+    "save": "Save the report",
+    "saved": "Report saved"
+  },
+  "certainty": {
+    "SUSPECTED": "Suspected",
+    "CONFIRMED": "Confirmed"
+  },
+  "how": {
+    "PHONE": "Phone",
+    "IN_PERSON": "In person",
+    "ELECTRONIC": "Electronic document"
+  },
+  "caseCode": {
+    "action": "Add case code",
+    "title": "Entered in the surveillance system?",
+    "text": "Enter the case in the national surveillance system first, then write its code here.",
+    "code": "Case code in the system",
+    "short": "Enter the case code.",
+    "saved": "Case code saved",
+    "save": "Save"
+  },
+  "correct": {
+    "action": "Correct",
+    "title": "Correct the report",
+    "text": "The diagnosis changed after the report. Call the station again, and change the surveillance system if it is in there.",
+    "what": "What you told them, and who took it",
+    "save": "Save",
+    "saved": "Correction saved"
+  },
+  "withdraw": {
+    "action": "Withdraw",
+    "title": "Withdraw this case?",
+    "text": "Only when the diagnosis changed and nobody was told yet.",
+    "what": "Why it no longer has to be reported",
+    "saved": "Case withdrawn"
+  },
+  "facts": {
+    "disease": "Disease",
+    "patient": "Patient",
+    "address": "Address",
+    "noAddress": "Missing, ask reception",
+    "phone": "Phone",
+    "work": "Work or school",
+    "notWritten": "Not written down",
+    "visit": "Visit",
+    "tests": "Tests",
+    "noTests": "None yet",
+    "found": "Found",
+    "onset": "Started",
+    "certainty": "Classification",
+    "exposure": "Exposure",
+    "reported": "Reported",
+    "reportedLine": "taken by {to}, reported by {by}",
+    "system": "System",
+    "correction": "Correction",
+    "withdrawn": "Withdrawn"
+  },
+  "list": {
+    "signed": "Signed by {name} at {time}.",
+    "waiting": "Nobody has signed the list",
+    "waitingText": "Compare it with the guidance of the Department of Disease Prevention, then sign. Until then it still reminds doctors.",
+    "none": "No disease is chosen.",
+    "edit": "Edit and sign",
+    "title": "Diseases to report",
+    "search": "Search by code or name",
+    "choose": "Choose at least one disease.",
+    "chosen": "{count, plural, one {# disease} other {# diseases}} chosen",
+    "sign": "Sign",
+    "done": "List signed",
+    "remove": "Remove {name}"
+  }
+}

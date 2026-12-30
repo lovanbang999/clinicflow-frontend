@@ -2,11 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
 import { Notice } from '@/components/clinic/Notice';
 import { Button } from '@/components/ui/button';
-import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
 import { useNow } from '@/hooks/useNow';
@@ -15,31 +12,11 @@ import { can } from '@/lib/auth/permissions';
 import { useAuthStore } from '@/lib/store/authStore';
 import { safetyApi, type DiseaseReport, type SafetyAlerts as Alerts } from '../api/safety';
 import { AcknowledgeDialog } from './AcknowledgeDialog';
+import { ReportDiseaseDialog } from './ReportDiseaseDialog';
 
 /** Diseases are due within a day. The bar comes up when little of it is left. */
 const DISEASE_WARN_MS = 4 * 60 * 60 * 1000;
 const MAX_BARS = 3;
-
-function ReportDiseaseDialog({ report, onClose, onDone }: { report: DiseaseReport; onClose: () => void; onDone: () => void }) {
-  const t = useTranslations('safety.disease');
-  const tCare = useTranslations('care');
-  const { run, isBusy } = useAction();
-  const [how, setHow] = useState('');
-  return (
-    <FormDialog
-      isOpen
-      onOpenChange={(isOpen) => !isOpen && onClose()}
-      title={t('report')}
-      description={`${report.visit.patientProfile.fullName}, ${report.name}`}
-      submitLabel={t('report')}
-      isBusy={isBusy}
-      blocked={how.trim().length < 5 && tCare('tooShort', { min: 5 })}
-      onSubmit={() => run(() => safetyApi.diseaseReported(report.id, how.trim()), { done: t('saved'), then: onDone })}
-    >
-      <TextField label={t('how')} hint={t('howHint')} value={how} onValueChange={setHow} maxLength={500} autoFocus />
-    </FormDialog>
-  );
-}
 
 /** What cannot wait, above every staff page until somebody has dealt with it. */
 export function SafetyAlerts() {

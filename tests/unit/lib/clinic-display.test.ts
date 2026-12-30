@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { hasPaymentDue } from '@/features/billing/utils/payment-due';
 import { evaluateValue } from '@/features/lab/utils/evaluate-value';
 import { resultSummary } from '@/features/lab/utils/result-summary';
-import { getQueueTab } from '@/features/queue/utils/queue-tab';
 import { formatDoctorName } from '@/lib/utils/helpers';
 import { calcAge } from '@/lib/utils/patient.utils';
 
@@ -46,32 +44,10 @@ describe('evaluateValue', () => {
   });
 });
 
-describe('hasPaymentDue', () => {
-  it('includes ordered tests that have no invoice yet', () => {
-    expect(hasPaymentDue({ pendingAmount: 0, unbilledOrderCount: 1 })).toBe(true);
-    expect(hasPaymentDue({ pendingAmount: 200000, unbilledOrderCount: 0 })).toBe(true);
-    expect(hasPaymentDue({ pendingAmount: 0, unbilledOrderCount: 0 })).toBe(false);
-  });
-});
-
 describe('resultSummary', () => {
   it('never shows raw structured data', () => {
     expect(resultSummary('{"results":[],"conclusion":"Normal"}')).toBe('Normal');
     expect(resultSummary('{"results":[]}')).toBe('');
     expect(resultSummary('No fracture')).toBe('No fracture');
-  });
-});
-
-describe('getQueueTab', () => {
-  const tab = (status: string, visitStep?: string) =>
-    getQueueTab({ booking: { status, medicalRecord: visitStep ? { visitStep } : null } } as never);
-
-  it('keeps a patient in the exam until tests are ordered', () => {
-    expect(tab('IN_PROGRESS')).toBe('IN_EXAM');
-    expect(tab('IN_PROGRESS', 'SYMPTOMS_TAKEN')).toBe('IN_EXAM');
-    expect(tab('IN_PROGRESS', 'SERVICES_ORDERED')).toBe('WAITING_RESULTS');
-    expect(tab('AWAITING_RESULTS', 'AWAITING_RESULTS')).toBe('WAITING_RESULTS');
-    expect(tab('IN_PROGRESS', 'PRESCRIBED')).toBe('IN_EXAM');
-    expect(tab('CHECKED_IN')).toBe('CHECKED_IN');
   });
 });

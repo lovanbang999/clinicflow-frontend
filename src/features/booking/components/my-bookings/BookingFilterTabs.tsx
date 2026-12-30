@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { BookingStatus } from '@/types';
 
 export type FilterTab = 'all' | 'upcoming' | 'completed' | 'cancelled';
 
@@ -48,30 +47,4 @@ export function BookingFilterTabs({ activeTab, onTabChange, counts }: BookingFil
       })}
     </div>
   );
-}
-
-/* Shared helpers */
-
-export function filterByTab<T extends { status: BookingStatus }>(items: T[], tab: FilterTab): T[] {
-  switch (tab) {
-    case 'upcoming':
-      return items.filter((b) =>
-        [BookingStatus.PENDING, BookingStatus.CONFIRMED, BookingStatus.CHECKED_IN, BookingStatus.QUEUED, BookingStatus.IN_PROGRESS].includes(b.status)
-      );
-    case 'completed':
-      return items.filter((b) => b.status === BookingStatus.COMPLETED);
-    case 'cancelled':
-      return items.filter((b) => [BookingStatus.CANCELLED, BookingStatus.NO_SHOW].includes(b.status));
-    default:
-      return items;
-  }
-}
-
-export function computeCounts<T extends { status: BookingStatus }>(items: T[]): Record<FilterTab, number> {
-  return {
-    all:       items.length,
-    upcoming:  filterByTab(items, 'upcoming').length,
-    completed: filterByTab(items, 'completed').length,
-    cancelled: filterByTab(items, 'cancelled').length,
-  };
 }

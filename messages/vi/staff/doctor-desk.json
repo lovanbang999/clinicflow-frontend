@@ -9,7 +9,6 @@
   "pause": "Tạm dừng",
   "paused": "Đã tạm dừng, phần đã ghi được giữ nguyên",
   "call": "Gọi",
-  "called": "Đã gọi {name}",
   "absent": "Vắng",
   "absentDone": "Giữ chỗ ở cuối danh sách",
   "enter": "Vào phòng",
@@ -19,8 +18,7 @@
     "conclusion": "Đủ kết quả",
     "missed": "Vắng khi gọi",
     "vitals": "Chưa đo sinh hiệu",
-    "fee": "Chưa thu phí khám",
-    "booked": "Có dịch vụ đặt trước"
+    "fee": "Chưa thu phí khám"
   },
   "notMeasured": "Chưa đo",
   "urgent": {
@@ -66,6 +64,5 @@
     "done": "Đã ghi nhận"
   },
   "requests": "{count} yêu cầu đặt trước chờ bạn duyệt",
-  "review": "Xem và duyệt",
-  "handleCritical": "Nhận và xử trí"
+  "review": "Xem và duyệt"
 }

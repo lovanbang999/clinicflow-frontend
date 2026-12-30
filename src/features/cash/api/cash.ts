@@ -89,8 +89,6 @@ export const cashApi = {
   receipts: (day?: string) =>
     dataOf<DayReceipt[]>(apiClient.get('cash-shifts/receipts', { params: { day } })),
   shifts: () => dataOf<CashShift[]>(apiClient.get('cash-shifts')),
-  shift: (id: string) =>
-    dataOf<CashShift & { totals: ShiftTotals }>(apiClient.get(`cash-shifts/${id}`)),
   open: (input: { openingCash: number; note?: string }) =>
     dataOf<CurrentShift>(apiClient.post('cash-shifts', input)),
   close: (input: CloseShiftInput) =>

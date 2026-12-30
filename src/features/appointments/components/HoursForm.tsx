@@ -87,6 +87,7 @@ export function HoursForm({ doctor, onClose, onDone }: { doctor: CalendarDoctor;
                   {t(`hours.${LABELS[time]}`)}
                   <Input
                     type="time"
+                    className="px-2.5 [&::-webkit-calendar-picker-indicator]:hidden"
                     disabled={!day.enabled}
                     value={day[time]}
                     onChange={(event) => change(day.dayOfWeek, { [time]: event.target.value })}

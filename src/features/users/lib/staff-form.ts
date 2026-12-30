@@ -1,5 +1,6 @@
 import { LICENSED_ROLES, type StaffRole } from '@/lib/auth/permissions';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
+import { withoutAccents } from '@/lib/utils/helpers';
 import type { AdminCreateUserDto, User } from '@/types';
 
 export interface StaffFormValues {
@@ -25,7 +26,14 @@ export const EMPTY_STAFF_FORM: StaffFormValues = {
   licenseIssuedAt: '',
 };
 
-export const toStaffForm = (user: User): StaffFormValues => ({
+export const toStaffForm = (
+  user: Pick<User, 'fullName' | 'email' | 'roles'> & {
+    username?: string | null;
+    phone?: string | null;
+    licenseNumber?: string | null;
+    licenseIssuedAt?: string | null;
+  },
+): StaffFormValues => ({
   fullName: user.fullName,
   username: user.username ?? '',
   email: user.email,
@@ -69,3 +77,18 @@ export const toStaffPayload = (values: StaffFormValues): AdminCreateUserDto => (
   licenseNumber: values.licenseNumber.trim() || undefined,
   licenseIssuedAt: values.licenseIssuedAt || undefined,
 });
+
+const TITLES = /^((GS|PGS|TS|ThS|BSCK\S*|BS|DS|KTV|\S?D)\.\s*)+/i;
+
+/** Given name, then the first letters of the rest: "Nguyen Thi Huong" is "huong.nt". A number follows when it is taken. */
+export function suggestUsername(fullName: string, taken: readonly string[]): string {
+  const words = withoutAccents(fullName.trim().replace(TITLES, ''))
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  const given = words.pop();
+  if (!given) return '';
+  const base = words.length ? `${given}.${words.map(([letter]) => letter).join('')}` : given;
+  let name = base;
+  for (let number = 2; taken.includes(name); number += 1) name = `${base}${number}`;
+  return name;
+}

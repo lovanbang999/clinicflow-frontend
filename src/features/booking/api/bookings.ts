@@ -1,5 +1,5 @@
 import { apiClient } from '@/lib/api/client';
-import { Booking, CreateBookingDto, UpdateBookingStatusDto, BookingStatus, DashboardData, DoctorPatientSummary, PaginationMeta } from '@/types';
+import { Booking, CreateBookingDto, BookingStatus, DashboardData, DoctorPatientSummary, PaginationMeta } from '@/types';
 
 export interface StatTrend {
   value: number;
@@ -54,19 +54,6 @@ export const bookingsApi = {
     return response.data.data;
   },
 
-  // Create receptionist booking (Auto confirmed)
-  createReceptionistBooking: async (data: CreateBookingDto): Promise<Booking> => {
-    // Wrap to response.data.data because create api usually returns { data, ... } depending on backend response format, but looking above create() returns response.data directly. Let's check getById: response.data. Oh wait, backend returns ResponseHelper.success which is {data, success, etc}. Let's adapt if needed.
-    const response = await apiClient.post<{ data: Booking }>('/bookings/receptionist', data);
-    return response.data.data;
-  },
-
-  // Update booking status
-  updateStatus: async (id: string, data: UpdateBookingStatusDto): Promise<Booking> => {
-    const response = await apiClient.patch<{ data: Booking }>(`/bookings/${id}/status`, data);
-    return response.data.data;
-  },
-
   // Cancel booking
   cancel: async (id: string, reason?: string): Promise<Booking> => {
     const response = await apiClient.patch<{ data: Booking }>(`/bookings/${id}/cancel`, { reason });
@@ -79,21 +66,9 @@ export const bookingsApi = {
     return response.data.data;
   },
 
-  // Start examination (doctor)
-  startExamination: async (id: string): Promise<Booking> => {
-    const response = await apiClient.patch<{ data: Booking }>(`/bookings/${id}/start`);
-    return response.data.data;
-  },
-
   // Complete booking (doctor)
   complete: async (id: string, doctorNotes?: string): Promise<Booking> => {
     const response = await apiClient.patch<{ data: Booking }>(`/bookings/${id}/complete`, { doctorNotes });
-    return response.data.data;
-  },
-
-  // Mark as no-show (doctor)
-  markNoShow: async (id: string): Promise<Booking> => {
-    const response = await apiClient.patch<{ data: Booking }>(`/bookings/${id}/no-show`);
     return response.data.data;
   },
 
@@ -118,21 +93,6 @@ export const bookingsApi = {
     const response = await apiClient.get<{
       data: { patients: DoctorPatientSummary[]; pagination: PaginationMeta };
     }>('/bookings/doctor/my-patients', { params });
-    return response.data.data;
-  },
-  
-  // Mode B — Create direct service booking (skip consultation)
-  createDirectServiceBooking: async (data: {
-    patientProfileId: string;
-    doctorId: string;
-    serviceIds: string[];
-    serviceAssignments?: { serviceId: string; performingDoctorId: string }[];
-    bookingDate: string;
-    isPreBooked?: boolean;
-    startTime?: string;
-    patientNotes?: string;
-  }): Promise<Booking> => {
-    const response = await apiClient.post<{ data: Booking }>('/bookings/receptionist/direct-service', data);
     return response.data.data;
   },
 };

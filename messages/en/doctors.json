@@ -20,24 +20,13 @@
     "clearFilters": "Clear Filters"
   },
   "specialties": {
-    "all": "All",
-    "general": "General Medicine",
-    "cardiology": "Cardiology",
-    "dermatology": "Dermatology",
-    "dental": "Dental",
-    "ophthalmology": "Ophthalmology",
-    "ent": "ENT",
-    "obstetrics": "Obstetrics"
+    "all": "All"
   },
   "card": {
     "yearsExperience": "{years} years experience",
     "reviews": "{count} reviews",
-    "specialties": "Specialties",
-    "qualifications": "Qualifications",
-    "bookAppointment": "Book Appointment",
     "viewProfile": "View Profile",
     "bookNow": "Book Now",
-    "fee": "Consultation Fee",
     "years": "years of experience"
   },
   "profile": {
@@ -45,7 +34,6 @@
     "notFoundDesc": "The profile you are looking for might have been moved, removed, or is temporarily unavailable. Let us help you find another specialist.",
     "browseAllDoctors": "Browse All Doctors",
     "returnToHome": "Return to Home",
-    "backToList": "Back to doctors list",
     "generalPractice": "General Practice",
     "reviews": "Reviews",
     "bookAppointment": "Book Appointment",

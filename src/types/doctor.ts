@@ -9,8 +9,6 @@ export interface DoctorServiceItem {
 export interface Doctor {
   id: string;
   fullName: string;
-  email: string;
-  phone?: string;
   avatar?: string;
   gender?: string;
   specialties: string[];
@@ -27,16 +25,8 @@ export interface Doctor {
     startTime: string;
     endTime: string;
   }>;
-  offDays?: Array<{
-    offDate: string;
-    reason: string | null;
-  }>;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface DoctorFilters {
-  serviceId?: string; // Filter by service ID
 }
 
 // Backend response types
@@ -59,11 +49,9 @@ export interface DoctorProfile {
   }>;
 }
 
-export interface BackendUser {
+export interface PublicDoctor {
   id: string;
   fullName: string;
-  email: string;
-  phone?: string;
   avatar?: string;
   gender?: string;
   isActive: boolean;
@@ -72,17 +60,13 @@ export interface BackendUser {
     startTime: string;
     endTime: string;
   }>;
-  offDays?: Array<{
-    offDate: string;
-    reason: string | null;
-  }>;
   createdAt: string;
   updatedAt: string;
   doctorProfile?: DoctorProfile;
 }
 
 export interface DoctorsListResponse {
-  users: BackendUser[];
+  users: PublicDoctor[];
   pagination: {
     total: number;
     page: number;

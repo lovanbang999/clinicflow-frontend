@@ -106,14 +106,6 @@ export interface Invoice {
   booking?: InvoiceBooking;
 }
 
-export interface CreateInvoiceDto {
-  bookingId: string;
-  invoiceType?: InvoiceType;
-  notes?: string;
-  labOrderIds?: string[];
-  items?: AddInvoiceItemDto[];
-}
-
 export interface LabOrderForBilling {
   id: string;
   bookingId: string;
@@ -158,34 +150,6 @@ export interface VisitServiceOrderForBilling {
   };
 }
 
-export interface AddPaymentDto {
-  amountPaid: number;
-  paymentMethod: PaymentMethod;
-  /** BHYT: amount covered by insurance */
-  insuranceCovered?: number;
-  /** BHYT: patient insurance card number */
-  insuranceNumber?: string;
-  transactionRef?: string;
-  labOrderId?: string;
-  notes?: string;
-}
-
-export interface AddInvoiceItemDto {
-  itemName: string;
-  unitPrice: number;
-  quantity?: number;
-  serviceId?: string;
-}
-
-export interface MedicineToBill {
-  id: string;
-  medicineId: string | null;
-  medicineName: string;
-  quantity: number;
-  unit: string | null;
-  unitPrice: number | string | null;
-}
-
 export interface ListInvoicesParams {
   status?: InvoiceStatus;
   invoiceType?: InvoiceType;
@@ -204,115 +168,7 @@ export interface PaginationData {
   totalPages: number;
 }
 
-export interface WorkspaceQueueItem {
-  bookingId: string;
-  patientName: string;
-  patientCode: string;
-  patientGender: string;
-  patientDob: string;
-  doctorName: string;
-  bookingCode: string;
-  totalAmount: number;
-  paidAmount: number;
-  /** Unpaid invoices plus the price of orders that are on no invoice yet. */
-  pendingAmount: number;
-  unbilledOrderCount: number;
-  status: string;
-  visitStep?: string;
-  /** Paying for the consultation, paying for services, finished. */
-  currentStepCode: 'B1' | 'B3' | 'B8';
-  isUrgent: boolean;
-  createdAt: string;
-  invoiceTypes: InvoiceType[];
-}
-
-export interface WorkspaceKpis {
-  awaitingPaymentCount: number;
-  completedPaymentCount: number;
-  totalRevenue: number;
-  totalInvoicesValue: number;
-}
-
 export const billingApi = {
-  /** What was prescribed, without the rest of the record. */
-  getMedicinesToBill: async (bookingId: string): Promise<MedicineToBill[]> => {
-    const response = await apiClient.get(`/billing/bookings/${bookingId}/medicines`);
-    return response.data.data.medicines;
-  },
-
-  // Workspace APIs
-  getWorkspaceQueue: async (params?: { search?: string }): Promise<WorkspaceQueueItem[]> => {
-    const response = await apiClient.get<ApiResponse<WorkspaceQueueItem[]>>('/billing/workspace-queue', { params });
-    return response.data.data ?? [];
-  },
-
-  getWorkspaceKpis: async (): Promise<WorkspaceKpis> => {
-    const response = await apiClient.get<ApiResponse<WorkspaceKpis>>('/billing/workspace-kpis');
-    return response.data.data as WorkspaceKpis;
-  },
-
-  // List invoices
-  listInvoices: async (params?: ListInvoicesParams): Promise<{ invoices: Invoice[], pagination: PaginationData }> => {
-    const response = await apiClient.get<ApiResponse<unknown>>('/billing/invoices', { params });
-    const adapted = adaptPaginatedResponse<Invoice>(response.data.data, 'invoices');
-    return {
-      invoices: adapted.items,
-      pagination: adapted.pagination,
-    };
-  },
-
-  // List all invoices for a booking (Phương án B: multiple invoices per booking)
-  listInvoicesByBooking: async (bookingId: string): Promise<Invoice[]> => {
-    const response = await apiClient.get<ApiResponse<Invoice[]>>(`/billing/invoices/booking/${bookingId}`);
-    return response.data.data ?? [];
-  },
-
-  // Get invoice by ID
-  getInvoiceById: async (invoiceId: string): Promise<Invoice> => {
-    const response = await apiClient.get<ApiResponse<Invoice>>(`/billing/invoices/${invoiceId}`);
-    return response.data.data as Invoice;
-  },
-
-  // Create a new invoice for a booking
-  createInvoice: async (data: CreateInvoiceDto): Promise<Invoice> => {
-    const response = await apiClient.post<ApiResponse<Invoice>>('/billing/invoices', data);
-    return response.data.data as Invoice;
-  },
-
-  // Add a payment
-  addPayment: async (invoiceId: string, data: AddPaymentDto): Promise<Invoice> => {
-    const response = await apiClient.post<ApiResponse<Invoice>>(`/billing/invoices/${invoiceId}/payments`, data);
-    return response.data.data as Invoice;
-  },
-
-  deleteInvoice: async (id: string): Promise<void> => {
-    await apiClient.delete(`/billing/invoices/${id}`);
-  },
-
-  // Add a line item to a DRAFT/OPEN invoice
-  addItemToInvoice: async (invoiceId: string, data: AddInvoiceItemDto): Promise<Invoice> => {
-    const response = await apiClient.post<ApiResponse<Invoice>>(`/billing/invoices/${invoiceId}/items`, data);
-    return response.data.data as Invoice;
-  },
-
-  // Remove a line item from a DRAFT/OPEN invoice
-  removeItemFromInvoice: async (invoiceId: string, itemId: string): Promise<void> => {
-    await apiClient.delete(`/billing/invoices/${invoiceId}/items/${itemId}`);
-  },
-
-  // Finalize an invoice (manual fallback)
-  finalizeInvoice: async (id: string): Promise<Invoice> => {
-    const response = await apiClient.post<ApiResponse<Invoice>>(`/billing/invoices/${id}/finalize`);
-    return response.data.data as Invoice;
-  },
-
-  // Get PENDING lab orders for a booking not yet in any invoice (for billing alert banner)
-  getPendingLabOrdersForBilling: async (bookingId: string): Promise<LabOrderForBilling[]> => {
-    const response = await apiClient.get<ApiResponse<LabOrderForBilling[]>>(
-      `/billing/invoices/booking/${bookingId}/pending-labs`,
-    );
-    return response.data.data ?? [];
-  },
 
   // List invoices for the logged-in patient
   listMyInvoices: async (params?: ListInvoicesParams): Promise<{ invoices: Invoice[], pagination: PaginationData }> => {
@@ -322,14 +178,5 @@ export const billingApi = {
       invoices: adapted.items,
       pagination: adapted.pagination,
     };
-  },
-
-  // Export invoices as CSV
-  exportInvoices: async (params?: Omit<ListInvoicesParams, 'page' | 'limit'>): Promise<Blob> => {
-    const response = await apiClient.get('/billing/invoices/export', {
-      params,
-      responseType: 'blob',
-    });
-    return response.data;
   },
 };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import en from '../../../messages/en/staff.json';
 import vi from '../../../messages/vi/staff.json';
-import { EMPTY_STAFF_FORM, toStaffPayload, validateStaffForm } from '@/features/users/lib/staff-form';
+import { EMPTY_STAFF_FORM, suggestUsername, toStaffPayload, validateStaffForm } from '@/features/users/lib/staff-form';
 
 const valid = { ...EMPTY_STAFF_FORM, fullName: 'Test', username: 'test.nv', email: 'a@b.vn', roles: ['CASHIER' as const] };
 
@@ -30,5 +30,18 @@ describe('staff form', () => {
 
   it('leaves empty optional fields out', () => {
     expect(toStaffPayload(valid)).toMatchObject({ phone: undefined, licenseNumber: undefined });
+  });
+});
+
+describe('the suggested username', () => {
+  it('is the given name with the first letters of the rest', () => {
+    expect(suggestUsername('Nguyễn Thị Hương', [])).toBe('huong.nt');
+    expect(suggestUsername('ThS.BS. Đặng Lan', [])).toBe('lan.d');
+    expect(suggestUsername('Madonna', [])).toBe('madonna');
+    expect(suggestUsername('  ', [])).toBe('');
+  });
+
+  it('gets a number when somebody has it', () => {
+    expect(suggestUsername('Nguyễn Thị Hương', ['huong.nt', 'huong.nt2'])).toBe('huong.nt3');
   });
 });

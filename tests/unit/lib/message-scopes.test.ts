@@ -4,17 +4,12 @@ import { expect, it } from 'vitest';
 import { MESSAGE_SCOPES, type MessageScope } from '@/i18n/scopes';
 
 const PAGES = 'src/app/[locale]';
-const STAFF = `${PAGES}/(dashboard)/(staff)`;
 
 const FOLDERS: [MessageScope, string][] = [
   ['public', `${PAGES}/(public)`],
   ['auth', `${PAGES}/(auth)`],
   ['patient', `${PAGES}/(dashboard)/patient`],
-  ['admin', `${STAFF}/admin`],
-  ['doctor', `${STAFF}/doctor`],
-  ['receptionist', `${STAFF}/receptionist`],
-  ['technician', `${STAFF}/technician`],
-  ['staff', `${STAFF}/staff`],
+  ['staff', `${PAGES}/(dashboard)/(staff)`],
 ];
 
 const isFile = (path: string) => existsSync(path) && statSync(path).isFile();

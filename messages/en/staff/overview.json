@@ -1,0 +1,59 @@
+{
+  "title": "Today at a glance",
+  "subtitle": "{date}, as of {time}",
+  "figures": {
+    "collected": "Collected today",
+    "due": "Still to collect",
+    "here": "In the clinic now",
+    "finished": "Finished"
+  },
+  "waits": {
+    "title": "Average waiting time",
+    "minutes": "{count} min",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "nobody": "Nobody"
+  },
+  "stations": {
+    "WAITING_VITALS": "Vital signs",
+    "WAITING_DOCTOR": "Waiting for a doctor",
+    "DIAGNOSTICS": "Tests",
+    "AWAITING_CONCLUSION": "Waiting for a conclusion",
+    "CHECKOUT": "Medicine, checkout"
+  },
+  "doctors": {
+    "title": "Doctors today",
+    "doctor": "Doctor",
+    "waiting": "Waiting",
+    "seen": "Seen",
+    "collected": "Collected",
+    "off": "No clinic hours today",
+    "none": "There are no doctors yet."
+  },
+  "approve": {
+    "title": "Waiting for your answer",
+    "none": "Nothing is waiting for your answer.",
+    "discountOff": "{code}, {percent}% off",
+    "leave": "{name} asks for time off",
+    "clinic": "The whole clinic",
+    "moves": "Approving moves {count, plural, one {# appointment} other {# appointments}}",
+    "refuseTitle": "Refuse this discount?",
+    "refuseText": "The cashier will collect the full {amount}."
+  },
+  "given": {
+    "title": "Discounts given today",
+    "none": "No discounts today.",
+    "by": "Given by {name}"
+  },
+  "shifts": {
+    "title": "Cashier shifts",
+    "none": "No shift is open.",
+    "since": "Open since {time}",
+    "range": "{from} to {to}",
+    "check": "I have the money"
+  },
+  "stock": {
+    "title": "Medicine running low",
+    "left": "{count} {unit} left",
+    "none": "Nothing is running low."
+  }
+}

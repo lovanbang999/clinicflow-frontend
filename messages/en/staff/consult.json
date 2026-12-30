@@ -152,7 +152,6 @@
     "interactionReason": "Why use them together?",
     "despite": "Prescribed despite a warning: {reason}",
     "interaction": "{one} and {other}: {effect}",
-    "saved": "Prescription saved",
     "removed": "{name} removed",
     "remove": "Remove {name}",
     "edit": "Edit {name}",
@@ -213,7 +212,6 @@
     },
     "companion": "Who goes along",
     "contact": "Who was told at the hospital",
-    "saved": "Letter saved",
     "ownWithEmergency": "An emergency needs an ambulance."
   },
   "check": {
@@ -269,8 +267,6 @@
     "after": "After this you can only add to or correct the record, never change it.",
     "done": "Record signed",
     "missing": "Still missing: {list}.",
-    "saveFirst": "Your last changes are not saved.",
-    "medicines": "Prescription: {list}",
     "report": "Report within 24 hours: {list}.",
     "signer": "Signed by {name}"
   },

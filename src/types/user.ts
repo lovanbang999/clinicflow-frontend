@@ -71,21 +71,3 @@ export interface ChangePasswordDto {
   currentPassword: string;
   newPassword: string;
 }
-
-export interface UserFilters {
-  role?: StaffRole;
-  isActive?: boolean;
-  search?: string;
-  page?: number;
-  limit?: number;
-}
-
-export interface UsersListResponse {
-  users: User[];
-  pagination: {
-    total: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-  };
-}

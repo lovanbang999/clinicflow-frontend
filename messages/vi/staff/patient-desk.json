@@ -21,7 +21,6 @@
     "guardian": "người giám hộ"
   },
   "missingNote": "Hồ sơ thiếu {list}.",
-  "complete_": "Bổ sung hồ sơ",
   "form": {
     "fullName": "Họ và tên",
     "dateOfBirth": "Ngày sinh",
@@ -54,12 +53,10 @@
     "allowsStatistics": "Đồng ý dùng dữ liệu đã ẩn danh cho thống kê",
     "save": "Lưu hồ sơ"
   },
-  "created": "Đã tạo hồ sơ {code}",
   "saved": "Đã lưu hồ sơ",
   "editTitle": "Sửa hồ sơ",
   "newTitle": "Thêm người bệnh",
   "file": {
-    "personal": "Thông tin cá nhân",
     "visits": "Các lần khám",
     "noVisits": "Chưa khám lần nào.",
     "upcoming": "Lịch hẹn sắp tới",
@@ -78,7 +75,6 @@
     "notGiven": "Chưa đưa"
   },
   "duplicates": {
-    "title": "{count} cặp hồ sơ có thể là một người",
     "why": {
       "NATIONAL_ID": "Trùng số CCCD",
       "NAME_AND_BIRTH": "Trùng họ tên và ngày sinh",
@@ -89,7 +85,6 @@
     "mergeText": "Chọn hồ sơ giữ lại, rồi chọn từng mục khác nhau. Mã cũ vẫn tra được.",
     "keep": "Giữ hồ sơ",
     "visits": "{count} lượt khám",
-    "field": "Lấy {field} từ",
     "nothingDiffers": "Hai hồ sơ không khác nhau ở mục nào.",
     "reason": "Vì sao biết là một người?",
     "papers": "Đã đối chiếu giấy tờ của người bệnh",

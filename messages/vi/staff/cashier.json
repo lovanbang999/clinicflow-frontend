@@ -22,7 +22,6 @@
   "side": {
     "today": "Đã thu hôm nay",
     "left": "Còn chờ thu",
-    "refunded": "Đã hoàn",
     "shift": "Ca của bạn",
     "opened": "Mở lúc {time}, đầu ca {amount}",
     "noShift": "Chưa mở ca",
@@ -54,10 +53,7 @@
     "dropRequest": "Bỏ yêu cầu, thu đủ",
     "dropped": "Đã bỏ yêu cầu giảm",
     "done": "Đã thu {amount}",
-    "refused": "Đã ghi không làm",
-    "debt": "Cho nợ, kết thúc lượt",
-    "debtDone": "Đã ghi nợ",
-    "debtHint": "Người bệnh về mà chưa trả. Khoản này vẫn ở danh sách cần thu."
+    "refused": "Đã ghi không làm"
   },
   "discount": {
     "title": "Miễn giảm",
@@ -159,7 +155,6 @@
     "email": "Email nhận hóa đơn",
     "emailWrong": "Kiểm tra lại email.",
     "buyerNeeded": "Nhập tên người mua.",
-    "made": "Đã lập hóa đơn {number}",
     "kind": {
       "SINGLE": "Hóa đơn riêng",
       "DAILY": "Gộp cuối ngày",
@@ -180,7 +175,6 @@
   },
   "approvals": {
     "title": "Xin miễn giảm chờ duyệt",
-    "subtitle": "Mức giảm vượt hạn của thu ngân",
     "none": "Không có yêu cầu nào đang chờ.",
     "approve": "Duyệt",
     "refuse": "Không duyệt",
