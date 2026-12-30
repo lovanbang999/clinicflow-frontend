@@ -30,7 +30,8 @@ export function ConsultationRightPanel({
     medicalRecord, 
     draftServices, 
     draftLabs, 
-    isPhase2,
+    isPhase2: hasResults,
+    canConclude,
     isVitalsLocked
   } = useConsultation();
   
@@ -53,7 +54,9 @@ export function ConsultationRightPanel({
   const expectedTotal = draftOrdTotal + draftLabTotal;
 
   const hasDrafts = draftServices.length > 0 || draftLabs.length > 0;
-  const isFinalized = medicalRecord?.visitStep === 'PRESCRIBED' || medicalRecord?.visitStep === 'COMPLETED';
+  const isFinalized = medicalRecord?.visitStep === 'COMPLETED';
+  // New orders have to go out before the conclusion
+  const isPhase2 = hasResults && !hasDrafts;
 
   const completedOrders = orders.filter((o) => o.status === 'COMPLETED').length;
   const completedLabs = labs.filter((l) => l.status === 'COMPLETED').length;
@@ -92,6 +95,7 @@ export function ConsultationRightPanel({
         isLocked={isVitalsLocked}
         hasOrders={totalOrders > 0}
         hasDrafts={hasDrafts}
+        canConclude={canConclude}
         isSaving={isSaving}
         onFinalize={onFinalize}
         onExitRequest={onExitRequest}
@@ -295,6 +299,7 @@ interface ActionSectionProps {
   isLocked: boolean;
   hasOrders: boolean;
   hasDrafts: boolean;
+  canConclude: boolean;
   isSaving: boolean;
   onFinalize: () => void;
   onExitRequest: () => void;
@@ -307,6 +312,7 @@ function ActionSection({
   isLocked, 
   hasOrders, 
   hasDrafts, 
+  canConclude,
   isSaving, 
   onFinalize, 
   onExitRequest, 
@@ -352,7 +358,11 @@ function ActionSection({
     <div className="flex flex-col gap-2 mt-auto pb-2">
       <div className="bg-soft border border-primary/25 rounded-lg p-2.5 text-xs text-primary text-center">
         <ArrowRightIcon size={11} className="inline mr-1" />
-        {hasOrders ? t('rightPanel.guideToReception') : hasDrafts ? t('rightPanel.guideSaveDraft') : t('rightPanel.noticeDesc')}
+        {hasDrafts
+          ? t('rightPanel.guideSaveDraft')
+          : canConclude
+            ? t('rightPanel.guideConclude')
+            : t(hasOrders ? 'rightPanel.guideToReception' : 'rightPanel.noticeDesc')}
       </div>
       <Button
         variant={hasDrafts ? "default" : "outline"}

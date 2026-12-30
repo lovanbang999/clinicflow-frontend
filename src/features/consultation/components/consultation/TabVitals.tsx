@@ -41,6 +41,7 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
         weightKg: medicalRecord.weightKg || undefined,
         heightCm: medicalRecord.heightCm || undefined,
         chiefComplaint: medicalRecord.chiefComplaint || '',
+        illnessHistory: medicalRecord.illnessHistory || '',
         additionalSymptoms: medicalRecord.additionalSymptoms || '',
         clinicalFindings: medicalRecord.clinicalFindings || '',
       });
@@ -361,6 +362,17 @@ export function TabVitals({ item, medicalRecord, onChange, isReadOnly }: TabVita
                   onSelect={(s) => handleChange('additionalSymptoms', (formData.additionalSymptoms ? `${formData.additionalSymptoms}, ${s}` : s))}
                 />
               )}
+            </div>
+            <div className="col-span-2">
+              <label htmlFor="illnessHistory" className="block text-xs font-medium text-muted-foreground mb-1.5">{t('symptoms.illnessHistory')}</label>
+              <textarea
+                id="illnessHistory"
+                className={`w-full border rounded-lg p-2.5 text-xs min-h-[60px] transition-all resize-none ${isReadOnly ? 'bg-surface border-border text-muted-ink outline-none' : 'focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 border-border'}`}
+                placeholder={isReadOnly ? '—' : t('symptoms.illnessHistoryPlaceholder')}
+                value={formData.illnessHistory || ''}
+                onChange={(e) => handleChange('illnessHistory', e.target.value)}
+                readOnly={isReadOnly}
+              />
             </div>
           </div>
         </div>

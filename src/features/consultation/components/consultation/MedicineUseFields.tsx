@@ -27,6 +27,7 @@ interface MedicineUseFieldsProps {
   onChange: (use: Partial<MedicineUse>) => void;
   isDisabled?: boolean;
   isMissingFrequency?: boolean;
+  isMissingRoute?: boolean;
 }
 
 export function MedicineUseFields({
@@ -34,6 +35,7 @@ export function MedicineUseFields({
   onChange,
   isDisabled,
   isMissingFrequency,
+  isMissingRoute,
 }: MedicineUseFieldsProps) {
   const t = useTranslations('domain.prescription');
   const tp = useTranslations('emr.visit.prescriptionTab');
@@ -53,7 +55,7 @@ export function MedicineUseFields({
         onValueChange={(code) => onChange({ routeCode: code === NONE ? null : code })}
         disabled={isDisabled}
       >
-        <SelectTrigger size="sm" className="w-full" aria-label={tp('route')}>
+        <SelectTrigger size="sm" className="w-full" aria-label={tp('route')} aria-invalid={isMissingRoute}>
           <SelectValue placeholder={tp('route')} />
         </SelectTrigger>
         <SelectContent>

@@ -6,6 +6,16 @@ import { medicalRecordsApi, type VisitResultsResponse } from '@/features/medical
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { useErrorText } from '@/hooks/useErrorText';
+import { VISIT_OUTCOMES, type VisitOutcome } from '@/features/visits/api/visits';
 
 interface TabDiagnosisProps {
   item: QueueRecord;
@@ -28,7 +38,11 @@ export function TabDiagnosis({ item, medicalRecord, onChange, isReadOnly }: TabD
     diagnosisName: '',
     treatmentPlan: '',
     doctorNotes: '',
+    outcome: '' as VisitOutcome | '',
+    transferTo: '',
+    transferReason: '',
   });
+  const { errorText } = useErrorText();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -38,6 +52,9 @@ export function TabDiagnosis({ item, medicalRecord, onChange, isReadOnly }: TabD
         diagnosisName: medicalRecord.diagnosisName || '',
         treatmentPlan: medicalRecord.treatmentPlan || '',
         doctorNotes: medicalRecord.doctorNotes || '',
+        outcome: medicalRecord.outcome || '',
+        transferTo: medicalRecord.transferTo || '',
+        transferReason: medicalRecord.transferReason || '',
       });
     }
   }, [medicalRecord]);
@@ -51,12 +68,14 @@ export function TabDiagnosis({ item, medicalRecord, onChange, isReadOnly }: TabD
     if (isReadOnly) return;
     try {
       setIsSubmitting(true);
-      await medicalRecordsApi.saveDiagnosis(item.bookingId, formData);
+      await medicalRecordsApi.saveDiagnosis(item.bookingId, {
+        ...formData,
+        outcome: formData.outcome || undefined,
+      });
       toast.success(t('messages.saveSuccess'));
       onChange();
     } catch (error) {
-      void error;
-      toast.error(t('messages.saveError'));
+      toast.error(t('messages.saveError'), { description: errorText(error) });
     } finally {
       setIsSubmitting(false);
     }
@@ -144,6 +163,42 @@ export function TabDiagnosis({ item, medicalRecord, onChange, isReadOnly }: TabD
               onSelect={(s) => updateField('doctorNotes', (formData.doctorNotes ? `${formData.doctorNotes}, ${s}` : s))}
             />
           )}
+        </div>
+
+        <div className="mb-5 grid gap-4 md:grid-cols-2">
+          <div className="md:col-span-2">
+            <div className="mb-1.5 text-xs font-medium text-muted-ink">{t('diagnosis.outcome')}</div>
+            <Select
+              value={formData.outcome}
+              onValueChange={(outcome) => updateField('outcome', outcome)}
+              disabled={isReadOnly}
+            >
+              <SelectTrigger size="sm" className="w-full" aria-label={t('diagnosis.outcome')}>
+                <SelectValue placeholder={t('diagnosis.outcomePlaceholder')} />
+              </SelectTrigger>
+              <SelectContent>
+                {VISIT_OUTCOMES.map((outcome) => (
+                  <SelectItem key={outcome} value={outcome}>
+                    {t(`diagnosis.outcomes.${outcome}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          {formData.outcome === 'WORSE_TRANSFERRED' &&
+            (['transferTo', 'transferReason'] as const).map((field) => (
+              <div key={field}>
+                <label htmlFor={field} className="mb-1.5 block text-xs font-medium text-muted-ink">
+                  {t(`diagnosis.${field}`)}
+                </label>
+                <Input
+                  id={field}
+                  value={formData[field]}
+                  onChange={(e) => updateField(field, e.target.value)}
+                  disabled={isReadOnly}
+                />
+              </div>
+            ))}
         </div>
 
         {!isReadOnly && (

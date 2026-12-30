@@ -55,7 +55,16 @@
     "INVOICE_NOT_FOUND": "The invoice was not found.",
     "PAYMENT_FAILED": "A cancelled or refunded invoice cannot be paid.",
     "PHARMACY_INVOICE_EXPIRED": "Medicines can only be sold on the day of the visit. Ask the patient to buy them elsewhere.",
-    "PHARMACY_REQUIRES_COMPLETED": "The medicine invoice can only be made after the visit is finished."
+    "PHARMACY_REQUIRES_COMPLETED": "The medicine invoice can only be made after the visit is finished.",
+    "NOTHING_TO_PAY": "There is nothing left to pay.",
+    "NOTHING_TO_REFUND": "There is nothing to refund.",
+    "NO_MEDICINE_DISCOUNT": "Medicine cannot be discounted.",
+    "DISCOUNT_TOO_HIGH": "You can give at most {max}% off.",
+    "CHARGE_NEEDED": "Choose at least one charge.",
+    "CHARGE_NOT_FOUND": "This charge was not found.",
+    "AMOUNT_CHANGED": "The full amount of {amount, number} VND has to be paid. Reload the page.",
+    "MADE_BY_VISIT": "This charge comes from the visit and cannot be changed here.",
+    "RECEIPT_NOT_FOUND": "This receipt was not found."
   },
   "BOOKING": {
     "NOT_FOUND": "The appointment was not found.",
@@ -75,7 +84,11 @@
       "DOCTOR_BUSY": "The doctor is still seeing another patient.",
       "INVALID_STATUS": "Only confirmed appointments can join the queue.",
       "INVALID_TRANSITION": "The appointment cannot change to this status. Reload the page."
-    }
+    },
+    "DOCTOR_BUSY": "The doctor is with another patient.",
+    "INVALID_STATUS": "This booking cannot be checked in.",
+    "DOCTOR_NOT_FOUND": "No active doctor was found.",
+    "ALREADY_IN_QUEUE": "The patient is already in the queue."
   },
   "CATALOGUE": {
     "UNKNOWN_LANGUAGE": "The system does not have this language.",
@@ -101,7 +114,9 @@
     "ORDER_UNPAID": "The patient has to pay before this can start.",
     "ORDER_NOT_STARTED": "Start the order before entering the result.",
     "ORDER_FINISHED": "This order is already finished.",
-    "ORDER_CANCELLED": "This order was cancelled."
+    "ORDER_CANCELLED": "This order was cancelled.",
+    "RECORD_INCOMPLETE": "The record is not complete, so it cannot be signed yet.",
+    "NOT_SIGNED": "The record is not signed yet. Edit it directly."
   },
   "LAB": {
     "ORDER_NOT_FOUND": "The test order was not found.",
@@ -109,14 +124,16 @@
     "ORDER_UNPAID": "The patient has to pay before this can start.",
     "ORDER_ALREADY_BILLED": "This order is already on an invoice. Ask the cashier.",
     "ORDER_DELETE_COMPLETED": "This order has a result, so it cannot be deleted.",
-    "ORDER_DELETE_FORBIDDEN": "Only the doctor who ordered this can delete it."
+    "ORDER_DELETE_FORBIDDEN": "Only the doctor who ordered this can delete it.",
+    "STATUS_NOT_SET_BY_HAND": "This status follows from the work and cannot be set by hand."
   },
   "MEDICINE": {
     "NOT_FOUND": "The medicine was not found.",
     "CREATE": {
       "CODE_EXISTS": "This medicine code already exists."
     },
-    "ALREADY_ACTIVE": "This medicine is already active."
+    "ALREADY_ACTIVE": "This medicine is already active.",
+    "OUT_OF_STOCK": "There is not enough {medicine} in stock."
   },
   "PATIENT": {
     "NOT_FOUND": "The patient was not found.",
@@ -126,7 +143,11 @@
   },
   "PRESCRIPTION": {
     "NOT_FOUND": "The doctor has not written a prescription yet.",
-    "ALREADY_FULFILLED": "This prescription was already dispensed."
+    "ALREADY_FULFILLED": "This prescription was already dispensed.",
+    "NOT_SIGNED": "The record is not signed, so medicine cannot be handed out.",
+    "NOT_IN_CATALOGUE": "{medicine} is not in the medicine list. Choose it from the list.",
+    "ALLERGY": "The patient is allergic to {substance}. Change {medicine}, or say why it is still given.",
+    "TOO_LONG": "{medicine}: at most {max} days."
   },
   "QUEUE": {
     "FULL": "This doctor already has the maximum of {max, plural, one {# walk-in} other {# walk-ins}} today.",
@@ -239,5 +260,41 @@
     "429": "Too many requests. Try again in a few minutes.",
     "500": "Something went wrong on our side. Try again."
   },
-  "GENERIC": "Something went wrong. Try again."
+  "GENERIC": "Something went wrong. Try again.",
+  "VISIT": {
+    "NOT_FOUND": "This visit was not found.",
+    "NOT_ARRIVED": "The patient has not arrived yet.",
+    "ALREADY_OPEN": "This patient already has an open visit.",
+    "ENDED": "This visit has ended.",
+    "FEE_UNPAID": "The consultation fee has to be paid first.",
+    "NOT_WAITING": "The patient is no longer waiting at this step. Reload the page.",
+    "OTHER_DOCTOR": "This patient is waiting for another doctor.",
+    "VITALS_FIRST": "Take the vital signs first.",
+    "EXAMINE_FIRST": "Examine the patient first.",
+    "ORDER_PAID": "This order is paid. Refund it before removing it.",
+    "ORDER_NOT_WAITING": "This order is no longer waiting to be done.",
+    "ORDER_FINISHED": "This order is already finished.",
+    "NOTHING_TO_APPROVE": "There is no result to approve.",
+    "RESULT_NOT_READY": "The result is not ready yet.",
+    "REFERRAL_STARTED": "The invited doctor has already started.",
+    "IN_CHARGE_SIGNS": "Only the doctor in charge can sign the record.",
+    "ORDERS_OPEN": "Some orders are not finished yet.",
+    "INVITED_CANNOT_REFER": "An invited doctor cannot refer the patient on.",
+    "DOCTOR_TAKES_PART": "This doctor already takes part in the visit.",
+    "OTHER_PART_OPEN": "Another doctor has not finished their part.",
+    "ALREADY_SEEN": "The patient has been seen, so the doctor cannot be changed.",
+    "NOT_IN_CHARGE": "You are not in charge of this visit.",
+    "NOT_WITH_DOCTOR": "The patient is not in your room.",
+    "NO_MEDICINE_WAITING": "There is no medicine waiting to be handed out.",
+    "MEDICINE_UNPAID": "The medicine is not paid yet.",
+    "NOT_SIGNED": "The doctor has not signed the record yet.",
+    "NO_ORDERS": "Choose at least one service.",
+    "PROCEDURES_OFF": "Procedures are switched off in the settings.",
+    "OUTSIDE_LAB_OFF": "Outside laboratories are switched off in the settings.",
+    "REASON_NEEDED": "Give a reason.",
+    "NOTES_NEEDED": "Write the specialist notes first."
+  },
+  "ALLERGY": {
+    "SUBSTANCE_NEEDED": "Say what the patient is allergic to."
+  }
 }

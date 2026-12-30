@@ -127,7 +127,11 @@
     }
   },
   "queueItem": {
-    "steps": { "B1": "Consultation fee", "B3": "Service fee", "B8": "Finished" },
+    "steps": {
+      "B1": "Consultation fee",
+      "B3": "Service fee",
+      "B8": "Finished"
+    },
     "paid": "Paid",
     "awaiting": "To be paid",
     "notCreated": "No invoice yet",
@@ -159,9 +163,6 @@
     "totalAmount": "Total Due:",
     "paidAmount": "Paid:",
     "remaining": "Remaining:",
-    "payAmountLabel": "Total Payment Amount (*)",
-    "fullPaymentHint": "Click to fill remaining amount",
-    "fullPaymentShortcut": "All",
     "methodLabel": "Payment Method",
     "methods": {
       "CASH": "Cash",
@@ -175,8 +176,6 @@
     "insuranceCoveredLabel": "Insurance Covered Amount (₫)",
     "insuranceCoveredPlaceholder": "0",
     "patientCoPayLabel": "Patient Co-pay:",
-    "applyToLabOrderId": "Apply to Lab Order (Optional)",
-    "selectLabService": "-- Select a lab order --",
     "labRemaining": "Remaining:",
     "cancelBtn": "Cancel",
     "submitBtn": "Confirm & Record",

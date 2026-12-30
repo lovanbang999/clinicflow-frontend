@@ -95,13 +95,11 @@ export function BillingDetailWorkspace({ bookingId, onRefreshQueue }: BillingDet
   const handlePaymentSubmit = async (
     amount: number,
     method: PaymentMethod,
-    labOrderId?: string,
   ) => {
     if (!selectedInvoice) return;
     await addPayment(selectedInvoice.id, {
       amountPaid: amount,
       paymentMethod: method,
-      labOrderId,
     });
 
     // Note: check-in is handled server-side by billing.service → addToQueue()

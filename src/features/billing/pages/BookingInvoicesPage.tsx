@@ -94,13 +94,11 @@ export default function BookingInvoicesPage() {
   const handlePaymentSubmit = async (
     amount: number,
     method: PaymentMethod,
-    labOrderId?: string,
   ) => {
     if (!selectedInvoice) return;
     await addPayment(selectedInvoice.id, {
       amountPaid: amount,
       paymentMethod: method,
-      labOrderId,
     });
     
     // The backend puts the patient in the queue when a consultation is paid

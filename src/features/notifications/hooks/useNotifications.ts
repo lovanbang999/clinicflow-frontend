@@ -1,10 +1,13 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { io, Socket } from 'socket.io-client';
-import { useApiHandler } from '@/hooks/useApiHandler';
-import { InAppNotification, notificationsApi } from '@/features/notifications/api/notifications';
-import { SOCKET_URL, socketAuth } from '@/lib/api/client';
-import { useAuthStore } from '@/lib/store/authStore';
-import { toast } from 'sonner';
+import { useState, useCallback, useEffect, useRef } from "react";
+import { io, Socket } from "socket.io-client";
+import { useApiHandler } from "@/hooks/useApiHandler";
+import {
+  InAppNotification,
+  notificationsApi,
+} from "@/features/notifications/api/notifications";
+import { SOCKET_URL, socketAuth } from "@/lib/api/client";
+import { useAuthStore } from "@/lib/store/authStore";
+import { toast } from "sonner";
 
 /** The bell is not worth an error message: it tries again on the next page. */
 const QUIET = { showErrorToast: false, onError: () => {} };
@@ -22,7 +25,7 @@ export function useNotifications() {
   const fetchNotifications = useCallback(async () => {
     const data = await executeFetch(
       () => notificationsApi.getMyNotifications(),
-      QUIET
+      QUIET,
     );
     if (data) {
       setNotifications(data.notifications || []);
@@ -35,13 +38,13 @@ export function useNotifications() {
     if (!user?.id || !isSignedIn) return;
 
     const socket = io(`${SOCKET_URL}/notifications`, {
-      transports: ['websocket'],
+      transports: ["websocket"],
       autoConnect: true,
       auth: socketAuth,
     });
 
     const seenIds = new Set<string>();
-    socket.on('newNotification', (newNotif: InAppNotification) => {
+    socket.on("newNotification", (newNotif: InAppNotification) => {
       if (seenIds.has(newNotif.id)) return;
       seenIds.add(newNotif.id);
       setNotifications((prev) => [newNotif, ...prev]);
@@ -50,7 +53,7 @@ export function useNotifications() {
       toast.info(newNotif.title, {
         description: newNotif.content,
         duration: 8000,
-        position: 'top-center',
+        position: "top-center",
       });
     });
 
@@ -62,28 +65,25 @@ export function useNotifications() {
     };
   }, [user?.id, isSignedIn]);
 
-  const markAsRead = useCallback(async (id: string) => {
-    await executeAction(
-      async () => {
+  const markAsRead = useCallback(
+    async (id: string) => {
+      await executeAction(async () => {
         await notificationsApi.markAsRead(id);
         setNotifications((prev) =>
-          prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
+          prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)),
         );
         setUnreadCount((prev) => Math.max(0, prev - 1));
-      },
-      QUIET
-    );
-  }, [executeAction]);
+      }, QUIET);
+    },
+    [executeAction],
+  );
 
   const markAllAsRead = useCallback(async () => {
-    await executeAction(
-      async () => {
-        await notificationsApi.markAllAsRead();
-        setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
-        setUnreadCount(0);
-      },
-      QUIET
-    );
+    await executeAction(async () => {
+      await notificationsApi.markAllAsRead();
+      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+      setUnreadCount(0);
+    }, QUIET);
   }, [executeAction]);
 
   useEffect(() => {
@@ -98,12 +98,12 @@ export function useNotifications() {
     (callback: (notif: InAppNotification) => void) => {
       const socket = socketRef.current;
       if (!socket) return;
-      socket.on('newNotification', callback);
+      socket.on("newNotification", callback);
       return () => {
-        socket.off('newNotification', callback);
+        socket.off("newNotification", callback);
       };
     },
-    []
+    [],
   );
 
   return {

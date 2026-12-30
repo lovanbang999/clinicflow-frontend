@@ -32,7 +32,7 @@
   },
   "liveQueue": {
     "title": "Live Queue ({count})",
-    "promoteBtn": "Promote",
+    "promoteBtn": "Mark as emergency",
     "liveLabel": "Live",
     "empty": "Queue is empty",
     "preBooked": "Pre-booked",

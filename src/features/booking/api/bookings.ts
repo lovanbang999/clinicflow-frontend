@@ -121,15 +121,6 @@ export const bookingsApi = {
     return response.data.data;
   },
   
-  // Update medical service assigned to booking (Doctor consultation-first model)
-  updateService: async (id: string, serviceId: string, newDoctorId?: string): Promise<Booking> => {
-    const response = await apiClient.patch<{ data: Booking }>(`/bookings/${id}/service`, {
-      serviceId,
-      ...(newDoctorId && { newDoctorId }),
-    });
-    return response.data.data;
-  },
-
   // Mode B — Create direct service booking (skip consultation)
   createDirectServiceBooking: async (data: {
     patientProfileId: string;

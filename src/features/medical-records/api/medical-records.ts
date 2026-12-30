@@ -1,5 +1,6 @@
 import { apiClient } from '@/lib/api/client';
 import { type LabOrder } from '@/features/lab/api/lab-orders';
+import type { VisitOutcome } from '@/features/visits/api/visits';
 import { type SpecialistFindings } from '@/features/lab/types/specialist-findings.types';
 
 export interface MedicalRecordRef {
@@ -229,7 +230,12 @@ export interface VisitServiceOrder {
 export interface VisitResultsResponse {
   id: string;
   bookingId: string;
+  visitId: string;
   visitStep: VisitStep;
+  illnessHistory?: string;
+  outcome?: VisitOutcome;
+  transferTo?: string;
+  transferReason?: string;
   version: number;
   chiefComplaint?: string;
   clinicalFindings?: string;
@@ -275,6 +281,7 @@ export interface VisitResultsResponse {
   prescription?: {
     id: string;
     notes?: string;
+    accompaniedBy?: string;
     items: Array<{
       id: string;
       visitServiceOrderId?: string;
@@ -292,6 +299,7 @@ export interface VisitResultsResponse {
       sortOrder: number;
       medicineId?: string;
       unitPrice?: number;
+      allergyReason?: string;
     }>;
   };
 }
@@ -304,6 +312,7 @@ export interface DoctorStatsResponse {
 }
 
 export interface SaveSymptomsDto {
+  illnessHistory?: string;
   chiefComplaint?: string;
   clinicalFindings?: string;
   doctorNotes?: string;
@@ -330,6 +339,9 @@ export interface OrderServicesDto {
 }
 
 export interface SaveDiagnosisDto {
+  outcome?: VisitOutcome;
+  transferTo?: string;
+  transferReason?: string;
   diagnosisCode?: string;
   diagnosisName?: string;
   treatmentPlan?: string;
@@ -354,10 +366,14 @@ export interface PrescriptionItemInput {
   sortOrder?: number;
   medicineId?: string;
   unitPrice?: number;
+  /** Why it is given although the patient is allergic to it. */
+  allergyReason?: string;
 }
 
 export interface CreatePrescriptionDto {
   notes?: string;
+  /** Who came with a child under 72 months. */
+  accompaniedBy?: string;
   items: PrescriptionItemInput[];
 }
 
