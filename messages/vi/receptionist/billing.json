@@ -128,7 +128,11 @@
     }
   },
   "queueItem": {
-    "steps": { "B1": "Phí khám", "B3": "Phí dịch vụ", "B8": "Xong" },
+    "steps": {
+      "B1": "Phí khám",
+      "B3": "Phí dịch vụ",
+      "B8": "Xong"
+    },
     "paid": "Đã thu",
     "awaiting": "Chờ thu",
     "notCreated": "Chưa tạo hóa đơn",
@@ -160,9 +164,6 @@
     "totalAmount": "Tổng phải thu:",
     "paidAmount": "Đã thu:",
     "remaining": "Còn lại:",
-    "payAmountLabel": "Tổng số tiền thu (*)",
-    "fullPaymentHint": "Nhấp để điền nhanh số tiền còn lại",
-    "fullPaymentShortcut": "Tất cả",
     "methodLabel": "Hình thức thanh toán",
     "methods": {
       "CASH": "Tiền mặt",
@@ -176,8 +177,6 @@
     "insuranceCoveredLabel": "Phần BHYT chi trả (₫)",
     "insuranceCoveredPlaceholder": "0",
     "patientCoPayLabel": "Phần bệnh nhân tự đóng:",
-    "applyToLabOrderId": "Áp dụng cho Dịch vụ Xét nghiệm (Tùy chọn)",
-    "selectLabService": "-- Chọn phiếu chỉ định xét nghiệm --",
     "labRemaining": "Còn phải thu:",
     "cancelBtn": "Hủy bỏ",
     "submitBtn": "Xác nhận & Ghi nhận",

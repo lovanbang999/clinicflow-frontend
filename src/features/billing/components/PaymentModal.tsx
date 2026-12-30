@@ -16,7 +16,6 @@ interface PaymentModalProps {
   onPaymentSubmitted: (
     amount: number,
     method: PaymentMethod,
-    labOrderId?: string,
   ) => Promise<void>;
 }
 
@@ -25,29 +24,21 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
   const t = useTranslations('receptionistBilling.paymentModal');
   const tMoney = useTranslations('ui.money');
 
-  const [amount, setAmount] = useState<number | ''>('');
   const [amountGiven, setAmountGiven] = useState<number | ''>('');
   const [method, setMethod] = useState<PaymentMethod>(PaymentMethod.CASH);
-  const [selectedLabOrderId, setSelectedLabOrderId] = useState<string>('');
   const [isSubmitting, setSubmitting] = useState(false);
-
-  const labItems = invoice.items?.filter(item => item.isLab && item.labOrderId) || [];
 
   const totalAmount = Number(invoice.totalAmount || 0);
   const paidAmount = Number(invoice.paidAmount || 0);
-  const remainingGlobal = totalAmount - paidAmount;
+  const amount = Math.max(totalAmount - paidAmount, 0);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!amount || amount <= 0) return;
+    if (!amount) return;
 
     try {
       setSubmitting(true);
-      await onPaymentSubmitted(
-        Number(amount),
-        method,
-        selectedLabOrderId || undefined,
-      );
+      await onPaymentSubmitted(amount, method);
       onClose();
     } catch {
       // toast is handled in useBilling or parent
@@ -55,16 +46,6 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
       setSubmitting(false);
     }
   };
-
-  const handleFillRemaining = () => {
-    if (selectedLabOrderId) {
-      const item = labItems.find(i => i.labOrderId === selectedLabOrderId);
-      if (item) setAmount(Number(item.totalPrice));
-    } else {
-      setAmount(remainingGlobal > 0 ? remainingGlobal : 0);
-    }
-  };
-
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -93,36 +74,11 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
             </div>
             <div className="flex justify-between text-base pt-2 border-t border-border font-bold">
               <span className="text-muted-ink">{t('remaining')}</span>
-              <span className="text-destructive">{formats.money(remainingGlobal)}</span>
+              <span className="text-destructive">{formats.money(amount)}</span>
             </div>
           </div>
 
           <div className="space-y-3 px-1">
-            {/* Lab order selector */}
-            {labItems.length > 0 && (
-              <div className="space-y-1">
-                <label className="text-sm font-medium text-muted-ink">{t('applyToLabOrderId')}</label>
-                <select
-                  className="w-full border border-border rounded-lg p-2.5 text-sm bg-card focus:ring-2 focus:ring-primary/25 outline-none cursor-pointer"
-                  value={selectedLabOrderId}
-                  onChange={(e) => {
-                    setSelectedLabOrderId(e.target.value);
-                    if (e.target.value) {
-                      const item = labItems.find(i => i.labOrderId === e.target.value);
-                      if (item) setAmount(Number(item.totalPrice));
-                    }
-                  }}
-                >
-                  <option value="">{t('selectLabService')}</option>
-                  {labItems.map(item => (
-                    <option key={item.id} value={item.labOrderId}>
-                      {item.itemName}: {formats.money(item.totalPrice)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
             {/* Payment method */}
             <div className="space-y-1">
               <label className="text-sm font-medium text-muted-ink">{t('methodLabel')}</label>
@@ -137,41 +93,8 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
               </select>
             </div>
 
-            {/* Total amount input */}
-            <div className="space-y-1">
-              <label className="text-sm font-medium text-muted-ink">
-                {t('payAmountLabel')}
-              </label>
-              <div className="relative">
-                <Input
-                  type="number"
-                  required
-                  min={1000}
-                  step={1000}
-                  value={amount}
-                  onChange={(e) => {
-                    const val = e.target.value === '' ? '' : Number(e.target.value);
-                    setAmount(val);
-                    if (val && amountGiven && amountGiven < val) {
-                       setAmountGiven(val);
-                    }
-                  }}
-                  placeholder="0"
-                  className="pl-4 pr-16 h-12 text-lg font-bold"
-                />
-                <button
-                  type="button"
-                  onClick={handleFillRemaining}
-                  className="absolute right-2 top-1.5 bottom-1.5 px-3 text-xs font-semibold text-primary bg-soft hover:bg-soft rounded-md transition-colors cursor-pointer"
-                  title={t('fullPaymentHint')}
-                >
-                  {t('fullPaymentShortcut')}
-                </button>
-              </div>
-            </div>
-
             {/* Cash Return Calculation */}
-            {method === PaymentMethod.CASH && amount !== '' && (
+            {method === PaymentMethod.CASH && (
               <div className="bg-surface border border-border rounded-xl p-4 space-y-3 mt-2">
                 <div className="space-y-1">
                   <label className="text-xs font-medium text-muted-ink">{t('cashGiven')}</label>
@@ -187,11 +110,11 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
                   </div>
                 </div>
 
-                {amountGiven !== '' && Number(amountGiven) > Number(amount) && (
+                {amountGiven !== '' && amountGiven > amount && (
                   <div className="flex justify-between items-center pt-2 border-t border-border">
                     <span className="text-xs font-medium text-muted-foreground">{t('cashChange')}</span>
                     <span className="text-lg font-bold text-done tracking-tight">
-                      {formats.money(Number(amountGiven) - Number(amount))}
+                      {formats.money(amountGiven - amount)}
                     </span>
                   </div>
                 )}
@@ -210,7 +133,7 @@ export function PaymentModal({ isOpen, onClose, invoice, onPaymentSubmitted }: P
             </Button>
             <Button
               type="submit"
-              disabled={!amount || amount <= 0 || isSubmitting}
+              disabled={!amount || isSubmitting}
               className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer"
             >
               {isSubmitting && <SpinnerIcon className="animate-spin mr-2" />}

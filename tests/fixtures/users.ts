@@ -32,6 +32,7 @@ const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'appointment.read',
     'queue.read',
     'vitals.read',
+    'vitals.write',
     'allergy.read',
     'order.read',
     'schedule.read',
@@ -46,6 +47,7 @@ const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'emr.write',
     'emr.sign',
     'vitals.read',
+    'vitals.write',
     'allergy.read',
     'order.read',
     'order.create',
@@ -97,6 +99,7 @@ const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'schedule.manage',
     'timeoff.approve',
     'report.revenue',
+    'discount.approve',
   ],
 };
 

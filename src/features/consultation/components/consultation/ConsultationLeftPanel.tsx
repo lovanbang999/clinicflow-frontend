@@ -5,7 +5,7 @@ import type { QueueRecord } from '@/features/queue/api/queue';
 import { useTranslations } from 'next-intl';
 import { useConsultation } from './ConsultationContext';
 import { medicalRecordsApi, type VisitHistoryItem } from '@/features/medical-records/api/medical-records';
-import { QuestionIcon, WarningIcon } from '@phosphor-icons/react';
+import { AllergyQuestion } from './AllergyQuestion';
 import { calcAge } from '@/lib/utils/patient.utils';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
@@ -40,7 +40,6 @@ export function ConsultationLeftPanel({ item: propItem }: ConsultationLeftPanelP
   
   if (!patient) return null;
 
-  const allergies = patient.allergies ? patient.allergies.split(',').map(a => a.trim()).filter(Boolean) : [];
   const chronicConditions = patient.chronicConditions ? patient.chronicConditions.split(',').map(a => a.trim()).filter(Boolean) : [];
 
   const consultationInvoice = item.booking.invoices?.find(inv => inv.invoiceType === 'CONSULTATION');
@@ -66,13 +65,10 @@ export function ConsultationLeftPanel({ item: propItem }: ConsultationLeftPanelP
 
       <Separator />
 
-      <ClinicalAlert 
-        label={t('leftPanel.clinicalWarning')} 
-        title={t('leftPanel.allergyTitle')} 
-        items={allergies} 
-        emptyLabel={t('leftPanel.allergiesNotAsked')} 
-        isWarning 
-      />
+      <div>
+        <div className="text-xs font-medium text-muted-foreground mb-2">{t('leftPanel.clinicalWarning')}</div>
+        <AllergyQuestion patientId={patient.id} />
+      </div>
 
       <Separator />
 
@@ -180,44 +176,17 @@ function InfoRow({ label, value, isBadge }: { label: string; value?: string | nu
   );
 }
 
-function ClinicalAlert({ 
-  label, 
-  title, 
-  items, 
-  emptyLabel, 
-  isWarning 
-}: { 
-  label: string; 
-  title?: string; 
-  items: string[]; 
-  emptyLabel: string; 
-  isWarning?: boolean; 
-}) {
+function ClinicalAlert({ label, items, emptyLabel }: { label: string; items: string[]; emptyLabel: string }) {
   return (
     <div>
       <div className="text-xs font-medium text-muted-foreground mb-2">{label}</div>
       {items.length > 0 ? (
-        isWarning ? (
-          <div className="bg-destructive-soft border-2 border-destructive/25 rounded-xl p-3 text-xs text-destructive flex items-start gap-2">
-            <WarningIcon size={18} weight="fill" className="shrink-0 mt-0.5" />
-            <div className="min-w-0">
-              {title && <div className="font-medium text-xs text-destructive mb-0.5">{title}</div>}
-              <div className="font-semibold break-words">{items.join(', ')}</div>
-            </div>
-          </div>
-        ) : (
-          <div className="flex flex-wrap gap-1">
-            {items.map((item, i) => (
-              <span key={i} className="text-xs px-2.5 py-1 border border-border bg-surface text-muted-ink font-medium rounded-lg shadow-sm">
-                {item}
-              </span>
-            ))}
-          </div>
-        )
-      ) : isWarning ? (
-        <div className="flex items-center gap-2 rounded-xl border border-dashed border-warn bg-warn-soft p-3 text-xs font-medium text-warn">
-          <QuestionIcon size={18} weight="fill" className="shrink-0" />
-          {emptyLabel}
+        <div className="flex flex-wrap gap-1">
+          {items.map((item, i) => (
+            <span key={i} className="text-xs px-2.5 py-1 border border-border bg-surface text-muted-ink font-medium rounded-lg shadow-sm">
+              {item}
+            </span>
+          ))}
         </div>
       ) : (
         <div className="text-muted-foreground text-xs">{emptyLabel}</div>

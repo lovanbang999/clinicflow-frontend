@@ -84,12 +84,10 @@ export default function InvoiceDetailPage() {
   const handlePaymentSubmit = async (
     amount: number,
     method: PaymentMethod,
-    labOrderId?: string,
   ) => {
     await addPayment(currentInvoice.id, {
       amountPaid: amount,
       paymentMethod: method,
-      labOrderId,
     });
     fetchInvoiceById(currentInvoice.id); // refresh
   };

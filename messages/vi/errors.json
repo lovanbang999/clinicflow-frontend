@@ -55,7 +55,16 @@
     "INVOICE_NOT_FOUND": "Không tìm thấy hóa đơn.",
     "PAYMENT_FAILED": "Không thu được tiền cho hóa đơn đã hủy hoặc đã hoàn.",
     "PHARMACY_INVOICE_EXPIRED": "Chỉ bán thuốc theo đơn trong ngày khám. Hãy hướng dẫn bệnh nhân mua bên ngoài.",
-    "PHARMACY_REQUIRES_COMPLETED": "Bác sĩ khám xong mới lập được hóa đơn thuốc."
+    "PHARMACY_REQUIRES_COMPLETED": "Bác sĩ khám xong mới lập được hóa đơn thuốc.",
+    "NOTHING_TO_PAY": "Không còn khoản nào cần thu.",
+    "NOTHING_TO_REFUND": "Không có khoản nào để hoàn.",
+    "NO_MEDICINE_DISCOUNT": "Không giảm giá thuốc.",
+    "DISCOUNT_TOO_HIGH": "Bạn chỉ được giảm tối đa {max}%.",
+    "CHARGE_NEEDED": "Hãy chọn ít nhất một khoản.",
+    "CHARGE_NOT_FOUND": "Không tìm thấy khoản thu.",
+    "AMOUNT_CHANGED": "Phải thu đủ {amount, number} ₫. Hãy tải lại trang.",
+    "MADE_BY_VISIT": "Khoản này do lượt khám tạo ra nên không sửa ở đây được.",
+    "RECEIPT_NOT_FOUND": "Không tìm thấy phiếu thu."
   },
   "BOOKING": {
     "NOT_FOUND": "Không tìm thấy lịch hẹn.",
@@ -75,7 +84,11 @@
       "DOCTOR_BUSY": "Bác sĩ đang khám bệnh nhân khác.",
       "INVALID_STATUS": "Chỉ lịch hẹn đã xác nhận mới vào được hàng đợi.",
       "INVALID_TRANSITION": "Lịch hẹn không chuyển được sang trạng thái này. Hãy tải lại trang."
-    }
+    },
+    "DOCTOR_BUSY": "Bác sĩ đang khám bệnh nhân khác.",
+    "INVALID_STATUS": "Lịch hẹn này không nhận vào khám được.",
+    "DOCTOR_NOT_FOUND": "Không tìm thấy bác sĩ đang làm việc.",
+    "ALREADY_IN_QUEUE": "Bệnh nhân đã có trong hàng đợi."
   },
   "CATALOGUE": {
     "UNKNOWN_LANGUAGE": "Hệ thống chưa có ngôn ngữ này.",
@@ -101,7 +114,9 @@
     "ORDER_UNPAID": "Bệnh nhân cần đóng tiền trước khi thực hiện.",
     "ORDER_NOT_STARTED": "Hãy bắt đầu thực hiện trước khi nhập kết quả.",
     "ORDER_FINISHED": "Chỉ định này đã xong.",
-    "ORDER_CANCELLED": "Chỉ định này đã hủy."
+    "ORDER_CANCELLED": "Chỉ định này đã hủy.",
+    "RECORD_INCOMPLETE": "Bệnh án còn thiếu thông tin nên chưa ký được.",
+    "NOT_SIGNED": "Bệnh án chưa ký. Hãy sửa trực tiếp."
   },
   "LAB": {
     "ORDER_NOT_FOUND": "Không tìm thấy phiếu chỉ định.",
@@ -109,14 +124,16 @@
     "ORDER_UNPAID": "Bệnh nhân cần đóng tiền trước khi thực hiện.",
     "ORDER_ALREADY_BILLED": "Phiếu đã lên hóa đơn. Hãy báo quầy thu ngân.",
     "ORDER_DELETE_COMPLETED": "Phiếu đã có kết quả nên không xóa được.",
-    "ORDER_DELETE_FORBIDDEN": "Chỉ bác sĩ chỉ định mới xóa được phiếu này."
+    "ORDER_DELETE_FORBIDDEN": "Chỉ bác sĩ chỉ định mới xóa được phiếu này.",
+    "STATUS_NOT_SET_BY_HAND": "Trạng thái này tự đổi theo việc thực hiện."
   },
   "MEDICINE": {
     "NOT_FOUND": "Không tìm thấy thuốc.",
     "CREATE": {
       "CODE_EXISTS": "Mã thuốc này đã có."
     },
-    "ALREADY_ACTIVE": "Thuốc này đang dùng rồi."
+    "ALREADY_ACTIVE": "Thuốc này đang dùng rồi.",
+    "OUT_OF_STOCK": "{medicine} không đủ trong kho."
   },
   "PATIENT": {
     "NOT_FOUND": "Không tìm thấy bệnh nhân.",
@@ -126,7 +143,11 @@
   },
   "PRESCRIPTION": {
     "NOT_FOUND": "Bác sĩ chưa kê đơn thuốc.",
-    "ALREADY_FULFILLED": "Đơn thuốc này đã cấp."
+    "ALREADY_FULFILLED": "Đơn thuốc này đã cấp.",
+    "NOT_SIGNED": "Bác sĩ chưa ký bệnh án nên chưa cấp thuốc được.",
+    "NOT_IN_CATALOGUE": "{medicine} không có trong danh mục thuốc. Hãy chọn từ danh sách.",
+    "ALLERGY": "Bệnh nhân dị ứng {substance}. Hãy đổi {medicine} hoặc ghi lý do vẫn dùng.",
+    "TOO_LONG": "{medicine}: chỉ kê tối đa {max} ngày."
   },
   "QUEUE": {
     "FULL": "Bác sĩ đã đủ {max} khách không hẹn trong hôm nay.",
@@ -239,5 +260,41 @@
     "429": "Bạn thao tác quá nhanh. Hãy thử lại sau ít phút.",
     "500": "Hệ thống gặp lỗi. Hãy thử lại."
   },
-  "GENERIC": "Có lỗi xảy ra. Hãy thử lại."
+  "GENERIC": "Có lỗi xảy ra. Hãy thử lại.",
+  "VISIT": {
+    "NOT_FOUND": "Không tìm thấy lượt khám.",
+    "NOT_ARRIVED": "Bệnh nhân chưa đến phòng khám.",
+    "ALREADY_OPEN": "Bệnh nhân đang có một lượt khám chưa xong.",
+    "ENDED": "Lượt khám này đã kết thúc.",
+    "FEE_UNPAID": "Bệnh nhân cần đóng tiền khám trước.",
+    "NOT_WAITING": "Bệnh nhân không còn chờ ở bước này. Hãy tải lại trang.",
+    "OTHER_DOCTOR": "Bệnh nhân này đang chờ bác sĩ khác.",
+    "VITALS_FIRST": "Hãy đo sinh hiệu trước.",
+    "EXAMINE_FIRST": "Hãy khám bệnh nhân trước.",
+    "ORDER_PAID": "Chỉ định đã đóng tiền. Hãy hoàn tiền trước khi bỏ.",
+    "ORDER_NOT_WAITING": "Chỉ định này không còn chờ thực hiện.",
+    "ORDER_FINISHED": "Chỉ định này đã xong.",
+    "NOTHING_TO_APPROVE": "Không có kết quả nào chờ duyệt.",
+    "RESULT_NOT_READY": "Chưa có kết quả.",
+    "REFERRAL_STARTED": "Bác sĩ được mời đã bắt đầu khám.",
+    "IN_CHARGE_SIGNS": "Chỉ bác sĩ phụ trách ký được bệnh án.",
+    "ORDERS_OPEN": "Còn chỉ định chưa xong.",
+    "INVITED_CANNOT_REFER": "Bác sĩ được mời không chuyển tiếp cho người khác được.",
+    "DOCTOR_TAKES_PART": "Bác sĩ này đã tham gia lượt khám.",
+    "OTHER_PART_OPEN": "Còn phần khám của bác sĩ khác chưa xong.",
+    "ALREADY_SEEN": "Bệnh nhân đã được khám nên không đổi bác sĩ được.",
+    "NOT_IN_CHARGE": "Bạn không phụ trách lượt khám này.",
+    "NOT_WITH_DOCTOR": "Bệnh nhân chưa vào phòng khám của bạn.",
+    "NO_MEDICINE_WAITING": "Không có thuốc nào chờ cấp.",
+    "MEDICINE_UNPAID": "Tiền thuốc chưa đóng.",
+    "NOT_SIGNED": "Bác sĩ chưa ký bệnh án.",
+    "NO_ORDERS": "Hãy chọn ít nhất một dịch vụ.",
+    "PROCEDURES_OFF": "Phòng khám chưa bật thủ thuật.",
+    "OUTSIDE_LAB_OFF": "Phòng khám chưa bật gửi mẫu ra ngoài.",
+    "REASON_NEEDED": "Hãy ghi lý do.",
+    "NOTES_NEEDED": "Hãy ghi nhận xét chuyên khoa."
+  },
+  "ALLERGY": {
+    "SUBSTANCE_NEEDED": "Hãy ghi bệnh nhân dị ứng với gì."
+  }
 }

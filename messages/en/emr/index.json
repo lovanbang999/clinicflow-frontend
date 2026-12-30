@@ -40,7 +40,8 @@
       "orderSuccess": "Service configuration saved",
       "orderError": "Error saving service orders",
       "fetchError": "Could not load the record. Reload the page.",
-      "resultReady": "The result of {test} is ready"
+      "resultReady": "The result of {test} is ready",
+      "signed": "Record signed and visit ended"
     },
     "serviceSelection": {
       "title": "Specialized Service Selection",
@@ -142,7 +143,9 @@
         "overweight": "Overweight",
         "obese": "Obese"
       },
-      "quick": {}
+      "quick": {},
+      "illnessHistory": "History of this illness",
+      "illnessHistoryPlaceholder": "When it began, how it developed, what was taken for it..."
     },
     "services": {
       "tooltip": "Optional step – Only add services if the patient requires laboratory tests, imaging, or procedures. If not needed, click ‘Skip this step’ to proceed to Results & Diagnosis.",
@@ -230,7 +233,18 @@
       "back": "Back",
       "noCodeFound": "Code not found",
       "requiredCode": "ICD-10 Code is required",
-      "requiredName": "Diagnosis is required"
+      "requiredName": "Diagnosis is required",
+      "outcome": "How the visit ends",
+      "outcomePlaceholder": "Choose one",
+      "outcomes": {
+        "STABLE_HOME": "Stable, goes home",
+        "IMPROVED_OUTPATIENT": "Better, treated as an outpatient",
+        "UNCHANGED": "Unchanged",
+        "WORSE_TRANSFERRED": "Worse, sent to a hospital",
+        "PATIENT_REQUEST": "Leaves at own request"
+      },
+      "transferTo": "Sent to",
+      "transferReason": "Reason"
     },
     "prescription": {
       "tooltip": "Smart Prescription System – You can prescribe per service results or create a general prescription for the entire visit.",
@@ -410,7 +424,8 @@
       "dr": "Dr.",
       "waitingResultsTitle": "Awaiting Results",
       "waitingResultsDesc": "The record is locked for data integrity while waiting for ordered services to complete. Please return to the queue to call another patient.",
-      "btnExit": "Exit session"
+      "btnExit": "Exit session",
+      "guideConclude": "Add orders if tests are needed. If not, go on to Diagnosis."
     },
     "leftPanel": {
       "profile": "Patient Profile",
@@ -429,7 +444,6 @@
       "originalReason": "Original Reason",
       "noNote": "No notes recorded",
       "clinicalWarning": "Clinical Warning",
-      "allergyTitle": "ALLERGIES",
       "noAllergies": "No known allergies",
       "chronicConditions": "Chronic Conditions",
       "none": "None",
@@ -443,7 +457,6 @@
       "paidBadge": "Paid",
       "emptyOrders": "No orders selected.",
       "reasonForVisit": "Reason for visit",
-      "allergiesNotAsked": "Allergies not asked yet",
       "notRecorded": "Not recorded",
       "feePaid": "Paid",
       "feeUnpaid": "Unpaid",
@@ -499,9 +512,8 @@
     },
     "prescriptionTab": {
       "systemMedicine": "System Medicine",
-      "manualMedicine": "Manual Entry",
       "errors": {
-        "incomplete": "Please fill in Medicine Name, Dosage, Frequency, and Quantity",
+        "incomplete": "Choose each medicine from the list and fill in dose, route, frequency, days and quantity",
         "required": "Required"
       },
       "addMedTitle": "Add Medicine",
@@ -547,7 +559,11 @@
       "frequency": "How often",
       "timing": "When",
       "typed": "Other, type it",
-      "notStated": "Not stated"
+      "notStated": "Not stated",
+      "days": "Days",
+      "accompaniedBy": "Who came with the child",
+      "allergyReason": "Why it is given in spite of the allergy",
+      "notInCatalogue": "Choose from the list"
     },
     "resultsTab": {
       "emptyList": "No laboratory data available.",
@@ -865,6 +881,30 @@
           "status": "Patient Status/Clinical Description",
           "statusPlaceholder": "Enter description of findings during examination..."
         }
+      }
+    },
+    "allergy": {
+      "substances": "Allergic to what? Separate with commas",
+      "yes": "Has allergies",
+      "none": "No allergies",
+      "change": "Change",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "missing": {
+      "title": "Saved, but not signed yet. The record still needs:",
+      "fields": {
+        "chiefComplaint": "Chief complaint",
+        "illnessHistory": "History of this illness",
+        "exam": "Clinical findings",
+        "diagnosis": "Diagnosis",
+        "allergies": "The answer about allergies",
+        "prescriptionDetails": "Dose, route, frequency and days for each medicine",
+        "dateOfBirth": "The patient’s date of birth (reception fills it in)",
+        "weight": "The child’s weight",
+        "accompaniedBy": "Who came with the child",
+        "outcome": "How the visit ends",
+        "transfer": "Where the patient is sent, and why"
       }
     }
   },

@@ -49,7 +49,7 @@ function ConsultationLayout({ onExit, onSuccess }: { onExit: () => void; onSucce
   }, [finalize, onExit, onSuccess]);
 
   const handleExitRequest = useCallback(() => {
-    const isFinalized = medicalRecord?.visitStep === 'PRESCRIBED' || medicalRecord?.visitStep === 'COMPLETED';
+    const isFinalized = medicalRecord?.visitStep === 'COMPLETED';
     const hasUnsavedChanges = draftServices.length > 0 || draftLabs.length > 0;
     
     if (isFinalized || !hasUnsavedChanges) {

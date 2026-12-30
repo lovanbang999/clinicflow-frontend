@@ -7,6 +7,7 @@ import { labOrdersApi } from '@/features/lab/api/lab-orders';
 import { useLabOrderSocket } from '@/features/lab/hooks/useLabOrderSocket';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
+import { useErrorText } from '@/hooks/useErrorText';
 import type { Service } from '@/types/service';
 
 export interface DraftServiceOrder {
@@ -27,7 +28,10 @@ interface ConsultationContextType {
   draftLabs: DraftLabOrder[];
   isSaving: boolean;
   isLoading: boolean;
+  /** The results are in, or the doctor has begun to conclude. */
   isPhase2: boolean;
+  /** Tests are optional: without open orders the doctor may conclude right away. */
+  canConclude: boolean;
   isVitalsLocked: boolean;
   isDiagnosisLocked: boolean;
   isPrescriptionLocked: boolean;
@@ -48,6 +52,7 @@ export function ConsultationProvider({
   item: QueueRecord;
 }) {
   const t = useTranslations('emr.visit');
+  const { errorText } = useErrorText();
   const [medicalRecord, setMedicalRecord] = useState<VisitResultsResponse | null>(null);
   const [draftServices, setDraftServices] = useState<DraftServiceOrder[]>([]);
   const [draftLabs, setDraftLabs] = useState<DraftLabOrder[]>([]);
@@ -90,14 +95,16 @@ export function ConsultationProvider({
   }, [item.bookingId, joinBookingLabRoom, leaveBookingLabRoom, onLabResultCompleted, fetchRecord, t]);
 
   const isPhase2 = !!medicalRecord && ['RESULTS_READY', 'DIAGNOSED', 'PRESCRIBED', 'COMPLETED'].includes(medicalRecord.visitStep || '');
-  const isVitalsLocked = !!medicalRecord && !['STARTED', 'SYMPTOMS_TAKEN'].includes(medicalRecord.visitStep || '');
-  const isDiagnosisLocked = !!medicalRecord && ['COMPLETED'].includes(medicalRecord.visitStep || '');
-  const isPrescriptionLocked = !!medicalRecord && ['COMPLETED'].includes(medicalRecord.visitStep || '');
+  const step = medicalRecord?.visitStep;
+  const isSigned = step === 'COMPLETED';
+  const hasOpenOrders = step === 'SERVICES_ORDERED' || step === 'AWAITING_RESULTS';
+  const canConclude = !!medicalRecord && !hasOpenOrders;
+  const isVitalsLocked = isSigned || hasOpenOrders;
+  const isDiagnosisLocked = isSigned;
+  const isPrescriptionLocked = isSigned;
 
   const finalize = useCallback(async (onExit: () => void, onSuccess: () => void) => {
-    const isAlreadyFinalized = medicalRecord?.visitStep === 'PRESCRIBED' || medicalRecord?.visitStep === 'COMPLETED';
-    
-    if (isAlreadyFinalized) {
+    if (medicalRecord?.visitStep === 'COMPLETED') {
       onSuccess();
       return;
     }
@@ -128,13 +135,13 @@ export function ConsultationProvider({
         setDraftLabs([]);
         onExit();
       } catch (error) {
-        void error;
-        toast.error(t('messages.orderError'));
+        toast.error(t('messages.orderError'), { description: errorText(error) });
+        void fetchRecord(true);
       } finally {
         setIsSaving(false);
       }
     }
-  }, [item.bookingId, medicalRecord?.visitStep, draftServices, draftLabs, t]);
+  }, [item.bookingId, medicalRecord?.visitStep, draftServices, draftLabs, t, errorText, fetchRecord]);
 
   const value = {
     item,
@@ -144,6 +151,7 @@ export function ConsultationProvider({
     isSaving,
     isLoading,
     isPhase2,
+    canConclude,
     isVitalsLocked,
     isDiagnosisLocked,
     isPrescriptionLocked,

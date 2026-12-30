@@ -40,7 +40,8 @@
       "orderSuccess": "Đã lưu cấu hình dịch vụ",
       "orderError": "Lỗi khi lưu các chỉ định",
       "fetchError": "Chưa tải được bệnh án. Hãy tải lại trang.",
-      "resultReady": "Đã có kết quả {test}"
+      "resultReady": "Đã có kết quả {test}",
+      "signed": "Đã ký bệnh án và kết thúc lượt khám"
     },
     "serviceSelection": {
       "title": "Xác định dịch vụ chuyên khoa",
@@ -142,7 +143,9 @@
         "overweight": "Thừa cân",
         "obese": "Béo phì"
       },
-      "quick": {}
+      "quick": {},
+      "illnessHistory": "Quá trình bệnh lý",
+      "illnessHistoryPlaceholder": "Bắt đầu khi nào, diễn biến ra sao, đã dùng thuốc gì..."
     },
     "services": {
       "tooltip": "Bước tùy chọn – Chỉ thêm dịch vụ nếu bệnh nhân cần xét nghiệm, chẩn đoán hình ảnh hoặc thủ thuật. Nếu không cần, nhấn ‘Bỏ qua bước này’ để tiến thẳng sang đọc kết quả và chẩn đoán.",
@@ -230,7 +233,18 @@
       "back": "Trở lại",
       "noCodeFound": "Không tìm thấy mã",
       "requiredCode": "Bắt buộc nhập Mã ICD-10",
-      "requiredName": "Bắt buộc nhập Chẩn đoán"
+      "requiredName": "Bắt buộc nhập Chẩn đoán",
+      "outcome": "Tình trạng khi kết thúc khám",
+      "outcomePlaceholder": "Chọn tình trạng",
+      "outcomes": {
+        "STABLE_HOME": "Ổn định, cho về",
+        "IMPROVED_OUTPATIENT": "Đỡ, điều trị ngoại trú",
+        "UNCHANGED": "Không thay đổi",
+        "WORSE_TRANSFERRED": "Nặng hơn, chuyển viện",
+        "PATIENT_REQUEST": "Về theo yêu cầu"
+      },
+      "transferTo": "Chuyển đến",
+      "transferReason": "Lý do chuyển"
     },
     "prescription": {
       "tooltip": "Hệ thống kê đơn thông minh – Bạn có thể kê đơn theo từng chỉ định đã có kết quả hoặc kê đơn chung cho toàn bộ đợt khám.",
@@ -410,7 +424,8 @@
       "dr": "BS.",
       "waitingResultsTitle": "Đang chờ kết quả",
       "waitingResultsDesc": "Hồ sơ đã được khóa để bảo mật thông tin chỉ định. Vui lòng quay lại danh sách để gọi bệnh nhân khác.",
-      "btnExit": "Thoát phiên khám"
+      "btnExit": "Thoát phiên khám",
+      "guideConclude": "Cần xét nghiệm thì thêm chỉ định. Không cần thì sang thẻ Chẩn đoán."
     },
     "leftPanel": {
       "profile": "Thông tin bệnh nhân",
@@ -430,7 +445,6 @@
       "originalReason": "Ghi chú ban đầu",
       "noNote": "Không ghi nhận",
       "clinicalWarning": "Cảnh báo lâm sàng",
-      "allergyTitle": "DỊ ỨNG",
       "noAllergies": "Không có tiền sử dị ứng",
       "chronicConditions": "Bệnh lý mãn tính",
       "none": "Không có",
@@ -443,7 +457,6 @@
       "status": "Trạng thái",
       "paidBadge": "Đã thu phí",
       "emptyOrders": "Chưa có chỉ định chuyên khoa nào",
-      "allergiesNotAsked": "Chưa hỏi bệnh nhân về dị ứng",
       "notRecorded": "Chưa ghi nhận",
       "feePaid": "Đã thu",
       "feeUnpaid": "Chưa thu",
@@ -499,9 +512,8 @@
     },
     "prescriptionTab": {
       "systemMedicine": "Thuốc hệ thống",
-      "manualMedicine": "Nhập ngoài danh mục",
       "errors": {
-        "incomplete": "Vui lòng điền đủ Tên thuốc, Liều lượng, Tần suất và Số lượng",
+        "incomplete": "Mỗi thuốc cần được chọn từ danh sách và có đủ liều, đường dùng, số lần, số ngày, số lượng",
         "required": "Cần điền"
       },
       "addMedTitle": "Thêm thuốc",
@@ -547,7 +559,11 @@
       "frequency": "Số lần dùng",
       "timing": "Thời điểm",
       "typed": "Khác, tự ghi",
-      "notStated": "Không ghi"
+      "notStated": "Không ghi",
+      "days": "Số ngày dùng",
+      "accompaniedBy": "Người đưa trẻ đến khám",
+      "allergyReason": "Lý do vẫn dùng dù bệnh nhân dị ứng",
+      "notInCatalogue": "Chọn thuốc từ danh sách"
     },
     "resultsTab": {
       "emptyList": "Không có dữ liệu cận lâm sàng.",
@@ -865,6 +881,30 @@
           "status": "Trạng thái bệnh nhân/Mô tả lâm sàng",
           "statusPlaceholder": "Nhập mô tả các dấu hiệu ghi nhận được trong quá trình thăm khám..."
         }
+      }
+    },
+    "allergy": {
+      "substances": "Dị ứng với gì? Cách nhau bằng dấu phẩy",
+      "yes": "Có dị ứng",
+      "none": "Không dị ứng",
+      "change": "Sửa",
+      "save": "Lưu",
+      "cancel": "Hủy"
+    },
+    "missing": {
+      "title": "Đã lưu, nhưng chưa ký được. Bệnh án còn thiếu:",
+      "fields": {
+        "chiefComplaint": "Lý do khám",
+        "illnessHistory": "Quá trình bệnh lý",
+        "exam": "Kết quả khám",
+        "diagnosis": "Chẩn đoán",
+        "allergies": "Hỏi về dị ứng",
+        "prescriptionDetails": "Liều, đường dùng, số lần và số ngày của từng thuốc",
+        "dateOfBirth": "Ngày sinh của bệnh nhân (lễ tân nhập)",
+        "weight": "Cân nặng của trẻ",
+        "accompaniedBy": "Người đưa trẻ đến khám",
+        "outcome": "Tình trạng khi kết thúc khám",
+        "transfer": "Nơi chuyển đến và lý do"
       }
     }
   },

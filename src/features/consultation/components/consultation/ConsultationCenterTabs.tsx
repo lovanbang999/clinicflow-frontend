@@ -22,13 +22,13 @@ export function ConsultationCenterTabs() {
     setDraftLabs,
     refreshRecord,
     isPhase2,
+    canConclude,
     isVitalsLocked,
     isDiagnosisLocked,
     isPrescriptionLocked
   } = useConsultation();
 
-  // selectedTab is the user's interactive choice.
-  // The actual activeTab is dynamically derived based on the current clinical flow phase.
+  // Empty until the doctor picks a tab; the visit decides which one shows first
   const [selectedTab, setSelectedTab] = useState<string>('');
 
   let activeTab = selectedTab;
@@ -36,16 +36,11 @@ export function ConsultationCenterTabs() {
     activeTab = isPhase2 ? 'results' : 'vitals';
   }
 
-  // Force activeTab boundaries depending on the active phase
-  if (isPhase2) {
-    if (['services', 'labs', 'notes'].includes(activeTab)) {
-      activeTab = 'results';
-    }
-  } else {
-    if (['results', 'diagnosis', 'prescription'].includes(activeTab)) {
-      activeTab = 'vitals';
-    }
-  }
+  const hasOrders = !!(medicalRecord?.visitServiceOrders?.length || medicalRecord?.labOrders?.length);
+  const isHidden =
+    (activeTab === 'results' && !hasOrders) ||
+    (['diagnosis', 'prescription'].includes(activeTab) && !canConclude);
+  if (isHidden) activeTab = 'vitals';
 
   const orderCount = (medicalRecord?.visitServiceOrders?.length || 0) + draftServices.length;
   const labCount = (medicalRecord?.labOrders?.length || 0) + draftLabs.length;
@@ -53,39 +48,38 @@ export function ConsultationCenterTabs() {
   return (
     <div className="flex flex-col overflow-hidden bg-card/50">
       {/* Tabs Header */}
-      <div className="flex bg-card border-b border-border px-5 gap-6 shrink-0">
+      <div className="flex flex-wrap bg-card border-b border-border px-5 gap-x-5 shrink-0">
         <TabHeaderItem
           label={t('tabs.vitals')}
           isActive={activeTab === 'vitals'}
           onClick={() => setSelectedTab('vitals')}
         />
-        {!isPhase2 ? (
+        <TabHeaderItem
+          label={t('tabs.services')}
+          isActive={activeTab === 'services'}
+          onClick={() => setSelectedTab('services')}
+          count={orderCount}
+        />
+        <TabHeaderItem
+          label={t('tabs.labs')}
+          isActive={activeTab === 'labs'}
+          onClick={() => setSelectedTab('labs')}
+          count={labCount}
+        />
+        <TabHeaderItem
+          label={t('tabs.notes')}
+          isActive={activeTab === 'notes'}
+          onClick={() => setSelectedTab('notes')}
+        />
+        {hasOrders && (
+          <TabHeaderItem
+            label={t('tabs.results')}
+            isActive={activeTab === 'results'}
+            onClick={() => setSelectedTab('results')}
+          />
+        )}
+        {canConclude && (
           <>
-            <TabHeaderItem
-              label={t('tabs.services')}
-              isActive={activeTab === 'services'}
-              onClick={() => setSelectedTab('services')}
-              count={orderCount}
-            />
-            <TabHeaderItem
-              label={t('tabs.labs')}
-              isActive={activeTab === 'labs'}
-              onClick={() => setSelectedTab('labs')}
-              count={labCount}
-            />
-            <TabHeaderItem
-              label={t('tabs.notes')}
-              isActive={activeTab === 'notes'}
-              onClick={() => setSelectedTab('notes')}
-            />
-          </>
-        ) : (
-          <>
-            <TabHeaderItem
-              label={t('tabs.results')}
-              isActive={activeTab === 'results'}
-              onClick={() => setSelectedTab('results')}
-            />
             <TabHeaderItem
               label={t('tabs.diagnosis')}
               isActive={activeTab === 'diagnosis'}
@@ -106,7 +100,7 @@ export function ConsultationCenterTabs() {
           <TabVitals item={item} medicalRecord={medicalRecord} onChange={refreshRecord} isReadOnly={isVitalsLocked} />
         </div>
 
-        {!isPhase2 && activeTab === 'services' && (
+        {activeTab === 'services' && (
           <TabServices
             item={item}
             medicalRecord={medicalRecord}
@@ -116,7 +110,7 @@ export function ConsultationCenterTabs() {
             isReadOnly={isVitalsLocked}
           />
         )}
-        {!isPhase2 && activeTab === 'labs' && (
+        {activeTab === 'labs' && (
           <TabLabs
             item={item}
             medicalRecord={medicalRecord}
@@ -126,17 +120,17 @@ export function ConsultationCenterTabs() {
             isReadOnly={isVitalsLocked}
           />
         )}
-        {!isPhase2 && activeTab === 'notes' && (
+        {activeTab === 'notes' && (
           <TabNotes item={item} medicalRecord={medicalRecord} onChange={refreshRecord} isReadOnly={isVitalsLocked} />
         )}
 
-        {isPhase2 && activeTab === 'results' && (
+        {activeTab === 'results' && (
           <TabResults item={item} medicalRecord={medicalRecord} />
         )}
-        {isPhase2 && activeTab === 'diagnosis' && (
+        {activeTab === 'diagnosis' && (
           <TabDiagnosis item={item} medicalRecord={medicalRecord} onChange={refreshRecord} isReadOnly={isDiagnosisLocked} />
         )}
-        {isPhase2 && activeTab === 'prescription' && (
+        {activeTab === 'prescription' && (
           <TabPrescription item={item} medicalRecord={medicalRecord} onChange={refreshRecord} isReadOnly={isPrescriptionLocked} />
         )}
       </div>
@@ -147,7 +141,7 @@ export function ConsultationCenterTabs() {
 function TabHeaderItem({ label, isActive, onClick, count }: { label: string; isActive: boolean; onClick: () => void; count?: number }) {
   return (
     <div
-      className={`py-3 text-xs cursor-pointer border-b-[3px] flex items-center gap-1.5 transition-colors -mb-px hover:text-foreground ${isActive ? 'text-primary border-primary font-medium' : 'text-muted-foreground border-transparent'
+      className={`shrink-0 py-3 text-xs cursor-pointer border-b-[3px] flex items-center gap-1.5 transition-colors -mb-px hover:text-foreground ${isActive ? 'text-primary border-primary font-medium' : 'text-muted-foreground border-transparent'
         }`}
       onClick={onClick}
     >

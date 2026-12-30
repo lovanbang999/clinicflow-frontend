@@ -32,7 +32,7 @@
   },
   "liveQueue": {
     "title": "Hàng đợi Live ({count})",
-    "promoteBtn": "Ưu tiên",
+    "promoteBtn": "Đánh dấu cấp cứu",
     "liveLabel": "Trực tuyến",
     "empty": "Hàng đợi đang trống",
     "preBooked": "Hẹn trước",

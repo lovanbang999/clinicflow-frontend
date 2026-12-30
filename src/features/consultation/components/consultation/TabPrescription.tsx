@@ -5,7 +5,11 @@ import type { QueueRecord } from '@/features/queue/api/queue';
 import { medicalRecordsApi, type VisitResultsResponse, type PrescriptionItemInput, type MedicineResponse } from '@/features/medical-records/api/medical-records';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import { differenceInMonths } from 'date-fns';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { ApiError } from '@/lib/api/client';
+import { visitsApi, type RequiredField as MissingField } from '@/features/visits/api/visits';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { TrashIcon, PlusIcon } from '@phosphor-icons/react';
 import { MedicineUseFields } from './MedicineUseFields';
@@ -121,10 +125,11 @@ function MedicineAutocomplete({
   );
 }
 
-const REQUIRED_FIELDS = ['medicineName', 'dosage', 'frequency'] as const;
+const REQUIRED_FIELDS = ['medicineName', 'dosage', 'frequency', 'routeCode'] as const;
 type RequiredField = (typeof REQUIRED_FIELDS)[number];
 
-const hasText = (value?: string) => Boolean(value?.trim());
+const hasText = (value?: string | null) => Boolean(value?.trim());
+const MONTHS_SMALL_CHILD = 72;
 
 interface TabPrescriptionProps {
   item: QueueRecord;
@@ -142,6 +147,9 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
   
   const [items, setItems] = useState<PrescriptionItemInput[]>([]);
   const [notes, setNotes] = useState('');
+  const [accompaniedBy, setAccompaniedBy] = useState('');
+  const [allergicTo, setAllergicTo] = useState('');
+  const [missing, setMissing] = useState<MissingField[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showMissing, setShowMissing] = useState(false);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
@@ -162,10 +170,13 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
         visitServiceOrderId: i.visitServiceOrderId,
         labOrderId: i.labOrderId,
         medicineId: i.medicineId,
+        durationDays: i.durationDays ?? undefined,
+        allergyReason: i.allergyReason ?? undefined,
         unitPrice: i.unitPrice ? Number(i.unitPrice) : undefined,
       })) || [];
       setItems(existingItems);
       setNotes(medicalRecord.prescription?.notes || '');
+      setAccompaniedBy(medicalRecord.prescription?.accompaniedBy || '');
 
       if (existingItems.length === 0) {
         if (medicalRecord.prescription?.notes) {
@@ -222,11 +233,14 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
   };
 
   const itemsToSave = mode === 'NONE' ? [] : items;
+  const birthDate = item.booking.patientProfile?.dateOfBirth;
+  const isSmallChild =
+    !!birthDate && differenceInMonths(new Date(), new Date(birthDate)) < MONTHS_SMALL_CHILD;
   const finishKey = itemsToSave.length > 0 ? 'finish' : 'finishWithout';
 
   const handleFinish = () => {
     if (isReadOnly) return;
-    if (itemsToSave.some(i => REQUIRED_FIELDS.some(field => !hasText(i[field])) || !i.quantity)) {
+    if (itemsToSave.some(i => REQUIRED_FIELDS.some(field => !hasText(i[field])) || !i.quantity || !i.durationDays || !i.medicineId)) {
       setShowMissing(true);
       toast.error(tp('errors.incomplete'));
       return;
@@ -235,11 +249,13 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
   };
 
   const handleSave = async () => {
-    if (isReadOnly) return;
+    if (isReadOnly || !medicalRecord) return;
     try {
       setIsSubmitting(true);
+      setAllergicTo('');
       await medicalRecordsApi.savePrescription(item.bookingId, {
         notes,
+        accompaniedBy: accompaniedBy.trim() || undefined,
         items: itemsToSave.map(({ routeCode, frequencyCode, timingCode, ...med }) => ({
           ...med,
           frequency: med.frequency.trim(),
@@ -248,12 +264,20 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
           timingCode: timingCode ?? undefined,
         })),
       });
-      toast.success(t('messages.saveSuccess'));
-      setIsConfirmOpen(false);
+      const stillMissing = await visitsApi.missing(medicalRecord.visitId);
+      setMissing(stillMissing);
+      if (stillMissing.length === 0) {
+        await visitsApi.sign(medicalRecord.visitId);
+        toast.success(t('messages.signed'));
+      }
       onChange();
     } catch (error) {
+      if (error instanceof ApiError && error.messageCode === 'PRESCRIPTION.ALLERGY') {
+        setAllergicTo(String(error.params?.medicine ?? ''));
+      }
       toast.error(t('messages.saveError'), { description: errorText(error) });
     } finally {
+      setIsConfirmOpen(false);
       setIsSubmitting(false);
     }
   };
@@ -320,9 +344,9 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
                 {tp('systemMedicine')}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-semibold bg-muted text-muted-ink border border-border shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-avatar" />
-                {tp('manualMedicine')}
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-semibold bg-warn-soft text-warn border border-warn/25 shadow-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-warn" />
+                {tp('notInCatalogue')}
               </span>
             )}
           </div>
@@ -338,6 +362,19 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
             disabled={isReadOnly}
           />
           {requiredHint(isMissing(med, 'dosage'))}
+          <label className="mt-2 flex items-center gap-2 text-xs whitespace-nowrap text-muted-foreground">
+            {tp('days')}
+            <input
+              type="number"
+              min="1"
+              aria-invalid={showMissing && !med.durationDays}
+              className={requiredClass(showMissing && !med.durationDays)}
+              value={med.durationDays ?? ''}
+              onChange={e => handleChangeItem(index, 'durationDays', parseInt(e.target.value) || undefined)}
+              disabled={isReadOnly}
+            />
+          </label>
+          {requiredHint(showMissing && !med.durationDays)}
         </div>
         <div className="order-last col-span-12">
           <MedicineUseFields
@@ -345,8 +382,9 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
             onChange={(use) => handleChangeUse(index, use)}
             isDisabled={isReadOnly}
             isMissingFrequency={isMissing(med, 'frequency')}
+            isMissingRoute={isMissing(med, 'routeCode')}
           />
-          {requiredHint(isMissing(med, 'frequency'))}
+          {requiredHint(isMissing(med, 'frequency') || isMissing(med, 'routeCode'))}
         </div>
         <div className="col-span-6 2xl:col-span-4">
           <div className="flex items-center">
@@ -377,6 +415,17 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
             disabled={isReadOnly}
           />
         </div>
+        {(allergicTo === med.medicineName || hasText(med.allergyReason)) && (
+          <div className="col-span-12">
+            <Input
+              aria-label={tp('allergyReason')}
+              placeholder={tp('allergyReason')}
+              value={med.allergyReason ?? ''}
+              onChange={(e) => handleChangeItem(index, 'allergyReason', e.target.value)}
+              disabled={isReadOnly}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -528,6 +577,31 @@ export function TabPrescription({ item, medicalRecord, onChange, isReadOnly }: T
             disabled={isReadOnly}
           />
         </div>
+
+        {isSmallChild && itemsToSave.length > 0 && (
+          <div className="mb-4">
+            <label htmlFor="accompaniedBy" className="mb-1.5 block text-xs font-medium text-muted-ink">
+              {tp('accompaniedBy')}
+            </label>
+            <Input
+              id="accompaniedBy"
+              value={accompaniedBy}
+              onChange={(e) => setAccompaniedBy(e.target.value)}
+              disabled={isReadOnly}
+            />
+          </div>
+        )}
+
+        {!isReadOnly && missing.length > 0 && (
+          <div role="alert" className="mb-4 rounded-xl border border-warn/25 bg-warn-soft p-3 text-xs text-warn">
+            <p className="font-medium">{t('missing.title')}</p>
+            <ul className="mt-1 list-inside list-disc">
+              {missing.map((field) => (
+                <li key={field}>{t(`missing.fields.${field}`)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {!isReadOnly && (
           <div className="flex justify-end gap-3">
