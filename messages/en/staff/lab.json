@@ -45,8 +45,7 @@
     "pregnant": "Pregnant or maybe pregnant. The doctor still wants it: {reason}. Shield the patient.",
     "pregnantNoReason": "Pregnant or maybe pregnant, and the doctor gave no reason. Call the doctor first.",
     "note": "From the doctor: {note}",
-    "started": "Started",
-    "sampled": "Sample {code} taken"
+    "started": "Started"
   },
   "labelDialog": {
     "title": "Tube label",

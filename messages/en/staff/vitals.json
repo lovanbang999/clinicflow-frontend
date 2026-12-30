@@ -21,6 +21,5 @@
   "atLeastOne": "Enter at least the pulse or the temperature.",
   "bothPressures": "Blood pressure needs both numbers.",
   "pressureOrder": "The first number has to be higher.",
-  "range": "{name} has to be from {min} to {max}.",
-  "selfReported": "Ask about allergies again, even if the profile has them."
+  "range": "{name} has to be from {min} to {max}."
 }

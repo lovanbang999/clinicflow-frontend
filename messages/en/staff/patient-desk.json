@@ -21,7 +21,6 @@
     "guardian": "guardian"
   },
   "missingNote": "Missing: {list}.",
-  "complete_": "Complete the profile",
   "form": {
     "fullName": "Full name",
     "dateOfBirth": "Date of birth",
@@ -54,12 +53,10 @@
     "allowsStatistics": "Agrees to anonymous statistics",
     "save": "Save profile"
   },
-  "created": "Profile {code} created",
   "saved": "Profile saved",
   "editTitle": "Change the profile",
   "newTitle": "Add a patient",
   "file": {
-    "personal": "Personal details",
     "visits": "Visits",
     "noVisits": "No visits yet.",
     "upcoming": "Appointments",
@@ -78,7 +75,6 @@
     "notGiven": "Not given"
   },
   "duplicates": {
-    "title": "{count, plural, one {# pair may be one person} other {# pairs may be one person}}",
     "why": {
       "NATIONAL_ID": "Same national ID",
       "NAME_AND_BIRTH": "Same name and date of birth",
@@ -89,7 +85,6 @@
     "mergeText": "Choose the profile to keep, then each detail that differs. The old code can still be looked up.",
     "keep": "Keep the profile",
     "visits": "{count, plural, one {# visit} other {# visits}}",
-    "field": "Take {field} from",
     "nothingDiffers": "No detail differs.",
     "reason": "How do you know it is one person?",
     "papers": "The identity papers were compared",

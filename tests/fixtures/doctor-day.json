@@ -1,0 +1,1068 @@
+{
+  "doctorReport": {
+    "/bookings/doctor/my-patients": {
+      "patients": [
+        {
+          "id": "0a20d3dc-f672-4197-bab6-2869ae28b8ba",
+          "patientCode": "BN-2026-0013",
+          "fullName": "Đặng Hải Yến",
+          "phone": "0903111209",
+          "gender": "FEMALE",
+          "dateOfBirth": "1984-06-18T00:00:00.000Z",
+          "totalVisits": 1,
+          "lastVisitDate": "2026-12-30T00:00:00.000Z",
+          "lastDiagnosis": null
+        },
+        {
+          "id": "bd9fb9c9-2c15-453b-bb77-489226fdf42d",
+          "patientCode": "BN-2026-0012",
+          "fullName": "Ngô Thanh Vân",
+          "phone": "0903111208",
+          "gender": "FEMALE",
+          "dateOfBirth": "2001-12-24T00:00:00.000Z",
+          "totalVisits": 1,
+          "lastVisitDate": "2026-12-30T00:00:00.000Z",
+          "lastDiagnosis": "Sốt xuất huyết Dengue"
+        },
+        {
+          "id": "9b064523-31dd-41a6-873b-813206ebd520",
+          "patientCode": "BN-2026-0010",
+          "fullName": "Hoàng Kim Oanh",
+          "phone": "0903111206",
+          "gender": "FEMALE",
+          "dateOfBirth": "1979-07-07T00:00:00.000Z",
+          "totalVisits": 1,
+          "lastVisitDate": "2026-12-30T00:00:00.000Z",
+          "lastDiagnosis": null
+        }
+      ],
+      "pagination": {
+        "total": 3,
+        "page": 1,
+        "limit": 20,
+        "totalPages": 1
+      }
+    },
+    "/analytics/doctor/me/summary": {
+      "total": 9,
+      "prevTotal": 0,
+      "deltaTotal": 0,
+      "completed": 1,
+      "prevCompleted": 0,
+      "deltaCompleted": 0,
+      "absentCancel": 0,
+      "prevAbsentCancel": 0,
+      "deltaAbsentCancel": 0,
+      "revenue": 3470000,
+      "prevRevenue": 0,
+      "deltaRevenue": 0,
+      "sourceBreakdown": {
+        "online": 0,
+        "walkIn": 9,
+        "phone": 0
+      },
+      "avgMinutes": 0
+    },
+    "/analytics/doctor/me/booking-status": [
+      {
+        "status": "COMPLETED",
+        "count": 1
+      },
+      {
+        "status": "LEFT_EARLY",
+        "count": 0
+      },
+      {
+        "status": "CANCELLED",
+        "count": 0
+      },
+      {
+        "status": "NO_SHOW",
+        "count": 0
+      }
+    ],
+    "/analytics/doctor/me/patients-per-month": [
+      {
+        "month": "2026-07",
+        "count": 0
+      },
+      {
+        "month": "2026-08",
+        "count": 0
+      },
+      {
+        "month": "2026-09",
+        "count": 0
+      },
+      {
+        "month": "2026-10",
+        "count": 0
+      },
+      {
+        "month": "2026-11",
+        "count": 0
+      },
+      {
+        "month": "2026-12",
+        "count": 9
+      }
+    ],
+    "/analytics/doctor/me/weekly-bookings": [
+      {
+        "day": "T2",
+        "count": 0
+      },
+      {
+        "day": "T3",
+        "count": 0
+      },
+      {
+        "day": "T4",
+        "count": 9
+      },
+      {
+        "day": "T5",
+        "count": 0
+      },
+      {
+        "day": "T6",
+        "count": 0
+      },
+      {
+        "day": "T7",
+        "count": 0
+      },
+      {
+        "day": "CN",
+        "count": 0
+      }
+    ],
+    "/analytics/doctor/me/top-diagnoses": [
+      {
+        "code": "A97.9",
+        "name": "Sốt xuất huyết Dengue",
+        "count": 1
+      }
+    ],
+    "/analytics/doctor/me/top-services": [],
+    "/analytics/doctor/me/recent-patients": [
+      {
+        "id": "d5724bae-46de-410f-bfe2-99d7570e0e90",
+        "visitDate": "2026-12-30T00:00:00.000Z",
+        "status": "OPEN",
+        "station": "WAITING_VITALS",
+        "arrivedAt": "2026-12-30T15:02:11.666Z",
+        "patientProfile": {
+          "fullName": "Mai Tiến Dũng",
+          "patientCode": "BN-2026-0014"
+        },
+        "booking": null,
+        "medicalRecord": {
+          "diagnosisName": null
+        }
+      },
+      {
+        "id": "90b54137-4468-45fa-b702-a2d83b4e319f",
+        "visitDate": "2026-12-30T00:00:00.000Z",
+        "status": "OPEN",
+        "station": "DIAGNOSTICS",
+        "arrivedAt": "2026-12-30T15:02:08.575Z",
+        "patientProfile": {
+          "fullName": "Đặng Hải Yến",
+          "patientCode": "BN-2026-0013"
+        },
+        "booking": null,
+        "medicalRecord": {
+          "diagnosisName": null
+        }
+      },
+      {
+        "id": "13e58729-8b91-4f61-b622-5928c28252ba",
+        "visitDate": "2026-12-30T00:00:00.000Z",
+        "status": "CLINICALLY_FINISHED",
+        "station": "CHECKOUT",
+        "arrivedAt": "2026-12-30T15:02:05.144Z",
+        "patientProfile": {
+          "fullName": "Ngô Thanh Vân",
+          "patientCode": "BN-2026-0012"
+        },
+        "booking": null,
+        "medicalRecord": {
+          "diagnosisName": "Sốt xuất huyết Dengue"
+        }
+      },
+      {
+        "id": "3ac96753-3c0a-499d-a592-92eaf2d4189e",
+        "visitDate": "2026-12-30T00:00:00.000Z",
+        "status": "OPEN",
+        "station": "DIAGNOSTICS",
+        "arrivedAt": "2026-12-30T15:02:01.240Z",
+        "patientProfile": {
+          "fullName": "Hoàng Kim Oanh",
+          "patientCode": "BN-2026-0010"
+        },
+        "booking": null,
+        "medicalRecord": {
+          "diagnosisName": null
+        }
+      },
+      {
+        "id": "5557bccd-1ebb-4e07-9063-9215a43e4b6f",
+        "visitDate": "2026-12-30T00:00:00.000Z",
+        "status": "OPEN",
+        "station": "WAITING_DOCTOR",
+        "arrivedAt": "2026-12-30T15:02:00.132Z",
+        "patientProfile": {
+          "fullName": "Vũ Quốc Anh",
+          "patientCode": "BN-2026-0009"
+        },
+        "booking": null,
+        "medicalRecord": {
+          "diagnosisName": null
+        }
+      },
+      {
+        "id": "65a5c2d9-660f-4102-bd82-539520533ed7",
+        "visitDate": "2026-12-30T00:00:00.000Z",
+        "status": "OPEN",
+        "station": "WAITING_DOCTOR",
+        "arrivedAt": "2026-12-30T15:01:59.240Z",
+        "patientProfile": {
+          "fullName": "Đỗ Thị Nga",
+          "patientCode": "BN-2026-0008"
+        },
+        "booking": null,
+        "medicalRecord": {
+          "diagnosisName": null
+        }
+      },
+      {
+        "id": "9f9521ee-5ecb-4906-be32-8bed0f14aae4",
+        "visitDate": "2026-12-30T00:00:00.000Z",
+        "status": "OPEN",
+        "station": "WAITING_VITALS",
+        "arrivedAt": "2026-12-30T15:01:58.556Z",
+        "patientProfile": {
+          "fullName": "Phạm Gia Bảo",
+          "patientCode": "BN-2026-0007"
+        },
+        "booking": null,
+        "medicalRecord": {
+          "diagnosisName": null
+        }
+      },
+      {
+        "id": "61a0ddf3-84b9-4929-b2a2-dd8bb15d80b4",
+        "visitDate": "2026-12-30T00:00:00.000Z",
+        "status": "OPEN",
+        "station": "WAITING_VITALS",
+        "arrivedAt": "2026-12-30T15:01:57.753Z",
+        "patientProfile": {
+          "fullName": "Lê Thu Hằng",
+          "patientCode": "BN-2026-0006"
+        },
+        "booking": null,
+        "medicalRecord": {
+          "diagnosisName": null
+        }
+      },
+      {
+        "id": "eb94b31f-d983-4ace-bce0-f7e5b04574a0",
+        "visitDate": "2026-12-30T00:00:00.000Z",
+        "status": "OPEN",
+        "station": "WAITING_VITALS",
+        "arrivedAt": "2026-12-30T15:01:57.358Z",
+        "patientProfile": {
+          "fullName": "Trần Văn Hùng",
+          "patientCode": "BN-2026-0005"
+        },
+        "booking": null,
+        "medicalRecord": {
+          "diagnosisName": null
+        }
+      }
+    ],
+    "/analytics/doctor/me/today-schedule": [
+      {
+        "id": "65a5c2d9-660f-4102-bd82-539520533ed7",
+        "time": "22:01",
+        "patientName": "Đỗ Thị Nga",
+        "visit": {
+          "status": "OPEN",
+          "station": "WAITING_DOCTOR"
+        },
+        "booking": null
+      },
+      {
+        "id": "9f9521ee-5ecb-4906-be32-8bed0f14aae4",
+        "time": "22:01",
+        "patientName": "Phạm Gia Bảo",
+        "visit": {
+          "status": "OPEN",
+          "station": "WAITING_VITALS"
+        },
+        "booking": null
+      },
+      {
+        "id": "61a0ddf3-84b9-4929-b2a2-dd8bb15d80b4",
+        "time": "22:01",
+        "patientName": "Lê Thu Hằng",
+        "visit": {
+          "status": "OPEN",
+          "station": "WAITING_VITALS"
+        },
+        "booking": null
+      },
+      {
+        "id": "eb94b31f-d983-4ace-bce0-f7e5b04574a0",
+        "time": "22:01",
+        "patientName": "Trần Văn Hùng",
+        "visit": {
+          "status": "OPEN",
+          "station": "WAITING_VITALS"
+        },
+        "booking": null
+      },
+      {
+        "id": "d5724bae-46de-410f-bfe2-99d7570e0e90",
+        "time": "22:02",
+        "patientName": "Mai Tiến Dũng",
+        "visit": {
+          "status": "OPEN",
+          "station": "WAITING_VITALS"
+        },
+        "booking": null
+      },
+      {
+        "id": "90b54137-4468-45fa-b702-a2d83b4e319f",
+        "time": "22:02",
+        "patientName": "Đặng Hải Yến",
+        "visit": {
+          "status": "OPEN",
+          "station": "DIAGNOSTICS"
+        },
+        "booking": null
+      },
+      {
+        "id": "13e58729-8b91-4f61-b622-5928c28252ba",
+        "time": "22:02",
+        "patientName": "Ngô Thanh Vân",
+        "visit": {
+          "status": "CLINICALLY_FINISHED",
+          "station": "CHECKOUT"
+        },
+        "booking": null
+      },
+      {
+        "id": "3ac96753-3c0a-499d-a592-92eaf2d4189e",
+        "time": "22:02",
+        "patientName": "Hoàng Kim Oanh",
+        "visit": {
+          "status": "OPEN",
+          "station": "DIAGNOSTICS"
+        },
+        "booking": null
+      },
+      {
+        "id": "5557bccd-1ebb-4e07-9063-9215a43e4b6f",
+        "time": "22:02",
+        "patientName": "Vũ Quốc Anh",
+        "visit": {
+          "status": "OPEN",
+          "station": "WAITING_DOCTOR"
+        },
+        "booking": null
+      }
+    ],
+    "/analytics/doctor/me/heatmap": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "/analytics/doctor/me/clinical-kpis": {
+      "avgWaitMinutes": 0,
+      "returnRate": 0,
+      "labOrderRate": 22,
+      "icdUsageRate": 11,
+      "newPatientRate": 100,
+      "followUpRate": 11,
+      "meta": {
+        "totalVisits": 9,
+        "totalRecords": 9,
+        "periodMonths": 6
+      }
+    },
+    "/medical-records/patient/0a20d3dc-f672-4197-bab6-2869ae28b8ba/history": {
+      "patientProfile": {
+        "id": "0a20d3dc-f672-4197-bab6-2869ae28b8ba",
+        "patientCode": "BN-2026-0013",
+        "fullName": "Đặng Hải Yến",
+        "dateOfBirth": "1984-06-18T00:00:00.000Z",
+        "gender": "FEMALE",
+        "phone": "0903111209",
+        "bloodType": null,
+        "allergies": null,
+        "chronicConditions": null
+      },
+      "visits": [
+        {
+          "id": "c95242d4-6fdd-4bf7-8544-55a6b1f0ae74",
+          "bookingId": null,
+          "visitId": "90b54137-4468-45fa-b702-a2d83b4e319f",
+          "patientProfileId": "0a20d3dc-f672-4197-bab6-2869ae28b8ba",
+          "doctorId": "d6636ebe-e5fe-4a0b-ab4d-59f766d35beb",
+          "visitStep": "AWAITING_RESULTS",
+          "version": 0,
+          "bloodPressure": "122/78",
+          "heartRate": 76,
+          "temperature": "36.7",
+          "spO2": 98,
+          "weightKg": "62",
+          "heightCm": "165",
+          "bmi": "22.8",
+          "chiefComplaint": null,
+          "additionalSymptoms": null,
+          "clinicalFindings": null,
+          "doctorNotes": null,
+          "medicalHistory": null,
+          "allergies": null,
+          "symptomsAt": null,
+          "diagnosisCode": null,
+          "diagnosisName": null,
+          "treatmentPlan": null,
+          "followUpDate": null,
+          "followUpNote": null,
+          "orderedAt": "2026-12-30T15:02:10.198Z",
+          "diagnosedAt": null,
+          "prescribedAt": null,
+          "isFinalized": false,
+          "createdAt": "2026-12-30T15:02:08.584Z",
+          "updatedAt": "2026-12-30T15:02:10.894Z",
+          "illnessHistory": null,
+          "familyHistory": null,
+          "respiratoryRate": 16,
+          "organExam": null,
+          "preliminaryDiagnosis": null,
+          "secondaryDiagnoses": null,
+          "advice": null,
+          "outcome": null,
+          "transferTo": null,
+          "transferReason": null,
+          "retention": "ORDINARY",
+          "signedAt": null,
+          "signedById": null,
+          "retainUntil": null,
+          "systolic": 122,
+          "diastolic": 78,
+          "transferLetter": null,
+          "booking": null,
+          "visit": {
+            "visitDate": "2026-12-30T00:00:00.000Z",
+            "arrivedAt": "2026-12-30T15:02:08.575Z",
+            "status": "OPEN",
+            "doctor": {
+              "id": "d6636ebe-e5fe-4a0b-ab4d-59f766d35beb",
+              "fullName": "BS. Hoàng Quý"
+            }
+          },
+          "visitServiceOrders": [],
+          "prescription": null,
+          "labOrders": [
+            {
+              "id": "8ac0b1ee-5b2a-4830-8d74-a65aca43294d",
+              "medicalRecordId": "c95242d4-6fdd-4bf7-8544-55a6b1f0ae74",
+              "serviceId": "4d6294f4-deb9-493d-9054-6dfe4b982caa",
+              "patientProfileId": "0a20d3dc-f672-4197-bab6-2869ae28b8ba",
+              "bookingId": null,
+              "visitId": "90b54137-4468-45fa-b702-a2d83b4e319f",
+              "status": "PAID",
+              "progress": "ORDERED",
+              "performerType": "TECHNICIAN",
+              "queueNumber": 5,
+              "paidAt": "2026-12-30T15:02:10.844Z",
+              "specialistNote": null,
+              "startedAt": null,
+              "createdAt": "2026-12-30T15:02:10.013Z",
+              "updatedAt": "2026-12-30T15:02:10.875Z",
+              "findings": null,
+              "groupKey": "TECHNICIAN-a25cfd5b-936b-48fb-8392-9a03dc68ea1e",
+              "suggestedOrder": 2,
+              "estimatedWaitAt": null,
+              "roomId": null,
+              "sentOutTo": null,
+              "expectedAt": null,
+              "notDoneReason": null,
+              "redoReason": null,
+              "approvedById": null,
+              "approvedAt": null,
+              "seenAt": null,
+              "repeatReason": null,
+              "radiationReason": null,
+              "sampleCode": null,
+              "sampledAt": null,
+              "sampledById": null,
+              "sentOutAt": null,
+              "carrier": null,
+              "files": [],
+              "previousResults": null,
+              "explanation": null,
+              "service": {
+                "id": "4d6294f4-deb9-493d-9054-6dfe4b982caa",
+                "name": "Chức năng thận (Ure, Creatinin)",
+                "description": "Đánh giá khả năng lọc của thận",
+                "iconUrl": "/images/image-service/chuc-nang-than-ure-creatinin.webp",
+                "serviceCode": null,
+                "durationMinutes": 30,
+                "price": "160000",
+                "maxSlotsPerHour": 2,
+                "categoryId": "a25cfd5b-936b-48fb-8392-9a03dc68ea1e",
+                "preparationNotes": null,
+                "tags": [],
+                "performerType": "TECHNICIAN",
+                "examFormType": "GENERAL",
+                "isActive": true,
+                "deletedAt": null,
+                "createdAt": "2026-12-30T14:53:52.807Z",
+                "updatedAt": "2026-12-30T14:53:55.516Z",
+                "labFormType": "BLOOD_LAB",
+                "isProcedure": false,
+                "radiation": false,
+                "needsSample": true,
+                "fastingHours": 0,
+                "invasive": false,
+                "usesMedicine": false,
+                "observeMinutes": 0,
+                "bookableOnline": true
+              },
+              "testName": "Chức năng thận (Ure, Creatinin)",
+              "testDescription": null,
+              "doctorId": "d6636ebe-e5fe-4a0b-ab4d-59f766d35beb",
+              "assignedTechnicianId": null,
+              "result": null
+            },
+            {
+              "id": "2b1ad77a-6d84-4b58-a961-096a60ff984d",
+              "medicalRecordId": "c95242d4-6fdd-4bf7-8544-55a6b1f0ae74",
+              "serviceId": "1bc2db4d-71c7-4a25-b14f-f427888d9cb8",
+              "patientProfileId": "0a20d3dc-f672-4197-bab6-2869ae28b8ba",
+              "bookingId": null,
+              "visitId": "90b54137-4468-45fa-b702-a2d83b4e319f",
+              "status": "IN_PROGRESS",
+              "progress": "AWAITING_APPROVAL",
+              "performerType": "TECHNICIAN",
+              "queueNumber": 4,
+              "paidAt": "2026-12-30T15:02:10.831Z",
+              "specialistNote": null,
+              "startedAt": "2026-12-30T15:02:11.062Z",
+              "createdAt": "2026-12-30T15:02:10.012Z",
+              "updatedAt": "2026-12-30T15:02:11.418Z",
+              "findings": null,
+              "groupKey": "TECHNICIAN-a25cfd5b-936b-48fb-8392-9a03dc68ea1e",
+              "suggestedOrder": 1,
+              "estimatedWaitAt": null,
+              "roomId": null,
+              "sentOutTo": null,
+              "expectedAt": null,
+              "notDoneReason": null,
+              "redoReason": null,
+              "approvedById": null,
+              "approvedAt": null,
+              "seenAt": null,
+              "repeatReason": null,
+              "radiationReason": null,
+              "sampleCode": "S261230-0001",
+              "sampledAt": "2026-12-30T15:02:11.155Z",
+              "sampledById": "a9085ac7-9d57-45b0-b03e-f3343f82f99c",
+              "sentOutAt": null,
+              "carrier": null,
+              "files": [],
+              "previousResults": null,
+              "explanation": null,
+              "service": {
+                "id": "1bc2db4d-71c7-4a25-b14f-f427888d9cb8",
+                "name": "Đường huyết đói (FBS)",
+                "description": "Kiểm tra nồng độ đường trong máu",
+                "iconUrl": "/images/image-service/duong-huyet-doi-fbs.webp",
+                "serviceCode": null,
+                "durationMinutes": 30,
+                "price": "80000",
+                "maxSlotsPerHour": 2,
+                "categoryId": "a25cfd5b-936b-48fb-8392-9a03dc68ea1e",
+                "preparationNotes": null,
+                "tags": [],
+                "performerType": "TECHNICIAN",
+                "examFormType": "GENERAL",
+                "isActive": true,
+                "deletedAt": null,
+                "createdAt": "2026-12-30T14:53:52.794Z",
+                "updatedAt": "2026-12-30T14:53:55.509Z",
+                "labFormType": "BLOOD_LAB",
+                "isProcedure": false,
+                "radiation": false,
+                "needsSample": true,
+                "fastingHours": 8,
+                "invasive": false,
+                "usesMedicine": false,
+                "observeMinutes": 0,
+                "bookableOnline": true
+              },
+              "testName": "Đường huyết đói (FBS)",
+              "testDescription": null,
+              "doctorId": "d6636ebe-e5fe-4a0b-ab4d-59f766d35beb",
+              "assignedTechnicianId": "a9085ac7-9d57-45b0-b03e-f3343f82f99c",
+              "result": {
+                "id": "2b1ad77a-6d84-4b58-a961-096a60ff984d",
+                "labOrderId": "2b1ad77a-6d84-4b58-a961-096a60ff984d",
+                "resultText": "Glucose: 1.9 mmol/L",
+                "resultFileUrl": null,
+                "isAbnormal": true,
+                "abnormalNote": null,
+                "recordedBy": "a9085ac7-9d57-45b0-b03e-f3343f82f99c",
+                "resultDate": "2026-12-30T15:02:11.418Z"
+              }
+            }
+          ]
+        }
+      ],
+      "pagination": {
+        "total": 1,
+        "page": 1,
+        "limit": 10,
+        "totalPages": 1
+      },
+      "items": [
+        {
+          "id": "c95242d4-6fdd-4bf7-8544-55a6b1f0ae74",
+          "bookingId": null,
+          "visitId": "90b54137-4468-45fa-b702-a2d83b4e319f",
+          "patientProfileId": "0a20d3dc-f672-4197-bab6-2869ae28b8ba",
+          "doctorId": "d6636ebe-e5fe-4a0b-ab4d-59f766d35beb",
+          "visitStep": "AWAITING_RESULTS",
+          "version": 0,
+          "bloodPressure": "122/78",
+          "heartRate": 76,
+          "temperature": "36.7",
+          "spO2": 98,
+          "weightKg": "62",
+          "heightCm": "165",
+          "bmi": "22.8",
+          "chiefComplaint": null,
+          "additionalSymptoms": null,
+          "clinicalFindings": null,
+          "doctorNotes": null,
+          "medicalHistory": null,
+          "allergies": null,
+          "symptomsAt": null,
+          "diagnosisCode": null,
+          "diagnosisName": null,
+          "treatmentPlan": null,
+          "followUpDate": null,
+          "followUpNote": null,
+          "orderedAt": "2026-12-30T15:02:10.198Z",
+          "diagnosedAt": null,
+          "prescribedAt": null,
+          "isFinalized": false,
+          "createdAt": "2026-12-30T15:02:08.584Z",
+          "updatedAt": "2026-12-30T15:02:10.894Z",
+          "illnessHistory": null,
+          "familyHistory": null,
+          "respiratoryRate": 16,
+          "organExam": null,
+          "preliminaryDiagnosis": null,
+          "secondaryDiagnoses": null,
+          "advice": null,
+          "outcome": null,
+          "transferTo": null,
+          "transferReason": null,
+          "retention": "ORDINARY",
+          "signedAt": null,
+          "signedById": null,
+          "retainUntil": null,
+          "systolic": 122,
+          "diastolic": 78,
+          "transferLetter": null,
+          "booking": null,
+          "visit": {
+            "visitDate": "2026-12-30T00:00:00.000Z",
+            "arrivedAt": "2026-12-30T15:02:08.575Z",
+            "status": "OPEN",
+            "doctor": {
+              "id": "d6636ebe-e5fe-4a0b-ab4d-59f766d35beb",
+              "fullName": "BS. Hoàng Quý"
+            }
+          },
+          "visitServiceOrders": [],
+          "prescription": null,
+          "labOrders": [
+            {
+              "id": "8ac0b1ee-5b2a-4830-8d74-a65aca43294d",
+              "medicalRecordId": "c95242d4-6fdd-4bf7-8544-55a6b1f0ae74",
+              "serviceId": "4d6294f4-deb9-493d-9054-6dfe4b982caa",
+              "patientProfileId": "0a20d3dc-f672-4197-bab6-2869ae28b8ba",
+              "bookingId": null,
+              "visitId": "90b54137-4468-45fa-b702-a2d83b4e319f",
+              "status": "PAID",
+              "progress": "ORDERED",
+              "performerType": "TECHNICIAN",
+              "queueNumber": 5,
+              "paidAt": "2026-12-30T15:02:10.844Z",
+              "specialistNote": null,
+              "startedAt": null,
+              "createdAt": "2026-12-30T15:02:10.013Z",
+              "updatedAt": "2026-12-30T15:02:10.875Z",
+              "findings": null,
+              "groupKey": "TECHNICIAN-a25cfd5b-936b-48fb-8392-9a03dc68ea1e",
+              "suggestedOrder": 2,
+              "estimatedWaitAt": null,
+              "roomId": null,
+              "sentOutTo": null,
+              "expectedAt": null,
+              "notDoneReason": null,
+              "redoReason": null,
+              "approvedById": null,
+              "approvedAt": null,
+              "seenAt": null,
+              "repeatReason": null,
+              "radiationReason": null,
+              "sampleCode": null,
+              "sampledAt": null,
+              "sampledById": null,
+              "sentOutAt": null,
+              "carrier": null,
+              "files": [],
+              "previousResults": null,
+              "explanation": null,
+              "service": {
+                "id": "4d6294f4-deb9-493d-9054-6dfe4b982caa",
+                "name": "Chức năng thận (Ure, Creatinin)",
+                "description": "Đánh giá khả năng lọc của thận",
+                "iconUrl": "/images/image-service/chuc-nang-than-ure-creatinin.webp",
+                "serviceCode": null,
+                "durationMinutes": 30,
+                "price": "160000",
+                "maxSlotsPerHour": 2,
+                "categoryId": "a25cfd5b-936b-48fb-8392-9a03dc68ea1e",
+                "preparationNotes": null,
+                "tags": [],
+                "performerType": "TECHNICIAN",
+                "examFormType": "GENERAL",
+                "isActive": true,
+                "deletedAt": null,
+                "createdAt": "2026-12-30T14:53:52.807Z",
+                "updatedAt": "2026-12-30T14:53:55.516Z",
+                "labFormType": "BLOOD_LAB",
+                "isProcedure": false,
+                "radiation": false,
+                "needsSample": true,
+                "fastingHours": 0,
+                "invasive": false,
+                "usesMedicine": false,
+                "observeMinutes": 0,
+                "bookableOnline": true
+              },
+              "testName": "Chức năng thận (Ure, Creatinin)",
+              "testDescription": null,
+              "doctorId": "d6636ebe-e5fe-4a0b-ab4d-59f766d35beb",
+              "assignedTechnicianId": null,
+              "result": null
+            },
+            {
+              "id": "2b1ad77a-6d84-4b58-a961-096a60ff984d",
+              "medicalRecordId": "c95242d4-6fdd-4bf7-8544-55a6b1f0ae74",
+              "serviceId": "1bc2db4d-71c7-4a25-b14f-f427888d9cb8",
+              "patientProfileId": "0a20d3dc-f672-4197-bab6-2869ae28b8ba",
+              "bookingId": null,
+              "visitId": "90b54137-4468-45fa-b702-a2d83b4e319f",
+              "status": "IN_PROGRESS",
+              "progress": "AWAITING_APPROVAL",
+              "performerType": "TECHNICIAN",
+              "queueNumber": 4,
+              "paidAt": "2026-12-30T15:02:10.831Z",
+              "specialistNote": null,
+              "startedAt": "2026-12-30T15:02:11.062Z",
+              "createdAt": "2026-12-30T15:02:10.012Z",
+              "updatedAt": "2026-12-30T15:02:11.418Z",
+              "findings": null,
+              "groupKey": "TECHNICIAN-a25cfd5b-936b-48fb-8392-9a03dc68ea1e",
+              "suggestedOrder": 1,
+              "estimatedWaitAt": null,
+              "roomId": null,
+              "sentOutTo": null,
+              "expectedAt": null,
+              "notDoneReason": null,
+              "redoReason": null,
+              "approvedById": null,
+              "approvedAt": null,
+              "seenAt": null,
+              "repeatReason": null,
+              "radiationReason": null,
+              "sampleCode": "S261230-0001",
+              "sampledAt": "2026-12-30T15:02:11.155Z",
+              "sampledById": "a9085ac7-9d57-45b0-b03e-f3343f82f99c",
+              "sentOutAt": null,
+              "carrier": null,
+              "files": [],
+              "previousResults": null,
+              "explanation": null,
+              "service": {
+                "id": "1bc2db4d-71c7-4a25-b14f-f427888d9cb8",
+                "name": "Đường huyết đói (FBS)",
+                "description": "Kiểm tra nồng độ đường trong máu",
+                "iconUrl": "/images/image-service/duong-huyet-doi-fbs.webp",
+                "serviceCode": null,
+                "durationMinutes": 30,
+                "price": "80000",
+                "maxSlotsPerHour": 2,
+                "categoryId": "a25cfd5b-936b-48fb-8392-9a03dc68ea1e",
+                "preparationNotes": null,
+                "tags": [],
+                "performerType": "TECHNICIAN",
+                "examFormType": "GENERAL",
+                "isActive": true,
+                "deletedAt": null,
+                "createdAt": "2026-12-30T14:53:52.794Z",
+                "updatedAt": "2026-12-30T14:53:55.509Z",
+                "labFormType": "BLOOD_LAB",
+                "isProcedure": false,
+                "radiation": false,
+                "needsSample": true,
+                "fastingHours": 8,
+                "invasive": false,
+                "usesMedicine": false,
+                "observeMinutes": 0,
+                "bookableOnline": true
+              },
+              "testName": "Đường huyết đói (FBS)",
+              "testDescription": null,
+              "doctorId": "d6636ebe-e5fe-4a0b-ab4d-59f766d35beb",
+              "assignedTechnicianId": "a9085ac7-9d57-45b0-b03e-f3343f82f99c",
+              "result": {
+                "id": "2b1ad77a-6d84-4b58-a961-096a60ff984d",
+                "labOrderId": "2b1ad77a-6d84-4b58-a961-096a60ff984d",
+                "resultText": "Glucose: 1.9 mmol/L",
+                "resultFileUrl": null,
+                "isAbnormal": true,
+                "abnormalNote": null,
+                "recordedBy": "a9085ac7-9d57-45b0-b03e-f3343f82f99c",
+                "resultDate": "2026-12-30T15:02:11.418Z"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

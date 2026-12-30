@@ -10,15 +10,6 @@ export const categoriesApi = {
     return response.data.data!;
   },
 
-  // Get category by ID
-  getById: async (id: string): Promise<Category> => {
-    const response = await apiClient.get<ApiResponse<Category>>(`/categories/${id}`);
-    if (!response.data.data) {
-      throw new Error('fetchDetailError');
-    }
-    return response.data.data;
-  },
-
   // Create category (admin)
   create: async (data: CreateCategoryDto): Promise<Category> => {
     const response = await apiClient.post<ApiResponse<Category>>('/categories', data);

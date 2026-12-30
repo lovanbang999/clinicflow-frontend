@@ -1,0 +1,59 @@
+{
+  "title": "Tổng quan hôm nay",
+  "subtitle": "{date}, tính đến {time}",
+  "figures": {
+    "collected": "Đã thu hôm nay",
+    "due": "Chưa thu",
+    "here": "Đang trong phòng khám",
+    "finished": "Đã xong"
+  },
+  "waits": {
+    "title": "Thời gian chờ trung bình",
+    "minutes": "{count} phút",
+    "people": "{count} người",
+    "nobody": "Không có ai"
+  },
+  "stations": {
+    "WAITING_VITALS": "Đo sinh hiệu",
+    "WAITING_DOCTOR": "Chờ khám",
+    "DIAGNOSTICS": "Cận lâm sàng",
+    "AWAITING_CONCLUSION": "Chờ kết luận",
+    "CHECKOUT": "Thuốc, ra về"
+  },
+  "doctors": {
+    "title": "Bác sĩ hôm nay",
+    "doctor": "Bác sĩ",
+    "waiting": "Đang chờ",
+    "seen": "Đã khám",
+    "collected": "Đã thu",
+    "off": "Hôm nay không có lịch khám",
+    "none": "Chưa có bác sĩ nào."
+  },
+  "approve": {
+    "title": "Chờ bạn duyệt",
+    "none": "Không có việc nào chờ duyệt.",
+    "discountOff": "{code}, giảm {percent}%",
+    "leave": "{name} xin nghỉ",
+    "clinic": "Cả phòng khám",
+    "moves": "Duyệt thì phải dời {count} lịch hẹn",
+    "refuseTitle": "Không duyệt miễn giảm?",
+    "refuseText": "Thu ngân sẽ thu đủ {amount}."
+  },
+  "given": {
+    "title": "Đã giảm hôm nay",
+    "none": "Hôm nay chưa giảm cho ai.",
+    "by": "{name} giảm"
+  },
+  "shifts": {
+    "title": "Ca thu ngân",
+    "none": "Chưa có ca nào mở.",
+    "since": "Mở từ {time}",
+    "range": "{from} đến {to}",
+    "check": "Đã nhận tiền"
+  },
+  "stock": {
+    "title": "Thuốc sắp hết",
+    "left": "Còn {count} {unit}",
+    "none": "Không có thuốc nào sắp hết."
+  }
+}

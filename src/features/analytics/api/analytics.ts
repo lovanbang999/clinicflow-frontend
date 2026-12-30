@@ -1,4 +1,8 @@
+import type { AppMessages } from '@/i18n/messages';
 import { apiClient } from '@/lib/api/client';
+import type { BoardVisit } from '@/types';
+
+type StatusTexts = AppMessages['domain']['status'];
 
 export interface MonthlyTrendItem {
   month: string; // e.g. "2026-01"
@@ -16,27 +20,31 @@ export interface SpendingData {
   thisYear: number;
 }
 
-export interface BookingStatusItem {
-  status: 'COMPLETED' | 'CANCELLED' | 'NO_SHOW';
+/** How a visit or an appointment ended. */
+export interface EndingItem {
+  status: 'COMPLETED' | 'LEFT_EARLY' | 'CANCELLED' | 'NO_SHOW';
   count: number;
 }
 
 export interface DoctorSummary {
   total: number;
+  prevTotal: number;
   deltaTotal: number;
   completed: number;
+  prevCompleted: number;
   deltaCompleted: number;
   absentCancel: number;
+  prevAbsentCancel: number;
   deltaAbsentCancel: number;
   revenue: number;
   prevRevenue: number;
   deltaRevenue: number;
   sourceBreakdown: { online: number; walkIn: number; phone: number };
-  avgMinutes: number;
-  rating: number;
+  /** From the first look at the patient to the signature. Null when nothing was measured. */
+  avgMinutes: number | null;
 }
 
-export interface ServiceTrendItem {
+export interface NamedCount {
   name: string;
   count: number;
 }
@@ -46,34 +54,32 @@ export interface WeeklyTrendItem {
   count: number;
 }
 
-export interface RecentPatient {
+type VisitPlace = Pick<BoardVisit, 'status' | 'station'>;
+
+export interface RecentVisit extends VisitPlace {
   id: string;
-  bookingDate: string;
-  startTime: string;
-  status: string;
-  patientProfile: { fullName: string; patientCode: string } | null;
-  service: { name: string } | null;
+  visitDate: string;
+  patientProfile: { fullName: string; patientCode: string };
   medicalRecord: { diagnosisName: string | null } | null;
 }
 
-export interface TodayAppointment {
+/** Somebody who arrived has a visit, somebody still expected only a booking. */
+export interface TodayRow {
   id: string;
-  startTime: string | null;
-  endTime: string | null;
-  status: string;
-  source: string | null;
-  patientProfile: { fullName: string } | null;
-  service: { name: string } | null;
+  time: string | null;
+  patientName: string;
+  visit: VisitPlace | null;
+  booking: { status: keyof StatusTexts['booking']; serviceName: string | null } | null;
 }
 
-export interface ClinicalKPIsData {
-  avgWaitMinutes: number;
+export interface ClinicalFigures {
+  avgWaitMinutes: number | null;
   returnRate: number;
   labOrderRate: number;
   icdUsageRate: number;
   newPatientRate: number;
   followUpRate: number;
-  meta: { totalBookings: number; totalRecords: number; periodMonths: number };
+  meta: { totalVisits: number; totalRecords: number; periodMonths: number };
 }
 
 export const analyticsApi = {
@@ -96,7 +102,7 @@ export const analyticsApi = {
     const res = await apiClient.get('/analytics/doctor/me/top-diagnoses');
     return res.data.data;
   },
-  getDoctorBookingStatus: async (): Promise<BookingStatusItem[]> => {
+  getDoctorEndings: async (): Promise<EndingItem[]> => {
     const res = await apiClient.get('/analytics/doctor/me/booking-status');
     return res.data.data;
   },
@@ -108,11 +114,11 @@ export const analyticsApi = {
     const res = await apiClient.get(`/analytics/doctor/me/summary?period=${period}`);
     return res.data.data;
   },
-  getDoctorRecentPatients: async (): Promise<RecentPatient[]> => {
+  getDoctorRecentVisits: async (): Promise<RecentVisit[]> => {
     const res = await apiClient.get('/analytics/doctor/me/recent-patients');
     return res.data.data;
   },
-  getDoctorTodaySchedule: async (): Promise<TodayAppointment[]> => {
+  getDoctorToday: async (): Promise<TodayRow[]> => {
     const res = await apiClient.get('/analytics/doctor/me/today-schedule');
     return res.data.data;
   },
@@ -120,15 +126,15 @@ export const analyticsApi = {
     const res = await apiClient.get('/analytics/doctor/me/heatmap');
     return res.data.data;
   },
-  getDoctorClinicalKPIs: async (): Promise<ClinicalKPIsData> => {
+  getDoctorClinicalFigures: async (): Promise<ClinicalFigures> => {
     const res = await apiClient.get('/analytics/doctor/me/clinical-kpis');
     return res.data.data;
   },
-  getDoctorTopServices: async (): Promise<ServiceTrendItem[]> => {
+  getDoctorTopServices: async (): Promise<NamedCount[]> => {
     const res = await apiClient.get('/analytics/doctor/me/top-services');
     return res.data.data;
   },
-  getDoctorWeeklyBookings: async (): Promise<WeeklyTrendItem[]> => {
+  getDoctorWeek: async (): Promise<WeeklyTrendItem[]> => {
     const res = await apiClient.get('/analytics/doctor/me/weekly-bookings');
     return res.data.data;
   },

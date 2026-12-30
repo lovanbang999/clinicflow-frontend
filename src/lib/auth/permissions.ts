@@ -37,6 +37,8 @@ export type Permission =
   | 'emergency.open'
   | 'emergency.review'
   | 'audit.read'
+  | 'compliance.read'
+  | 'privacy.manage'
   | 'invoice.read'
   | 'invoice.edit'
   | 'payment.collect'

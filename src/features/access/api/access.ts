@@ -8,11 +8,34 @@ export const AUDIT_ACTIONS = [
   'RECORD_EXPORT',
   'RECORD_DENIED',
   'PAGE_DENIED',
+  'PATIENT_EDIT',
+  'PATIENT_MERGE',
+  'PATIENT_UNMERGE',
   'EMERGENCY_OPEN',
   'EMERGENCY_REVIEW',
   'STAFF_CREATE',
   'STAFF_ROLES',
   'STAFF_PASSWORD_RESET',
+  'STAFF_LOCK',
+  'STAFF_UNLOCK',
+  'REPORT_EXPORT',
+  'PRICE_CHANGE',
+  'CATALOGUE_STOP',
+  'CATALOGUE_RESUME',
+  'SETTINGS_CHANGE',
+  'LIMITS_SIGN',
+  'REVIEW_DONE',
+  'INCIDENT_CALL',
+  'INCIDENT_SAVE',
+  'INCIDENT_CLOSE',
+  'DISEASE_REPORT',
+  'DISEASE_CASE_CODE',
+  'DISEASE_CORRECT',
+  'DISEASE_WITHDRAW',
+  'DISEASE_LIST_SIGN',
+  'DATA_REQUEST_NEW',
+  'DATA_REQUEST_DONE',
+  'DUTY_CHANGE',
 ] as const;
 
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
@@ -88,9 +111,6 @@ export const accessApi = {
 
   openEmergency: (patientProfileId: string, reason: string) =>
     read<EmergencyAccess>(apiClient.post('/access/emergency', { patientProfileId, reason })),
-
-  getEmergencies: (params: { reviewed?: boolean; page: number; limit: number }) =>
-    read<PaginatedResult<EmergencyAccess>>(apiClient.get('/access/emergency', { params })),
 
   reviewEmergency: (id: string, note?: string) =>
     apiClient.patch(`/access/emergency/${id}/review`, { note: note || undefined }),

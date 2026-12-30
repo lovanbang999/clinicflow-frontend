@@ -26,6 +26,10 @@ interface DoctorPatientDrawerProps {
   onOpenChange: (open: boolean) => void;
 }
 
+/** A record of before the visits has no visit and was finished with its booking. */
+const endOf = ({ visit }: VisitHistoryItem) =>
+  visit?.status === 'LEFT_EARLY' ? 'leftEarly' : visit?.status === 'OPEN' ? 'inProgress' : 'completed';
+
 export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatientDrawerProps) {
   const tTerm = useTranslations('ui.terms');
   const testName = useTestName();
@@ -85,10 +89,6 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
 
   // Timeline Step Renderer
   const renderVisitTimeline = (visit: VisitHistoryItem) => {
-    const bookingDate = visit.booking?.bookingDate || visit.createdAt;
-
-    // Fallback Mock Time for Steps if not available
-    const checkInTime = new Date(new Date(bookingDate).getTime() + 15 * 60000).toISOString();
     const symptomsTime = visit.createdAt;
     const isCancelled = visit.booking?.status === 'CANCELLED';
 
@@ -114,13 +114,8 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                 {tEmr('history.timeline.booking')}
               </div>
               <div className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-                {formatDateTime(bookingDate)}
+                {visit.booking ? formatDate(visit.booking.bookingDate) : tEmr('history.timeline.walkIn')}
               </div>
-            </div>
-            <div className="flex gap-2">
-              <Badge variant="secondary" className="text-xs bg-soft text-primary font-bold hover:bg-soft border-none px-2.5">
-                {tEmr('history.timeline.bookingOffline')}
-              </Badge>
             </div>
           </div>
 
@@ -130,7 +125,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
               <StepIndicator done={true} isRed={true} />
               <div className="font-bold text-xs text-destructive flex items-center gap-2">
                 <XCircleIcon className="h-3.5 w-3.5" />
-                {tEmr('history.timeline.transactionEnded')}
+                {tEmr('history.timeline.cancelled')}
               </div>
             </div>
           ) : (
@@ -144,7 +139,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                     {tEmr('history.timeline.checkIn')}
                   </div>
                   <div className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-                    {formatDateTime(checkInTime)}
+                    {formatDateTime(visit.visit?.arrivedAt ?? visit.createdAt)}
                   </div>
                 </div>
                 <div className="text-xs text-muted-foreground font-medium">{tEmr('history.timeline.checkInDesc')}</div>
@@ -399,7 +394,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                   </Badge>
                 </div>
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 text-muted-foreground font-medium text-xs opacity-80">
-                  <span className="flex items-center gap-1.5"><UserIcon className="h-3.5 w-3.5" />{historyData?.patientProfile.gender === 'MALE' ? t('table.male') : historyData?.patientProfile.gender === 'FEMALE' ? t('table.female') : t('table.other')}</span>
+                  <span className="flex items-center gap-1.5"><UserIcon className="h-3.5 w-3.5" />{historyData?.patientProfile.gender === 'MALE' ? t('gender.male') : historyData?.patientProfile.gender === 'FEMALE' ? t('gender.female') : t('gender.other')}</span>
                   <span className="w-1 h-1 rounded-full bg-fill-strong" />
                   <span className="flex items-center gap-1.5"><CalendarDotsIcon className="h-3.5 w-3.5" />{formatDate(historyData?.patientProfile.dateOfBirth)}</span>
                 </div>
@@ -511,15 +506,15 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                                   <div className="min-w-0">
                                     <div className="flex items-center gap-2 mb-1">
                                       <div className="text-sm font-bold text-foreground uppercase tracking-tight">
-                                        {formatDate(visit.booking?.bookingDate || visit.createdAt)}
+                                        {formatDate(visit.visit?.visitDate ?? visit.createdAt)}
                                       </div>
                                       <span className="w-1 h-1 rounded-full bg-fill-strong" />
-                                      <span className="text-primary text-xs font-medium">{getTimeOnly(visit.booking?.bookingDate || visit.createdAt)}</span>
+                                      <span className="text-primary text-xs font-medium">{getTimeOnly(visit.visit?.arrivedAt ?? visit.createdAt)}</span>
                                     </div>
                                     <div className="text-xs text-muted-foreground font-bold flex items-center gap-2 opacity-80 truncate">
-                                      <span className="text-foreground">{visit.booking?.service?.name || '--'}</span>
+                                      <span className="text-foreground">{visit.booking?.service?.name ?? visit.diagnosisName ?? tEmr('history.timeline.noDiagnosis')}</span>
                                       <span className="text-muted-foreground">/</span>
-                                      <span className="truncate">{doctorName(visit.booking?.doctor?.fullName) || '--'}</span>
+                                      <span className="truncate">{doctorName(visit.visit?.doctor.fullName ?? visit.booking?.doctor?.fullName)}</span>
                                     </div>
                                   </div>
                                 </div>
@@ -531,7 +526,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                                     </Badge>
                                   ) : (
                                     <Badge className="bg-done-soft text-done border-none font-medium text-xs px-2.5 py-1 rounded-lg">
-                                      {tEmr('history.timeline.completed')}
+                                      {tEmr(`history.timeline.${endOf(visit)}`)}
                                     </Badge>
                                   )}
                                   <div className={`w-8 h-8 rounded-xl bg-muted  flex items-center justify-center transition-all duration-300 ${isExpanded ? 'bg-primary text-primary-foreground rotate-180' : 'text-muted-foreground group-hover:bg-fill-strong group-hover:text-muted-ink'}`}>
@@ -553,11 +548,6 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                     )}
                   </div>
 
-                  {/* Footer note */}
-                  <div className="pt-10 border-t border-border text-center space-y-3 pb-8">
-                     <FingerprintIcon className="h-8 w-8 text-muted-foreground mx-auto" />
-                     <p className="text-xs font-medium text-muted-foreground">{tEmr('history.timeline.transactionEnded')}</p>
-                  </div>
                 </>
               ) : null}
             </div>

@@ -45,8 +45,7 @@
     "pregnant": "Có thai hoặc nghi có thai. Bác sĩ vẫn chỉ định: {reason}. Che chắn trước khi chụp.",
     "pregnantNoReason": "Có thai hoặc nghi có thai mà chưa có lý do của bác sĩ. Gọi bác sĩ trước.",
     "note": "Dặn của bác sĩ: {note}",
-    "started": "Đã bắt đầu",
-    "sampled": "Đã lấy mẫu {code}"
+    "started": "Đã bắt đầu"
   },
   "labelDialog": {
     "title": "Nhãn ống mẫu",

@@ -1,48 +1,13 @@
 'use client';
 
-import { useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { XIcon } from '@phosphor-icons/react';
 import { Notice } from '@/components/clinic/Notice';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
-import { SearchBox } from '@/components/ui/search-box';
-import { medicalRecordsApi, type ICD10Record } from '@/features/medical-records/api/medical-records';
+import { DiseasePicker } from '@/features/medical-records/components/DiseasePicker';
 import type { RecordGaps } from '@/features/visits/api/visits';
-import { useApiData } from '@/hooks/useApiData';
-import { useDebounce } from '@/hooks/useDebounce';
-import { routing } from '@/i18n/routing';
 import type { RecordDraft } from '../../hooks/useRecordDraft';
-
-/** The record keeps the ministry's Vietnamese name, in whatever language the doctor searches. */
-function DiseasePicker({ label, onPick }: { label: string; onPick: (disease: { code: string; name: string }) => void }) {
-  const locale = useLocale();
-  const [text, setText] = useState('');
-  const query = useDebounce(text.trim(), 250);
-  const { data, isLoading } = useApiData<ICD10Record[]>(
-    async () => (query.length < 2 ? [] : medicalRecordsApi.searchICD10(query)),
-    [],
-    [query],
-  );
-  return (
-    <SearchBox
-      label={label}
-      value={text}
-      onValueChange={setText}
-      isLoading={isLoading || text.trim() !== query}
-      suggestions={data.map(({ code, name, nameEn }) => ({
-        id: code,
-        name,
-        label: `${code} ${locale === routing.defaultLocale ? name : nameEn || name}`,
-        detail: locale !== routing.defaultLocale && nameEn ? name : undefined,
-      }))}
-      onSelect={({ id, name }) => {
-        setText('');
-        onPick({ code: id, name });
-      }}
-    />
-  );
-}
 
 interface DiagnosisSectionProps {
   draft: RecordDraft;

@@ -135,11 +135,6 @@
       "HELD": "Recalled"
     }
   },
-  "priority": {
-    "NORMAL": "Normal",
-    "URGENT": "Priority",
-    "EMERGENCY": "Emergency"
-  },
   "payment": {
     "CASH": "Cash",
     "BANK_TRANSFER": "Bank transfer",
@@ -163,12 +158,6 @@
     "translation": "Translation for reference",
     "notOfficial": "The official copy is in Vietnamese. This translation is not signed and does not replace it.",
     "page": "Print"
-  },
-  "queue": {
-    "title": "Now calling",
-    "nowServing": "Now serving",
-    "next": "Up next",
-    "none": "Nobody waiting"
   },
   "prescription": {
     "route": {
@@ -250,5 +239,11 @@
     "cap-cuu": "Emergency",
     "ung-buou": "Oncology",
     "tam-than": "Psychiatry"
+  },
+  "queue": {
+    "title": "Now calling",
+    "nowServing": "Now serving",
+    "next": "Up next",
+    "none": "Nobody waiting"
   }
 }

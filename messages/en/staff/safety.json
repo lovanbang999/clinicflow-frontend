@@ -15,10 +15,7 @@
   "disease": {
     "line": "{disease}: report before {time}",
     "late": "Overdue",
-    "report": "Mark as reported",
-    "how": "Who was told, and how",
-    "howHint": "For example: called the health station, spoke to whom",
-    "saved": "Report saved"
+    "report": "Report"
   },
   "severe": {
     "line": "Severe incident {number}, level {level}",
@@ -39,6 +36,27 @@
     "status": {
       "OPEN": "Open",
       "CLOSED": "Closed"
+    },
+    "leadSubtitle": "Find the cause so it does not happen again, not somebody to blame",
+    "views": "Reports",
+    "open": "To do",
+    "closed": "Closed",
+    "noneOpen": "There are no incidents to work on.",
+    "noneClosed": "No incident has been closed yet.",
+    "reporter": "Reported by",
+    "state": "Status",
+    "noPatient": "No patient involved",
+    "callFirst": "Call it in now",
+    "looking": "Being looked at",
+    "fresh": "New",
+    "done": "Closed",
+    "openOne": "Open",
+    "viewOne": "View",
+    "group": {
+      "none": "Near miss",
+      "light": "Minor",
+      "medium": "Moderate",
+      "severe": "Severe"
     }
   },
   "form": {
@@ -81,5 +99,69 @@
     "G": "G. Lasting harm",
     "H": "H. Needed life support",
     "I": "I. Contributed to a death"
+  },
+  "call": {
+    "bar": "{number}: phone it in within 1 hour of finding out",
+    "left": "{minutes} min left",
+    "over": "{minutes} min overdue",
+    "action": "Save the call",
+    "title": "{number} was phoned in",
+    "to": "Who you called, at which office",
+    "at": "At",
+    "text": "For whom to call and when the paper is due, see Circular 43/2018 or ask the health department.",
+    "save": "Save",
+    "saved": "Call saved"
+  },
+  "review": {
+    "patient": "Patient",
+    "placeTime": "Where and when",
+    "medicine": "Medicine and batch",
+    "what": "What happened",
+    "action": "What was done",
+    "idea": "Idea of the reporter",
+    "told": "Told",
+    "nobodyTold": "Nobody",
+    "reporter": "Reported by",
+    "witness": "Witness",
+    "called": "Phoned in",
+    "calledLine": "{to} at {time}",
+    "notWritten": "Not written down",
+    "record": "Open record",
+    "analysis": "Analysis",
+    "level": "Level after looking into it",
+    "cause": "Cause",
+    "prevention": "What will prevent it",
+    "responsible": "Who does it",
+    "chooseResponsible": "Choose",
+    "dueOn": "Done by",
+    "sentOn": "Report sent on",
+    "sentOnReaction": "Reaction report sent on",
+    "sentTo": "Sent to, and its number",
+    "reactionCentre": "For example the National DI and ADR Centre",
+    "close": "The reporter has an answer, close the report",
+    "save": "Save",
+    "saved": "Saved",
+    "closedDone": "Report closed",
+    "closedLine": "{name}, {time}",
+    "closedBy": "Closed",
+    "before": "{name}, by {date}",
+    "sent": "Sent",
+    "print": "Print form"
+  },
+  "paper": {
+    "title": "Medical incident report",
+    "number": "Report number",
+    "reportedOn": "Date of the report",
+    "form": "Kind of report",
+    "required": "Required",
+    "voluntary": "Voluntary",
+    "doctor": "Doctor told",
+    "patient": "Patient told",
+    "family": "Family told",
+    "firstAction": "First action",
+    "firstIdea": "First idea",
+    "signature": "Signature",
+    "yes": "Yes",
+    "no": "No"
   }
 }

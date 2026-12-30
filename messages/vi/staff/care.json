@@ -17,18 +17,14 @@
     "amount": "Số tiền",
     "actions": "Thao tác",
     "phone": "Điện thoại",
-    "date": "Ngày",
     "time": "Giờ"
   },
   "facts": {
     "code": "Mã",
     "born": "Ngày sinh",
-    "gender": "Giới tính",
     "phone": "Điện thoại",
     "doctor": "Bác sĩ",
     "reason": "Lý do",
-    "nationalId": "Số CCCD",
-    "address": "Địa chỉ",
     "arrived": "Đến lúc",
     "appointment": "Hẹn"
   },
@@ -42,7 +38,6 @@
     "spO2": "SpO2",
     "weightKg": "Cân nặng",
     "heightCm": "Chiều cao",
-    "bmi": "BMI",
     "perMinute": "lần/phút",
     "high": "cao",
     "low": "thấp",
@@ -74,7 +69,6 @@
   "open": "Mở",
   "required": "Cần điền mục này.",
   "tooShort": "Ghi ít nhất {min} ký tự.",
-  "optional": "Không bắt buộc",
   "yes": "Có",
   "no": "Không",
   "reason": "Lý do",
@@ -89,7 +83,6 @@
     "KNOWN": "Có dị ứng",
     "substance": "Dị ứng với",
     "reaction": "Phản ứng",
-    "reactionHint": "Ví dụ: nổi mẩn, khó thở",
     "add": "Thêm một thứ",
     "remove": "Bỏ {name}",
     "chooseFirst": "Chọn có hoặc không.",
@@ -106,14 +99,12 @@
     "answered": "Đã ghi câu trả lời"
   },
   "pickPatient": {
-    "label": "Tìm người bệnh",
     "hint": "Tên, số điện thoại, mã hoặc CCCD",
     "change": "Chọn người khác"
   },
   "pickDoctor": "Bác sĩ",
   "chooseDoctor": "Chọn bác sĩ",
   "print": "In",
-  "popupBlocked": "Trình duyệt chặn cửa sổ in. Hãy cho phép rồi in lại.",
   "result": {
     "file": "Tệp {number}",
     "critical": "Nguy hiểm: {finding}",

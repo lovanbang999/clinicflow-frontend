@@ -48,8 +48,6 @@
     }
   },
   "BILLING": {
-    "CONSULTATION_NOT_COMPLETED": "The consultation fee can only be paid once the doctor has finished the first part of the visit.",
-    "INSURANCE_EXCEEDS_PAYMENT": "The insurance part cannot be more than the total.",
     "INVOICE_ALREADY_PAID": "This invoice is already paid.",
     "INVOICE_NOT_DRAFT": "This invoice is final and can no longer be changed.",
     "INVOICE_NOT_FOUND": "The invoice was not found.",
@@ -73,7 +71,6 @@
   "BOOKING": {
     "NOT_FOUND": "The appointment was not found.",
     "ACCESS_FORBIDDEN": "This appointment is not yours.",
-    "SERVICE_ALREADY_SET": "This appointment already has a service.",
     "CREATE": {
       "ALREADY_IN_QUEUE": "The patient is already in the queue.",
       "DOCTOR_INACTIVE": "This doctor no longer sees patients.",
@@ -97,7 +94,10 @@
   },
   "CATALOGUE": {
     "UNKNOWN_LANGUAGE": "The system does not have this language.",
-    "NAME_REQUIRED": "Enter a name."
+    "NAME_REQUIRED": "Enter a name.",
+    "NAME_TAKEN": "This name is already in the catalogue.",
+    "NOT_ONLINE": "A service with X-rays has to be ordered by a doctor and cannot be booked online.",
+    "RANGE": "{name}: the normal range is not correct."
   },
   "CATEGORY": {
     "NOT_FOUND": "The category was not found.",
@@ -115,7 +115,6 @@
     "RESULTS_FIRST": "Some orders have no result yet, so the conclusion has to wait.",
     "ORDER_NOT_FOUND": "The order was not found.",
     "ORDER_STARTED": "The order has already started, so it cannot be removed.",
-    "ORDER_AFTER_CONCLUSION": "The conclusion is final, so no more orders can be added.",
     "ORDER_UNPAID": "The patient has to pay before this can start.",
     "ORDER_NOT_STARTED": "Start the order before entering the result.",
     "ORDER_FINISHED": "This order is already finished.",
@@ -138,8 +137,9 @@
     "CREATE": {
       "CODE_EXISTS": "This medicine code already exists."
     },
-    "ALREADY_ACTIVE": "This medicine is already active.",
-    "OUT_OF_STOCK": "There is not enough {medicine} in stock."
+    "OUT_OF_STOCK": "There is not enough {medicine} in stock.",
+    "IS_SUPPLEMENT": "This is a supplement, not a medicine.",
+    "CODE_EXISTS": "This medicine code already exists."
   },
   "PATIENT": {
     "NOT_FOUND": "The patient was not found.",
@@ -166,7 +166,8 @@
     "IDENTITY_FIRST": "Check the name and date of birth before handing out medicine.",
     "INTERACTION": "{medicine} does not go together with {other}. Change it, or say why it is still needed.",
     "NOT_WAITING": "This prescription is no longer waiting at the pharmacy.",
-    "TOO_OLD": "The prescription is used up. The patient needs a new visit."
+    "TOO_OLD": "The prescription is used up. The patient needs a new visit.",
+    "SUPPLEMENT": "{medicine} is a supplement and cannot be prescribed."
   },
   "QUEUE": {
     "FULL": "This doctor already has the maximum of {max, plural, one {# walk-in} other {# walk-ins}} today.",
@@ -210,11 +211,7 @@
     },
     "DELETE": {
       "HAS_ACTIVE_BOOKINGS": "This service still has appointments, so it cannot be closed."
-    },
-    "DURATION_RANGE": "The duration has to be between {min} and {max} minutes.",
-    "SLOTS_RANGE": "The number per hour has to be between {min} and {max}.",
-    "PRICE_NEGATIVE": "The price cannot be negative.",
-    "ALREADY_ACTIVE": "This service is already active."
+    }
   },
   "UPLOAD": {
     "NO_FILE": "Choose a file.",
@@ -244,7 +241,8 @@
     },
     "ROLES": {
       "LAST_OWNER": "The clinic needs at least one active owner."
-    }
+    },
+    "ONE_LEAD": "{name} is the clinical lead. Take the role away there first."
   },
   "VALIDATION": {
     "FAILED": "Some information is not valid. Please check it.",
@@ -338,10 +336,24 @@
     "WRONG_RECEIVER": "Hand over to the owner or another cashier."
   },
   "DISEASE": {
-    "REPORTED": "This was already reported."
+    "REPORTED": "This was already reported.",
+    "ONSET": "It cannot have started after it was found.",
+    "REPORT_FIRST": "Write down the report first.",
+    "UNKNOWN": "This case was not found.",
+    "CODE_UNKNOWN": "Unknown disease code: {codes}."
   },
   "INCIDENT": {
-    "MEDICINE_NEEDED": "Write the name and batch of the medicine."
+    "MEDICINE_NEEDED": "Write the name and batch of the medicine.",
+    "CALL_FIRST": "A severe incident needs the phone call before it can be closed.",
+    "CALL_TIME": "The call has to be after the incident and not in the future.",
+    "CAUSE_NEEDED": "Write the cause before closing.",
+    "PREVENTION_NEEDED": "Write what will stop it from happening again.",
+    "RESPONSIBLE_NEEDED": "Choose who is responsible, and by when.",
+    "SEND_FIRST": "Write when the report was sent before closing.",
+    "SENT_BOTH": "Write both the day and who received it.",
+    "SENT_ON": "It cannot be sent before the incident or in the future.",
+    "CLOSED": "This incident is closed.",
+    "UNKNOWN": "This incident was not found."
   },
   "INVOICE": {
     "CANNOT_REPLACE": "Only an invoice for one patient can be replaced.",
@@ -384,5 +396,28 @@
   "VITALS": {
     "CONFIRM": "Some values are unusual. Measure again or confirm them.",
     "WEIGHT_NEEDED": "A child under 6 has to be weighed."
+  },
+  "REPORT": {
+    "PERIOD": "The first date has to come before the last.",
+    "TOO_LONG": "A report covers at most {max} days."
+  },
+  "PRICE": {
+    "PAST": "A price cannot start in the past.",
+    "SAME": "This is the price already.",
+    "STARTED": "This price is already in use, so it cannot be dropped.",
+    "UNKNOWN": "This price change was not found."
+  },
+  "REVIEW": {
+    "GONE": "This has already been dealt with."
+  },
+  "LIMITS": {
+    "CHANGED": "The list has just changed. Look again, then sign.",
+    "INSIDE": "{name}: alarm limits have to be outside the normal range.",
+    "ORDER": "{name}: the low limit has to be below the high one.",
+    "NEGATIVE": "{name}: a limit cannot be negative."
+  },
+  "PRIVACY": {
+    "DONE": "This request was already answered.",
+    "RECEIVED": "The day it came in cannot be in the future."
   }
 }

@@ -48,8 +48,6 @@
     }
   },
   "BILLING": {
-    "CONSULTATION_NOT_COMPLETED": "Chỉ thu được tiền khám sau khi bác sĩ khám xong bước đầu.",
-    "INSURANCE_EXCEEDS_PAYMENT": "Phần bảo hiểm không được lớn hơn tổng tiền.",
     "INVOICE_ALREADY_PAID": "Hóa đơn này đã thanh toán.",
     "INVOICE_NOT_DRAFT": "Hóa đơn đã chốt nên không sửa được nữa.",
     "INVOICE_NOT_FOUND": "Không tìm thấy hóa đơn.",
@@ -73,7 +71,6 @@
   "BOOKING": {
     "NOT_FOUND": "Không tìm thấy lịch hẹn.",
     "ACCESS_FORBIDDEN": "Lịch hẹn này không thuộc về bạn.",
-    "SERVICE_ALREADY_SET": "Lịch hẹn này đã có dịch vụ.",
     "CREATE": {
       "ALREADY_IN_QUEUE": "Bệnh nhân đã có trong hàng đợi.",
       "DOCTOR_INACTIVE": "Bác sĩ này không còn nhận khám.",
@@ -97,7 +94,10 @@
   },
   "CATALOGUE": {
     "UNKNOWN_LANGUAGE": "Hệ thống chưa có ngôn ngữ này.",
-    "NAME_REQUIRED": "Hãy nhập tên."
+    "NAME_REQUIRED": "Hãy nhập tên.",
+    "NAME_TAKEN": "Tên này đã có trong danh mục.",
+    "NOT_ONLINE": "Dịch vụ có tia X phải do bác sĩ chỉ định, không đặt online được.",
+    "RANGE": "{name}: khoảng bình thường chưa đúng."
   },
   "CATEGORY": {
     "NOT_FOUND": "Không tìm thấy danh mục.",
@@ -115,7 +115,6 @@
     "RESULTS_FIRST": "Còn chỉ định chưa có kết quả nên chưa kết luận được.",
     "ORDER_NOT_FOUND": "Không tìm thấy chỉ định.",
     "ORDER_STARTED": "Chỉ định đã bắt đầu thực hiện nên không bỏ được.",
-    "ORDER_AFTER_CONCLUSION": "Đã kết luận nên không thêm chỉ định được nữa.",
     "ORDER_UNPAID": "Bệnh nhân cần đóng tiền trước khi thực hiện.",
     "ORDER_NOT_STARTED": "Hãy bắt đầu thực hiện trước khi nhập kết quả.",
     "ORDER_FINISHED": "Chỉ định này đã xong.",
@@ -138,8 +137,9 @@
     "CREATE": {
       "CODE_EXISTS": "Mã thuốc này đã có."
     },
-    "ALREADY_ACTIVE": "Thuốc này đang dùng rồi.",
-    "OUT_OF_STOCK": "{medicine} không đủ trong kho."
+    "OUT_OF_STOCK": "{medicine} không đủ trong kho.",
+    "IS_SUPPLEMENT": "Đây là thực phẩm bổ sung, không phải thuốc.",
+    "CODE_EXISTS": "Mã thuốc này đã có."
   },
   "PATIENT": {
     "NOT_FOUND": "Không tìm thấy bệnh nhân.",
@@ -166,7 +166,8 @@
     "IDENTITY_FIRST": "Đối chiếu họ tên và ngày sinh trước khi giao thuốc.",
     "INTERACTION": "{medicine} không dùng chung với {other}. Hãy đổi thuốc hoặc ghi lý do vẫn dùng.",
     "NOT_WAITING": "Đơn này không còn chờ ở nhà thuốc.",
-    "TOO_OLD": "Đơn đã quá hạn dùng. Người bệnh cần khám lại."
+    "TOO_OLD": "Đơn đã quá hạn dùng. Người bệnh cần khám lại.",
+    "SUPPLEMENT": "{medicine} là thực phẩm bổ sung nên không kê vào đơn được."
   },
   "QUEUE": {
     "FULL": "Bác sĩ đã đủ {max} khách không hẹn trong hôm nay.",
@@ -210,11 +211,7 @@
     },
     "DELETE": {
       "HAS_ACTIVE_BOOKINGS": "Dịch vụ còn lịch hẹn nên chưa ngừng được."
-    },
-    "DURATION_RANGE": "Thời gian phải từ {min} đến {max} phút.",
-    "SLOTS_RANGE": "Số lượt mỗi giờ phải từ {min} đến {max}.",
-    "PRICE_NEGATIVE": "Giá không được âm.",
-    "ALREADY_ACTIVE": "Dịch vụ này đang mở rồi."
+    }
   },
   "UPLOAD": {
     "NO_FILE": "Hãy chọn một tệp.",
@@ -244,7 +241,8 @@
     },
     "ROLES": {
       "LAST_OWNER": "Phòng khám cần ít nhất một chủ phòng khám đang hoạt động."
-    }
+    },
+    "ONE_LEAD": "{name} đang phụ trách chuyên môn. Bỏ vai trò ở người đó trước."
   },
   "VALIDATION": {
     "FAILED": "Có thông tin chưa hợp lệ. Hãy kiểm tra lại.",
@@ -338,10 +336,24 @@
     "WRONG_RECEIVER": "Bàn giao cho chủ phòng khám hoặc thu ngân khác."
   },
   "DISEASE": {
-    "REPORTED": "Ca bệnh này đã được báo."
+    "REPORTED": "Ca bệnh này đã được báo.",
+    "ONSET": "Ngày khởi phát không thể sau ngày phát hiện.",
+    "REPORT_FIRST": "Ghi việc báo ca bệnh trước.",
+    "UNKNOWN": "Không tìm thấy ca bệnh này.",
+    "CODE_UNKNOWN": "Không có mã bệnh {codes}."
   },
   "INCIDENT": {
-    "MEDICINE_NEEDED": "Ghi tên và số lô thuốc."
+    "MEDICINE_NEEDED": "Ghi tên và số lô thuốc.",
+    "CALL_FIRST": "Sự cố nặng phải ghi việc gọi báo trước khi đóng.",
+    "CALL_TIME": "Giờ gọi phải sau lúc xảy ra và không ở tương lai.",
+    "CAUSE_NEEDED": "Ghi nguyên nhân trước khi đóng.",
+    "PREVENTION_NEEDED": "Ghi việc sẽ làm để không lặp lại.",
+    "RESPONSIBLE_NEEDED": "Chọn người chịu trách nhiệm và hạn xong.",
+    "SEND_FIRST": "Ghi ngày gửi báo cáo trước khi đóng.",
+    "SENT_BOTH": "Ghi cả ngày gửi và nơi nhận.",
+    "SENT_ON": "Ngày gửi không thể trước lúc xảy ra hay ở tương lai.",
+    "CLOSED": "Sự cố này đã đóng.",
+    "UNKNOWN": "Không tìm thấy sự cố này."
   },
   "INVOICE": {
     "CANNOT_REPLACE": "Chỉ thay được hóa đơn của một người bệnh.",
@@ -384,5 +396,28 @@
   "VITALS": {
     "CONFIRM": "Có số đo bất thường. Hãy đo lại hoặc xác nhận.",
     "WEIGHT_NEEDED": "Trẻ dưới 6 tuổi phải cân."
+  },
+  "REPORT": {
+    "PERIOD": "Từ ngày phải trước đến ngày.",
+    "TOO_LONG": "Mỗi lần xem tối đa {max} ngày."
+  },
+  "PRICE": {
+    "PAST": "Ngày áp dụng không thể ở quá khứ.",
+    "SAME": "Giá này đang áp dụng.",
+    "STARTED": "Giá này đã áp dụng nên không bỏ được.",
+    "UNKNOWN": "Không tìm thấy lần đổi giá này."
+  },
+  "REVIEW": {
+    "GONE": "Mục này đã được xử lý rồi."
+  },
+  "LIMITS": {
+    "CHANGED": "Danh sách chỉ số vừa đổi. Xem lại rồi ký.",
+    "INSIDE": "{name}: ngưỡng báo ngay phải nằm ngoài khoảng bình thường.",
+    "ORDER": "{name}: ngưỡng thấp phải nhỏ hơn ngưỡng cao.",
+    "NEGATIVE": "{name}: ngưỡng không thể âm."
+  },
+  "PRIVACY": {
+    "DONE": "Yêu cầu này đã được trả lời.",
+    "RECEIVED": "Ngày nhận không thể ở tương lai."
   }
 }

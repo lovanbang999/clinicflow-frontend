@@ -1,5 +1,4 @@
 {
-  "nav": "Settings",
   "title": "Account Settings",
   "subtitle": "Manage your personal information and account security.",
   "tabs": {
@@ -17,9 +16,7 @@
     "address": "Address",
     "addressPlaceholder": "EX: 123 Street ABC, District 1...",
     "saveBtn": "Save Changes",
-    "savingBtn": "Saving...",
-    "successToast": "Profile updated!",
-    "errorToast": "Error updating profile"
+    "savingBtn": "Saving..."
   },
   "security": {
     "title": "Change Password",
@@ -30,8 +27,6 @@
     "passwordMinLength": "Password must be at least 6 characters",
     "passwordMismatch": "Passwords do not match",
     "saveBtn": "Update Password",
-    "savingBtn": "Updating...",
-    "successToast": "Password changed successfully!",
-    "errorToast": "Error changing password"
+    "savingBtn": "Updating..."
   }
 }

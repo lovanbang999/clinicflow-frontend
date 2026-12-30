@@ -1,18 +1,6 @@
 import { apiClient } from '@/lib/api/client';
-import { type LabOrder } from '@/features/lab/api/lab-orders';
-import type { VisitOutcome } from '@/features/visits/api/visits';
+import type { BoardVisit } from '@/types';
 import { type SpecialistFindings } from '@/features/lab/types/specialist-findings.types';
-
-export interface MedicalRecordRef {
-  id: string;
-  diagnosisName?: string;
-  treatmentPlan?: string;
-}
-
-export interface PrescriptionRef {
-  id: string;
-  items: Array<{ medicineName: string }>;
-}
 
 export interface PatientMedicalProfile {
   id: string;
@@ -52,14 +40,21 @@ export interface VisitHistoryItem {
   weightKg?: number;
   heightCm?: number;
   createdAt: string;
+  visit: {
+    visitDate: string;
+    arrivedAt: string;
+    status: BoardVisit['status'];
+    doctor: { id: string; fullName: string };
+  } | null;
+  /** Null for a patient who walked in. */
   booking: {
     id: string;
     bookingDate: string;
     status: string;
     reasonForVisit?: string;
     doctor: { id: string; fullName: string; title?: string };
-    service: { id: string; name: string };
-  };
+    service: { id: string; name: string } | null;
+  } | null;
   visitServiceOrders: Array<{
     id: string;
     status: string;
@@ -113,25 +108,6 @@ export interface PatientHistoryResponse {
   };
 }
 
-/** @deprecated Use PrescriptionItemInput instead */
-export type PrescriptionItemDto = PrescriptionItemInput;
-
-/** @deprecated Use medicalRecordsApi.upsertMedicalRecord */
-export interface CreateMedicalRecordDto {
-  bookingId: string;
-  chiefComplaint?: string;
-  clinicalFindings?: string;
-  diagnosisCode?: string;
-  diagnosisName?: string;
-  treatmentPlan?: string;
-  doctorNotes?: string;
-  followUpDate?: string;
-  followUpNote?: string;
-  isFinalized?: boolean;
-  completeVisit?: boolean;
-  prescriptionItems?: PrescriptionItemInput[];
-}
-
 export interface ICD10Record {
   code: string;
   /** The Ministry of Health's Vietnamese name, which goes into the record. */
@@ -152,15 +128,6 @@ export interface MedicineResponse {
   stockQuantity: number;
   notes?: string | null;
 }
-
-export type VisitStep =
-  | 'SYMPTOMS_TAKEN'
-  | 'SERVICES_ORDERED'
-  | 'AWAITING_RESULTS'
-  | 'RESULTS_READY'
-  | 'DIAGNOSED'
-  | 'PRESCRIBED'
-  | 'COMPLETED';
 
 export type ServiceOrderStatus = 'PENDING' | 'PAID' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
 
@@ -227,221 +194,9 @@ export interface VisitServiceOrder {
   };
 }
 
-export interface VisitResultsResponse {
-  id: string;
-  bookingId: string;
-  visitId: string;
-  visitStep: VisitStep;
-  illnessHistory?: string;
-  outcome?: VisitOutcome;
-  transferTo?: string;
-  transferReason?: string;
-  version: number;
-  chiefComplaint?: string;
-  clinicalFindings?: string;
-  doctorNotes?: string;
-  diagnosisCode?: string;
-  diagnosisName?: string;
-  treatmentPlan?: string;
-  followUpDate?: string;
-  followUpNote?: string;
-  symptomsAt?: string;
-  orderedAt?: string;
-  diagnosedAt?: string;
-  prescribedAt?: string;
-  visitServiceOrders: VisitServiceOrder[];
-  labOrders: LabOrder[];
-  bloodPressure?: string;
-  heartRate?: number;
-  temperature?: number;
-  spO2?: number;
-  weightKg?: number;
-  heightCm?: number;
-  bmi?: number;
-  additionalSymptoms?: string;
-  medicalHistory?: string;
-  allergies?: string;
-  booking?: {
-    id: string;
-    patientProfile: {
-      id: string;
-      fullName: string;
-      patientCode?: string;
-      dateOfBirth?: string;
-      gender?: string;
-      address?: string;
-      phone?: string;
-    };
-    doctor: {
-      id: string;
-      fullName: string;
-      title?: string;
-    };
-  };
-  prescription?: {
-    id: string;
-    notes?: string;
-    accompaniedBy?: string;
-    items: Array<{
-      id: string;
-      visitServiceOrderId?: string;
-      labOrderId?: string;
-      medicineName: string;
-      dosage: string;
-      frequency: string;
-      routeCode?: string | null;
-      frequencyCode?: string | null;
-      timingCode?: string | null;
-      durationDays?: number;
-      quantity: number;
-      unit: string;
-      instructions?: string;
-      sortOrder: number;
-      medicineId?: string;
-      unitPrice?: number;
-      allergyReason?: string;
-    }>;
-  };
-}
-
-export interface DoctorStatsResponse {
-  totalPatientsSeen: number;
-  patientsSeenToday: number;
-  pendingActive: number;
-  abnormalResultsToday: number;
-}
-
-export interface SaveSymptomsDto {
-  illnessHistory?: string;
-  chiefComplaint?: string;
-  clinicalFindings?: string;
-  doctorNotes?: string;
-  additionalSymptoms?: string;
-  bloodPressure?: string;
-  heartRate?: number;
-  temperature?: number;
-  spO2?: number;
-  weightKg?: number;
-  heightCm?: number;
-  bmi?: number;
-  medicalHistory?: string;
-  allergies?: string;
-  followUpNote?: string;
-}
-
-export interface OrderServiceItem {
-  serviceId: string;
-  performedBy?: string;
-}
-
-export interface OrderServicesDto {
-  items: OrderServiceItem[];
-}
-
-export interface SaveDiagnosisDto {
-  outcome?: VisitOutcome;
-  transferTo?: string;
-  transferReason?: string;
-  diagnosisCode?: string;
-  diagnosisName?: string;
-  treatmentPlan?: string;
-  doctorNotes?: string;
-  followUpDate?: string;
-  followUpNote?: string;
-}
-
-export interface PrescriptionItemInput {
-  visitServiceOrderId?: string;
-  labOrderId?: string;
-  medicineName: string;
-  dosage: string;
-  frequency: string;
-  routeCode?: string | null;
-  frequencyCode?: string | null;
-  timingCode?: string | null;
-  durationDays?: number;
-  quantity: number;
-  unit?: string;
-  instructions?: string;
-  sortOrder?: number;
-  medicineId?: string;
-  unitPrice?: number;
-  /** Why it is given although the patient is allergic to it. */
-  allergyReason?: string;
-}
-
-export interface CreatePrescriptionDto {
-  notes?: string;
-  /** Who came with a child under 72 months. */
-  accompaniedBy?: string;
-  items: PrescriptionItemInput[];
-}
-
-export interface CompleteSpecialistExamInput {
-  resultText: string;
-  doctorNotes?: string;
-  isAbnormal?: boolean;
-  abnormalNote?: string;
-  findings?: SpecialistFindings;
-}
-
 // API
 
 export const medicalRecordsApi = {
-  // Legacy
-  upsertMedicalRecord: async (data: {
-    bookingId: string;
-    chiefComplaint?: string;
-    clinicalFindings?: string;
-    diagnosisCode?: string;
-    diagnosisName?: string;
-    treatmentPlan?: string;
-    doctorNotes?: string;
-    followUpDate?: string;
-    followUpNote?: string;
-    isFinalized?: boolean;
-    completeVisit?: boolean;
-    prescriptionItems?: PrescriptionItemInput[];
-  }) => {
-    const res = await apiClient.post('medical-records', data);
-    return res.data.data;
-  },
-
-  // Step 1
-  saveSymptoms: async (bookingId: string, dto: SaveSymptomsDto) => {
-    const res = await apiClient.patch(`medical-records/${bookingId}/symptoms`, dto);
-    return res.data.data;
-  },
-
-  // Step 2
-  orderServices: async (bookingId: string, dto: OrderServicesDto) => {
-    const res = await apiClient.post(`medical-records/${bookingId}/service-orders`, dto);
-    return res.data.data as { record: VisitResultsResponse; orders: VisitServiceOrder[] };
-  },
-  removeServiceOrder: async (bookingId: string, orderId: string) => {
-    const res = await apiClient.delete(`medical-records/${bookingId}/service-orders/${orderId}`);
-    return res.data;
-  },
-
-  // Step 4
-  /** `language` is for papers, which may be in another language than the screen. */
-  getVisitResults: async (bookingId: string, language?: string): Promise<VisitResultsResponse> => {
-    const res = await apiClient.get(`medical-records/${bookingId}/results`, {
-      headers: language ? { 'Accept-Language': language } : undefined,
-    });
-    return res.data.data;
-  },
-  logPrint: (bookingId: string) => apiClient.post(`medical-records/${bookingId}/print`),
-  saveDiagnosis: async (bookingId: string, dto: SaveDiagnosisDto) => {
-    const res = await apiClient.patch(`medical-records/${bookingId}/diagnose`, dto);
-    return res.data.data;
-  },
-
-  // Step 5
-  savePrescription: async (bookingId: string, dto: CreatePrescriptionDto) => {
-    const res = await apiClient.post(`medical-records/${bookingId}/prescriptions`, dto);
-    return res.data.data;
-  },
 
   // Search
   searchICD10: async (query: string) => {
@@ -472,28 +227,5 @@ export const medicalRecordsApi = {
   getPatientStats: async () => {
     const res = await apiClient.get('medical-records/patient/my-stats');
     return res.data.data;
-  },
-  
-  // Doctor Stats
-  getDoctorStats: async (): Promise<DoctorStatsResponse> => {
-    const res = await apiClient.get('medical-records/doctor/stats');
-    return res.data.data;
-  },
-
-  fulfillPrescription: async (bookingId: string, pharmacyInvoiceId?: string) => {
-    const res = await apiClient.patch(`medical-records/${bookingId}/prescriptions/fulfill`, {
-      pharmacyInvoiceId,
-    });
-    return res.data.data;
-  },
-
-  // B4' — Specialist Workflow
-  startSpecialistExamination: async (vsoId: string) => {
-    const res = await apiClient.patch(`medical-records/specialist-orders/${vsoId}/start`);
-    return res.data.data as VisitServiceOrder;
-  },
-  completeSpecialistExamination: async (vsoId: string, dto: CompleteSpecialistExamInput) => {
-    const res = await apiClient.patch(`medical-records/specialist-orders/${vsoId}/complete`, dto);
-    return res.data.data as VisitServiceOrder;
   },
 };

@@ -22,7 +22,6 @@
   "side": {
     "today": "Collected today",
     "left": "Still to collect",
-    "refunded": "Refunded",
     "shift": "Your shift",
     "opened": "Opened at {time} with {amount}",
     "noShift": "No open shift",
@@ -54,10 +53,7 @@
     "dropRequest": "Drop the request, take the full amount",
     "dropped": "Request dropped",
     "done": "Received {amount}",
-    "refused": "Marked as refused",
-    "debt": "Close with a debt",
-    "debtDone": "Debt recorded",
-    "debtHint": "The patient leaves without paying. It stays on the list to collect."
+    "refused": "Marked as refused"
   },
   "discount": {
     "title": "Discount",
@@ -159,7 +155,6 @@
     "email": "Email for the invoice",
     "emailWrong": "Check the email address.",
     "buyerNeeded": "Enter the buyer.",
-    "made": "Invoice {number} made",
     "kind": {
       "SINGLE": "Single",
       "DAILY": "For the day",
@@ -180,7 +175,6 @@
   },
   "approvals": {
     "title": "Discounts to approve",
-    "subtitle": "Discounts above what the cashier may give",
     "none": "No request is waiting.",
     "approve": "Approve",
     "refuse": "Refuse",

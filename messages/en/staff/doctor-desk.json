@@ -9,7 +9,6 @@
   "pause": "Pause",
   "paused": "Paused. What was written is kept",
   "call": "Call",
-  "called": "{name} called",
   "absent": "Absent",
   "absentDone": "Moved to the end of the list",
   "enter": "Start",
@@ -19,8 +18,7 @@
     "conclusion": "Results are in",
     "missed": "Absent when called",
     "vitals": "Not measured yet",
-    "fee": "Fee not paid",
-    "booked": "Services booked"
+    "fee": "Fee not paid"
   },
   "notMeasured": "Not measured",
   "urgent": {
@@ -66,6 +64,5 @@
     "done": "Saved"
   },
   "requests": "{count, plural, one {# online request needs} other {# online requests need}} your review",
-  "review": "Review",
-  "handleCritical": "Take over"
+  "review": "Review"
 }

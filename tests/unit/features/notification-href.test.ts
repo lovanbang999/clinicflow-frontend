@@ -17,6 +17,13 @@ describe('where a notification leads', () => {
     expect(open('PRESCRIPTION_NEW', { visitId: 'v1' }, 'CASHIER')).toBe('/staff/cashier?visit=v1');
   });
 
+  it('takes the clinical lead to what waits for them', () => {
+    expect(open('DISEASE_DUE', {}, 'CLINICAL_LEAD')).toBe('/staff/report');
+    expect(open('INCIDENT_SEVERE', {}, 'CLINICAL_LEAD')).toBe('/staff/incidents');
+    expect(open('EMERGENCY_OPENED_LEAD', {}, 'CLINICAL_LEAD')).toBe('/staff/review');
+    expect(open('DISCOUNT_REQUESTED', {}, 'OWNER')).toBe('/staff/overview');
+  });
+
   it('never leads to a closed page', () => {
     expect(open('MEDICINE_RECALLED', { batchId: 'b1' }, 'CLINICAL_LEAD')).toBeNull();
     expect(open('RESULT_CRITICAL', { visitId: 'v1' }, 'RECEPTIONIST')).toBeNull();

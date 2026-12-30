@@ -3,7 +3,7 @@ import {
   Doctor,
   ApiResponse,
   DoctorsListResponse,
-  BackendUser,
+  PublicDoctor,
 } from '@/types';
 
 export const doctorsApi = {
@@ -28,8 +28,6 @@ export const doctorsApi = {
     return users.map((user) => ({
       id: user.id,
       fullName: user.fullName,
-      email: user.email,
-      phone: user.phone,
       avatar: user.avatar,
       gender: user.gender,
       specialties: user.doctorProfile?.specialties || [],
@@ -44,7 +42,6 @@ export const doctorsApi = {
       ) || [],
       isActive: user.isActive,
       workingHours: user.workingHours,
-      offDays: user.offDays,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     }));
@@ -52,7 +49,7 @@ export const doctorsApi = {
 
   // Get doctor by ID (Public - No auth required)
   getById: async (id: string): Promise<Doctor> => {
-    const response = await apiClient.get<ApiResponse<BackendUser>>(`/users/public/doctors/${id}`);
+    const response = await apiClient.get<ApiResponse<PublicDoctor>>(`/users/public/doctors/${id}`);
 
     if (!response.data.data) {
       throw new Error('Doctor not found');
@@ -63,8 +60,6 @@ export const doctorsApi = {
     return {
       id: user.id,
       fullName: user.fullName,
-      email: user.email,
-      phone: user.phone,
       avatar: user.avatar,
       gender: user.gender,
       specialties: user.doctorProfile?.specialties || [],
@@ -79,7 +74,6 @@ export const doctorsApi = {
       ) || [],
       isActive: user.isActive,
       workingHours: user.workingHours,
-      offDays: user.offDays,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     };

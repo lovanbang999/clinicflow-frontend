@@ -477,114 +477,95 @@
       "generalExam": "Khám tổng quát"
     }
   },
-  "patientsPerMonth": "Bệnh nhân theo tháng",
-  "patientsPerMonthDesc": "Số lượt khám trong 6 tháng gần nhất",
-  "bookingStatusBreakdown": "Phân phối lịch hẹn",
-  "bookingStatusDesc": "Hoàn thành / Huỷ / Vắng mặt",
-  "topDiagnoses": "Top chẩn đoán phổ biến",
+  "topDiagnoses": "Chẩn đoán nhiều nhất",
   "topDiagnosesDesc": "Các bệnh bạn chẩn đoán nhiều nhất",
   "patients": "Bệnh nhân",
-  "statusCompleted": "Hoàn thành",
-  "statusCancelled": "Đã huỷ",
-  "statusNoShow": "Vắng mặt",
-  "statusPending": "Chờ khám",
-  "statusInProgress": "Đang khám",
-  "analyticsTitle": "Thống kê",
-  "analyticsDesc": "Thống kê hoạt động khám bệnh của bạn",
+  "analyticsTitle": "Thống kê của tôi",
+  "analyticsDesc": "Tính từ các lượt khám bạn phụ trách, kể cả bệnh nhân đến không hẹn trước",
   "noData": "Chưa có dữ liệu",
   "analytics": {
-    "exportCsv": "Xuất báo cáo (CSV)",
+    "exportCsv": "Xuất CSV",
     "exporting": "Đang xuất...",
+    "period": "Khoảng thời gian",
     "periods": {
       "7d": "7 ngày",
       "month": "Tháng này",
       "6m": "6 tháng",
       "year": "Năm nay"
     },
+    "versus": "{delta} so với kỳ trước",
     "summary": {
-      "total": "Tổng lượt khám",
-      "completed": "Hoàn thành",
-      "absentCancel": "Vắng / Huỷ",
-      "revenue": "Doanh thu tư vấn",
-      "avgMinutes": "Phút TB/lượt",
-      "rating": "Đánh giá (/ 5)"
+      "total": "Lượt khám",
+      "completed": "Đã khám xong",
+      "absentCancel": "Hủy hẹn hoặc không đến",
+      "revenue": "Doanh thu, không tính thuốc",
+      "avgMinutes": "Từ lúc vào khám đến khi ký"
     },
-    "weeklyChart": {
-      "title": "Lượt khám theo ngày",
-      "sub": "Trong tuần hiện tại",
-      "trend": "Xu hướng 6 tháng",
-      "monthLabel": "T{month}",
-      "monthShort": "T{month}",
-      "visits": "Lượt khám"
+    "week": {
+      "title": "Lượt khám tuần này"
     },
-    "bookingStatus": {
-      "title": "Phân bổ lịch hẹn",
+    "months": {
+      "title": "Lượt khám 6 tháng gần nhất",
+      "short": "T{month}"
+    },
+    "endings": {
+      "title": "Kết quả lượt khám và lịch hẹn",
       "sub": "Tháng này",
-      "total": "tổng"
+      "COMPLETED": "Đã khám xong",
+      "LEFT_EARLY": "Bỏ về",
+      "CANCELLED": "Hủy lịch",
+      "NO_SHOW": "Không đến"
     },
-    "sourceBreakdown": {
-      "title": "Nguồn bệnh nhân",
-      "sub": "Kênh tiếp cận",
-      "online": "Đặt trước (Online)",
-      "walkIn": "Vãng lai (Walk-in)",
-      "phone": "Qua điện thoại",
-      "onlineShort": "Đặt trước",
-      "walkInShort": "Vãng lai",
-      "phoneShort": "Điện thoại"
+    "sources": {
+      "title": "Bệnh nhân đến từ đâu",
+      "online": "Đặt lịch online",
+      "walkIn": "Đến không hẹn trước",
+      "phone": "Hẹn qua điện thoại hoặc tại quầy"
     },
     "topServices": {
-      "title": "Top dịch vụ thực hiện",
-      "sub": "Theo số ca đã hoàn thành"
+      "title": "Dịch vụ dùng nhiều nhất",
+      "sub": "Bạn chỉ định hoặc thực hiện, đã có kết quả"
     },
-    "clinicalKPIs": {
-      "title": "Chỉ số lâm sàng",
-      "sub": "Hiệu suất khám: 6 tháng gần nhất",
-      "avgWaitTime": "Thời gian chờ TB",
-      "avgWaitTimeHint": "Trung bình theo hàng đợi",
-      "returnRate": "Tỉ lệ tái khám",
-      "returnRateHint": "Bệnh nhân quay lại ít nhất 1 lần",
-      "labOrderRate": "Đơn có xét nghiệm",
-      "labOrderRateHint": "Hồ sơ có ít nhất 1 chỉ định CLS",
-      "icdUsageRate": "Tỉ lệ dùng ICD-10",
-      "icdUsageRateHint": "Hồ sơ có mã chẩn đoán ICD-10",
-      "newPatientRate": "Bệnh nhân mới",
-      "newPatientRateHint": "Lần đầu khám với bác sĩ này",
-      "followUpRate": "Có lịch tái khám",
-      "followUpRateHint": "Hồ sơ có ngày tái khám đặt lịch",
-      "meta": "Dựa trên {bookings} lượt khám · {records} hồ sơ"
+    "figures": {
+      "title": "Chỉ số chuyên môn",
+      "sub": "6 tháng gần nhất: {visits} lượt khám, {records} hồ sơ",
+      "avgWaitMinutes": "Thời gian chờ trung bình",
+      "returnRate": "Bệnh nhân khám từ 2 lần",
+      "newPatientRate": "Bệnh nhân mới khám lần đầu",
+      "labOrderRate": "Hồ sơ có cận lâm sàng",
+      "icdUsageRate": "Hồ sơ có mã ICD-10",
+      "followUpRate": "Hồ sơ có hẹn tái khám"
     },
     "heatmap": {
-      "title": "Khung giờ bận nhất",
-      "sub": "Theo giờ × thứ trong tuần (12 tuần gần nhất)",
-      "less": "Ít",
-      "more": "Nhiều",
-      "max": "Max: {count} lượt",
-      "tooltip": "{count} lượt"
+      "title": "Giờ bệnh nhân đến",
+      "sub": "12 tuần gần nhất",
+      "hour": "Giờ",
+      "cell": "{day}, {hour} giờ: {count} lượt"
     },
-    "recentPatients": {
-      "title": "Bệnh nhân gần đây",
-      "sub": "10 lượt khám mới nhất",
-      "defaultPatient": "Bệnh nhân"
+    "recent": {
+      "title": "Lượt khám gần đây"
     },
-    "todayTimeline": {
-      "title": "Lịch hôm nay",
-      "empty": "Không có lịch hôm nay",
-      "pendingCount": "{count} ca chờ",
-      "remaining": "Còn lại hôm nay: {count} ca"
+    "today": {
+      "title": "Hôm nay",
+      "empty": "Hôm nay chưa có bệnh nhân hay lịch hẹn"
     },
     "csv": {
       "title": "BÁO CÁO THỐNG KÊ CÁ NHÂN BÁC SĨ",
       "period": "Kỳ thống kê: {period}",
       "date": "Ngày xuất báo cáo: {date}",
-      "secSummary": "1. CHỈ SỐ TỔNG QUAN",
-      "summaryHeaders": "Chỉ số,Giá trị,Biến động so với kỳ trước",
-      "secKPIs": "2. CHỈ SỐ HIỆU SUẤT LÂM SÀNG (6 THÁNG QUA)",
-      "kpiHeaders": "Chỉ số hiệu suất,Tỷ lệ / Giá trị",
-      "secDiagnoses": "3. TOP 5 CHẨN ĐOÁN PHỔ BIẾN (MÃ ICD-10)",
-      "diagnosesHeaders": "Hạng,Tên bệnh,Mã bệnh (ICD-10),Số ca",
-      "secServices": "4. TOP 5 DỊCH VỤ THỰC HIỆN NHIỀU NHẤT",
-      "serviceHeaders": "Hạng,Tên dịch vụ,Số ca hoàn thành",
-      "fileName": "Bao_cao_thong_ke_bac_si"
+      "secSummary": "1. TỔNG QUAN",
+      "value": "Giá trị",
+      "change": "So với kỳ trước",
+      "figure": "Chỉ số",
+      "secFigures": "2. CHỈ SỐ CHUYÊN MÔN (6 THÁNG GẦN NHẤT)",
+      "secDiagnoses": "3. CHẨN ĐOÁN NHIỀU NHẤT",
+      "rank": "Hạng",
+      "diagnosis": "Tên bệnh",
+      "code": "Mã ICD-10",
+      "cases": "Số ca",
+      "secServices": "4. DỊCH VỤ DÙNG NHIỀU NHẤT",
+      "service": "Dịch vụ",
+      "fileName": "Thong_ke_bac_si"
     },
     "minutes": "{count} phút"
   }

@@ -1,0 +1,83 @@
+{
+  "title": "Reports",
+  "paper": "Revenue report",
+  "span": "{from} to {to}",
+  "untilNow": "today up to {time}",
+  "period": "Period",
+  "periods": {
+    "TODAY": "Today",
+    "YESTERDAY": "Yesterday",
+    "WEEK": "Last 7 days",
+    "MONTH": "This month",
+    "LAST_MONTH": "Last month",
+    "YEAR": "This year",
+    "CUSTOM": "Choose dates"
+  },
+  "from": "From",
+  "to": "To",
+  "order": "The first date has to come before the last.",
+  "print": "Print",
+  "file": "Export to Excel",
+  "exported": "File exported",
+  "figures": {
+    "net": "Net revenue",
+    "visits": "Visits",
+    "average": "Average per visit",
+    "discount": "Discounts given"
+  },
+  "delta": {
+    "up": "Up {percent}% on the period before",
+    "down": "Down {percent}% on the period before",
+    "same": "Same as the period before",
+    "ofPrice": "{percent}% of the full price"
+  },
+  "chart": {
+    "day": "Net revenue by day",
+    "month": "Net revenue by month",
+    "label": "Chart of net revenue. All numbers are in the table below",
+    "visits": "{count, plural, one {# visit} other {# visits}}"
+  },
+  "views": "Report view",
+  "tabs": {
+    "days": "By day",
+    "months": "By month",
+    "doctors": "By doctor",
+    "services": "By service",
+    "methods": "By payment"
+  },
+  "columns": {
+    "day": "Day",
+    "month": "Month",
+    "doctor": "Doctor",
+    "service": "Service",
+    "method": "Method",
+    "kind": "Group",
+    "visits": "Visits",
+    "count": "Times",
+    "payments": "Items",
+    "consultation": "Consultations",
+    "services": "Services",
+    "ordered": "Services ordered",
+    "medicine": "Medicine",
+    "other": "Other",
+    "discount": "Discounts",
+    "refunded": "Refunded",
+    "net": "Net",
+    "share": "Share"
+  },
+  "total": "Total",
+  "without": {
+    "MEDICINE": "Medicine, not counted by doctor",
+    "OTHER": "Other charges, without a doctor"
+  },
+  "kinds": {
+    "CONSULTATION": "Consultation",
+    "SERVICE": "Test",
+    "PROCEDURE": "Procedure",
+    "MEDICINE": "Medicine",
+    "OTHER": "Other"
+  },
+  "none": "Nothing was collected in this period.",
+  "before": "The period before is {from} to {to}.",
+  "note": "Refunds are taken off every column, on the day they were paid back."
+}

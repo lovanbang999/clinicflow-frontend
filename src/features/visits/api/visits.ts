@@ -209,8 +209,6 @@ export const visitsApi = {
   // Vital signs and allergies
   saveVitals: (id: string, input: Vitals & { confirmed?: boolean }) =>
     send('put', `${visit(id)}/vitals`, input),
-  allergies: (patientId: string) =>
-    dataOf<PatientAllergies>(apiClient.get(`patients/${patientId}/allergies`)),
   saveAllergies: (patientId: string, dto: SaveAllergiesDto) =>
     dataOf<PatientAllergies>(apiClient.put(`patients/${patientId}/allergies`, dto)),
 
@@ -231,7 +229,6 @@ export const visitsApi = {
   replacePrescription: (id: string, input: PrescriptionInput & { reason: string }) =>
     send('post', `${visit(id)}/prescription/replace`, input),
   gaps: (id: string) => dataOf<RecordGaps>(apiClient.get(`${visit(id)}/missing`)),
-  missing: async (id: string): Promise<RequiredField[]> => (await visitsApi.gaps(id)).required,
   /** Locks the record. Changes after this are addenda. */
   sign: (id: string, input: { emergencyTransfer?: boolean } = {}) =>
     send('post', `${visit(id)}/sign`, input),
@@ -253,7 +250,6 @@ export const visitsApi = {
     dataOf<{ receiptId: string; visit: VisitDetail }>(apiClient.post(`${visit(id)}/receipts`, input)),
   refund: (id: string, input: MoneyInput) =>
     dataOf<{ receiptId: string; visit: VisitDetail }>(apiClient.post(`${visit(id)}/refunds`, input)),
-  closeWithDebt: (id: string) => send('post', `${visit(id)}/close-with-debt`),
   discount: (id: string, input: { percent: number; reason: DiscountReason }) =>
     send('put', `${visit(id)}/discount`, input),
   askDiscount: (id: string, input: { percent: number; reason: DiscountReason; note?: string }) =>

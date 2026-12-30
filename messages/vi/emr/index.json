@@ -1,7 +1,6 @@
 {
   "visit": {
     "loading": "Đang tải hồ sơ khám...",
-    "backToExam": "Quay lại Khám",
     "timeline": {
       "noDiagnosis": "Chưa có chẩn đoán xác định",
       "doctor": "Bác sĩ",
@@ -11,12 +10,10 @@
       "pulse": "Mạch",
       "temp": "Nhiệt độ"
     },
-    "generalExam": "Khám tổng quát",
     "shared": {
       "back": "Quay lại",
       "readOnly": "CHẾ ĐỘ XEM"
     },
-    "unlockTitle": "Hoàn tất bước trước để mở khoá",
     "tabLabels": {
       "symptoms": "Triệu chứng",
       "services": "Chỉ định thủ thuật",
@@ -378,7 +375,6 @@
       },
       "unknownService": "Dịch vụ khác"
     },
-    "historyTabButton": "Lịch sử khám",
     "rightPanel": {
       "statusTitle": "Trạng thái lượt khám",
       "workflow": {
@@ -470,7 +466,6 @@
     "patientInfo": {
       "yearsOld": "tuổi"
     },
-    "pageTitle": "Khám bệnh",
     "servicesTab": {
       "statuses": {
         "pendingPayment": "Chờ thanh toán",
@@ -909,79 +904,26 @@
     }
   },
   "history": {
-    "title": "Lịch sử khám ({count})",
-    "loading": "Đang tải lịch sử...",
-    "empty": "Chưa có dữ liệu lịch sử khám",
-    "noRecord": "Chưa có chẩn đoán",
-    "completed": "Hoàn thành",
-    "dateColumn": "Ngày\nKhám",
-    "rxLabel": "thuốc",
     "generalVisit": "Khám tổng quát / Tư vấn",
-    "detail": {
-      "title": "Chi tiết lần khám",
-      "info": "Thông tin khám",
-      "doctor": "Bác sĩ",
-      "service": "Dịch vụ khám",
-      "date": "Ngày khám",
-      "reason": "Lý do khám",
-      "symptoms": "Triệu chứng & Lâm sàng",
-      "chiefComplaint": "Lý do khám chính",
-      "clinicalFindings": "Kết quả thăm khám",
-      "vitals": "Sinh hiệu",
-      "vitalBP": "Huyết áp",
-      "vitalHR": "Mạch",
-      "vitalTemp": "Nhiệt độ",
-      "vitalWeight": "Cân nặng",
-      "vitalHeight": "Chiều cao",
-      "labOrders": "Cận lâm sàng ({count})",
-      "labDone": "Đã có KQ",
-      "labPending": "Chờ KQ",
-      "abnormal": "Bất thường",
-      "viewImage": "Xem ảnh kết quả",
-      "viewFile": "Xem file kết quả",
-      "diagnosis": "Chẩn đoán",
-      "treatmentPlan": "Hướng điều trị",
-      "followUp": "Tái khám",
-      "prescription": "Đơn thuốc ({count} loại)",
-      "rxDosage": "Liều",
-      "rxFrequency": "Tần suất",
-      "rxDays": "ngày",
-      "rxQty": "SL",
-      "noDetailYet": "Chưa có thông tin chi tiết cho lần khám này"
-    },
     "timeline": {
       "booking": "Đặt lịch",
-      "bookingOffline": "Trực tiếp",
-      "bookingOnline": "Đặt lịch Online",
+      "walkIn": "Đến không hẹn trước",
       "checkIn": "Check-in",
       "checkInDesc": "Check-in tại quầy Lễ tân",
       "symptoms": "Triệu chứng & Sinh hiệu",
-      "services": "Chỉ định dịch vụ",
       "laboratory": "Kết quả Xét nghiệm & CĐHA",
       "diagnosis": "Chẩn đoán",
       "prescription": "Kê đơn thuốc",
-      "btnViewProfile": "Xem hồ sơ",
-      "btnViewFile": "Xem file/ảnh",
-      "vitals": {
-        "hr": "Mạch: {value} bpm",
-        "bp": "HA: {value}",
-        "temp": "Nhiệt độ: {value}°C",
-        "spo2": "SpO2: {value}%"
-      },
       "completed": "Hoàn thành",
-      "pending": "Chờ kết quả",
       "cancelled": "Đã huỷ",
       "noPrescription": "Không có thông tin kê đơn",
       "noDiagnosis": "Chưa có chẩn đoán xác định",
-      "loadError": "Không thể tải hồ sơ y tế",
-      "transactionEnded": "Giao dịch kết thúc",
+      "leftEarly": "Bỏ về",
+      "inProgress": "Đang khám",
       "reasonForVisit": "Lý do khám",
       "serviceDone": "Đã xong",
       "servicePending": "Đang đợi",
-      "modalTitle": "Hồ sơ y tế bệnh nhân",
-      "modalDesc": "Xem chi tiết hồ sơ sức khỏe và lịch sử khám. Click vào từng lần khám để xem chi tiết timeline.",
       "bloodType": "Nhóm máu",
-      "nationalId": "CCCD/CMND",
       "allergyPrefix": "DỊ ỨNG: ",
       "historyListTitle": "Lịch sử khám bệnh",
       "visitCountPostFix": "lần",
@@ -1025,145 +967,6 @@
       "previous": "Trang trước",
       "next": "Trang sau"
     }
-  },
-  "lab": {
-    "createOrder": "Tạo chỉ định mới",
-    "testName": "Tên XN / Dịch vụ (*)",
-    "testNamePlaceholder": "VD: Siêu âm tuyến giáp...",
-    "selectService": "-- Chọn dịch vụ xét nghiệm/CLS --",
-    "customService": "Khác (Nhập tên xét nghiệm thủ công)",
-    "description": "Lưu ý / Mô tả",
-    "descriptionPlaceholder": "VD: Kiểm tra kỹ thùy trái...",
-    "submitBtn": "Chỉ định",
-    "listTitle": "Danh sách đã chỉ định ({count})",
-    "emptyList": "Chưa có chỉ định cận lâm sàng nào.",
-    "listTitleShort": "Chỉ định xét nghiệm & kỹ thuật",
-    "group1": "Nhóm 1: Kỹ thuật viên thực hiện",
-    "paymentReminder": "Kỹ thuật viên sẽ nhận lệnh tự động sau khi bệnh nhân thanh toán tại quầy lễ tân. Kết quả sẽ tự động thông báo cho bác sĩ khi Lab hoàn tất.",
-    "fallbackCategory": "Dịch vụ khác",
-    "add": "Thêm",
-    "draft": "Chưa lưu",
-    "discard": "Bỏ nháp",
-    "countUnit": "xét nghiệm",
-    "totalFee": "Tổng phí:",
-    "cantDelete": "Không thể xóa: đã thanh toán hoặc đang thực hiện",
-    "toasts": {
-      "deleteSuccess": "Đã xóa xét nghiệm",
-      "deleteError": "Chỉ được xóa khi xét nghiệm chưa được thanh toán"
-    },
-    "status": {
-      "pending": "Chờ thanh toán",
-      "paid": "Đã thanh toán (Sẵn sàng)",
-      "inProgress": "Đang thực hiện",
-      "completed": "Đã có kết quả",
-      "cancelled": "Đã hủy"
-    },
-    "deleteAction": "Hủy chỉ định",
-    "autoAssign": "Tự động phân công",
-    "loadingTechnicians": "Đang tải...",
-    "noTechnicians": "Không có kỹ thuật viên phù hợp",
-    "technician": "Kỹ thuật viên"
-  },
-  "prescription": {
-    "title": "Đơn thuốc",
-    "addMedicine": "Thêm thuốc",
-    "emptyList": "Chưa có đơn thuốc nào được kê. Bấm \"Thêm thuốc\" để bắt đầu.",
-    "deleteAction": "Xóa thuốc",
-    "medicineName": "Tên thuốc (*)",
-    "medicinePlaceholder": "VD: Paracetamol 500mg",
-    "dosage": "Liều dùng (*)",
-    "dosagePlaceholder": "VD: 1 viên",
-    "frequency": "Tần suất (*)",
-    "frequencyPlaceholder": "VD: Sáng 1, Tối 1",
-    "durationDays": "Số ngày",
-    "durationPlaceholder": "Ngày",
-    "quantity": "SL (*)",
-    "quantityPlaceholder": "SL",
-    "unit": "ĐVT (*)",
-    "unitPlaceholder": "Viên",
-    "instructionsPlaceholder": "Ghi chú thêm (VD: Uống sau ăn no)...",
-    "printBtn": "In đơn thuốc",
-    "printTitle": "ĐƠN THUỐC",
-    "confirmBtn": "Xác nhận thêm",
-    "editAction": "Sửa"
-  },
-  "form": {
-    "title": "Kết quả tư vấn",
-    "chiefComplaint": "Lý do khám (Triệu chứng chính)",
-    "clinicalFindings": "Kết quả & Phát hiện lâm sàng",
-    "diagnosis": "Chẩn đoán (Mã ICD-10)",
-    "treatmentPlan": "Phác đồ điều trị / Đơn thuốc",
-    "followUpDate": "Ngày tái khám",
-    "placeholders": {
-      "chiefComplaint": "Bệnh nhân có triệu chứng...",
-      "clinicalFindings": "Dấu hiệu sinh tồn ổn định. Họng đỏ nhẹ...",
-      "diagnosis": "Tìm mã ICD-10... VD: J00",
-      "treatmentPlan": "Nghỉ ngơi, uống nhiều nước, Paracetamol 500mg...",
-      "doctorNotes": "Ghi chú cho bác sĩ...",
-      "selectDate": "Chọn ngày..."
-    },
-    "actions": {
-      "saveDraft": "Lưu nháp",
-      "finishVisit": "Hoàn tất & Xuất hóa đơn",
-      "callNext": "Gọi bệnh nhân tiếp theo",
-      "print": "In",
-      "share": "Chia sẻ",
-      "finishAndNext": "Hoàn tất & Gọi tiếp"
-    },
-    "sections": {
-      "clinicalExam": "Khám lâm sàng",
-      "instructionsNotes": "Hướng dẫn & Ghi chú",
-      "diagnosis": "Chẩn đoán",
-      "followUp": "Hẹn tái khám"
-    },
-    "fields": {
-      "chiefComplaint": "Lý do khám & Triệu chứng",
-      "clinicalFindings": "Kết quả lâm sàng",
-      "treatmentPlan": "Hướng dẫn điều trị",
-      "internalNotes": "Ghi chú nội bộ",
-      "icd10": "Mã ICD-10",
-      "confirmedDiagnosis": "Chẩn đoán xác định",
-      "appointmentDate": "Ngày hẹn"
-    },
-    "labels": {
-      "diagnosisTemplate": "Mẫu chẩn đoán",
-      "lastVisit": "Lần khám cuối ({date}): {diagnosis}",
-      "days7": "7 Ngày",
-      "days14": "14 Ngày",
-      "days30": "30 Ngày"
-    },
-    "messages": {
-      "visitCompleted": "Hoàn tất ca khám thành công!",
-      "savedDraft": "Đã lưu bản nháp!",
-      "saveError": "Lỗi khi lưu hồ sơ y tế.",
-      "noHistoryMsg": "Bệnh nhân hiện chưa có lịch sử khám bệnh trên hệ thống.",
-      "pharmacyInvoiceCreated": "Đã tạo hóa đơn nhà thuốc",
-      "pharmacyInvoiceDesc": "Hệ thống đã tự động tạo hóa đơn nhà thuốc cho đơn thuốc này. Lễ tân cần thu tiền từ bệnh nhân."
-    }
-  },
-  "shared": {
-    "status": {
-      "pending": "Chờ thực hiện",
-      "inProgress": "Đang thực hiện",
-      "completed": "Có kết quả",
-      "cancelled": "Đã huỷ"
-    },
-    "remove": "Xoá",
-    "abnormal": "Bất thường",
-    "emptyResult": "Kết quả chưa có nội dung văn bản",
-    "viewFile": "Xem file kết quả",
-    "back": "Quay lại"
-  },
-  "patientInfo": {
-    "noData": "Chưa chọn bệnh nhân",
-    "yearsOld": "tuổi",
-    "medicalHistory": "Tiền sử bệnh lý",
-    "allergies": "Dị ứng nổi bật",
-    "noneReported": "Chưa ghi nhận",
-    "chronicConditions": "Bệnh mãn tính",
-    "recentVisits": "Các lần khám gần đây",
-    "noRecentVisits": "Chưa có dữ liệu khám",
-    "dr": "BS."
   },
   "recorded": {
     "normal": "Bình thường",

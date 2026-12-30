@@ -65,7 +65,6 @@
   "date": "Date",
   "service": "Service",
   "total": "Total",
-  "otherServices": "and {count} other services",
   "status": {
     "label": "Status",
     "paid": "Paid",
@@ -74,7 +73,6 @@
     "cancelled": "Cancelled"
   },
   "invoiceTypes": {
-    "label": "Invoice Type",
     "all": "All Types",
     "consultation": "Consultation & Exam",
     "service": "Labs & Services",
@@ -116,14 +114,9 @@
   },
   "billingHistory": "Billing History",
   "settingsSubtitle": "Configure your account and customize your application interface",
-  "appearance": "Appearance",
-  "darkMode": "Dark Mode",
-  "darkModeDesc": "Enable for a better viewing experience in low-light environments",
-  "lightModeDesc": "Enable for a better viewing experience in bright environments",
   "language": "Language",
   "security": "Security",
   "changePassword": "Change Password",
-  "changePasswordDesc": "Update your password to protect your account",
   "defaults": {
     "serviceName": "General Consultation",
     "doctorName": "Available Doctor"
@@ -134,9 +127,7 @@
     "noHistory": "No medical history yet",
     "emptyTitle": "No data yet",
     "emptyDesc": "Your visit information will appear here once completed",
-    "generalVisit": "General Consultation",
     "completed": "Completed",
-    "doctorLabel": "Assigned Doctor:",
     "filters": {
       "all": "All",
       "completed": "Completed",

@@ -1,5 +1,5 @@
 import { apiClient } from '@/lib/api/client';
-import { Service, CreateServiceDto, UpdateServiceDto, ApiResponse } from '@/types';
+import { Service, ApiResponse } from '@/types';
 
 export const servicesApi = {
   // Get all services
@@ -22,28 +22,5 @@ export const servicesApi = {
       throw new Error('Service not found');
     }
     return response.data.data;
-  },
-
-  // Create service (admin)
-  create: async (data: CreateServiceDto): Promise<Service> => {
-    const response = await apiClient.post<ApiResponse<Service>>('/services', data);
-    if (!response.data.data) {
-      throw new Error('Failed to create service');
-    }
-    return response.data.data;
-  },
-
-  // Update service (admin)
-  update: async (id: string, data: UpdateServiceDto): Promise<Service> => {
-    const response = await apiClient.patch<ApiResponse<Service>>(`/services/${id}`, data);
-    if (!response.data.data) {
-      throw new Error('Failed to update service');
-    }
-    return response.data.data;
-  },
-
-  // Delete service - soft delete (admin)
-  delete: async (id: string): Promise<void> => {
-    await apiClient.delete(`/services/${id}`);
   },
 };

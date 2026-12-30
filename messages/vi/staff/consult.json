@@ -152,7 +152,6 @@
     "interactionReason": "Vì sao vẫn dùng chung?",
     "despite": "Kê dù có cảnh báo: {reason}",
     "interaction": "{one} và {other}: {effect}",
-    "saved": "Đã lưu đơn thuốc",
     "removed": "Đã bỏ {name}",
     "remove": "Bỏ {name}",
     "edit": "Sửa {name}",
@@ -213,7 +212,6 @@
     },
     "companion": "Người đi cùng",
     "contact": "Người đã liên hệ ở nơi nhận",
-    "saved": "Đã lưu giấy chuyển",
     "ownWithEmergency": "Cấp cứu thì phải có xe cấp cứu."
   },
   "check": {
@@ -269,8 +267,6 @@
     "after": "Ký xong chỉ được bổ sung hoặc đính chính, không sửa phần đã ký.",
     "done": "Đã ký bệnh án",
     "missing": "Còn thiếu: {list}.",
-    "saveFirst": "Phần vừa ghi chưa lưu được.",
-    "medicines": "Đơn thuốc: {list}",
     "report": "Phải báo trạm y tế trong 24 giờ: {list}.",
     "signer": "Người ký: {name}"
   },

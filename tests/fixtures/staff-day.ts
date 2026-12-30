@@ -1,6 +1,8 @@
 import type { Page } from '@playwright/test';
 import type { StaffRole } from '../../src/lib/auth/permissions';
-import day from './staff-day.json';
+import doctorDay from './doctor-day.json';
+import management from './management-day.json';
+import staffDay from './staff-day.json';
 import { signInAs } from './signed-in';
 
 export interface Sent {
@@ -8,6 +10,8 @@ export interface Sent {
   path: string;
   body: Record<string, unknown>;
 }
+
+const day = { ...staffDay, ...management, ...doctorDay };
 
 /** The moment the demo day was recorded, so waiting times and "today" stay right. */
 const NOW = new Date('2026-12-30T11:20:00Z');
@@ -48,7 +52,7 @@ export async function openStaffScreen(
     const refusal = refuse[place.split('/').pop() ?? ''];
     if (refusal) return route.fulfill({ status: 422, json: { statusCode: 422, ...refusal }, headers });
     const visit = /^\/visits\/[^/]+/.exec(place)?.[0] ?? '';
-    return route.fulfill({ json: { data: answers[visit] ?? {} }, headers });
+    return route.fulfill({ json: { data: answers[`${request.method()} ${place}`] ?? answers[visit] ?? {} }, headers });
   });
   await signInAs(page, role);
   await page.goto(`/vi${path}`);

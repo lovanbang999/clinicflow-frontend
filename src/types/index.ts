@@ -9,7 +9,6 @@ export * from './dashboard';
 export * from './user';
 export * from './admin-users';
 export * from './admin-patients';
-export * from './admin-schedule';
 export * from './visit';
 
 // Common API types

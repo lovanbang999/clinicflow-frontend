@@ -29,7 +29,7 @@ function targetsOf({ code, metadata = {} }: Told): string[] {
     case 'DIRECT_SERVICES_TO_BILL':
       return ['/staff/cashier'];
     case 'DISCOUNT_REQUESTED':
-      return ['/staff/approvals'];
+      return ['/staff/overview'];
     case 'MEDICINE_RECALLED':
       return ['/staff/pharmacy'];
     case 'REQUEST_NEW':
@@ -39,15 +39,18 @@ function targetsOf({ code, metadata = {} }: Told): string[] {
     case 'BOOKING_STATUS_DESK':
     case 'BOOKING_CANCELLED_DESK':
       return ['/staff/calendar'];
+    case 'LEAVE_REQUESTED':
+      return ['/staff/overview', '/staff/schedule'];
     case 'OFF_DAY_REQUESTED':
     case 'OFF_DAY_APPROVED':
     case 'OFF_DAY_REJECTED':
-    case 'LEAVE_REQUESTED':
     case 'LEAVE_APPROVED':
     case 'LEAVE_REFUSED':
       return ['/staff/schedule'];
     case 'EMERGENCY_OPENED_LEAD':
-      return ['/staff/emergency-review'];
+      return ['/staff/review'];
+    case 'DISEASE_DUE':
+      return ['/staff/report'];
     case 'INCIDENT_SEVERE':
       return ['/staff/incidents'];
     default:

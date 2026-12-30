@@ -1,10 +1,13 @@
 import { apiClient } from '@/lib/api/client';
 import { ApiResponse } from '@/types';
 
+export const ROOM_TYPES = ['CONSULTATION', 'ULTRASOUND', 'PROCEDURE', 'LAB', 'WAITING'] as const;
+export type RoomType = (typeof ROOM_TYPES)[number];
+
 export interface AdminRoom {
   id: string;
   name: string;
-  type: string;
+  type: RoomType;
   floor?: string | null;
   capacity: number;
   notes?: string | null;
@@ -30,7 +33,7 @@ export interface AdminRoomFilters {
 
 export interface CreateRoomDto {
   name: string;
-  type?: string;
+  type?: RoomType;
   floor?: string;
   capacity?: number;
   notes?: string;

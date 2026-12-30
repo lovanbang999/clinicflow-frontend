@@ -1,16 +1,13 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuthStore } from '@/lib/store/authStore';
 import { useProfile } from '@/features/auth/hooks/useProfile';
-import { adminDoctorsApi } from '@/features/doctors/api/admin-doctors';
 import { toast } from 'sonner';
-import { UserCircleIcon, CameraIcon, LockSimpleIcon, StethoscopeIcon } from '@phosphor-icons/react';
+import { UserCircleIcon, CameraIcon, LockSimpleIcon } from '@phosphor-icons/react';
 import { PersonalInfoTab } from '@/features/doctors/components/settings/PersonalInfoTab';
-import { ProfessionalTab } from '@/features/doctors/components/settings/ProfessionalTab';
 import { SecurityTab } from '@/features/doctors/components/settings/SecurityTab';
-import { usePermissions } from '@/lib/auth/usePermissions';
 import { useDoctorName } from '@/hooks/useDoctorName';
 
 export default function DoctorSettingsPage() {
@@ -18,12 +15,9 @@ export default function DoctorSettingsPage() {
   const doctorName = useDoctorName();
   const tIcon = useTranslations('ui.iconButtons');
   const t = useTranslations('doctorSettings');
-  const tProf = useTranslations('doctorSettings.professional');
   const tSec = useTranslations('doctorSettings.security');
   
   const { user } = useAuthStore();
-  // The public profile is kept by the clinic owner
-  const canEditProfile = usePermissions()('staff.manage');
   const { updateProfile, uploadAvatar, changePassword, isLoading } = useProfile();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -35,32 +29,13 @@ export default function DoctorSettingsPage() {
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [savingProfile, setSavingProfile] = useState(false);
 
-  // Doctor Profile
-  const [bio, setBio] = useState('');
-  const [specialties, setSpecialties] = useState<string[]>([]);
-  const [qualifications, setQualifications] = useState<string[]>([]);
-  const [yearsOfExperience, setYearsOfExperience] = useState('');
-  const [newQual, setNewQual] = useState('');
-  const [saveProfileLoading, setSaveProfileLoading] = useState(false);
-
   // Password
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [savingPassword, setSavingPassword] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<'info' | 'professional' | 'security'>('info');
-
-  // Populate doctor profile fields from user data
-  useEffect(() => {
-    if (user?.doctorProfile) {
-      const p = user.doctorProfile;
-      setBio(p.bio ?? '');
-      setSpecialties(p.specialties ?? []);
-      setQualifications(p.qualifications ?? []);
-      setYearsOfExperience(p.yearsOfExperience != null ? String(p.yearsOfExperience) : '');
-    }
-  }, [user]);
+  const [activeTab, setActiveTab] = useState<'info' | 'security'>('info');
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -82,24 +57,6 @@ export default function DoctorSettingsPage() {
     }
   };
 
-  const handleSaveProfessional = async () => {
-    if (!user?.id) return;
-    setSaveProfileLoading(true);
-    try {
-      await adminDoctorsApi.updateDoctorProfile(user.id, {
-        bio: bio || undefined,
-        specialties,
-        qualifications,
-        yearsOfExperience: yearsOfExperience ? parseInt(yearsOfExperience, 10) : undefined,
-      });
-      toast.success(tProf('successToast'));
-    } catch {
-      toast.error(tProf('errorToast'));
-    } finally {
-      setSaveProfileLoading(false);
-    }
-  };
-
   const handleChangePassword = async () => {
     if (newPassword !== confirmPassword) {
       toast.error(tSec('passwordMismatch'));
@@ -118,22 +75,7 @@ export default function DoctorSettingsPage() {
     }
   };
 
-  const toggleSpecialty = (sp: string) => {
-    setSpecialties((prev) =>
-      prev.includes(sp) ? prev.filter((s) => s !== sp) : [...prev, sp]
-    );
-  };
-
-  const addQualification = () => {
-    if (!newQual.trim()) return;
-    setQualifications((prev) => [...prev, newQual.trim()]);
-    setNewQual('');
-  };
-
-  const removeQualification = (idx: number) => {
-    setQualifications((prev) => prev.filter((_, i) => i !== idx));
-  };
-
+  const specialties = user?.doctorProfile?.specialties ?? [];
   const displayAvatar = avatarPreview ?? user?.avatar ?? null;
   const initials = (user?.fullName ?? 'BS')
     .split(' ')
@@ -208,11 +150,12 @@ export default function DoctorSettingsPage() {
       <div className="flex gap-1 bg-muted p-1 rounded-xl">
         {([
           { id: 'info', label: t('tabs.personalInfo'), icon: UserCircleIcon },
-          { id: 'professional', label: t('tabs.professionalProfile'), icon: StethoscopeIcon },
           { id: 'security', label: t('tabs.security'), icon: LockSimpleIcon },
-        ] as const).filter(({ id }) => id !== 'professional' || canEditProfile).map(({ id, label, icon: Icon }) => (
+        ] as const).map(({ id, label, icon: Icon }) => (
           <button
             key={id}
+            aria-label={label}
+            aria-pressed={activeTab === id}
             onClick={() => setActiveTab(id)}
             className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
               activeTab === id
@@ -236,24 +179,6 @@ export default function DoctorSettingsPage() {
           onSave={handleSavePersonal}
           savingProfile={savingProfile}
           isLoading={isLoading}
-        />
-      )}
-
-      {activeTab === 'professional' && (
-        <ProfessionalTab
-          specialties={specialties}
-          toggleSpecialty={toggleSpecialty}
-          yearsOfExperience={yearsOfExperience}
-          setYearsOfExperience={setYearsOfExperience}
-          qualifications={qualifications}
-          removeQualification={removeQualification}
-          newQual={newQual}
-          setNewQual={setNewQual}
-          addQualification={addQualification}
-          bio={bio}
-          setBio={setBio}
-          onSave={handleSaveProfessional}
-          saveProfileLoading={saveProfileLoading}
         />
       )}
 

@@ -65,7 +65,6 @@
   "date": "Ngày tạo",
   "service": "Dịch vụ",
   "total": "Tổng tiền",
-  "otherServices": "và {count} dịch vụ khác",
   "status": {
     "label": "Trạng thái",
     "paid": "Đã thanh toán",
@@ -74,7 +73,6 @@
     "cancelled": "Đã hủy"
   },
   "invoiceTypes": {
-    "label": "Loại hóa đơn",
     "all": "Tất cả loại",
     "consultation": "Khám & Tư vấn",
     "service": "Xét nghiệm & Dịch vụ",
@@ -116,14 +114,9 @@
   },
   "billingHistory": "Lịch sử thanh toán",
   "settingsSubtitle": "Cấu hình tài khoản và tùy chỉnh giao diện ứng dụng của bạn",
-  "appearance": "Giao diện",
-  "darkMode": "Chế độ tối",
-  "darkModeDesc": "Bật để có trải nghiệm xem tốt hơn trong môi trường thiếu sáng",
-  "lightModeDesc": "Bật để có trải nghiệm xem tốt hơn trong môi trường đủ sáng",
   "language": "Ngôn ngữ",
   "security": "Bảo mật",
   "changePassword": "Thay đổi mật khẩu",
-  "changePasswordDesc": "Cập nhật mật khẩu để bảo vệ tài khoản của bạn",
   "defaults": {
     "serviceName": "Khám tổng quát",
     "doctorName": "Bác sĩ trực"
@@ -134,9 +127,7 @@
     "noHistory": "Bạn chưa có lịch sử khám nào",
     "emptyTitle": "Chưa có dữ liệu",
     "emptyDesc": "Thông tin các lần khám của bạn sẽ xuất hiện tại đây sau khi hoàn tất",
-    "generalVisit": "Khám tổng quát",
     "completed": "Hoàn tất",
-    "doctorLabel": "Bác sĩ phụ trách:",
     "filters": {
       "all": "Tất cả",
       "completed": "Hoàn thành",

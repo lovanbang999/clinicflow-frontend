@@ -102,6 +102,8 @@ const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'disease.report',
     'emergency.review',
     'audit.read',
+    'compliance.read',
+    'privacy.manage',
   ],
   OWNER: [
     'account.self',
@@ -114,6 +116,7 @@ const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'discount.approve',
     'cash.receive',
     'incident.report',
+    'compliance.read',
     'report.revenue',
   ],
 };
