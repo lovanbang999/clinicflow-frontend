@@ -15,11 +15,6 @@ export interface DiseaseItem {
   count: number;
 }
 
-export interface SpendingData {
-  total: number;
-  thisYear: number;
-}
-
 /** How a visit or an appointment ended. */
 export interface EndingItem {
   status: 'COMPLETED' | 'LEFT_EARLY' | 'CANCELLED' | 'NO_SHOW';
@@ -83,19 +78,6 @@ export interface ClinicalFigures {
 }
 
 export const analyticsApi = {
-  // Patient
-  getPatientVisitTrend: async (): Promise<MonthlyTrendItem[]> => {
-    const res = await apiClient.get('/analytics/patient/me/visit-trend');
-    return res.data.data;
-  },
-  getPatientTopDiseases: async (): Promise<DiseaseItem[]> => {
-    const res = await apiClient.get('/analytics/patient/me/top-diseases');
-    return res.data.data;
-  },
-  getPatientTotalSpending: async (): Promise<SpendingData> => {
-    const res = await apiClient.get('/analytics/patient/me/total-spending');
-    return res.data.data;
-  },
 
   // Doctor
   getDoctorTopDiagnoses: async (): Promise<DiseaseItem[]> => {

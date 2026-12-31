@@ -1,5 +1,5 @@
 import { apiClient } from '@/lib/api/client';
-import { TimeSlot, AvailableSlotsQuery, SmartSuggestion, SmartSuggestionsQuery, WorkingHours } from '@/types';
+import { TimeSlot, AvailableSlotsQuery, WorkingHours } from '@/types';
 
 export const schedulesApi = {
   // Get available time slots
@@ -23,12 +23,6 @@ export const schedulesApi = {
       bookedCount: slot.bookedCount,
       maxSlots: slot.maxSlots,
     }));
-  },
-
-  // Get smart suggestions
-  getSmartSuggestions: async (params: SmartSuggestionsQuery): Promise<SmartSuggestion[]> => {
-    const response = await apiClient.get<{ success: boolean; data: { suggestions: SmartSuggestion[]; totalFound: number } }>('/suggestions/smart', { params });
-    return response.data.data.suggestions || [];
   },
 
   // Bulk update working hours

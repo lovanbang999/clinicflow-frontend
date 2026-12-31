@@ -31,7 +31,7 @@ Phân hệ Frontend đóng vai trò là cổng giao tiếp trực tiếp của n
 Hệ thống sử dụng các thư viện và công nghệ hiện đại, bám sát xu hướng phát triển web chuyên nghiệp:
 
 ### Khung làm việc & Thư viện UI
-- **Khung chính (Core):** [Next.js (v16.1.0)](https://nextjs.org/) với kiến trúc **App Router** hiện đại.
+- **Khung chính (Core):** [Next.js (v16.5.3)](https://nextjs.org/) với kiến trúc **App Router** hiện đại.
 - **Thư viện hiển thị:** [React (v19.2.3)](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/).
 - **CSS Framework:** [Tailwind CSS (v4.x)](https://tailwindcss.com/) - Thiết kế giao diện CSS-first tốc độ cao.
 - **Thư viện thành phần (Component Library):** [shadcn/ui](https://ui.shadcn.com/) kết hợp [Radix UI](https://www.radix-ui.com/) cung cấp các thành phần giao diện chuẩn ARIA cho người khuyết tật.

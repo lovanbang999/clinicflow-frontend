@@ -77,7 +77,7 @@ function BookForm({ options, people: known, followUp, asked }: Start & { asked: 
     const days = options.doctors.find(({ id }) => id === doctorId)?.days;
     return days?.some((day) => day.isOpen && day.date === asked.date) ? asked.date! : '';
   });
-  const [startTime, setStartTime] = useState('');
+  const [startTime, setStartTime] = useState(date && personId ? (asked.startTime ?? '') : '');
   const [reason, setReason] = useState(followUp ? t('followUpReason') : '');
   const [version, setVersion] = useState(0);
   const { hold, letGo, forget } = useHeldTime();
@@ -99,19 +99,21 @@ function BookForm({ options, people: known, followUp, asked }: Start & { asked: 
     letGo();
     setStartTime('');
   };
-  const pickTime = (time: string) => {
-    setStartTime(time);
+  const holdTime = (time: string) =>
     void run(() => hold({ patientProfileId: personId, doctorId, date, startTime: time }), {
       onError: () => {
         setStartTime('');
         setVersion((now) => now + 1);
       },
     });
+  const pickTime = (time: string) => {
+    setStartTime(time);
+    holdTime(time);
   };
 
   // Kept for them from the start, or said to be gone
   useEffect(() => {
-    if (asked.startTime && date && personId) pickTime(asked.startTime);
+    if (startTime) holdTime(startTime);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

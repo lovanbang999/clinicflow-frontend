@@ -80,6 +80,11 @@ const nextConfig: NextConfig = {
       permanent: false,
     })),
   output: 'standalone',
+  // Development only: the browser tests open the site by this address
+  allowedDevOrigins: ['127.0.0.1'],
+  // Otherwise `next dev` writes an AGENTS.md into the project
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   reactCompiler: true,
   images: {
     unoptimized: process.env.PLAYWRIGHT_TEST === 'true',

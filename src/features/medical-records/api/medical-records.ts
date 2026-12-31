@@ -1,6 +1,5 @@
 import { apiClient } from '@/lib/api/client';
 import type { BoardVisit } from '@/types';
-import { type SpecialistFindings } from '@/features/lab/types/specialist-findings.types';
 
 export interface PatientMedicalProfile {
   id: string;
@@ -129,71 +128,6 @@ export interface MedicineResponse {
   notes?: string | null;
 }
 
-export type ServiceOrderStatus = 'PENDING' | 'PAID' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
-
-export interface VisitServiceOrder {
-  id: string;
-  medicalRecordId: string;
-  serviceId: string;
-  bookingId: string;
-  patientProfileId: string;
-  status: ServiceOrderStatus;
-  orderedBy: string;
-  performedBy?: string;
-  performer?: { id: string; fullName: string };
-  resultText?: string;
-  resultFileUrl?: string;
-  isAbnormal?: boolean;
-  abnormalNote?: string;
-  startedAt?: string;
-  completedAt?: string;
-  paidAt?: string;
-  queueNumber?: number;
-  specialistNote?: string;
-  findings?: SpecialistFindings;
-  createdAt: string;
-  service: {
-    id: string;
-    name: string;
-    category?: string;
-    serviceCode?: string;
-    price?: number;
-  };
-  medicalRecord?: {
-    id: string;
-    chiefComplaint?: string;
-    clinicalFindings?: string;
-    doctorNotes?: string;
-    diagnosisName?: string;
-    allergies?: string;
-    bloodPressure?: string;
-    heartRate?: number;
-    temperature?: number;
-    spO2?: number;
-    weightKg?: number;
-    heightCm?: number;
-    bmi?: number;
-    booking?: {
-      id: string;
-      bookingCode?: string;
-      patientNotes?: string;
-      doctor?: {
-        fullName?: string;
-        doctorProfile?: {
-          specialties?: string[];
-        };
-      };
-      patientProfile?: {
-        fullName?: string;
-        patientCode?: string;
-        dateOfBirth?: string;
-        gender?: string;
-        phone?: string;
-      };
-    };
-  };
-}
-
 // API
 
 export const medicalRecordsApi = {
@@ -214,18 +148,6 @@ export const medicalRecordsApi = {
     const res = await apiClient.get(`medical-records/patient/${patientProfileId}/history`, {
       params: { page, limit },
     });
-    return res.data.data;
-  },
-
-  // Patient Self-Service
-  getMyVisits: async (page = 1, limit = 10) => {
-    const res = await apiClient.get('medical-records/patient/my-visits', {
-      params: { page, limit },
-    });
-    return res.data.data;
-  },
-  getPatientStats: async () => {
-    const res = await apiClient.get('medical-records/patient/my-stats');
     return res.data.data;
   },
 };

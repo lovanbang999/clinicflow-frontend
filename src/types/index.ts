@@ -8,7 +8,6 @@ export * from './category';
 export * from './doctor';
 export * from './user';
 export * from './admin-users';
-export * from './admin-patients';
 export * from './visit';
 
 // Common API types

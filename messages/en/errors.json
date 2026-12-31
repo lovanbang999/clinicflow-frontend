@@ -6,11 +6,6 @@
       "NOT_VERIFIED": "Verify your email before signing in.",
       "ACCOUNT_INACTIVE": "This account is no longer active."
     },
-    "OTP": {
-      "BLOCKED": "The code is blocked after {max, plural, one {# wrong attempt} other {# wrong attempts}}. Ask for a new one.",
-      "COOLDOWN": "Wait {seconds, plural, one {# second} other {# seconds}} before asking for a new code.",
-      "DAILY_LIMIT": "You have asked for {max, plural, one {# code} other {# codes}} today, which is the limit. Try again tomorrow."
-    },
     "PASSWORD": {
       "CHANGE_REQUIRED": "Change your temporary password first.",
       "CURRENT_WRONG": "The current password is wrong."
@@ -20,15 +15,8 @@
       "INVALID_TOKEN": "Your session is over. Sign in again.",
       "TOKEN_EXPIRED": "Your session is over. Sign in again."
     },
-    "REGISTER": {
-      "EMAIL_EXISTS": "This email is already registered."
-    },
     "VERIFY": {
-      "ALREADY_VERIFIED": "This account is already verified.",
-      "INVALID_OTP": "Wrong code. You have {count, plural, one {# attempt} other {# attempts}} left.",
-      "OTP_EXPIRED": "The code has expired. Ask for a new one.",
-      "OTP_NOT_FOUND": "No code was sent to this email. Ask for one first.",
-      "OTP_USED": "This code was already used or replaced by a newer one."
+      "INVALID_OTP": "The code is wrong or no longer works. Check it, or ask for a new one."
     },
     "PHONE": {
       "INVALID": "Enter a Vietnamese mobile number with 10 digits.",
@@ -65,12 +53,6 @@
     "NOTICE_NEEDED": "Please read and accept the notice first."
   },
   "BILLING": {
-    "INVOICE_ALREADY_PAID": "This invoice is already paid.",
-    "INVOICE_NOT_DRAFT": "This invoice is final and can no longer be changed.",
-    "INVOICE_NOT_FOUND": "The invoice was not found.",
-    "PAYMENT_FAILED": "A cancelled or refunded invoice cannot be paid.",
-    "PHARMACY_INVOICE_EXPIRED": "Medicines can only be sold on the day of the visit. Ask the patient to buy them elsewhere.",
-    "PHARMACY_REQUIRES_COMPLETED": "The medicine invoice can only be made after the visit is finished.",
     "NOTHING_TO_PAY": "There is nothing left to pay.",
     "NOTHING_TO_REFUND": "There is nothing to refund.",
     "NO_MEDICINE_DISCOUNT": "Medicine cannot be discounted.",
@@ -78,7 +60,6 @@
     "CHARGE_NEEDED": "Choose at least one charge.",
     "CHARGE_NOT_FOUND": "This charge was not found.",
     "AMOUNT_CHANGED": "The full amount of {amount, number} VND has to be paid. Reload the page.",
-    "MADE_BY_VISIT": "This charge comes from the visit and cannot be changed here.",
     "RECEIPT_NOT_FOUND": "This receipt was not found.",
     "CASH_SHORT": "The cash given is less than the total.",
     "DISCOUNT_PENDING": "The owner has not answered about the discount yet. Wait, or drop the request.",
@@ -89,7 +70,6 @@
     "NOT_FOUND": "The appointment was not found.",
     "ACCESS_FORBIDDEN": "This appointment is not yours.",
     "CREATE": {
-      "ALREADY_IN_QUEUE": "The patient is already in the queue.",
       "DOCTOR_INACTIVE": "This doctor no longer sees patients.",
       "DOCTOR_OFF": "The doctor does not work on this day.",
       "DUPLICATE": "The patient already has an appointment with this doctor on this day.",
@@ -99,8 +79,7 @@
       "SLOT_TAKEN": "Somebody has just taken this time. Choose another one."
     },
     "UPDATE": {
-      "DOCTOR_BUSY": "The doctor is still seeing another patient.",
-      "INVALID_STATUS": "Only confirmed appointments can join the queue.",
+      "INVALID_STATUS": "This appointment has already changed. Reload the page.",
       "INVALID_TRANSITION": "The appointment cannot change to this status. Reload the page."
     },
     "DOCTOR_BUSY": "The doctor is with another patient.",
@@ -128,43 +107,22 @@
   },
   "EMR": {
     "NOT_FOUND": "The medical record was not found.",
-    "SYMPTOMS_FIRST": "Save the symptoms first.",
-    "CONCLUSION_FIRST": "Save the conclusion before prescribing.",
     "RESULTS_FIRST": "Some orders have no result yet, so the conclusion has to wait.",
     "ORDER_NOT_FOUND": "The order was not found.",
     "ORDER_STARTED": "The order has already started, so it cannot be removed.",
     "ORDER_UNPAID": "The patient has to pay before this can start.",
-    "ORDER_NOT_STARTED": "Start the order before entering the result.",
-    "ORDER_FINISHED": "This order is already finished.",
-    "ORDER_CANCELLED": "This order was cancelled.",
     "RECORD_INCOMPLETE": "The record is not complete, so it cannot be signed yet.",
     "NOT_SIGNED": "The record is not signed yet. Edit it directly.",
     "VERSION_CONFLICT": "Somebody else has just changed this record. Load it again before you go on.",
     "EXPLAIN_FIRST": "Explain this result to the patient first."
   },
-  "LAB": {
-    "ORDER_NOT_FOUND": "The test order was not found.",
-    "ORDER_FORBIDDEN": "You are not allowed to see this test order.",
-    "ORDER_UNPAID": "The patient has to pay before this can start.",
-    "ORDER_ALREADY_BILLED": "This order is already on an invoice. Ask the cashier.",
-    "ORDER_DELETE_COMPLETED": "This order has a result, so it cannot be deleted.",
-    "ORDER_DELETE_FORBIDDEN": "Only the doctor who ordered this can delete it.",
-    "STATUS_NOT_SET_BY_HAND": "This status follows from the work and cannot be set by hand."
-  },
   "MEDICINE": {
-    "NOT_FOUND": "The medicine was not found.",
-    "CREATE": {
-      "CODE_EXISTS": "This medicine code already exists."
-    },
     "OUT_OF_STOCK": "There is not enough {medicine} in stock.",
     "IS_SUPPLEMENT": "This is a supplement, not a medicine.",
     "CODE_EXISTS": "This medicine code already exists."
   },
   "PATIENT": {
     "NOT_FOUND": "The patient was not found.",
-    "CREATE": {
-      "EXISTS": "There is already a patient with this email or phone number."
-    },
     "CANNOT_MERGE": "Only two profiles that are both in use can be merged.",
     "CHECK_PAPERS": "Compare the identity papers first.",
     "HAS_OPEN_VISIT": "The patient is at the clinic now. Merge after the visit.",
@@ -175,8 +133,6 @@
     "TWO_ACCOUNTS": "Both profiles have an account to sign in with, so they cannot be merged."
   },
   "PRESCRIPTION": {
-    "NOT_FOUND": "The doctor has not written a prescription yet.",
-    "ALREADY_FULFILLED": "This prescription was already dispensed.",
     "NOT_SIGNED": "The record is not signed, so medicine cannot be handed out.",
     "NOT_IN_CATALOGUE": "{medicine} is not in the medicine list. Choose it from the list.",
     "ALLERGY": "The patient is allergic to {substance}. Change {medicine}, or say why it is still given.",
@@ -189,11 +145,7 @@
     "SUPPLEMENT": "{medicine} is a supplement and cannot be prescribed."
   },
   "QUEUE": {
-    "FULL": "This doctor already has the maximum of {max, plural, one {# walk-in} other {# walk-ins}} today.",
-    "NOT_FOUND": "The patient is not in the queue.",
-    "PROMOTE": {
-      "SLOT_FULL": "This time slot is still full."
-    }
+    "FULL": "This doctor already has the maximum of {max, plural, one {# walk-in} other {# walk-ins}} today."
   },
   "ROOM": {
     "NOT_FOUND": "The room was not found.",
@@ -202,35 +154,21 @@
     },
     "DELETE": {
       "HAS_ACTIVE_SLOTS": "The room still has {count, plural, one {# shift} other {# shifts}}, so it cannot be closed."
-    },
-    "RESTORE": {
-      "ALREADY_ACTIVE": "This room is already open."
     }
   },
   "SCHEDULE": {
-    "NOT_FOUND": "The schedule was not found.",
     "FORBIDDEN": "You can only change your own schedule.",
-    "CREATE": {
-      "CONFLICT": "There is already time off on this day."
-    },
     "PAST_TIME_SLOT": "This time has already passed.",
     "PAST_DATE": "Choose today or a later day.",
     "SLOT_LOCKED": "Somebody else is holding this time. Try again in a few minutes.",
     "START_AFTER_END": "The start has to be before the end.",
-    "OFF_DAY_PROCESSED": "This time-off request was already handled.",
     "BREAK_OUTSIDE_HOURS": "The break has to be within working hours.",
     "LEAVE_DECIDED": "Somebody has already decided this.",
     "LEAVE_OVERLAP": "There is already leave on these days.",
     "WRONG_PERIOD": "The last day must be after the first, {days} days at most."
   },
   "SERVICE": {
-    "NOT_FOUND": "The service was not found or is no longer offered.",
-    "CREATE": {
-      "NAME_EXISTS": "There is already a service with this name."
-    },
-    "DELETE": {
-      "HAS_ACTIVE_BOOKINGS": "This service still has appointments, so it cannot be closed."
-    }
+    "NOT_FOUND": "The service was not found or is no longer offered."
   },
   "UPLOAD": {
     "NO_FILE": "Choose a file.",
@@ -241,7 +179,6 @@
   },
   "USER": {
     "NOT_FOUND": "This person was not found.",
-    "ALREADY_EXISTS": "This person already has an account.",
     "OWN_ACCOUNT": "You cannot lock or delete your own account.",
     "EMAIL": {
       "EXISTS": "This email is already in use."
