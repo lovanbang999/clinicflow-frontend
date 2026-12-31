@@ -13,7 +13,7 @@ import type { User } from '@/types/user';
 import { AccountMenu } from '../shared/AccountMenu';
 import { isCurrentPage, PATIENT_PAGES } from './nav';
 
-export function PatientPortalHeader({ user, className }: { user: User; className?: string }) {
+export function PatientPortalHeader({ user, hasAssistant }: { user: User; hasAssistant: boolean }) {
   const t = useTranslations('portal');
   const tUi = useTranslations('ui.menu');
   const tDomain = useTranslations('domain.patient');
@@ -21,7 +21,7 @@ export function PatientPortalHeader({ user, className }: { user: User; className
   const code = user.patientProfile?.patientCode;
 
   return (
-    <header className={cn('sticky top-0 z-40 bg-glass backdrop-blur-2xl print:hidden', className)}>
+    <header className="sticky top-0 z-40 bg-glass backdrop-blur-2xl print:hidden">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-1 px-4 md:h-16 md:px-6">
         <Link
           href="/patient"
@@ -59,7 +59,7 @@ export function PatientPortalHeader({ user, className }: { user: User; className
           links={[
             { href: '/patient/account', label: t('nav.account'), icon: UserCircleIcon },
             { href: '/patient/invoices', label: t('menu.invoices'), icon: ReceiptIcon },
-            { href: '/patient/chat', label: t('menu.chat'), icon: ChatCircleIcon },
+            ...(hasAssistant ? [{ href: '/patient/chat', label: t('menu.chat'), icon: ChatCircleIcon }] : []),
           ]}
         />
       </div>

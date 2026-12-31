@@ -10,7 +10,7 @@ const BASE: MessageGroup[] = ['common', 'ui', 'domain', 'errors', 'validation'];
  */
 export const MESSAGE_SCOPES = {
   base: BASE,
-  public: [...BASE, 'landing', 'doctors', 'services'],
+  public: [...BASE, 'site'],
   auth: [...BASE, 'auth', 'phoneLogin', 'staff'],
   display: [...BASE, 'display'],
   patient: [

@@ -1,0 +1,172 @@
+{
+  "nav": "Các quy định",
+  "updated": "Cập nhật ngày 31/12/2026. Văn bản mẫu của dự án học tập, chưa được luật sư duyệt.",
+  "privacy": {
+    "short": "Dữ liệu cá nhân",
+    "title": "Bảo vệ dữ liệu cá nhân",
+    "intro": "Phòng khám giữ thông tin gì về bạn, dùng để làm gì và bạn có quyền gì.",
+    "parts": [
+      {
+        "title": "Đây là dự án học tập",
+        "body": [
+          "{brand} không phải cơ sở khám bệnh thật. Đừng nhập tên, số điện thoại hoặc thông tin sức khỏe thật. Phần dưới đây viết như một phòng khám thật phải viết."
+        ]
+      },
+      {
+        "title": "Thông tin được giữ",
+        "body": [
+          [
+            "Họ tên, ngày sinh, giới tính, số điện thoại, địa chỉ, người thân bạn khai.",
+            "Lịch hẹn, sinh hiệu, chẩn đoán, kết quả, đơn thuốc của các lần khám.",
+            "Khoản đã trả, phiếu thu, hóa đơn.",
+            "Ai đã mở hồ sơ của bạn và vào lúc nào."
+          ]
+        ]
+      },
+      {
+        "title": "Dùng để làm gì",
+        "body": [
+          "Để khám và điều trị, để liên lạc về lịch hẹn, để thu tiền và lập hóa đơn, để báo cáo khi pháp luật yêu cầu. Phòng khám không bán dữ liệu và không dùng dữ liệu để quảng cáo.",
+          "Thông tin sức khỏe là dữ liệu nhạy cảm, nên phòng khám hỏi bạn đồng ý trước. Ô đồng ý không bao giờ được đánh dấu sẵn."
+        ]
+      },
+      {
+        "title": "Ai xem được",
+        "body": [
+          "Chỉ người khám và điều trị cho bạn mở được bệnh án. Quầy và thu ngân không thấy chẩn đoán. Bạn xem được danh sách những lần hồ sơ của mình được mở."
+        ]
+      },
+      {
+        "title": "Trợ lý trả lời tự động",
+        "body": [
+          "Câu bạn gõ cho trợ lý được gửi tới Google, Groq hoặc Cloudflare, có máy chủ ở nước ngoài. Tên, số điện thoại và hồ sơ của bạn không được gửi kèm. Câu có nhắc tới bệnh hoặc triệu chứng mà hệ thống nhận ra thì được trả lời ngay tại đây và không gửi đi.",
+          "Bạn không bắt buộc dùng trợ lý, và xóa được từng cuộc trò chuyện."
+        ]
+      },
+      {
+        "title": "Giữ trong bao lâu",
+        "body": [
+          "Bệnh án ngoại trú được giữ ít nhất 10 năm theo quy định về lưu hồ sơ. Trong thời gian đó phòng khám không xóa bệnh án được, kể cả khi bạn yêu cầu."
+        ]
+      },
+      {
+        "title": "Quyền của bạn",
+        "body": [
+          [
+            "Xem, tải và in hồ sơ của mình.",
+            "Sửa thông tin chưa đúng.",
+            "Rút lại sự đồng ý.",
+            "Yêu cầu xóa những dữ liệu không bắt buộc phải lưu.",
+            "Phản đối hoặc khiếu nại."
+          ],
+          "Gửi yêu cầu trong mục Tài khoản, phần Dữ liệu và quyền riêng tư. Phòng khám trả lời trong 2 ngày làm việc. Việc xem hoặc sửa xong trong 10 ngày, rút đồng ý trong 15 ngày, xóa trong 20 ngày."
+        ]
+      },
+      {
+        "title": "Lưu trên trình duyệt của bạn",
+        "body": [
+          "Trang web lưu một cookie để giữ đăng nhập, và ghi nhớ ngôn ngữ cùng nền sáng tối bạn chọn. Không có cookie quảng cáo hoặc theo dõi."
+        ]
+      }
+    ]
+  },
+  "booking": {
+    "short": "Đặt và hủy lịch",
+    "title": "Quy định đặt và hủy lịch",
+    "intro": "Đặt, đổi, hủy và trả phí thế nào. Không có phí ẩn.",
+    "parts": [
+      {
+        "title": "Đặt lịch",
+        "body": [
+          "Bạn chọn bác sĩ, ngày và giờ trong 14 ngày tới. Mỗi giờ chỉ giữ cho một người. Đặt lịch trên trang web không phải trả tiền trước.",
+          "Bạn đặt được cho mình và cho người thân trong tài khoản."
+        ]
+      },
+      {
+        "title": "Đặt xét nghiệm",
+        "body": [
+          "Xét nghiệm đặt trên web là yêu cầu, chưa phải chỉ định. Khi bạn đến, bác sĩ khám ngắn rồi duyệt, đổi hoặc để lại từng mục. Bạn chỉ trả cho mục được làm.",
+          "X-quang và thủ thuật không đặt trước được vì bác sĩ phải khám trước."
+        ]
+      },
+      {
+        "title": "Đổi hoặc hủy",
+        "body": [
+          "Đổi giờ hoặc hủy trong mục Lịch hẹn cho đến giờ hẹn, không mất phí. Khi đã đến giờ, hãy gọi quầy."
+        ]
+      },
+      {
+        "title": "Đến trễ hoặc không đến",
+        "body": [
+          "Nên đến trước 10 phút. Nếu bạn trễ, quầy xếp bạn vào chỗ trống gần nhất. Nếu không đến, lịch được ghi là vắng và bạn không bị phạt tiền."
+        ]
+      },
+      {
+        "title": "Phòng khám đổi lịch",
+        "body": [
+          "Khi bác sĩ nghỉ đột xuất, phòng khám gọi hoặc nhắn cho bạn để chọn giờ khác. Bạn không mất phí."
+        ]
+      },
+      {
+        "title": "Trả phí và hoàn tiền",
+        "body": [
+          "Trả tại quầy bằng tiền mặt, chuyển khoản hoặc thẻ. Phòng khám không nhận bảo hiểm y tế. Khoản đã trả mà chưa làm thì được hoàn, và có phiếu hoàn tiền."
+        ]
+      },
+      {
+        "title": "Tái khám",
+        "body": [
+          "Nếu bạn quay lại đúng hẹn với cùng bác sĩ, phí khám có thể được giảm. Trang đặt lịch cho biết số tiền trước khi bạn xác nhận."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "short": "Điều khoản sử dụng",
+    "title": "Điều khoản sử dụng",
+    "intro": "Những điều cần biết khi dùng trang web này.",
+    "parts": [
+      {
+        "title": "Đây là dự án học tập",
+        "body": [
+          "{brand} được làm để học lập trình. Không có phòng khám, bác sĩ hoặc lịch hẹn thật. Tên người, địa chỉ, giá và số giấy phép là dữ liệu mẫu."
+        ]
+      },
+      {
+        "title": "Không dùng khi khẩn cấp",
+        "body": [
+          "Trang web và trợ lý không theo dõi tình trạng của bạn. Khi có dấu hiệu nguy hiểm, gọi 115 hoặc đến khoa cấp cứu gần nhất."
+        ]
+      },
+      {
+        "title": "Trợ lý không phải bác sĩ",
+        "body": [
+          "Trợ lý chỉ giúp về đặt lịch, giờ mở cửa, giá và đường đi. Trợ lý có thể trả lời sai. Giá đúng là giá trong trang Dịch vụ và giá, giờ đúng là giờ trong trang đặt lịch."
+        ]
+      },
+      {
+        "title": "Tài khoản của bạn",
+        "body": [
+          "Bạn đăng nhập bằng số điện thoại và mã gửi tới số đó. Đừng đưa mã cho người khác, kể cả người tự nhận là nhân viên phòng khám.",
+          "Người dưới 16 tuổi dùng tài khoản của cha mẹ hoặc người giám hộ."
+        ]
+      },
+      {
+        "title": "Dùng đúng cách",
+        "body": [
+          [
+            "Chỉ đặt lịch bạn định đến.",
+            "Chỉ thêm người thân khi họ đồng ý.",
+            "Không tìm cách mở hồ sơ của người khác."
+          ]
+        ]
+      },
+      {
+        "title": "Nội dung và hình ảnh",
+        "body": [
+          "Ảnh lấy từ kho ảnh miễn phí. Người trong ảnh không phải nhân viên hoặc người bệnh của phòng khám."
+        ]
+      }
+    ]
+  }
+}

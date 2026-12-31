@@ -2734,7 +2734,8 @@
    "followUpFeePercent": 50,
    "followUpGraceDays": 3,
    "secondDoctorFeePercent": 100,
-   "cashierMaxDiscount": 20
+   "cashierMaxDiscount": 20,
+   "assistant": true
   },
   "/visits/24501ac7-c609-4eac-a647-f05085141dde": {
    "id": "24501ac7-c609-4eac-a647-f05085141dde",
@@ -2855,7 +2856,8 @@
    "followUpFeePercent": 50,
    "followUpGraceDays": 3,
    "secondDoctorFeePercent": 100,
-   "cashierMaxDiscount": 20
+   "cashierMaxDiscount": 20,
+   "assistant": true
   },
   "/boards/day": [
    {
@@ -5888,7 +5890,8 @@
    "followUpFeePercent": 50,
    "followUpGraceDays": 3,
    "secondDoctorFeePercent": 100,
-   "cashierMaxDiscount": 20
+   "cashierMaxDiscount": 20,
+   "assistant": true
   },
   "/safety/alerts": {
    "critical": [],

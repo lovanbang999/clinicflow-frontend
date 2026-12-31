@@ -34,6 +34,7 @@ export function createFormats(locale: string, timeZone: string = CLINIC_TIMEZONE
   const date = formatter({ day: '2-digit', month, year: 'numeric' });
   const time = formatter({ hour: '2-digit', minute: '2-digit' });
   const dayMonth = formatter({ day: '2-digit', month });
+  const weekday = formatter({ weekday: 'short' });
   const monthYear = formatter({ month: 'long', year: 'numeric' });
   const numbers = new Intl.NumberFormat(intlLocale);
   const compact = new Intl.NumberFormat(intlLocale, {
@@ -55,8 +56,8 @@ export function createFormats(locale: string, timeZone: string = CLINIC_TIMEZONE
     dayMonth: (value: DateInput) => dayMonth(value).replace('-', '/'),
     /** Thứ Hai, 28/12/2026 */
     longDate: formatter({ weekday: 'long', day: '2-digit', month, year: 'numeric' }),
-    /** T2, Mon */
-    weekday: formatter({ weekday: 'short' }),
+    /** T2, Mon. Browsers and the server shorten the Vietnamese word differently. */
+    weekday: (value: DateInput) => (locale === 'vi' ? weekday(value).replace(/^\D+(?=\d)/, 'T') : weekday(value)),
     /** Tháng 12 năm 2026, December 2026. Always a heading or a label. */
     monthYear: (value: DateInput) => {
       const text = monthYear(value);

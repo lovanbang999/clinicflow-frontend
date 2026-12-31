@@ -10,10 +10,9 @@ export const MESSAGE_FILES = {
   domain: 'domain',
   errors: 'errors',
   validation: 'validation',
-  landing: 'landing',
+  site: 'site',
+  legal: 'legal',
   auth: 'auth',
-  doctors: 'doctors',
-  services: 'services',
   doctorWorkspace: 'doctor/workspace',
   doctorPatients: 'doctor/patients',
   doctorSettings: 'doctor/settings',
@@ -58,10 +57,9 @@ export interface AppMessages {
   domain: (typeof import('../../messages/vi/domain.json'));
   errors: (typeof import('../../messages/vi/errors.json'));
   validation: (typeof import('../../messages/vi/validation.json'));
-  landing: (typeof import('../../messages/vi/landing.json'));
+  site: (typeof import('../../messages/vi/site.json'));
+  legal: (typeof import('../../messages/vi/legal.json'));
   auth: (typeof import('../../messages/vi/auth.json'));
-  doctors: (typeof import('../../messages/vi/doctors.json'));
-  services: (typeof import('../../messages/vi/services.json'));
   doctorWorkspace: (typeof import('../../messages/vi/doctor/workspace.json'));
   doctorPatients: (typeof import('../../messages/vi/doctor/patients.json'));
   doctorSettings: (typeof import('../../messages/vi/doctor/settings.json'));

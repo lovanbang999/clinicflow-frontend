@@ -10,7 +10,7 @@ import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 import type { FlowConfig } from '@/types';
 
-const SWITCHES = ['payBefore', 'vitals', 'approveResults', 'pharmacy', 'procedures', 'outsideLab'] as const;
+const SWITCHES = ['payBefore', 'vitals', 'approveResults', 'pharmacy', 'procedures', 'outsideLab', 'assistant'] as const;
 const FEES = [100, 50, 0];
 const GRACE_DAYS = [0, 3, 7];
 const DISCOUNTS = [0, 10, 20, 50];

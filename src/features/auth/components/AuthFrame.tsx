@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+import { LearningNotice } from '@/components/shared/LearningNotice';
 import { BRAND_NAME } from '@/lib/seo/site';
 
 interface AuthFrameProps {
@@ -13,6 +14,7 @@ interface AuthFrameProps {
 export function AuthFrame({ title, subtitle, action, children }: AuthFrameProps) {
   return (
     <div className="flex min-h-[100dvh] flex-col bg-surface">
+      <LearningNotice />
       <div className="flex items-center justify-end gap-3 p-4">
         <LanguageSwitcher />
         {action}

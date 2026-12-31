@@ -8,7 +8,18 @@ const VIETNAMESE = /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếề
 /** The currency sign is Vietnamese in every language. */
 const withoutCurrency = (text: string) => text.replace(/\d\sđ/g, '');
 
-const PUBLIC_PAGES = ['', '/services', '/doctors', '/about', '/login', '/staff/login', '/display'];
+const PUBLIC_PAGES = [
+  '',
+  '/services',
+  '/doctors',
+  '/about',
+  '/privacy',
+  '/booking-rules',
+  '/terms',
+  '/login',
+  '/staff/login',
+  '/display',
+];
 const STAFF_PAGES: [StaffRole, string][] = [
   ['RECEPTIONIST', '/staff/reception'],
   ['RECEPTIONIST', '/staff/requests'],
@@ -36,6 +47,9 @@ const STAFF_PAGES: [StaffRole, string][] = [
   ['CLINICAL_LEAD', '/staff/report'],
 ];
 
+/** Every page says that this is no real clinic. */
+const LEARNING = { vi: /Dự án học tập/, en: /Learning project/, 'en-XA': null };
+
 const PATIENT_PAGES = [
   '',
   '/book',
@@ -45,6 +59,7 @@ const PATIENT_PAGES = [
   '/meds',
   '/invoices',
   '/account',
+  '/chat',
   '/notifications',
 ];
 
@@ -90,6 +105,8 @@ for (const locale of LOCALES) {
           await open(page, `/${locale}${path}`);
           await expect(page.locator('html')).toHaveAttribute('lang', locale);
           await expectNothingCut(page);
+          const learning = LEARNING[locale];
+          if (learning) await expect(page.getByText(learning).first()).toBeVisible();
           await attachScreenshot(page, info);
         });
       }

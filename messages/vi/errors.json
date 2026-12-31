@@ -58,7 +58,11 @@
   "AI": {
     "SESSION": {
       "NOT_FOUND": "Không tìm thấy cuộc trò chuyện này."
-    }
+    },
+    "ASSISTANT": {
+      "OFF": "Trợ lý đang tắt. Bạn hãy gọi phòng khám."
+    },
+    "NOTICE_NEEDED": "Bạn hãy đọc và đồng ý với lưu ý trước."
   },
   "BILLING": {
     "INVOICE_ALREADY_PAID": "Hóa đơn này đã thanh toán.",

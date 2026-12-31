@@ -47,6 +47,10 @@
     "outsideLab": {
       "label": "Samples can go to an outside lab",
       "hint": "Off: every sample stays in the clinic"
+    },
+    "assistant": {
+      "label": "An assistant answers patients",
+      "hint": "Off: nobody can chat with it. On: messages are sent to Google, Groq or Cloudflare abroad"
     }
   },
   "fees": {
@@ -85,7 +89,13 @@
     "nameNeeded": "Enter the name of the clinic.",
     "emailWrong": "This is not an email address.",
     "unchanged": "Nothing has changed.",
-    "save": "Save details"
+    "save": "Save details",
+    "hours": "Opening hours",
+    "hoursText": "Shown on the public pages and given by the assistant. Doctors' own hours decide which times can be booked.",
+    "openDays": "Open on",
+    "openTime": "Opens at",
+    "closeTime": "Closes at",
+    "hoursWrong": "Choose the days and a closing time after the opening time."
   },
   "rooms": {
     "add": "Add room",

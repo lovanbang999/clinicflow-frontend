@@ -1,0 +1,172 @@
+{
+  "nav": "Policies",
+  "updated": "Updated 31 December 2026. A sample text of a learning project, not reviewed by a lawyer.",
+  "privacy": {
+    "short": "Personal data",
+    "title": "Your personal data",
+    "intro": "What the clinic keeps about you, what it is for and what your rights are.",
+    "parts": [
+      {
+        "title": "This is a learning project",
+        "body": [
+          "{brand} is not a real medical facility. Do not enter a real name, phone number or health information. The text below is what a real clinic would have to say."
+        ]
+      },
+      {
+        "title": "What is kept",
+        "body": [
+          [
+            "Name, date of birth, gender, phone number, address and the relatives you add.",
+            "Appointments, vital signs, diagnoses, results and prescriptions of your visits.",
+            "Payments, receipts and invoices.",
+            "Who opened your record, and when."
+          ]
+        ]
+      },
+      {
+        "title": "What it is for",
+        "body": [
+          "To examine and treat you, to contact you about appointments, to take payments and issue invoices, and to report when the law requires it. The clinic does not sell data or use it for advertising.",
+          "Health information is sensitive data, so the clinic asks for your agreement first. The box is never ticked for you."
+        ]
+      },
+      {
+        "title": "Who can see it",
+        "body": [
+          "Only the people who treat you can open your medical record. The front desk and the cashier do not see diagnoses. You can see each time your record was opened."
+        ]
+      },
+      {
+        "title": "The automatic assistant",
+        "body": [
+          "What you type to the assistant is sent to Google, Groq or Cloudflare, whose servers are abroad. Your name, phone number and record are not sent with it. When the system recognises that a message mentions an illness or symptom, it is answered here and not sent.",
+          "You do not have to use the assistant, and you can delete each conversation."
+        ]
+      },
+      {
+        "title": "How long it is kept",
+        "body": [
+          "Outpatient records are kept for at least 10 years under the rules for medical archives. During that time the clinic cannot delete a medical record, even if you ask."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "body": [
+          [
+            "Read, download and print your record.",
+            "Correct what is wrong.",
+            "Withdraw your agreement.",
+            "Ask to delete data that does not have to be kept.",
+            "Object or complain."
+          ],
+          "Send a request under Account, Data and privacy. The clinic replies within 2 working days. Viewing or correcting is done within 10 days, withdrawing agreement within 15 days and deleting within 20 days."
+        ]
+      },
+      {
+        "title": "Stored in your browser",
+        "body": [
+          "The website keeps one cookie so you stay signed in, and remembers your language and light or dark choice. There are no advertising or tracking cookies."
+        ]
+      }
+    ]
+  },
+  "booking": {
+    "short": "Booking and cancelling",
+    "title": "Booking and cancelling",
+    "intro": "How to book, move, cancel and pay. There are no hidden fees.",
+    "parts": [
+      {
+        "title": "Booking a visit",
+        "body": [
+          "You choose a doctor, a day and a time within the next 14 days. Each time is held for one person. Booking on the website needs no payment in advance.",
+          "You can book for yourself and for the relatives in your account."
+        ]
+      },
+      {
+        "title": "Booking a test",
+        "body": [
+          "A test booked online is a request, not an order. When you arrive, a doctor sees you briefly and then approves, changes or leaves out each item. You only pay for what is done.",
+          "X-rays and procedures cannot be booked ahead because a doctor has to see you first."
+        ]
+      },
+      {
+        "title": "Moving or cancelling",
+        "body": [
+          "You can move or cancel for free under Appointments until the appointment begins. After that, please call the front desk."
+        ]
+      },
+      {
+        "title": "Coming late or not at all",
+        "body": [
+          "Please arrive 10 minutes early. If you are late, the desk gives you the next free place. If you do not come, the appointment is marked as missed. There is no fine."
+        ]
+      },
+      {
+        "title": "When the clinic changes it",
+        "body": [
+          "If a doctor is suddenly away, the clinic calls or messages you to choose another time. This costs you nothing."
+        ]
+      },
+      {
+        "title": "Payment and refunds",
+        "body": [
+          "Pay at the desk by cash, bank transfer or card. Public health insurance is not accepted. Anything you paid for that was not done is refunded, with a refund slip."
+        ]
+      },
+      {
+        "title": "Follow-up visits",
+        "body": [
+          "If you come back to the same doctor when agreed, the visit fee may be lower. The booking page shows the amount before you confirm."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "short": "Terms of use",
+    "title": "Terms of use",
+    "intro": "What to know when you use this website.",
+    "parts": [
+      {
+        "title": "This is a learning project",
+        "body": [
+          "{brand} was made to learn programming. There is no real clinic, doctor or appointment. Names, addresses, prices and licence numbers are sample data."
+        ]
+      },
+      {
+        "title": "Not for emergencies",
+        "body": [
+          "Nobody watches over your condition through this website or the assistant. If there is a danger sign, call 115 or go to the nearest emergency department."
+        ]
+      },
+      {
+        "title": "The assistant is not a doctor",
+        "body": [
+          "The assistant only helps with booking, opening hours, prices and directions. It can be wrong. The right prices are on the Services and prices page, and the right times are on the booking page."
+        ]
+      },
+      {
+        "title": "Your account",
+        "body": [
+          "You sign in with your phone number and a code sent to it. Do not give the code to anybody, even if they say they work at the clinic.",
+          "People under 16 use the account of a parent or guardian."
+        ]
+      },
+      {
+        "title": "Fair use",
+        "body": [
+          [
+            "Only book appointments you plan to keep.",
+            "Only add relatives who agree.",
+            "Do not try to open somebody else's record."
+          ]
+        ]
+      },
+      {
+        "title": "Text and pictures",
+        "body": [
+          "The photos come from a free photo library. The people in them are not staff or patients of the clinic."
+        ]
+      }
+    ]
+  }
+}

@@ -410,6 +410,8 @@ export interface FlowConfig {
   followUpGraceDays: number;
   secondDoctorFeePercent: number;
   cashierMaxDiscount: number;
+  /** Patients may chat with the assistant. Also needs a key on the server. */
+  assistant: boolean;
 }
 
 export interface PharmacyVisit {

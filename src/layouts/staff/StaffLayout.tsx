@@ -1,5 +1,6 @@
 'use client';
 
+import { LearningNotice } from '@/components/shared/LearningNotice';
 import { SessionGate } from '@/features/auth/components/SessionGate';
 import { SafetyAlerts } from '@/features/safety/components/SafetyAlerts';
 import { usePathname } from '@/i18n/navigation';
@@ -19,6 +20,7 @@ export function StaffLayout({ children }: { children: React.ReactNode }) {
         <div className="flex h-[100dvh] overflow-hidden bg-canvas print:h-auto print:overflow-visible">
           <StaffSidebar user={user} />
           <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+            <LearningNotice />
             <StaffHeader user={user} />
             <main className="flex-1 overflow-y-auto">
               <SafetyAlerts />

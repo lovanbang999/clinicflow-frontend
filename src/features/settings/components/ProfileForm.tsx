@@ -1,12 +1,13 @@
 'use client';
 
 import { useId } from 'react';
-import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
+import { useLocale, useTranslations } from 'next-intl';
+import { CheckField, TextField } from '@/components/clinic/fields';
 import { Panel } from '@/components/clinic/StaffPage';
 import { Button } from '@/components/ui/button';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
+import { WEEKDAYS, weekdayName } from '@/lib/weekdays';
 import { settingsApi, type ClinicProfile } from '../api/settings';
 import { setClinicProfile } from '../hooks/useClinicProfile';
 
@@ -25,17 +26,30 @@ const EMAIL = /^\S+@\S+\.\S+$/;
 /** Who the clinic is, as it stands on every paper. */
 export function ProfileForm({ profile, onDone }: { profile: ClinicProfile; onDone: () => void }) {
   const t = useTranslations('clinic');
+  const locale = useLocale();
   const reasonId = useId();
   const { run, isBusy } = useAction();
   const [form, set] = useForm(
     () => Object.fromEntries(FIELDS.map((name) => [name, profile[name] ?? ''])) as Record<FieldName, string>,
   );
+  const [hours, setHours] = useForm(() => ({
+    openDays: profile.openDays ?? [],
+    openTime: profile.openTime ?? '',
+    closeTime: profile.closeTime ?? '',
+  }));
+  const hoursChanged =
+    hours.openTime !== (profile.openTime ?? '') ||
+    hours.closeTime !== (profile.closeTime ?? '') ||
+    WEEKDAYS.some((day) => hours.openDays.includes(day) !== !!profile.openDays?.includes(day));
   const changed = FIELDS.filter((name) => form[name].trim() !== (profile[name] ?? ''));
 
   const problem = () => {
     if (!form.name.trim()) return t('profile.nameNeeded');
     if (changed.includes('email') && !EMAIL.test(form.email.trim())) return t('profile.emailWrong');
-    return changed.length ? null : t('profile.unchanged');
+    if (hoursChanged && !(hours.openDays.length && hours.openTime && hours.closeTime > hours.openTime)) {
+      return t('profile.hoursWrong');
+    }
+    return changed.length || hoursChanged ? null : t('profile.unchanged');
   };
   const reason = problem();
 
@@ -48,7 +62,10 @@ export function ProfileForm({ profile, onDone }: { profile: ClinicProfile; onDon
         if (reason) return;
         void run(
           () =>
-            settingsApi.updateClinicProfile(Object.fromEntries(changed.map((name) => [name, form[name].trim()]))),
+            settingsApi.updateClinicProfile({
+              ...Object.fromEntries(changed.map((name) => [name, form[name].trim()])),
+              ...(hoursChanged && hours),
+            }),
           {
             done: t('saved'),
             then: (saved) => {
@@ -78,6 +95,37 @@ export function ProfileForm({ profile, onDone }: { profile: ClinicProfile; onDon
           </div>
         </Panel>
       ))}
+      <Panel title={t('profile.hours')}>
+        <p className="-mt-1 mb-4 text-sm text-muted-foreground">{t('profile.hoursText')}</p>
+        <fieldset>
+          <legend className="mb-2 text-sm font-medium">{t('profile.openDays')}</legend>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-3 sm:flex sm:flex-wrap">
+            {WEEKDAYS.map((day) => (
+              <CheckField
+                key={day}
+                label={weekdayName(locale, day)}
+                checked={hours.openDays.includes(day)}
+                onCheckedChange={(isOpen) =>
+                  setHours({
+                    openDays: WEEKDAYS.filter((one) => (one === day ? isOpen : hours.openDays.includes(one))),
+                  })
+                }
+              />
+            ))}
+          </div>
+        </fieldset>
+        <div className="mt-4 grid grid-cols-2 gap-4 sm:max-w-sm">
+          {(['openTime', 'closeTime'] as const).map((name) => (
+            <TextField
+              key={name}
+              type="time"
+              label={t(`profile.${name}`)}
+              value={hours[name]}
+              onValueChange={(value) => setHours({ [name]: value })}
+            />
+          ))}
+        </div>
+      </Panel>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" disabled={!!reason || isBusy} aria-describedby={reason ? reasonId : undefined}>
           {t('profile.save')}

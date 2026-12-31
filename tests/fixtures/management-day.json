@@ -944,7 +944,8 @@
    "followUpFeePercent": 50,
    "followUpGraceDays": 3,
    "secondDoctorFeePercent": 100,
-   "cashierMaxDiscount": 20
+   "cashierMaxDiscount": 20,
+   "assistant": true
   },
   "/price-list/services": [
    {
@@ -1547,7 +1548,8 @@
     "followUpFeePercent": 50,
     "followUpGraceDays": 3,
     "secondDoctorFeePercent": 100,
-    "cashierMaxDiscount": 20
+    "cashierMaxDiscount": 20,
+    "assistant": true
    }
   },
   "/catalogue/translations/missing": {
