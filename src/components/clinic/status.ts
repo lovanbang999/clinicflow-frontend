@@ -108,6 +108,11 @@ export const STATUS: StatusTable = {
     SENT: look('done', CheckCircleIcon),
     REPLACED: look('secondary', XCircleIcon),
   },
+  job: {
+    WAITING: look('warn', ClockIcon),
+    DONE: look('done', CheckCircleIcon),
+    REFUSED: look('destructive', XCircleIcon),
+  },
   shift: {
     OPEN: look('live', WalletIcon),
     CLOSED: look('warn', ClockIcon),

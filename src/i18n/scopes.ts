@@ -23,7 +23,8 @@ export const MESSAGE_SCOPES = {
     'portalRecords',
     'emr',
   ],
-  staff: [...BASE, 'auth', 'staff', 'emr', 'doctorPatients', 'doctorSettings', 'doctorWorkspace', 'receptionistSettings', 'care', 'patientDesk', 'reception', 'appointments', 'rota', 'cashier', 'vitalsDesk', 'doctorDesk', 'procedures', 'safety', 'dispensary', 'labDesk', 'consult', 'emrRecord', 'overview', 'reports', 'team', 'catalog', 'clinic', 'review', 'diseases', 'compliance'],
+  staff: [...BASE, 'auth', 'staff', 'emr', 'doctorPatients', 'doctorSettings', 'doctorWorkspace', 'receptionistSettings', 'care', 'patientDesk', 'reception', 'appointments', 'rota', 'cashier', 'vitalsDesk', 'doctorDesk', 'procedures', 'safety', 'dispensary', 'labDesk', 'consult', 'emrRecord', 'overview', 'reports', 'team', 'catalog', 'clinic', 'review', 'diseases', 'compliance', 'connections'],
+  dev: [...BASE, 'connections'],
 } satisfies Record<string, MessageGroup[]>;
 
 export type MessageScope = keyof typeof MESSAGE_SCOPES;

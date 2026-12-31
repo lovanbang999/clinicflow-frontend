@@ -50,6 +50,8 @@
     "removeRelative": "Bỏ {name}",
     "dataNotice": "Đã đưa thông báo xử lý dữ liệu cá nhân",
     "allowsReminders": "Đồng ý nhận tin nhắn nhắc hẹn",
+    "messageChannel": "Nhắc hẹn qua",
+    "messageChannelHint": "Nếu không gửi được qua Zalo, tin sẽ đến bằng SMS.",
     "allowsStatistics": "Đồng ý dùng dữ liệu đã ẩn danh cho thống kê",
     "save": "Lưu hồ sơ"
   },
@@ -70,6 +72,7 @@
     "record": "Mở bệnh án",
     "consents": "Đồng ý của người bệnh",
     "reminders": "Tin nhắn nhắc hẹn",
+    "remindersBy": "Có, qua {channel}",
     "statistics": "Thống kê ẩn danh",
     "notice": "Thông báo dữ liệu",
     "notGiven": "Chưa đưa"

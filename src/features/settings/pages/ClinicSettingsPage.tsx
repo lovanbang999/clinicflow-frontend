@@ -10,6 +10,7 @@ import { StaffPage } from '@/components/clinic/StaffPage';
 import { Button } from '@/components/ui/button';
 import { DataState } from '@/components/ui/data-state';
 import { Icon } from '@/components/ui/icon';
+import { ConnectionsOverview } from '@/features/connections/components/ConnectionsOverview';
 import { adminRoomsApi } from '@/features/rooms/api/admin-rooms';
 import { RoomList } from '@/features/rooms/components/RoomList';
 import { useAction } from '@/hooks/useAction';
@@ -19,7 +20,7 @@ import { settingsApi, type AdminSettings } from '../api/settings';
 import { FlowSettings } from '../components/FlowSettings';
 import { ProfileForm } from '../components/ProfileForm';
 
-const TABS = ['flow', 'profile', 'rooms'] as const;
+const TABS = ['flow', 'profile', 'rooms', 'connections'] as const;
 type Tab = (typeof TABS)[number];
 
 /** How a visit goes, who the clinic is and which rooms it has. */
@@ -62,7 +63,9 @@ function ClinicSettingsPage({ asked }: { asked: string | null }) {
         value={tab}
         onValueChange={setTab}
       >
-        {tab === 'rooms' ? (
+        {tab === 'connections' ? (
+          <ConnectionsOverview />
+        ) : tab === 'rooms' ? (
           <RoomList rooms={rooms} isAdding={isAdding} onAdded={() => setIsAdding(false)} />
         ) : (
           <DataState {...settings} onRetry={settings.refetch}>

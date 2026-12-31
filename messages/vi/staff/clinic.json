@@ -5,7 +5,8 @@
   "tabs": {
     "flow": "Luồng khám",
     "profile": "Phòng khám",
-    "rooms": "Phòng"
+    "rooms": "Phòng",
+    "connections": "Kết nối"
   },
   "saved": "Đã lưu",
   "route": {

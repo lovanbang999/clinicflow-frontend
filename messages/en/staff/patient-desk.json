@@ -50,6 +50,8 @@
     "removeRelative": "Remove {name}",
     "dataNotice": "The data protection notice was given",
     "allowsReminders": "Agrees to reminders by message",
+    "messageChannel": "Reminders by",
+    "messageChannelHint": "If a message cannot be sent by Zalo, it comes by SMS.",
     "allowsStatistics": "Agrees to anonymous statistics",
     "save": "Save profile"
   },
@@ -70,6 +72,7 @@
     "record": "Open record",
     "consents": "What the patient agreed to",
     "reminders": "Reminders",
+    "remindersBy": "Yes, by {channel}",
     "statistics": "Anonymous statistics",
     "notice": "Data notice",
     "notGiven": "Not given"

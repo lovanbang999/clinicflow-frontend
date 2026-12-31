@@ -8,4 +8,5 @@ export interface AdminCreateUserDto {
   roles: StaffRole[];
   licenseNumber?: string;
   licenseIssuedAt?: string;
+  prescriberCode?: string;
 }

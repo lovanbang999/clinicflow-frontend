@@ -27,6 +27,10 @@
     "none": "No known allergies",
     "known": "Allergies: {list}"
   },
+  "channel": {
+    "SMS": "SMS",
+    "ZALO": "Zalo"
+  },
   "station": {
     "RECEPTION": "Check-in",
     "CASHIER": "Cashier",
@@ -122,6 +126,11 @@
       "WAITING": "To send",
       "SENT": "Sent",
       "REPLACED": "Replaced"
+    },
+    "job": {
+      "WAITING": "On its way",
+      "DONE": "Sent",
+      "REFUSED": "Refused"
     },
     "shift": {
       "OPEN": "Open",

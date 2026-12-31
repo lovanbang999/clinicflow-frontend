@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { QrCodeIcon } from '@phosphor-icons/react';
 import { CheckField, ChoiceField, MoneyField, SelectField } from '@/components/clinic/fields';
 import { FormDialog } from '@/components/clinic/FormDialog';
 import { MoneyRow } from '@/components/clinic/MoneyRow';
 import { Notice } from '@/components/clinic/Notice';
 import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
@@ -14,7 +16,9 @@ import { useFormat } from '@/hooks/useFormat';
 import { useToggleSet } from '@/hooks/useToggleSet';
 import { printHtml } from '@/lib/utils/print-html';
 import type { Charge, FlowConfig, PayMethod, VisitDetail } from '@/types';
+import { cashApi, type QrPayment } from '../api/cash';
 import { DiscountDialog } from './DiscountDialog';
+import { QrDialog } from './QrDialog';
 
 export const METHODS: PayMethod[] = ['CASH', 'BANK_TRANSFER', 'CARD'];
 const REFUSALS = ['notAgree', 'later', 'done'] as const;
@@ -28,12 +32,14 @@ interface PayDialogProps {
   config: FlowConfig;
   /** Cash needs an open shift. */
   hasShift: boolean;
+  /** A payment provider is connected. */
+  hasQr: boolean;
   onChange: (visit: VisitDetail) => void;
   onClose: () => void;
   onPaid: (receiptId: string | null, wantsInvoice: boolean) => void;
 }
 
-export function PayDialog({ visit, config, hasShift, onChange, onClose, onPaid }: PayDialogProps) {
+export function PayDialog({ visit, config, hasShift, hasQr, onChange, onClose, onPaid }: PayDialogProps) {
   const t = useTranslations('cashier.dialog');
   const tDiscount = useTranslations('cashier.discount');
   const tReason = useTranslations('care.discountReasons');
@@ -43,6 +49,7 @@ export function PayDialog({ visit, config, hasShift, onChange, onClose, onPaid }
   // The same key for every try of this one payment: sent twice, it is taken once
   const [idempotencyKey] = useState(() => crypto.randomUUID());
   const [isDiscounting, setIsDiscounting] = useState(false);
+  const [qr, setQr] = useState<QrPayment | null>(null);
   const refused = useToggleSet<string>();
   const [form, set] = useForm({
     method: 'CASH' as PayMethod,
@@ -68,13 +75,17 @@ export function PayDialog({ visit, config, hasShift, onChange, onClose, onPaid }
     return total > 0 && form.method === 'CASH' && change !== null && change < 0 && t('short', { amount: format.money(-change) });
   };
 
-  const submit = async () => {
+  const refuse = async () => {
     let latest = visit;
     for (const charge of due.filter(({ id }) => refused.values.has(id))) {
       const order = orderOf(charge);
       if (order && form.refusal) latest = await visitsApi.declineOrder(order.id, t(`reasons.${form.refusal}`));
     }
     onChange(latest);
+  };
+
+  const submit = async () => {
+    await refuse();
     if (!kept.length) return null;
     const { receiptId } = await visitsApi.pay(visit.id, {
       chargeIds: kept.map(({ id }) => id),
@@ -85,6 +96,27 @@ export function PayDialog({ visit, config, hasShift, onChange, onClose, onPaid }
     });
     return receiptId;
   };
+
+  const askWithQr = () =>
+    run(
+      async () => {
+        await refuse();
+        return cashApi.newQr(visit.id, { chargeIds: kept.map(({ id }) => id), amount: total });
+      },
+      { then: setQr },
+    );
+
+  if (qr) {
+    return (
+      <QrDialog
+        first={qr}
+        patientName={visit.patientProfile.fullName}
+        onPaid={(receiptId) => onPaid(receiptId, form.invoice)}
+        onBack={() => setQr(null)}
+        onClose={onClose}
+      />
+    );
+  }
 
   if (isDiscounting) {
     return (
@@ -215,6 +247,15 @@ export function PayDialog({ visit, config, hasShift, onChange, onClose, onPaid }
                   : change >= 0 && <b className="text-foreground">{t('change', { amount: format.money(change) })}</b>
               }
             />
+          )}
+          {form.method === 'BANK_TRANSFER' && hasQr && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted px-4 py-3">
+              <p className="flex-1 basis-48 text-sm text-muted-foreground">{t('qrText')}</p>
+              <Button type="button" variant="secondary" disabled={isBusy || !!blocked()} onClick={askWithQr}>
+                <Icon icon={QrCodeIcon} size={18} />
+                {t('qr')}
+              </Button>
+            </div>
           )}
           <CheckField label={t('invoice')} checked={form.invoice} onCheckedChange={(invoice) => set({ invoice })} />
         </>

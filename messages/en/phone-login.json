@@ -23,6 +23,8 @@
   "neverShare": "Never give the code to anyone, not even clinic staff.",
   "simulated": "Simulated message",
   "simulatedText": "No real message was sent. The code is in the developer inbox.",
+  "demo": "Demo number",
+  "demoText": "Anybody may try this number. The code is {code}.",
   "signIn": "Sign in",
   "otherPhone": "Use another number",
   "usePhone": "Use a phone number",

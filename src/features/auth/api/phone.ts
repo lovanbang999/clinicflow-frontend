@@ -11,6 +11,8 @@ export interface SentCode {
   resendSeconds: number;
   /** No text message went out: the code is in the inbox for developers. */
   isSimulated: boolean;
+  /** Only for the numbers everybody may try. */
+  demoCode?: string;
 }
 
 export interface NewAccount {

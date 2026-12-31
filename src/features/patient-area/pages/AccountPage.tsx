@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { PlusIcon, ReceiptIcon } from '@phosphor-icons/react';
 import { Facts } from '@/components/clinic/Facts';
 import { FormDialog } from '@/components/clinic/FormDialog';
-import { ChoiceField, TextField } from '@/components/clinic/fields';
+import { ChoiceField, SelectField, TextField } from '@/components/clinic/fields';
 import { Panel } from '@/components/clinic/StaffPage';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -20,6 +20,7 @@ import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
 import { Link } from '@/i18n/navigation';
 import { STAFF_ROLES, type StaffRole } from '@/lib/auth/permissions';
+import { MESSAGE_CHANNELS } from '@/types';
 import { meApi } from '../api/me';
 import { DATA_REQUESTS, type DataRequestKind, type FamilyMember, type MyAccount } from '../api/types';
 import { PersonDialog } from '../components/Family';
@@ -188,7 +189,9 @@ function Privacy({ account, onChanged }: { account: MyAccount; onChanged: () => 
   const format = useFormat();
   const { run, isBusy } = useAction();
   const [isAsking, setIsAsking] = useState(false);
-  const { allowsReminders, allowsStatistics, remindersSince, statisticsSince, requests } = account;
+  const tChannel = useTranslations('domain.channel');
+  const { allowsReminders, messageChannel, allowsStatistics, remindersSince, statisticsSince, requests } = account;
+  const decided = { allowsReminders, messageChannel, allowsStatistics };
   const consents = [
     { name: 'allowsReminders', isOn: allowsReminders, since: remindersSince },
     { name: 'allowsStatistics', isOn: allowsStatistics, since: statisticsSince },
@@ -210,13 +213,29 @@ function Privacy({ account, onChanged }: { account: MyAccount; onChanged: () => 
                 checked={isOn}
                 disabled={isBusy}
                 onCheckedChange={(next) =>
-                  void run(() => meApi.setConsents({ allowsReminders, allowsStatistics, [name]: next }), {
+                  void run(() => meApi.setConsents({ ...decided, [name]: next }), {
                     done: t(next ? 'agreed' : 'withdrawn'),
                     then: onChanged,
                   })
                 }
               />
             </label>
+            {name === 'allowsReminders' && isOn && (
+              <SelectField
+                className="max-w-sm pb-4"
+                label={t('messageChannel.title')}
+                hint={t('messageChannel.text')}
+                value={messageChannel}
+                disabled={isBusy}
+                onValueChange={(next) =>
+                  void run(() => meApi.setConsents({ ...decided, messageChannel: next }), {
+                    done: t('messageChannel.saved'),
+                    then: onChanged,
+                  })
+                }
+                options={MESSAGE_CHANNELS.map((value) => ({ value, label: tChannel(value) }))}
+              />
+            )}
           </li>
         ))}
       </ul>

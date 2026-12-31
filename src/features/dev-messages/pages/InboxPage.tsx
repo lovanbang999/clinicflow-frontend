@@ -9,10 +9,12 @@ import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
 import { apiClient } from '@/lib/api/client';
 import { dataOf } from '@/lib/api/data';
+import type { MessageChannel } from '@/types';
 
 interface SimulatedMessage {
   id: string;
   phone: string;
+  channel: MessageChannel;
   text: string;
   createdAt: string;
 }
@@ -20,6 +22,7 @@ interface SimulatedMessage {
 /** The text messages nobody received: the clinic has no provider while developing. */
 export default function InboxPage() {
   const t = useTranslations('phoneLogin.inbox');
+  const tChannel = useTranslations('domain.channel');
   const format = useFormat();
   const inbox = useBoard(() => dataOf<SimulatedMessage[]>(apiClient.get('/dev/messages')));
   return (
@@ -33,10 +36,12 @@ export default function InboxPage() {
         {(messages) =>
           messages.length ? (
             <ul className="grid gap-3">
-              {messages.map(({ id, phone, text, createdAt }) => (
+              {messages.map(({ id, phone, channel, text, createdAt }) => (
                 <li key={id} className="rounded-2xl bg-card p-4 shadow-card">
                   <p className="flex justify-between gap-4 text-sm text-muted-foreground">
-                    <span className="font-semibold text-foreground">{phone}</span>
+                    <span>
+                      <span className="font-semibold text-foreground">{phone}</span>, {tChannel(channel)}
+                    </span>
                     {format.dateTime(createdAt)}
                   </p>
                   <p className="mt-1.5">{text}</p>

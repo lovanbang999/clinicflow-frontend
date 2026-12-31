@@ -27,6 +27,10 @@
     "none": "Không dị ứng",
     "known": "Dị ứng: {list}"
   },
+  "channel": {
+    "SMS": "SMS",
+    "ZALO": "Zalo"
+  },
   "station": {
     "RECEPTION": "Tiếp đón",
     "CASHIER": "Thu ngân",
@@ -122,6 +126,11 @@
       "WAITING": "Chờ gửi",
       "SENT": "Đã gửi",
       "REPLACED": "Đã thay thế"
+    },
+    "job": {
+      "WAITING": "Đang gửi",
+      "DONE": "Đã gửi",
+      "REFUSED": "Bị từ chối"
     },
     "shift": {
       "OPEN": "Đang mở",

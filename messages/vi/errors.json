@@ -378,7 +378,10 @@
     "CANNOT_REPLACE": "Chỉ thay được hóa đơn của một người bệnh.",
     "NOTHING_LEFT": "Không còn khoản nào chưa có hóa đơn.",
     "NOT_IN_USE": "Hóa đơn này không còn hiệu lực.",
-    "ONE_PATIENT": "Một hóa đơn chỉ dành cho một lượt khám."
+    "ONE_PATIENT": "Một hóa đơn chỉ dành cho một lượt khám.",
+    "NOT_FOUND": "Không tìm thấy hóa đơn này.",
+    "NOT_SENT": "Nhà cung cấp chưa có hóa đơn này.",
+    "NO_ANSWER": "Nhà cung cấp hóa đơn không trả lời. Hãy thử lại sau."
   },
   "PROCEDURE": {
     "ALLERGIES_FIRST": "Hỏi dị ứng trước khi dùng thuốc.",
@@ -457,5 +460,19 @@
   },
   "COMMON": {
     "NOT_FOUND": "Không tìm thấy."
+  },
+  "CONNECTION": {
+    "NOT_FOUND": "Không tìm thấy. Có thể đã được thay thế.",
+    "NOT_YOURS": "Người có vai trò khác mới gửi lại được mục này."
+  },
+  "QR_PAYMENT": {
+    "BAD_SIGNATURE": "Chữ ký của thông báo này không đúng.",
+    "NOT_CONNECTED": "Chưa kết nối nhà cung cấp thanh toán.",
+    "NOT_FOUND": "Không tìm thấy khoản này, hoặc đã có người xử lý.",
+    "NOT_SIMULATED": "Không thể giả lập thanh toán thật.",
+    "NO_ANSWER": "Nhà cung cấp thanh toán không trả lời. Hãy thu bằng cách khác."
+  },
+  "SIGNED_DOCUMENT": {
+    "NO_SIGNATURE": "Tệp này không có chữ ký điện tử."
   }
 }

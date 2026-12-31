@@ -21,11 +21,14 @@ export async function openStaffScreen(
   desk: keyof typeof day,
   path: string,
   refuse: Refusals = {},
+  /** On top of what was recorded. */
+  more: Record<string, unknown> = {},
 ) {
   const answers = {
     '/notifications/me': { notifications: [], unreadCount: 0 },
     '/safety/alerts': { critical: [], diseases: [], severeIncidents: [] },
     ...day[desk],
+    ...more,
   };
   await page.clock.setFixedTime(NOW);
   const sent = await answerWith(page, answers, refuse);

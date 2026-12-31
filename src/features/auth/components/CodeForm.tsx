@@ -31,7 +31,11 @@ export function CodeField({ sent, value, onValueChange, error, onResend, isBusy 
 
   return (
     <div className="grid gap-4">
-      {sent.isSimulated && <Notice title={t('simulated')}>{t('simulatedText')}</Notice>}
+      {sent.demoCode ? (
+        <Notice title={t('demo')}>{t('demoText', { code: sent.demoCode })}</Notice>
+      ) : (
+        sent.isSimulated && <Notice title={t('simulated')}>{t('simulatedText')}</Notice>
+      )}
       <TextField
         label={t('code')}
         hint={t('codeHint', { minutes: sent.minutes })}

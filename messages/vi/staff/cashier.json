@@ -47,6 +47,8 @@
     "short": "Còn thiếu {amount}",
     "givenHint": "Nhập số tiền khách đưa để tính tiền thừa.",
     "invoice": "Khách lấy hóa đơn riêng",
+    "qr": "Hiện mã QR",
+    "qrText": "Khi tiền về, phiếu thu tự được lập.",
     "discounted": "Đã giảm {amount}, {reason}",
     "openShift": "Mở ca trước khi thu tiền mặt.",
     "pending": "Đang chờ chủ phòng khám trả lời về mức giảm {percent}%.",
@@ -54,6 +56,31 @@
     "dropped": "Đã bỏ yêu cầu giảm",
     "done": "Đã thu {amount}",
     "refused": "Đã ghi không làm"
+  },
+  "qr": {
+    "title": "Trả {amount} bằng mã QR",
+    "for": "{name}, mã thanh toán {code}",
+    "simulated": "Thanh toán giả lập",
+    "simulatedText": "Không ngân hàng nào nhận mã này. Không có tiền thật.",
+    "image": "Mã QR để thanh toán",
+    "waiting": "Đang chờ tiền về. Mã dùng được đến {time}.",
+    "expired": "Mã đã hết hạn. Quay lại để tạo mã mới.",
+    "other": "Trả cách khác",
+    "simulate": "Giả lập tiền đã về",
+    "check": "Đã nhận {amount} nhưng chưa có phiếu thu. Khoản này nằm ở trang thu ngân.",
+    "came": "Nhận {amount} từ {name} nhưng chưa có phiếu thu",
+    "details": "Lượt khám {code}, mã giao dịch {bankRef}.",
+    "problems": {
+      "WRONG_AMOUNT": "Số tiền không đúng với số cần thu.",
+      "NOTHING_DUE": "Khoản này đã thu rồi, hoặc bảng kê đã thay đổi.",
+      "PAID_TWICE": "Một mã được trả hai lần."
+    },
+    "settle": "Ghi cách xử lý",
+    "settleTitle": "Đã xử lý {amount} thế nào?",
+    "settleText": "Trả lại tiền hoặc thu vào khoản khác trước, rồi ghi lại đã làm gì.",
+    "note": "Đã làm gì",
+    "noteHint": "Ví dụ: đã chuyển trả về tài khoản cũ, kèm mã giao dịch.",
+    "settled": "Đã ghi là xử lý xong"
   },
   "discount": {
     "title": "Miễn giảm",
@@ -171,7 +198,11 @@
     "adjustTitle": "Lập hóa đơn điều chỉnh",
     "adjustText": "Đã hoàn {amount} sau khi lập hóa đơn {number}.",
     "needsAdjust": "Đã hoàn, cần điều chỉnh",
-    "seen": "Các hóa đơn hôm nay"
+    "seen": "Các hóa đơn hôm nay",
+    "simulated": "Giả lập: đây là hóa đơn mẫu, không có giá trị về thuế.",
+    "print": "In",
+    "printLabel": "In hóa đơn {number}",
+    "xmlLabel": "Tải tệp XML của hóa đơn {number}"
   },
   "approvals": {
     "title": "Xin miễn giảm chờ duyệt",

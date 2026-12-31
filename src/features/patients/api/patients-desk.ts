@@ -1,6 +1,6 @@
 import { apiClient } from '@/lib/api/client';
 import { dataOf } from '@/lib/api/data';
-import type { Gender, Relative } from '@/types';
+import type { Gender, MessageChannel, Relative } from '@/types';
 
 export const RELATIONS = [
   'FATHER',
@@ -52,6 +52,7 @@ export interface PatientDetails extends Partial<NewPatient> {
   emergencyContactRelation?: string;
   dataNotice?: boolean;
   allowsReminders?: boolean;
+  messageChannel?: MessageChannel;
   allowsStatistics?: boolean;
 }
 
@@ -79,6 +80,7 @@ export interface PatientFile extends Omit<PatientRow, 'lastVisit' | 'oldCodes'>,
   emergencyContactRelation: string | null;
   dataNoticeAt: string | null;
   allowsReminders: boolean;
+  messageChannel: MessageChannel;
   allowsStatistics: boolean;
   relatives: (Relative & { id: string })[];
   visits: { id: string; code: string; visitDate: string; status: string; doctor: { fullName: string } }[];

@@ -324,6 +324,16 @@ export function StaffDialog({ member, taken, onClose, onDone }: StaffDialogProps
             error={errorOf('licenseIssuedAt')}
             onValueChange={(licenseIssuedAt) => change({ licenseIssuedAt })}
           />
+          {isDoctor && (
+            <TextField
+              className="sm:col-span-2"
+              label={t('prescriberCode')}
+              hint={t('prescriberCodeHint')}
+              value={form.prescriberCode}
+              onValueChange={(prescriberCode) => change({ prescriberCode })}
+              maxLength={50}
+            />
+          )}
         </div>
       )}
       {isDoctor && <DoctorFields form={doctor} set={setDoctor} isNew={isNewDoctor && !member} />}

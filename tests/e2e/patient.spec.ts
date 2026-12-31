@@ -103,6 +103,15 @@ test('a consent is withdrawn with one switch', async ({ page }) => {
   await expect.poll(() => sent.at(-1)).toMatchObject({ method: 'PUT', path: '/me/consents' });
 });
 
+test('reminders come by Zalo when the patient chooses it', async ({ page }) => {
+  const sent = await openPatientScreen(page, '/account');
+  await page.getByRole('combobox', { name: 'Nhận tin qua' }).click();
+  await page.getByRole('option', { name: 'Zalo' }).click();
+  await expect
+    .poll(() => sent.at(-1))
+    .toMatchObject({ path: '/me/consents', body: { allowsReminders: true, messageChannel: 'ZALO' } });
+});
+
 test('a relative whose papers nobody has seen stays closed', async ({ page }) => {
   await openPatientScreen(page, '/records');
   await expect(page.getByText('Chưa mở hồ sơ của Nguyễn Thị Hoa')).toBeVisible();

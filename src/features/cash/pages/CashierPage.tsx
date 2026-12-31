@@ -14,6 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DataState } from '@/components/ui/data-state';
 import { EmptyState } from '@/components/ui/empty-state';
+import { JobProblem, RetryButton } from '@/features/connections/components/JobState';
 import { boardsApi } from '@/features/visits/api/boards';
 import { visitsApi } from '@/features/visits/api/visits';
 import { visitStep } from '@/features/visits/utils/visit-step';
@@ -23,10 +24,13 @@ import { useFormat } from '@/hooks/useFormat';
 import { can } from '@/lib/auth/permissions';
 import { useAuthStore } from '@/lib/store/authStore';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
+import { downloadBlob } from '@/lib/utils/download';
+import { printHtml } from '@/lib/utils/print-html';
 import type { BoardVisit, FlowConfig, PayMethod, VisitDetail } from '@/types';
 import { cashApi, type CashShift, type DayReceipt, type TaxInvoice } from '../api/cash';
 import { AdjustDialog, BuyerDialog, DailyDialog } from '../components/InvoiceDialogs';
 import { PayDialog, printReceipt } from '../components/PayDialog';
+import { QrProblems } from '../components/QrProblems';
 import { RefundDialog } from '../components/RefundDialog';
 import { CloseShiftDialog, OpenShiftDialog, ShiftSlip } from '../components/ShiftDialogs';
 import { billsOf, type VisitBill } from '../utils/unbilled';
@@ -58,17 +62,27 @@ function CashierPage({ asked }: { asked: string | null }) {
   const maySeeShifts = !!user && can(user, 'cash.receive');
 
   const board = useBoard(async () => {
-    const [visits, current, receipts, invoices, shifts] = await Promise.all([
+    const [visits, current, receipts, invoices, shifts, qrProblems, qrOptions] = await Promise.all([
       boardsApi.cashier(),
       cashApi.current(),
       cashApi.receipts(today),
       cashApi.invoices(today),
       maySeeShifts ? cashApi.shifts() : [],
+      cashApi.qrProblems(),
+      cashApi.qrOptions(),
     ]);
-    return { visits, current, receipts, invoices, shifts };
+    return { visits, current, receipts, invoices, shifts, qrProblems, hasQr: qrOptions.isConnected };
   }, [today, maySeeShifts]);
 
-  const { visits = [], receipts = [], invoices = [], shifts = [], current } = board.data ?? {};
+  const {
+    visits = [],
+    receipts = [],
+    invoices = [],
+    shifts = [],
+    qrProblems = [],
+    hasQr = false,
+    current,
+  } = board.data ?? {};
   const due = visits.filter(({ owes }) => owes);
   const refunds = visits.filter(({ getsBack }) => getsBack);
   const bills = billsOf(receipts, invoices);
@@ -263,7 +277,7 @@ function CashierPage({ asked }: { asked: string | null }) {
       header: t('invoice.number'),
       cell: ({ number, kind, original, reason }) => (
         <>
-          <span className="font-semibold">{number}</span>
+          <span className="font-semibold whitespace-nowrap">{number}</span>
           <span className="block text-sm text-muted-foreground">
             {[t(`invoice.kind.${kind}`), original && t('invoice.of', { number: original.number }), reason]
               .filter(Boolean)
@@ -276,7 +290,18 @@ function CashierPage({ asked }: { asked: string | null }) {
     {
       key: 'status',
       header: tCare('columns.status'),
-      cell: ({ status }) => <StatusBadge kind="taxInvoice" status={status} />,
+      cell: ({ status, officialNumber, job }) => (
+        <>
+          {/* Refused by the provider is worse than not sent yet */}
+          {job?.status === 'REFUSED' ? (
+            <StatusBadge kind="job" status="REFUSED" />
+          ) : (
+            <StatusBadge kind="taxInvoice" status={status} />
+          )}
+          {officialNumber && <span className="block text-sm text-muted-foreground">{officialNumber}</span>}
+          {job && <JobProblem job={job} />}
+        </>
+      ),
     },
     {
       key: 'amount',
@@ -290,17 +315,44 @@ function CashierPage({ asked }: { asked: string | null }) {
       header: tCare('columns.actions'),
       align: 'right',
       isAction: true,
-      cell: (invoice) =>
-        invoice.kind === 'SINGLE' &&
-        invoice.status !== 'REPLACED' && (
+      cell: (invoice) => (
+        <div className="flex flex-wrap justify-end gap-2">
+          {invoice.job && <RetryButton job={invoice.job} label={invoice.number} onDone={reload} />}
           <Button
             size="sm"
             variant="secondary"
-            onClick={() => setDialog({ kind: 'invoice', name: invoice.buyerName ?? '', replaces: invoice })}
+            disabled={isBusy}
+            aria-label={t('invoice.printLabel', { number: invoice.number })}
+            onClick={() => run(() => cashApi.invoiceHtml(invoice.id), { then: printHtml })}
           >
-            {t('invoice.replace')}
+            {t('invoice.print')}
           </Button>
-        ),
+          {invoice.officialNumber && (
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={isBusy}
+              aria-label={t('invoice.xmlLabel', { number: invoice.number })}
+              onClick={() =>
+                run(() => cashApi.invoiceFile(invoice.id), {
+                  then: (file) => downloadBlob(file, `${invoice.number}.xml`),
+                })
+              }
+            >
+              XML
+            </Button>
+          )}
+          {invoice.kind === 'SINGLE' && invoice.status !== 'REPLACED' && (
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => setDialog({ kind: 'invoice', name: invoice.buyerName ?? '', replaces: invoice })}
+            >
+              {t('invoice.replace')}
+            </Button>
+          )}
+        </div>
+      ),
     },
   ];
 
@@ -349,11 +401,7 @@ function CashierPage({ asked }: { asked: string | null }) {
       case 'due':
         return due.length ? <ListTable label={t('tabs.due')} columns={dueColumns} rows={due} /> : none;
       case 'paid':
-        return receipts.length ? (
-          <ListTable label={t('tabs.paid')} columns={receiptColumns} rows={receipts} />
-        ) : (
-          none
-        );
+        return receipts.length ? <ListTable label={t('tabs.paid')} columns={receiptColumns} rows={receipts} /> : none;
       case 'invoices':
         return bills.length ? <ListTable label={t('tabs.invoices')} columns={billColumns} rows={bills} /> : none;
       default:
@@ -363,6 +411,7 @@ function CashierPage({ asked }: { asked: string | null }) {
 
   return (
     <StaffPage title={t('title')} subtitle={t('subtitle', { count: due.length })}>
+      <QrProblems problems={qrProblems} onDone={reload} />
       {refunds.map((visit) => (
         <Notice
           key={visit.id}
@@ -413,6 +462,11 @@ function CashierPage({ asked }: { asked: string | null }) {
           {tab === 'invoices' && invoices.length > 0 && (
             <Panel isFlush title={t('invoice.seen')}>
               <ListTable label={t('invoice.seen')} columns={invoiceColumns} rows={invoices} />
+              {invoices.some(({ isSimulated }) => isSimulated) && (
+                <p className="border-t border-border px-5 py-4 text-sm text-muted-foreground">
+                  {t('invoice.simulated')}
+                </p>
+              )}
             </Panel>
           )}
         </CountTabs>
@@ -428,7 +482,11 @@ function CashierPage({ asked }: { asked: string | null }) {
                 amount={total(receipts.filter((receipt) => receipt.method === method))}
               />
             ))}
-            <MoneyRow label={t('side.left')} amount={due.reduce((sum, { dueAmount = 0 }) => sum + dueAmount, 0)} isTotal />
+            <MoneyRow
+              label={t('side.left')}
+              amount={due.reduce((sum, { dueAmount = 0 }) => sum + dueAmount, 0)}
+              isTotal
+            />
           </div>
           <div className="mt-4 grid gap-3 border-t border-border pt-4">
             {current?.shift ? (
@@ -467,6 +525,7 @@ function CashierPage({ asked }: { asked: string | null }) {
           visit={dialog.visit}
           config={dialog.config}
           hasShift={hasShift}
+          hasQr={hasQr}
           onClose={closeDialog}
           onChange={(visit) => setDialog((now) => (now?.kind === 'pay' ? { ...now, visit } : now))}
           onPaid={(receiptId, wantsInvoice) => {

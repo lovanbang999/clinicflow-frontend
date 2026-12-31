@@ -67,6 +67,7 @@ function patientHref({ code, metadata = {} }: Told): string | null {
     case 'BOOKING_CONFIRMED':
     case 'BOOKING_CANCELLED':
     case 'BOOKING_REMINDER':
+    case 'BOOKING_MOVED':
     case 'BOOKING_PROMOTED':
     case 'REQUEST_CONFIRMED':
       return id('bookingId') ? `/patient/bookings/${id('bookingId')}` : '/patient/bookings';
