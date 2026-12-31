@@ -36,7 +36,7 @@ export function StepOtp({
 
   // Resend countdown
   const [countdown, setCountdown] = useState(RESEND_COUNTDOWN);
-  const [canResend, setCanResend] = useState(false);
+  const canResend = countdown <= 0;
   const [resending, setResending] = useState(false);
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -48,7 +48,7 @@ export function StepOtp({
 
   // Countdown timer
   useEffect(() => {
-    if (countdown <= 0) { setCanResend(true); return; }
+    if (countdown <= 0) return;
     const timer = setTimeout(() => setCountdown((c) => c - 1), 1000);
     return () => clearTimeout(timer);
   }, [countdown]);
@@ -117,7 +117,6 @@ export function StepOtp({
       await onResendApi(email);
       setOtp(Array(OTP_LENGTH).fill(''));
       setCountdown(RESEND_COUNTDOWN);
-      setCanResend(false);
       inputRefs.current[0]?.focus();
     } catch {
       // toast already shown

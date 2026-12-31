@@ -3,7 +3,6 @@ import {
   Doctor,
   ApiResponse,
   DoctorsListResponse,
-  PublicDoctor,
 } from '@/types';
 
 export const doctorsApi = {
@@ -45,38 +44,5 @@ export const doctorsApi = {
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     }));
-  },
-
-  // Get doctor by ID (Public - No auth required)
-  getById: async (id: string): Promise<Doctor> => {
-    const response = await apiClient.get<ApiResponse<PublicDoctor>>(`/users/public/doctors/${id}`);
-
-    if (!response.data.data) {
-      throw new Error('Doctor not found');
-    }
-
-    const user = response.data.data;
-
-    return {
-      id: user.id,
-      fullName: user.fullName,
-      avatar: user.avatar,
-      gender: user.gender,
-      specialties: user.doctorProfile?.specialties || [],
-      qualifications: user.doctorProfile?.qualifications || [],
-      yearsOfExperience: user.doctorProfile?.yearsOfExperience || 0,
-      bio: user.doctorProfile?.bio,
-      consultationFee: (user.doctorProfile as { consultationFee?: number | null } | undefined)?.consultationFee ?? null,
-      rating: Number(user.doctorProfile?.rating || 0),
-      reviewCount: user.doctorProfile?.reviewCount || 0,
-      services: user.doctorProfile?.services?.map(
-        (ds: { service: { id: string; name: string; category: string | null } }) => ds.service
-      ) || [],
-      isActive: user.isActive,
-      workingHours: user.workingHours,
-      createdAt: user.createdAt,
-      updatedAt: user.updatedAt,
-    };
-
   },
 };

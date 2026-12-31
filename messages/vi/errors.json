@@ -6,11 +6,6 @@
       "NOT_VERIFIED": "Hãy xác thực email trước khi đăng nhập.",
       "ACCOUNT_INACTIVE": "Tài khoản này đã ngừng hoạt động."
     },
-    "OTP": {
-      "BLOCKED": "Mã bị khóa sau {max} lần nhập sai. Hãy xin mã mới.",
-      "COOLDOWN": "Đợi {seconds} giây rồi hãy xin mã mới.",
-      "DAILY_LIMIT": "Hôm nay bạn đã xin đủ {max} mã. Hãy thử lại vào ngày mai."
-    },
     "PASSWORD": {
       "CHANGE_REQUIRED": "Hãy đổi mật khẩu tạm trước.",
       "CURRENT_WRONG": "Mật khẩu hiện tại chưa đúng."
@@ -20,15 +15,8 @@
       "INVALID_TOKEN": "Phiên làm việc đã hết. Hãy đăng nhập lại.",
       "TOKEN_EXPIRED": "Phiên làm việc đã hết. Hãy đăng nhập lại."
     },
-    "REGISTER": {
-      "EMAIL_EXISTS": "Email này đã được đăng ký."
-    },
     "VERIFY": {
-      "ALREADY_VERIFIED": "Tài khoản này đã được xác thực.",
-      "INVALID_OTP": "Mã không đúng. Bạn còn {count} lần thử.",
-      "OTP_EXPIRED": "Mã đã hết hạn. Hãy xin mã mới.",
-      "OTP_NOT_FOUND": "Chưa có mã nào được gửi cho email này. Hãy xin mã mới.",
-      "OTP_USED": "Mã này đã dùng hoặc đã được thay bằng mã khác."
+      "INVALID_OTP": "Mã không đúng hoặc không còn dùng được. Hãy kiểm tra lại, hoặc xin mã mới."
     },
     "PHONE": {
       "INVALID": "Nhập số di động Việt Nam có 10 chữ số.",
@@ -65,12 +53,6 @@
     "NOTICE_NEEDED": "Bạn hãy đọc và đồng ý với lưu ý trước."
   },
   "BILLING": {
-    "INVOICE_ALREADY_PAID": "Hóa đơn này đã thanh toán.",
-    "INVOICE_NOT_DRAFT": "Hóa đơn đã chốt nên không sửa được nữa.",
-    "INVOICE_NOT_FOUND": "Không tìm thấy hóa đơn.",
-    "PAYMENT_FAILED": "Không thu được tiền cho hóa đơn đã hủy hoặc đã hoàn.",
-    "PHARMACY_INVOICE_EXPIRED": "Chỉ bán thuốc theo đơn trong ngày khám. Hãy hướng dẫn bệnh nhân mua bên ngoài.",
-    "PHARMACY_REQUIRES_COMPLETED": "Bác sĩ khám xong mới lập được hóa đơn thuốc.",
     "NOTHING_TO_PAY": "Không còn khoản nào cần thu.",
     "NOTHING_TO_REFUND": "Không có khoản nào để hoàn.",
     "NO_MEDICINE_DISCOUNT": "Không giảm giá thuốc.",
@@ -78,7 +60,6 @@
     "CHARGE_NEEDED": "Hãy chọn ít nhất một khoản.",
     "CHARGE_NOT_FOUND": "Không tìm thấy khoản thu.",
     "AMOUNT_CHANGED": "Phải thu đủ {amount, number} ₫. Hãy tải lại trang.",
-    "MADE_BY_VISIT": "Khoản này do lượt khám tạo ra nên không sửa ở đây được.",
     "RECEIPT_NOT_FOUND": "Không tìm thấy phiếu thu.",
     "CASH_SHORT": "Tiền khách đưa chưa đủ.",
     "DISCOUNT_PENDING": "Đang chờ chủ phòng khám trả lời về miễn giảm. Hãy chờ hoặc bỏ yêu cầu.",
@@ -89,7 +70,6 @@
     "NOT_FOUND": "Không tìm thấy lịch hẹn.",
     "ACCESS_FORBIDDEN": "Lịch hẹn này không thuộc về bạn.",
     "CREATE": {
-      "ALREADY_IN_QUEUE": "Bệnh nhân đã có trong hàng đợi.",
       "DOCTOR_INACTIVE": "Bác sĩ này không còn nhận khám.",
       "DOCTOR_OFF": "Bác sĩ không làm việc ngày này.",
       "DUPLICATE": "Bệnh nhân đã có lịch với bác sĩ này trong ngày.",
@@ -99,8 +79,7 @@
       "SLOT_TAKEN": "Giờ này vừa có người đặt. Hãy chọn giờ khác."
     },
     "UPDATE": {
-      "DOCTOR_BUSY": "Bác sĩ đang khám bệnh nhân khác.",
-      "INVALID_STATUS": "Chỉ lịch hẹn đã xác nhận mới vào được hàng đợi.",
+      "INVALID_STATUS": "Lịch hẹn này đã thay đổi. Hãy tải lại trang.",
       "INVALID_TRANSITION": "Lịch hẹn không chuyển được sang trạng thái này. Hãy tải lại trang."
     },
     "DOCTOR_BUSY": "Bác sĩ đang khám bệnh nhân khác.",
@@ -128,43 +107,22 @@
   },
   "EMR": {
     "NOT_FOUND": "Không tìm thấy bệnh án.",
-    "SYMPTOMS_FIRST": "Hãy lưu phần triệu chứng trước.",
-    "CONCLUSION_FIRST": "Hãy lưu phần kết luận trước khi kê đơn.",
     "RESULTS_FIRST": "Còn chỉ định chưa có kết quả nên chưa kết luận được.",
     "ORDER_NOT_FOUND": "Không tìm thấy chỉ định.",
     "ORDER_STARTED": "Chỉ định đã bắt đầu thực hiện nên không bỏ được.",
     "ORDER_UNPAID": "Bệnh nhân cần đóng tiền trước khi thực hiện.",
-    "ORDER_NOT_STARTED": "Hãy bắt đầu thực hiện trước khi nhập kết quả.",
-    "ORDER_FINISHED": "Chỉ định này đã xong.",
-    "ORDER_CANCELLED": "Chỉ định này đã hủy.",
     "RECORD_INCOMPLETE": "Bệnh án còn thiếu thông tin nên chưa ký được.",
     "NOT_SIGNED": "Bệnh án chưa ký. Hãy sửa trực tiếp.",
     "VERSION_CONFLICT": "Người khác vừa sửa bệnh án này. Hãy tải lại trước khi sửa tiếp.",
     "EXPLAIN_FIRST": "Kết quả này cần được giải thích cho người bệnh trước."
   },
-  "LAB": {
-    "ORDER_NOT_FOUND": "Không tìm thấy phiếu chỉ định.",
-    "ORDER_FORBIDDEN": "Bạn không được xem phiếu chỉ định này.",
-    "ORDER_UNPAID": "Bệnh nhân cần đóng tiền trước khi thực hiện.",
-    "ORDER_ALREADY_BILLED": "Phiếu đã lên hóa đơn. Hãy báo quầy thu ngân.",
-    "ORDER_DELETE_COMPLETED": "Phiếu đã có kết quả nên không xóa được.",
-    "ORDER_DELETE_FORBIDDEN": "Chỉ bác sĩ chỉ định mới xóa được phiếu này.",
-    "STATUS_NOT_SET_BY_HAND": "Trạng thái này tự đổi theo việc thực hiện."
-  },
   "MEDICINE": {
-    "NOT_FOUND": "Không tìm thấy thuốc.",
-    "CREATE": {
-      "CODE_EXISTS": "Mã thuốc này đã có."
-    },
     "OUT_OF_STOCK": "{medicine} không đủ trong kho.",
     "IS_SUPPLEMENT": "Đây là thực phẩm bổ sung, không phải thuốc.",
     "CODE_EXISTS": "Mã thuốc này đã có."
   },
   "PATIENT": {
     "NOT_FOUND": "Không tìm thấy bệnh nhân.",
-    "CREATE": {
-      "EXISTS": "Email hoặc số điện thoại này đã có hồ sơ."
-    },
     "CANNOT_MERGE": "Chỉ gộp được hai hồ sơ đang dùng.",
     "CHECK_PAPERS": "Hãy đối chiếu giấy tờ của cả hai trước.",
     "HAS_OPEN_VISIT": "Người bệnh đang ở phòng khám. Gộp sau khi khám xong.",
@@ -175,8 +133,6 @@
     "TWO_ACCOUNTS": "Cả hai hồ sơ đều có tài khoản đăng nhập nên không gộp được."
   },
   "PRESCRIPTION": {
-    "NOT_FOUND": "Bác sĩ chưa kê đơn thuốc.",
-    "ALREADY_FULFILLED": "Đơn thuốc này đã cấp.",
     "NOT_SIGNED": "Bác sĩ chưa ký bệnh án nên chưa cấp thuốc được.",
     "NOT_IN_CATALOGUE": "{medicine} không có trong danh mục thuốc. Hãy chọn từ danh sách.",
     "ALLERGY": "Bệnh nhân dị ứng {substance}. Hãy đổi {medicine} hoặc ghi lý do vẫn dùng.",
@@ -189,11 +145,7 @@
     "SUPPLEMENT": "{medicine} là thực phẩm bổ sung nên không kê vào đơn được."
   },
   "QUEUE": {
-    "FULL": "Bác sĩ đã đủ {max} khách không hẹn trong hôm nay.",
-    "NOT_FOUND": "Bệnh nhân không có trong hàng đợi.",
-    "PROMOTE": {
-      "SLOT_FULL": "Khung giờ này vẫn kín."
-    }
+    "FULL": "Bác sĩ đã đủ {max} khách không hẹn trong hôm nay."
   },
   "ROOM": {
     "NOT_FOUND": "Không tìm thấy phòng.",
@@ -202,35 +154,21 @@
     },
     "DELETE": {
       "HAS_ACTIVE_SLOTS": "Phòng còn {count} ca làm việc nên chưa đóng được."
-    },
-    "RESTORE": {
-      "ALREADY_ACTIVE": "Phòng này đang mở rồi."
     }
   },
   "SCHEDULE": {
-    "NOT_FOUND": "Không tìm thấy lịch làm việc.",
     "FORBIDDEN": "Bạn chỉ sửa được lịch của mình.",
-    "CREATE": {
-      "CONFLICT": "Ngày này đã có đơn nghỉ."
-    },
     "PAST_TIME_SLOT": "Giờ này đã qua.",
     "PAST_DATE": "Hãy chọn ngày từ hôm nay trở đi.",
     "SLOT_LOCKED": "Người khác đang giữ giờ này. Hãy thử lại sau ít phút.",
     "START_AFTER_END": "Giờ bắt đầu phải trước giờ kết thúc.",
-    "OFF_DAY_PROCESSED": "Đơn nghỉ này đã được xử lý.",
     "BREAK_OUTSIDE_HOURS": "Giờ nghỉ phải nằm trong giờ làm việc.",
     "LEAVE_DECIDED": "Đơn này đã có người trả lời.",
     "LEAVE_OVERLAP": "Những ngày này đã có đơn nghỉ.",
     "WRONG_PERIOD": "Ngày cuối phải sau ngày đầu, tối đa {days} ngày."
   },
   "SERVICE": {
-    "NOT_FOUND": "Không tìm thấy dịch vụ hoặc dịch vụ đã ngừng.",
-    "CREATE": {
-      "NAME_EXISTS": "Tên dịch vụ này đã có."
-    },
-    "DELETE": {
-      "HAS_ACTIVE_BOOKINGS": "Dịch vụ còn lịch hẹn nên chưa ngừng được."
-    }
+    "NOT_FOUND": "Không tìm thấy dịch vụ hoặc dịch vụ đã ngừng."
   },
   "UPLOAD": {
     "NO_FILE": "Hãy chọn một tệp.",
@@ -241,7 +179,6 @@
   },
   "USER": {
     "NOT_FOUND": "Không tìm thấy người này.",
-    "ALREADY_EXISTS": "Người này đã có tài khoản.",
     "OWN_ACCOUNT": "Bạn không thể khóa hoặc xóa tài khoản của chính mình.",
     "EMAIL": {
       "EXISTS": "Email này đã được dùng."

@@ -30,7 +30,7 @@ export function useApiData<T>(
     } finally {
       setIsLoading(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo -- the caller names the deps
   }, deps);
 
   useEffect(() => {

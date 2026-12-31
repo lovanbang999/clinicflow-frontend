@@ -51,6 +51,8 @@ function goToLogin(isStaff: boolean) {
   const locale = routing.locales.find((known) => known === segment) ?? routing.defaultLocale;
   const page = isStaff ? 'staff/login' : 'login';
   const back = `/${rest.join('/')}${window.location.search}`;
+  // A full load on purpose: nothing of the old session may stay in memory
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   window.location.href = `/${locale}/${page}?callbackUrl=${encodeURIComponent(back)}`;
 }
 

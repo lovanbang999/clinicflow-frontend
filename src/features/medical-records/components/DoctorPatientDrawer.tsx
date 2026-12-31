@@ -45,28 +45,42 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
   const [error, setError] = useState<string | null>(null);
   const [expandedVisitId, setExpandedVisitId] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!open || !patient?.id) return;
-    setExpandedVisitId(null);
-    setHistoryData(null);
-    const fetchHistory = async () => {
-      setLoading(true);
+  const openId = open ? patient?.id : undefined;
+  const [shownId, setShownId] = useState<string | undefined>(undefined);
+  if (openId !== shownId) {
+    setShownId(openId);
+    if (openId) {
+      setExpandedVisitId(null);
+      setHistoryData(null);
       setError(null);
+      setLoading(true);
+    }
+  }
+
+  useEffect(() => {
+    if (!openId) return;
+    // A slow answer must not show under the name of the next patient
+    let isCurrent = true;
+    const fetchHistory = async () => {
       try {
-        const data = await medicalRecordsApi.getPatientHistory(patient.id);
+        const data = await medicalRecordsApi.getPatientHistory(openId);
+        if (!isCurrent) return;
         setHistoryData(data);
         // Auto expand latest visit
         if (data.visits && data.visits.length > 0) {
           setExpandedVisitId(data.visits[0].id);
         }
       } catch (err: unknown) {
-        setError(errorText(err));
+        if (isCurrent) setError(errorText(err));
       } finally {
-        setLoading(false);
+        if (isCurrent) setLoading(false);
       }
     };
-    fetchHistory();
-  }, [patient?.id, open, errorText]);
+    void fetchHistory();
+    return () => {
+      isCurrent = false;
+    };
+  }, [openId, errorText]);
 
   const formatDate = (dateString: string | undefined) => {
     if (!dateString) return '--';

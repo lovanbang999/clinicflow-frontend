@@ -14,7 +14,6 @@ export type Permission =
   | 'patient.contact'
   | 'patient.edit'
   | 'patient.health.edit'
-  | 'patient.export'
   | 'patient.merge'
   | 'emr.read'
   | 'emr.read.all'
@@ -52,7 +51,6 @@ export type Permission =
   | 'schedule.manage'
   | 'timeoff.approve'
   | 'report.own'
-  | 'report.frontdesk'
   | 'report.cashdesk'
   | 'report.revenue';
 

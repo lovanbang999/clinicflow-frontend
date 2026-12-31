@@ -14,13 +14,4 @@ export const servicesApi = {
     });
     return response.data.data || [];
   },
-
-  // Get service by ID
-  getById: async (id: string): Promise<Service> => {
-    const response = await apiClient.get<ApiResponse<Service>>(`/services/${id}`);
-    if (!response.data.data) {
-      throw new Error('Service not found');
-    }
-    return response.data.data;
-  },
 };

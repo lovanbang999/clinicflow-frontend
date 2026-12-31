@@ -16,7 +16,6 @@ const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'order.read',
     'schedule.read',
     'incident.report',
-    'report.frontdesk',
   ],
   CASHIER: [
     'account.self',
@@ -83,7 +82,6 @@ const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'patient.contact',
     'patient.edit',
     'patient.health.edit',
-    'patient.export',
     'patient.merge',
     'emr.read',
     'emr.read.all',
