@@ -8,7 +8,7 @@ import { isCurrentPage, PATIENT_PAGES } from './nav';
 
 /** Phones only: the five main screens within reach of the thumb. */
 export function PatientTabBar() {
-  const t = useTranslations('patientOverview.short');
+  const t = useTranslations('portal.nav');
   const tUi = useTranslations('ui.menu');
   const path = usePathname();
 
@@ -17,8 +17,9 @@ export function PatientTabBar() {
       aria-label={tUi('main')}
       className="fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 grid grid-cols-5 rounded-3xl bg-glass p-1.5 shadow-float backdrop-blur-2xl md:hidden print:hidden"
     >
-      {PATIENT_PAGES.map(({ key, href, icon }) => {
-        const isActive = isCurrentPage(path, href);
+      {PATIENT_PAGES.map((page) => {
+        const { key, href, icon } = page;
+        const isActive = isCurrentPage(path, page);
         return (
           <Link
             key={href}

@@ -45,7 +45,7 @@ const mayText = ({ results, patient, doneAt }: CallTask) =>
 function Whom({ task }: { task: CallTask }) {
   const t = useTranslations('appointments.calls');
   const tCare = useTranslations('care');
-  const tRelation = useTranslations('care.relations');
+  const tRelation = useTranslations('domain.relation');
   const { name, relation, phone } = whomToCall(task);
   return (
     <span className="block text-sm text-muted-foreground">

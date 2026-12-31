@@ -1,1 +1,1 @@
-export { default } from '@/features/patient-portal/pages/PatientDashboardPage';
+export { default } from '@/features/patient-area/pages/HomePage';

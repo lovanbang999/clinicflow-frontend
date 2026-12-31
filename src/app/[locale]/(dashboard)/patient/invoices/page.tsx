@@ -1,1 +1,1 @@
-export { default } from '@/features/billing/pages/PatientInvoicesPage';
+export { default } from '@/features/patient-area/pages/InvoicesPage';

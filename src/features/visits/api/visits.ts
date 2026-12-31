@@ -207,8 +207,7 @@ export const visitsApi = {
     dataOf<VisitDetail>(apiClient.delete(`${visit(id)}/referrals/${doctorId}`)),
 
   // Vital signs and allergies
-  saveVitals: (id: string, input: Vitals & { confirmed?: boolean }) =>
-    send('put', `${visit(id)}/vitals`, input),
+  saveVitals: (id: string, input: Vitals & { confirmed?: boolean }) => send('put', `${visit(id)}/vitals`, input),
   saveAllergies: (patientId: string, dto: SaveAllergiesDto) =>
     dataOf<PatientAllergies>(apiClient.put(`patients/${patientId}/allergies`, dto)),
 
@@ -219,27 +218,21 @@ export const visitsApi = {
   missedCall: (id: string) => send('post', `${visit(id)}/missed-call`),
   saveRecord: (id: string, input: RecordInput) => send('put', `${visit(id)}/record`, input),
   order: (id: string, items: OrderInput[]) => send('post', `${visit(id)}/orders`, { items }),
-  declineOrder: (orderId: string, reason: string) =>
-    send('post', `visits/orders/${orderId}/decline`, { reason }),
+  declineOrder: (orderId: string, reason: string) => send('post', `visits/orders/${orderId}/decline`, { reason }),
   seen: (orderId: string) => send('post', `visits/orders/${orderId}/seen`),
   savePart: (id: string, notes: string) => send('put', `${visit(id)}/part`, { notes }),
   finishPart: (id: string, notes: string) => send('post', `${visit(id)}/finish-part`, { notes }),
-  savePrescription: (id: string, input: PrescriptionInput) =>
-    send('put', `${visit(id)}/prescription`, input),
+  savePrescription: (id: string, input: PrescriptionInput) => send('put', `${visit(id)}/prescription`, input),
   replacePrescription: (id: string, input: PrescriptionInput & { reason: string }) =>
     send('post', `${visit(id)}/prescription/replace`, input),
   gaps: (id: string) => dataOf<RecordGaps>(apiClient.get(`${visit(id)}/missing`)),
   /** Locks the record. Changes after this are addenda. */
-  sign: (id: string, input: { emergencyTransfer?: boolean } = {}) =>
-    send('post', `${visit(id)}/sign`, input),
-  addAddendum: (id: string, input: { reason: string; content: string }) =>
-    send('post', `${visit(id)}/addenda`, input),
+  sign: (id: string, input: { emergencyTransfer?: boolean } = {}) => send('post', `${visit(id)}/sign`, input),
+  addAddendum: (id: string, input: { reason: string; content: string }) => send('post', `${visit(id)}/addenda`, input),
 
   // Pharmacy
-  medicineStep: (
-    id: string,
-    input: { status: 'READY' | 'DISPENSED' | 'ELSEWHERE'; identityChecked?: boolean },
-  ) => send('patch', `${visit(id)}/medicine`, input),
+  medicineStep: (id: string, input: { status: 'READY' | 'DISPENSED' | 'ELSEWHERE'; identityChecked?: boolean }) =>
+    send('patch', `${visit(id)}/medicine`, input),
   askAboutMedicine: (id: string, input: { medicineName: string; question: string }) =>
     send('post', `${visit(id)}/medicine-questions`, input),
   answerAboutMedicine: (id: string, questionId: string, answer: string) =>
@@ -254,14 +247,10 @@ export const visitsApi = {
     send('put', `${visit(id)}/discount`, input),
   askDiscount: (id: string, input: { percent: number; reason: DiscountReason; note?: string }) =>
     send('post', `${visit(id)}/discount-requests`, input),
-  dropDiscount: (requestId: string) =>
-    dataOf<VisitDetail>(apiClient.delete(`visits/discount-requests/${requestId}`)),
-  waitingDiscounts: () =>
-    dataOf<WaitingDiscount[]>(apiClient.get('visits/discount-requests/waiting')),
+  dropDiscount: (requestId: string) => dataOf<VisitDetail>(apiClient.delete(`visits/discount-requests/${requestId}`)),
+  waitingDiscounts: () => dataOf<WaitingDiscount[]>(apiClient.get('visits/discount-requests/waiting')),
   decideDiscount: (requestId: string, approve: boolean) =>
-    dataOf<unknown>(
-      apiClient.post(`visits/discount-requests/${requestId}/${approve ? 'approve' : 'refuse'}`),
-    ),
+    dataOf<unknown>(apiClient.post(`visits/discount-requests/${requestId}/${approve ? 'approve' : 'refuse'}`)),
 
   // Paper
   receiptHtml: async (receiptId: string): Promise<string> =>

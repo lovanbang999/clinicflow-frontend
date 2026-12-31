@@ -3,259 +3,309 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { ArrowLeftIcon, EnvelopeSimpleIcon, EyeIcon, EyeSlashIcon, LockIcon } from '@phosphor-icons/react';
-
-import { useAuth } from '@/features/auth/hooks/useAuth';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { validateEmail, validatePassword } from '@/lib/utils/validators';
-import { Spinner } from '@/components/ui/spinner';
+import { ArrowLeftIcon } from '@phosphor-icons/react';
+import { CheckField, SelectField, TextField } from '@/components/clinic/fields';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
-import { Link, useRouter } from '@/i18n/navigation';
+import { BirthDateInput } from '@/components/ui/birth-date-input';
+import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
+import { useAction } from '@/hooks/useAction';
+import { useErrorText } from '@/hooks/useErrorText';
+import { useForm } from '@/hooks/useForm';
+import { Link } from '@/i18n/navigation';
+import { markActivity } from '@/lib/auth/idle';
 import { BRAND_NAME } from '@/lib/seo/site';
+import type { Gender } from '@/types/user';
+import { authApi } from '../api/auth';
+import { phoneApi, type SentCode } from '../api/phone';
+import { CODE_LENGTH, CodeField } from '../components/CodeForm';
+import { PasswordField } from '../components/PasswordField';
 
+type Step = 'phone' | 'code' | 'account' | 'email';
+
+/**
+ * Patients sign in with a code sent to their phone. Accounts made with an email
+ * keep working. `PublicRoute` opens the next page when the session appears.
+ */
 export default function LoginPage() {
-  const router = useRouter();
+  const t = useTranslations('phoneLogin');
+  const { errorText } = useErrorText();
+  const { run, isBusy } = useAction();
+  const [step, setStep] = useState<Step>('phone');
+  const [phone, setPhone] = useState('');
+  const [code, setCode] = useState('');
+  const [sent, setSent] = useState<{ answer: SentCode; count: number } | null>(null);
+  const [ticket, setTicket] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
-  const t = useTranslations('auth.login');
-  const tValidation = useTranslations('validation');
-  const tFields = useTranslations('validation.fields');
-  const tCommon = useTranslations('common');
-
-  const { login, isLoading } = useAuth();
-
-  const [formData, setFormData] = useState({ email: '', password: '' });
-  const [errors, setErrors] = useState({ email: '', password: '' });
-  const [showPassword, setShowPassword] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-
-    if (errors[name as keyof typeof errors]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
-    }
+  const goTo = (next: Step) => {
+    setError(null);
+    setStep(next);
   };
+  const failed = (reason: Error) => setError(errorText(reason));
 
-  const validateForm = (): boolean => {
-    const newErrors = { email: '', password: '' };
-
-    if (!formData.email) {
-      newErrors.email = tValidation('required', { field: tFields('email') });
-    } else if (!validateEmail(formData.email)) {
-      newErrors.email = tValidation('email');
-    }
-
-    if (!formData.password) {
-      newErrors.password = tValidation('required', { field: tFields('password') });
-    } else if (!validatePassword(formData.password)) {
-      newErrors.password = tValidation('minLength', { field: tFields('password'), min: 6 });
-    }
-
-    setErrors(newErrors);
-    return !newErrors.email && !newErrors.password;
+  const send = () => {
+    if (!phone.trim()) return setError(t('needPhone'));
+    void run(() => phoneApi.sendCode(phone), {
+      isQuiet: true,
+      onError: failed,
+      then: (answer) => {
+        setCode('');
+        setSent((last) => ({ answer, count: (last?.count ?? 0) + 1 }));
+        goTo('code');
+      },
+    });
   };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validateForm()) return;
-
-    try {
-      await login(formData);
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (err) {
-      // Error handling is done in useAuth hook
-    }
+  const check = () => {
+    if (code.length < CODE_LENGTH) return setError(t('needCode'));
+    void run(() => phoneApi.signIn(phone, code), {
+      isQuiet: true,
+      onError: failed,
+      then: (answer) => {
+        if (!answer) return;
+        setTicket(answer.ticket);
+        goTo('account');
+      },
+    });
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-surface">
-
-      {/* Language Switcher - Top Right */}
-      <div className="absolute top-4 right-4 z-10">
-        <LanguageSwitcher />
+    <div className="grid min-h-dvh bg-canvas p-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="relative overflow-hidden rounded-[28px] max-lg:hidden">
+        <Image src="/images/patient/kham.jpg" alt="" fill priority sizes="(min-width: 1024px) 50vw, 1px" className="object-cover" />
       </div>
-
-      {/* Back to Home - Top Left */}
-      <div className="absolute top-4 left-4 z-10">
-        <button
-          type="button"
-          onClick={() => router.push('/')}
-          className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm font-medium text-muted-ink shadow-sm backdrop-blur hover:bg-card hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/25 cursor-pointer"
-        >
-          <ArrowLeftIcon className="h-4 w-4" />
-          {tCommon('backToHome')}
-        </button>
-      </div>
-
-      <div className="relative flex min-h-screen items-center justify-center p-4">
-        <Card className="w-full max-w-md border border-border bg-card shadow-xl backdrop-blur supports-backdrop-filter:bg-card">
-          <CardHeader className="space-y-3 text-center">
-            {/* Logo */}
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl">
-              <Image
-                src="/logo.svg"
-                alt={BRAND_NAME}
-                width={56}
-                height={56}
-                className="object-contain"
-                priority
-              />
-            </div>
-
-            <div className="space-y-1">
-              <CardTitle className="text-2xl font-semibold tracking-tight">
-                {t('title')}
-              </CardTitle>
-              <CardDescription className="text-sm">{t('subtitle')}</CardDescription>
-            </div>
-          </CardHeader>
-
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Email */}
-              <div className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-medium">
-                  {t('email')} <span className="text-destructive">*</span>
-                </Label>
-
-                <div className="relative">
-                  <EnvelopeSimpleIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="name@example.com"
-                    value={formData.email}
-                    onChange={handleChange}
-                    disabled={isLoading}
-                    className={[
-                      'h-11 pl-10',
-                      'bg-card',
-                      'focus-visible:ring-2 focus-visible:ring-primary/25',
-                      errors.email ? 'border-destructive focus-visible:ring-destructive/25' : '',
-                    ].join(' ')}
-                  />
-                </div>
-
-                {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
-              </div>
-
-              {/* Password */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="password" className="text-sm font-medium">
-                    {t('password')} <span className="text-destructive">*</span>
-                  </Label>
-                </div>
-
-                <div className="relative">
-                  <LockIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input
-                    id="password"
-                    name="password"
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="••••••••"
-                    value={formData.password}
-                    onChange={handleChange}
-                    disabled={isLoading}
-                    className={[
-                      'h-11 pl-10 pr-11',
-                      'bg-card',
-                      'focus-visible:ring-2 focus-visible:ring-primary/25',
-                      errors.password ? 'border-destructive focus-visible:ring-destructive/25' : '',
-                    ].join(' ')}
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-muted-ink focus:outline-none focus:ring-2 focus:ring-primary/25 cursor-pointer"
-                    disabled={isLoading}
-                  >
-                    {showPassword ? (
-                      <EyeIcon className="h-5 w-5" />
-                    ) : (
-                      <EyeSlashIcon className="h-5 w-5" />
-                    )}
-                  </button>
-                </div>
-                <div className="flex w-full items-center mt-4">
-                  {errors.password && (
-                    <p className="text-sm text-destructive">{errors.password}</p>
-                  )}
-                  <Link
-                    href="/forgot-password"
-                    className="ml-auto text-xs font-medium text-primary hover:underline justify-self-end"
-                  >
-                    {t('forgotPassword')}
-                  </Link>
-                </div>
-              </div>
-
-              {/* Submit */}
-              <Button
-                type="submit"
-                disabled={isLoading}
-                className="h-11 w-full rounded-xl bg-primary text-base font-medium shadow-sm hover:bg-primary/90 cursor-pointer"
+      <div className="flex flex-col px-3 sm:px-8">
+        <div className="flex items-center justify-between py-3">
+          <Link href="/" className="focus-ring flex items-center gap-2.5 rounded-xl text-[17px] font-bold tracking-[-0.02em]">
+            <Image src="/logo.svg" alt="" width={32} height={32} priority />
+            {BRAND_NAME}
+          </Link>
+          <LanguageSwitcher />
+        </div>
+        <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8">
+          {step !== 'phone' && (
+            <button
+              type="button"
+              onClick={() => goTo('phone')}
+              className="focus-ring mb-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-md font-medium text-muted-ink hover:text-primary"
+            >
+              <Icon icon={ArrowLeftIcon} size={18} />
+              {t(step === 'email' ? 'usePhone' : 'otherPhone')}
+            </button>
+          )}
+          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em]">{t(`title.${step}`)}</h1>
+          <p className="mt-2 text-muted-ink">
+            {step === 'code' ? t('sentTo', { phone: sent?.answer.sentTo ?? '' }) : t(`subtitle.${step}`)}
+          </p>
+          <div className="mt-7">
+            {step === 'phone' && (
+              <Form onSubmit={send} submitLabel={t('send')} isBusy={isBusy}>
+                <TextField
+                  label={t('phone')}
+                  hint={t('phoneHint')}
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={phone}
+                  onValueChange={setPhone}
+                  error={error}
+                  maxLength={16}
+                  autoFocus
+                />
+              </Form>
+            )}
+            {step === 'code' && sent && (
+              <Form onSubmit={check} submitLabel={t('signIn')} isBusy={isBusy}>
+                <CodeField
+                  key={sent.count}
+                  sent={sent.answer}
+                  value={code}
+                  onValueChange={setCode}
+                  error={error}
+                  onResend={send}
+                  isBusy={isBusy}
+                />
+              </Form>
+            )}
+            {step === 'account' && <AccountForm ticket={ticket} />}
+            {step === 'email' && <EmailForm />}
+          </div>
+          {step === 'phone' && (
+            <div className="mt-6 grid justify-items-start gap-1 text-sm">
+              <button
+                type="button"
+                onClick={() => goTo('email')}
+                className="focus-ring rounded-md py-1.5 font-medium text-primary hover:underline"
               >
-                {isLoading ? (
-                  <span className="flex items-center gap-2">
-                    <Spinner />
-                    {t('loggingIn')}
-                  </span>
-                ) : (
-                  t('loginButton')
-                )}
-              </Button>
-
-              {/* Divider */}
-              <div className="relative py-1">
-                <div className="h-px w-full bg-fill-strong" />
-                <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-2 text-xs text-muted-foreground">
-                  {tCommon('or')}
-                </span>
-              </div>
-
-              {/* Register */}
-              <div className="text-center text-sm text-muted-ink">
-                {t('noAccount')}{' '}
-                <Link href="/register" className="font-semibold text-primary hover:underline">
-                  {t('registerNow')}
-                </Link>
-              </div>
-            </form>
-
-            <p className="mt-3 text-center text-sm">
-              <Link href="/staff/login" className="text-muted-ink hover:underline">
-                {t('staffLink')}
+                {t('useEmail')}
+              </button>
+              <Link href="/staff/login" className="focus-ring rounded-md py-1.5 text-muted-ink hover:underline">
+                {t('staff')}
               </Link>
-            </p>
-
-            {/* Footer tiny note */}
-            <p className="mt-5 text-center text-xs text-muted-foreground">
-              {t('termsPrefix')}{' '}
-              <Link href="/terms" className="hover:underline">
-                {t('terms')}
-              </Link>{' '}
-              {t('and')}{' '}
-              <Link href="/privacy" className="hover:underline">
-                {t('privacy')}
-              </Link>
-              .
-            </p>
-          </CardContent>
-        </Card>
+            </div>
+          )}
+        </main>
       </div>
     </div>
+  );
+}
+
+function Form({
+  onSubmit,
+  submitLabel,
+  isBusy,
+  error,
+  children,
+}: {
+  onSubmit: () => void;
+  submitLabel: string;
+  isBusy: boolean;
+  /** One that belongs to no single field. */
+  error?: string | null;
+  children: React.ReactNode;
+}) {
+  return (
+    <form
+      noValidate
+      className="grid gap-5"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit();
+      }}
+    >
+      {children}
+      {error && (
+        <p role="alert" className="rounded-xl bg-destructive-soft px-4 py-3 text-sm text-destructive">
+          {error}
+        </p>
+      )}
+      <Button type="submit" size="lg" className="w-full" disabled={isBusy}>
+        {submitLabel}
+      </Button>
+    </form>
+  );
+}
+
+const GENDERS = ['FEMALE', 'MALE', 'OTHER'] as const;
+
+/** The number is confirmed and new here. */
+function AccountForm({ ticket }: { ticket: string }) {
+  const t = useTranslations('phoneLogin.account');
+  const tGender = useTranslations('domain.gender');
+  const { errorText } = useErrorText();
+  const { run, isBusy } = useAction();
+  const [isChecked, setIsChecked] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [form, set] = useForm({
+    fullName: '',
+    dateOfBirth: '',
+    gender: '' as Gender | '',
+    agrees: false,
+    allowsReminders: true,
+  });
+  const { fullName, dateOfBirth, gender, agrees, allowsReminders } = form;
+
+  const save = () => {
+    setIsChecked(true);
+    setError(null);
+    if (fullName.trim().length < 2 || !dateOfBirth || !gender || !agrees) return;
+    void run(
+      () => phoneApi.register({ ticket, fullName: fullName.trim(), dateOfBirth, gender, agrees, allowsReminders }),
+      { isQuiet: true, onError: (reason) => setError(errorText(reason)) },
+    );
+  };
+
+  return (
+    <Form onSubmit={save} submitLabel={t('save')} isBusy={isBusy} error={error}>
+      <TextField
+        label={t('fullName')}
+        value={fullName}
+        onValueChange={(next) => set({ fullName: next })}
+        error={isChecked && fullName.trim().length < 2 && t('nameNeeded')}
+        autoComplete="name"
+        maxLength={100}
+        autoFocus
+      />
+      <div>
+        <BirthDateInput label={t('dateOfBirth')} value={dateOfBirth} onValueChange={(next) => set({ dateOfBirth: next })} />
+        {isChecked && !dateOfBirth && (
+          <p role="alert" className="mt-1.5 text-sm text-destructive">
+            {t('birthNeeded')}
+          </p>
+        )}
+        <p className="mt-1.5 text-sm text-muted-foreground">{t('ageHint')}</p>
+      </div>
+      <SelectField
+        label={t('gender')}
+        value={gender}
+        onValueChange={(next) => set({ gender: next })}
+        options={GENDERS.map((value) => ({ value, label: tGender(value) }))}
+        placeholder={t('choose')}
+        error={isChecked && !gender && t('genderNeeded')}
+      />
+      <div className="grid gap-3">
+        <CheckField label={t('agrees')} checked={agrees} onCheckedChange={(next) => set({ agrees: next })} />
+        {isChecked && !agrees && (
+          <p role="alert" className="text-sm text-destructive">
+            {t('agreeNeeded')}
+          </p>
+        )}
+        <CheckField
+          label={t('reminders')}
+          checked={allowsReminders}
+          onCheckedChange={(next) => set({ allowsReminders: next })}
+        />
+      </div>
+      <p className="text-sm text-muted-foreground">{t('knownHint')}</p>
+    </Form>
+  );
+}
+
+/** Accounts from before the clinic used phone numbers. */
+function EmailForm() {
+  const t = useTranslations('phoneLogin.email');
+  const { errorText } = useErrorText();
+  const { run, isBusy } = useAction();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isChecked, setIsChecked] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const signIn = () => {
+    setIsChecked(true);
+    setError(null);
+    if (!email.trim() || !password) return;
+    // Before the session appears, or an old mark would end it at once
+    markActivity();
+    void run(() => authApi.login({ email: email.trim(), password }), {
+      isQuiet: true,
+      onError: (reason) => setError(errorText(reason)),
+    });
+  };
+
+  return (
+    <Form onSubmit={signIn} submitLabel={t('signIn')} isBusy={isBusy} error={error}>
+      <TextField
+        label={t('email')}
+        type="email"
+        autoComplete="email"
+        value={email}
+        onValueChange={setEmail}
+        error={isChecked && !email.trim() && t('emailNeeded')}
+        autoFocus
+      />
+      <PasswordField
+        label={t('password')}
+        value={password}
+        onChange={setPassword}
+        autoComplete="current-password"
+        showLabel={t('show')}
+        hideLabel={t('hide')}
+        error={isChecked && !password ? t('passwordNeeded') : undefined}
+      />
+      <Link href="/forgot-password" className="focus-ring justify-self-start rounded-md text-sm font-medium text-primary hover:underline">
+        {t('forgot')}
+      </Link>
+    </Form>
   );
 }

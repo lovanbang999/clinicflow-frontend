@@ -80,7 +80,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
               {t('actions.viewService')}
             </button>
           </Link>
-          <Link href={`/register`} className="block">
+          <Link href="/patient/services" className="block">
             <button className="w-full py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-bold text-xs transition-all shadow-md active:scale-95 cursor-pointer text-center whitespace-nowrap">
               {t('actions.bookNow')}
             </button>

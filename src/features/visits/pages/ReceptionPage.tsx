@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { DotsThreeIcon, PlusIcon } from '@phosphor-icons/react';
+import { DotsThreeIcon, PlusIcon, TelevisionIcon } from '@phosphor-icons/react';
 import { CountTabs } from '@/components/clinic/CountTabs';
 import { Facts } from '@/components/clinic/Facts';
 import { ListTable, type Column } from '@/components/clinic/ListTable';
@@ -29,6 +29,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { appointmentsApi, type Appointment } from '@/features/appointments/api/appointments';
 import { MoveDialog } from '@/features/appointments/components/AppointmentDialogs';
 import { boardsApi } from '@/features/visits/api/boards';
+import { ScreensDialog } from '@/features/display/components/ScreensDialog';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
@@ -55,8 +56,7 @@ import { canStillLeave, isHere, trackOf, visitStep } from '../utils/visit-step';
 
 /** Somebody who is here, or somebody who is expected. */
 type Row = { id: string; patient: VisitPatient; doctor: { id: string; fullName: string } } & (
-  | { visit: BoardVisit; appointment?: undefined }
-  | { appointment: Appointment; visit?: undefined }
+  { visit: BoardVisit; appointment?: undefined } | { appointment: Appointment; visit?: undefined }
 );
 
 const TABS = ['all', 'coming', 'waiting', 'withDoctor', 'diagnostics', 'leaving', 'done'] as const;
@@ -86,6 +86,7 @@ function tabOf(row: Row): Exclude<Tab, 'all'> {
 
 type Dialog =
   | { kind: 'checkIn'; appointment?: Appointment }
+  | { kind: 'screens' }
   | { kind: 'move' | 'noShow'; appointment: Appointment }
   | { kind: 'leave' | 'change' | 'refer'; visit: BoardVisit }
   | { kind: 'drop'; visit: BoardVisit; invited: VisitDoctor };
@@ -114,10 +115,7 @@ export default function ReceptionPage() {
   const mayCollect = !!user && can(user, 'payment.collect');
   const board = useBoard(async () => {
     const today = getClinicDateString();
-    const [visits, calendar] = await Promise.all([
-      boardsApi.day(),
-      mayBook ? appointmentsApi.calendar(today) : null,
-    ]);
+    const [visits, calendar] = await Promise.all([boardsApi.day(), mayBook ? appointmentsApi.calendar(today) : null]);
     const names = new Map<string, string>([
       ...visits.flatMap(({ doctors: list }) => list.map(({ doctor }) => [doctor.id, doctor.fullName] as const)),
       ...(calendar?.doctors.map(({ id, fullName }) => [id, fullName] as const) ?? []),
@@ -271,7 +269,12 @@ export default function ReceptionPage() {
       className: 'max-w-56 truncate max-xl:hidden',
       cell: (row) => reasonOf(row),
     },
-    { key: 'doctor', header: tCare('columns.doctor'), className: '@max-2xl:hidden', cell: (row) => doctorName(row.doctor.fullName) },
+    {
+      key: 'doctor',
+      header: tCare('columns.doctor'),
+      className: '@max-2xl:hidden',
+      cell: (row) => doctorName(row.doctor.fullName),
+    },
     {
       key: 'status',
       header: tCare('columns.status'),
@@ -309,10 +312,16 @@ export default function ReceptionPage() {
       title={t('title')}
       subtitle={`${format.longDate(getClinicDateString())}, ${format.time(new Date(now))}`}
       actions={
-        <Button onClick={() => setDialog({ kind: 'checkIn' })}>
-          <Icon icon={PlusIcon} size={18} />
-          {t('checkInNew')}
-        </Button>
+        <>
+          <Button variant="secondary" onClick={() => setDialog({ kind: 'screens' })}>
+            <Icon icon={TelevisionIcon} size={18} />
+            {t('screens.open')}
+          </Button>
+          <Button onClick={() => setDialog({ kind: 'checkIn' })}>
+            <Icon icon={PlusIcon} size={18} />
+            {t('checkInNew')}
+          </Button>
+        </>
       }
     >
       <StationBoard visits={board.data?.visits ?? []} />
@@ -327,7 +336,12 @@ export default function ReceptionPage() {
         }))}
       >
         <div className="flex flex-wrap gap-2">
-          <SearchBox label={t('search')} value={query} onValueChange={setQuery} className="min-w-56 flex-1 sm:max-w-xs" />
+          <SearchBox
+            label={t('search')}
+            value={query}
+            onValueChange={setQuery}
+            className="min-w-56 flex-1 sm:max-w-xs"
+          />
           <Select value={doctorId} onValueChange={setDoctorId}>
             <SelectTrigger aria-label={tCare('pickDoctor')} className="w-52 rounded-full">
               <SelectValue />
@@ -398,7 +412,11 @@ export default function ReceptionPage() {
                   ]}
                 />
                 {selected.visit && selected.visit.status !== 'LEFT_EARLY' && (
-                  <VisitTrack {...trackOf(selected.visit)} direction="vertical" className="border-t border-border pt-4" />
+                  <VisitTrack
+                    {...trackOf(selected.visit)}
+                    direction="vertical"
+                    className="border-t border-border pt-4"
+                  />
                 )}
                 <div className="flex flex-wrap gap-2 border-t border-border pt-4 empty:hidden *:flex-1">
                   {selected.appointment && (
@@ -427,6 +445,7 @@ export default function ReceptionPage() {
         </div>
       </CountTabs>
 
+      {dialog?.kind === 'screens' && <ScreensDialog onClose={closeDialog} />}
       {dialog?.kind === 'checkIn' && (
         <CheckInDialog appointment={dialog.appointment} onClose={closeDialog} onDone={board.reload} />
       )}
@@ -446,12 +465,7 @@ export default function ReceptionPage() {
       )}
       {dialog?.kind === 'refer' && <ReferDialog visit={dialog.visit} onClose={closeDialog} onDone={board.reload} />}
       {dialog?.kind === 'drop' && (
-        <DropReferralDialog
-          visit={dialog.visit}
-          invited={dialog.invited}
-          onClose={closeDialog}
-          onDone={board.reload}
-        />
+        <DropReferralDialog visit={dialog.visit} invited={dialog.invited} onClose={closeDialog} onDone={board.reload} />
       )}
     </StaffPage>
   );

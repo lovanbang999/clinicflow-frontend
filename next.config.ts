@@ -22,7 +22,7 @@ const getApiUploadPattern = () => {
 
 const apiUploadPattern = getApiUploadPattern();
 
-/** Old staff addresses, which people bookmarked and emails still contain. */
+/** Old addresses, which people bookmarked and emails still contain. */
 const MOVED: [from: string, to: string][] = [
   ['/receptionist', '/staff/reception'],
   ['/receptionist/check-in', '/staff/reception'],
@@ -58,6 +58,12 @@ const MOVED: [from: string, to: string][] = [
   ['/staff/approvals', '/staff/overview'],
   ['/staff/access-log', '/staff/compliance?tab=log'],
   ['/staff/emergency-review', '/staff/review'],
+  ['/register', '/login'],
+  ['/verify-email', '/login'],
+  ['/patient/my-bookings/:rest*', '/patient/bookings/:rest*'],
+  ['/patient/history', '/patient/records'],
+  ['/patient/profile', '/patient/account'],
+  ['/patient/settings', '/patient/account'],
 ];
 
 const nextConfig: NextConfig = {

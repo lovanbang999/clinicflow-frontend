@@ -1,0 +1,16 @@
+{
+  "title": "Now being seen",
+  "openTitle": "Waiting room screen",
+  "openText": "Get the 8-digit code at the front desk. The screen only shows queue numbers.",
+  "code": "8-digit code",
+  "needCode": "Enter all 8 digits.",
+  "open": "Open screen",
+  "lost": "Connection lost. Numbers may be out of date, please listen for your name.",
+  "noRooms": "No rooms are open right now.",
+  "note": "Missed your number? Tell the front desk.",
+  "now": "Now",
+  "free": "Please wait",
+  "next": "Next",
+  "more": "and {count} more",
+  "missed": "Called, not here:"
+}

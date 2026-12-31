@@ -24,6 +24,8 @@ export interface User {
   licenseIssuedAt?: string | null;
   isActive: boolean;
   isPasswordTemp?: boolean;
+  /** Patients: they can sign in with a code sent to their phone. */
+  phoneConfirmed?: boolean;
   dateOfBirth?: string;
   gender?: Gender;
   address?: string;

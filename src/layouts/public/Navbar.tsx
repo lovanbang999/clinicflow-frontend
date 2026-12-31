@@ -56,7 +56,7 @@ export function LandingNavbar() {
           <Link href="/login">{t('login')}</Link>
         </Button>
         <Button asChild className="max-md:hidden">
-          <Link href="/register">{t('register')}</Link>
+          <Link href="/patient/book">{t('register')}</Link>
         </Button>
 
         <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
@@ -85,7 +85,7 @@ export function LandingNavbar() {
             </nav>
             <div className="mt-4 grid gap-2">
               <Button asChild size="lg">
-                <Link href="/register">{t('register')}</Link>
+                <Link href="/patient/book">{t('register')}</Link>
               </Button>
               <Button asChild size="lg" variant="secondary">
                 <Link href="/login">{t('login')}</Link>

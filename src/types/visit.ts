@@ -16,13 +16,7 @@ export type VisitStation =
 export type PriorityReason = 'AGE_75' | 'UNDER_6' | 'PREGNANT' | 'OTHER';
 export type AllergyStatus = 'UNKNOWN' | 'NONE' | 'KNOWN';
 export type DispenseStatus = 'WAITING' | 'READY' | 'DISPENSED' | 'ELSEWHERE';
-export type OrderProgress =
-  | 'ORDERED'
-  | 'IN_PROGRESS'
-  | 'AWAITING_APPROVAL'
-  | 'APPROVED'
-  | 'SEEN'
-  | 'NOT_DONE';
+export type OrderProgress = 'ORDERED' | 'IN_PROGRESS' | 'AWAITING_APPROVAL' | 'APPROVED' | 'SEEN' | 'NOT_DONE';
 
 export interface Named {
   id: string;
@@ -33,6 +27,8 @@ export interface Allergy {
   id: string;
   substance: string;
   reaction?: string | null;
+  /** The patient added it online and nobody at the clinic has asked yet. */
+  needsConfirming?: boolean;
 }
 
 export interface VisitPatient {
@@ -215,13 +211,7 @@ export interface MedicineQuestion {
   answeredAt: string | null;
 }
 
-export const DISCOUNT_REASONS = [
-  'HARDSHIP',
-  'STAFF_FAMILY',
-  'REGULAR_PATIENT',
-  'CLINIC_MISTAKE',
-  'OTHER',
-] as const;
+export const DISCOUNT_REASONS = ['HARDSHIP', 'STAFF_FAMILY', 'REGULAR_PATIENT', 'CLINIC_MISTAKE', 'OTHER'] as const;
 export type DiscountReason = (typeof DISCOUNT_REASONS)[number];
 
 export interface DiscountRequest {
@@ -386,8 +376,10 @@ export interface VisitRecord extends Vitals {
 }
 
 /** One visit with everything the viewer may see of it. */
-export interface VisitDetail
-  extends Omit<BoardVisit, 'vitals' | 'owes' | 'getsBack' | 'medicineStep' | 'patientProfile'> {
+export interface VisitDetail extends Omit<
+  BoardVisit,
+  'vitals' | 'owes' | 'getsBack' | 'medicineStep' | 'patientProfile'
+> {
   version: number;
   patientProfile: VisitPatient & {
     address?: string | null;

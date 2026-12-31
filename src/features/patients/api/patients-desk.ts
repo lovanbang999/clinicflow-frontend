@@ -93,7 +93,36 @@ export interface DuplicatePair {
   patients: [MergeCandidate, MergeCandidate];
 }
 
+/** Somebody as they appear in the lists of online accounts. */
+export type OnlinePerson = Pick<
+  PatientRow,
+  'id' | 'patientCode' | 'fullName' | 'dateOfBirth' | 'gender' | 'phone'
+>;
+
+export interface FamilyCheck {
+  id: string;
+  relation: Relation;
+  createdAt: string;
+  relative: OnlinePerson;
+  holder: OnlinePerson | null;
+  /** An adult has to be there and agree. */
+  mustAgree: boolean;
+  /** Profiles the clinic already has that may be the same person. */
+  alike: OnlinePerson[];
+}
+
+export interface OnlineChecks {
+  links: FamilyCheck[];
+  newcomers: (OnlinePerson & { createdAt: string; alike: OnlinePerson[] })[];
+}
+
 export const patientsDeskApi = {
+  online: () => dataOf<OnlineChecks>(apiClient.get('patients/online')),
+  verifyFamily: (id: string, input: { note: string; agrees?: boolean }) =>
+    dataOf<OnlineChecks>(apiClient.post(`patients/family-links/${id}/verify`, input)),
+  refuseFamily: (id: string, reason: string) =>
+    dataOf<OnlineChecks>(apiClient.post(`patients/family-links/${id}/refuse`, { reason })),
+  phoneChecked: (id: string) => dataOf<OnlineChecks>(apiClient.post(`patients/${id}/phone-checked`)),
   search: (search?: string) =>
     dataOf<PatientRow[]>(apiClient.get('patients', { params: { search: search || undefined } })),
   create: (input: NewPatient) => dataOf<PatientFile>(apiClient.post('patients', input)),

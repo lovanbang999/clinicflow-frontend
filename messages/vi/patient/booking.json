@@ -1,0 +1,170 @@
+{
+  "time": {
+    "day": "Ngày",
+    "time": "Giờ",
+    "closed": "{day}, không nhận khám",
+    "morning": "Buổi sáng",
+    "afternoon": "Buổi chiều",
+    "none": "Ngày này hết giờ trống. Hãy chọn ngày khác.",
+    "noneMorning": "Buổi sáng này hết giờ trống. Hãy chọn ngày khác."
+  },
+  "tag": {
+    "cancelled": "Đã hủy",
+    "missed": "Không đến",
+    "away": "Bác sĩ nghỉ",
+    "waiting": "Chờ xác nhận",
+    "held": "Đã giữ giờ"
+  },
+  "prepare": {
+    "diabetes": "Bạn có tiểu đường: phòng khám sẽ gọi để dặn cách nhịn ăn.",
+    "fast": "Bữa ăn cuối trước {time}. Vẫn uống nước lọc.",
+    "noFast": "Không cần nhịn ăn.",
+    "usual": "Mang giấy tờ và đơn thuốc cũ. Đến sớm 10 phút."
+  },
+  "move": {
+    "open": "Đổi giờ",
+    "title": "Đổi giờ hẹn",
+    "text": "Giờ cũ giữ đến khi bạn lưu giờ mới.",
+    "save": "Lưu giờ mới",
+    "pick": "Chọn ngày và giờ.",
+    "done": "Đã đổi giờ hẹn",
+    "doctor": "Bác sĩ"
+  },
+  "cancel": {
+    "open": "Hủy lịch",
+    "title": "Hủy lịch hẹn?",
+    "text": "Giờ này sẽ dành cho người khác.",
+    "save": "Hủy lịch hẹn",
+    "pick": "Chọn lý do.",
+    "done": "Đã hủy lịch hẹn",
+    "reason": "Lý do",
+    "choose": "Chọn lý do",
+    "reasons": {
+      "BUSY": "Bận việc",
+      "FEELS_BETTER": "Đã đỡ",
+      "ELSEWHERE": "Khám nơi khác",
+      "OTHER": "Lý do khác"
+    }
+  },
+  "followUp": {
+    "visit": "Tái khám",
+    "price": "Phí tái khám {price} nếu đến trước hết ngày {date}",
+    "free": "Miễn phí tái khám đến hết ngày {date}",
+    "book": "Đặt tái khám",
+    "around": "Tái khám khoảng {date}",
+    "settled": "Đã đặt lịch hoặc đã khám lại."
+  },
+  "book": {
+    "title": "Đặt lịch khám",
+    "subtitle": "Chọn người khám, bác sĩ và giờ.",
+    "back": "Lịch hẹn",
+    "servicesInstead": "Chỉ cần xét nghiệm? Đặt ở đây",
+    "who": "Người khám",
+    "someoneElse": "Thêm người thân",
+    "doctor": "Bác sĩ",
+    "childHint": "Trẻ em nên khám với bác sĩ nhi.",
+    "when": "Thời gian",
+    "reason": "Lý do khám",
+    "reasonHint": "Ví dụ: ho 3 ngày, sốt nhẹ buổi tối.",
+    "followUpReason": "Tái khám theo hẹn",
+    "summary": "Lịch hẹn của bạn",
+    "fee": "Phí khám",
+    "followUpFee": "Phí tái khám",
+    "payThere": "Trả tại phòng khám",
+    "submit": "Đặt lịch",
+    "pickFirst": "Chọn đủ các mục để đặt lịch.",
+    "emergency": "Đau ngực, khó thở, yếu nửa người: gọi 115 ngay, đừng đặt lịch."
+  },
+  "services": {
+    "back": "Quay lại",
+    "title": {
+      "choose": "Chọn dịch vụ",
+      "who": "Người làm xét nghiệm",
+      "time": "Chọn giờ",
+      "review": "Xem lại và gửi"
+    },
+    "step": "Bước {step} trên {count}",
+    "chooseHint": "Bác sĩ xem yêu cầu trước khi làm và có thể đổi cho phù hợp.",
+    "search": "Tìm dịch vụ",
+    "fast": "Nhịn ăn {hours} giờ",
+    "noFast": "Không cần nhịn ăn",
+    "noMatch": "Không có dịch vụ nào khớp.",
+    "yes": "Có",
+    "no": "Không",
+    "symptoms": "Bạn đang có triệu chứng gì không?",
+    "symptomsHint": "Ví dụ: sốt, đau, sụt cân.",
+    "seeDoctor": "Nên khám bác sĩ trước",
+    "seeDoctorText": "Bác sĩ sẽ chỉ định đúng xét nghiệm bạn cần. Bạn vẫn có thể gửi yêu cầu này.",
+    "bookDoctor": "Đặt khám",
+    "pregnant": "Đang có thai hoặc có thể có thai?",
+    "diabetes": "Có bệnh tiểu đường?",
+    "diabetesHint": "Phòng khám sẽ gọi để dặn cách nhịn ăn an toàn.",
+    "morning": "Chọn giờ trước {time}",
+    "morningText": "Cần nhịn ăn {hours} giờ, nên làm buổi sáng.",
+    "total": "Tạm tính",
+    "payLater": "Trả tại phòng khám, sau khi bác sĩ duyệt.",
+    "note": "Ghi chú cho bác sĩ",
+    "noteHint": "Thuốc đang dùng, kết quả lần trước.",
+    "understands": "Tôi hiểu bác sĩ có thể đổi hoặc không đồng ý làm dịch vụ",
+    "agrees": "Tôi đồng ý cho phòng khám dùng các thông tin này để xem yêu cầu",
+    "count": "{count} dịch vụ",
+    "send": "Gửi yêu cầu",
+    "next": "Tiếp tục"
+  },
+  "list": {
+    "title": "Lịch hẹn",
+    "book": "Đặt lịch khám",
+    "upcoming": "Sắp tới",
+    "none": "Chưa có lịch hẹn",
+    "noneHint": "Đặt lịch trước để không phải chờ lâu.",
+    "followUps": "Hẹn tái khám",
+    "ended": "Đã qua",
+    "awayText": "Bác sĩ nghỉ ngày này. Hãy chọn giờ khác hoặc hủy.",
+    "code": "Mã {code}",
+    "detail": "Chi tiết"
+  },
+  "detail": {
+    "title": {
+      "cancelled": "Lịch hẹn đã hủy",
+      "missed": "Bạn đã lỡ lịch hẹn",
+      "arrived": "Bạn đã đến khám",
+      "away": "Bác sĩ nghỉ ngày này",
+      "waiting": "Đang chờ xác nhận",
+      "held": "Đã giữ giờ cho bạn"
+    },
+    "back": "Lịch hẹn",
+    "askedServices": "Đã gửi yêu cầu",
+    "booked": "Đã đặt lịch",
+    "bookedText": "Phòng khám sẽ báo cho bạn khi xác nhận.",
+    "clinicReason": "Phòng khám hủy: {reason}",
+    "overText": "Bạn có thể đặt lịch mới bất cứ lúc nào.",
+    "awayText": "Hãy chọn giờ khác, bác sĩ khác, hoặc hủy lịch.",
+    "about": "Thông tin lịch hẹn",
+    "code": "Mã",
+    "reason": "Lý do khám",
+    "again": "Đặt lại",
+    "visit": "Xem lần khám",
+    "rules": "Đổi hoặc hủy được đến trước giờ hẹn. Đưa mã này ở quầy tiếp đón."
+  },
+  "asked": {
+    "title": "Dịch vụ đã yêu cầu",
+    "text": "Bác sĩ duyệt từng dịch vụ trước khi làm.",
+    "changedTo": "Đổi thành {name}",
+    "doctorSays": "Bác sĩ: {reason}",
+    "decision": {
+      "WAITING": "Chờ duyệt",
+      "APPROVED": "Đã duyệt",
+      "CHANGED": "Đã đổi",
+      "POSTPONED": "Hỏi khi khám",
+      "DECLINED": "Không làm",
+      "CANCELLED": "Đã bỏ"
+    },
+    "drop": "Bỏ",
+    "dropName": "Bỏ {name}",
+    "dropTitle": "Bỏ {name}?",
+    "dropLast": "Đây là dịch vụ cuối cùng nên lịch hẹn cũng bị hủy.",
+    "dropText": "Các dịch vụ khác vẫn giữ.",
+    "dropAll": "Hủy lịch hẹn",
+    "dropped": "Đã bỏ dịch vụ"
+  }
+}

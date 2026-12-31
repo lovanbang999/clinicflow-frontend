@@ -21,26 +21,3 @@ export interface LoginResponse {
   messageCode: string;
   timestamp: string;
 }
-
-export interface RegisterRequest {
-  email: string;
-  password: string;
-  fullName: string;
-  phone?: string;
-}
-
-export interface RegisterResponse {
-  success: boolean;
-  data: {
-    userId: string;
-    email: string;
-  };
-  message: string;
-  messageCode: string;
-  timestamp: string;
-}
-
-export interface VerifyEmailRequest {
-  email: string;
-  code: string;
-}

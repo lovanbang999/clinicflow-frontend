@@ -1,7 +1,0 @@
-{
-  "status": {
-    "open": "Open (Collect Payment)",
-    "paid": "Paid",
-    "cancelled": "Cancelled"
-  }
-}

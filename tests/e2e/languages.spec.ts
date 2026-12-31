@@ -1,6 +1,6 @@
 import { test, expect, type Page, type TestInfo } from '@playwright/test';
 import type { StaffRole } from '../../src/lib/auth/permissions';
-import { signInAs } from '../fixtures/signed-in';
+import { signInAs, signInAsPatient } from '../fixtures/signed-in';
 
 // en-XA is English made 40% longer. It only exists in development, like the test server
 const LOCALES = ['vi', 'en', 'en-XA'] as const;
@@ -8,7 +8,7 @@ const VIETNAMESE = /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếề
 /** The currency sign is Vietnamese in every language. */
 const withoutCurrency = (text: string) => text.replace(/\d\sđ/g, '');
 
-const PUBLIC_PAGES = ['', '/services', '/doctors', '/about', '/login', '/register', '/staff/login'];
+const PUBLIC_PAGES = ['', '/services', '/doctors', '/about', '/login', '/staff/login', '/display'];
 const STAFF_PAGES: [StaffRole, string][] = [
   ['RECEPTIONIST', '/staff/reception'],
   ['RECEPTIONIST', '/staff/requests'],
@@ -34,6 +34,18 @@ const STAFF_PAGES: [StaffRole, string][] = [
   ['CLINICAL_LEAD', '/staff/review'],
   ['CLINICAL_LEAD', '/staff/incidents'],
   ['CLINICAL_LEAD', '/staff/report'],
+];
+
+const PATIENT_PAGES = [
+  '',
+  '/book',
+  '/services',
+  '/bookings',
+  '/records',
+  '/meds',
+  '/invoices',
+  '/account',
+  '/notifications',
 ];
 
 /** Nothing is wider than the page, and no button cuts its own text. */
@@ -84,6 +96,19 @@ for (const locale of LOCALES) {
     }
 
     for (const width of [1440, 390]) {
+      for (const path of PATIENT_PAGES) {
+        test(`/patient${path} fits at ${width}px`, async ({ page }, info) => {
+          await page.setViewportSize({ width, height: 900 });
+          await signInAsPatient(page);
+          await open(page, `/${locale}/patient${path}`);
+          await expectNothingCut(page);
+          if (locale === 'en') expect(withoutCurrency(await page.locator('main').innerText())).not.toMatch(VIETNAMESE);
+          await attachScreenshot(page, info);
+        });
+      }
+    }
+
+    for (const width of [1440, 390]) {
       for (const [role, path] of STAFF_PAGES) {
         test(`${path} fits for ${role} at ${width}px`, async ({ page }, info) => {
           await page.setViewportSize({ width, height: 900 });
@@ -102,7 +127,10 @@ test('switching the language keeps the page and what was typed', async ({ page }
   await page.goto('/vi/staff/login');
   await page.locator('input').first().fill('letan.huong');
   await page.getByRole('button', { name: /ngôn ngữ/i }).click();
-  await page.getByRole('menuitemradio', { name: 'English' }).or(page.getByRole('menuitem', { name: 'English' })).click();
+  await page
+    .getByRole('menuitemradio', { name: 'English' })
+    .or(page.getByRole('menuitem', { name: 'English' }))
+    .click();
 
   await expect(page).toHaveURL(/\/en\/staff\/login/);
   await expect(page.locator('input').first()).toHaveValue('letan.huong');

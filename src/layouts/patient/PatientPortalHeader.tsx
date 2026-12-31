@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { GearSixIcon, UserCircleIcon } from '@phosphor-icons/react';
+import { ChatCircleIcon, ReceiptIcon, UserCircleIcon } from '@phosphor-icons/react';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+import { Icon } from '@/components/ui/icon';
 import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 import { Link, usePathname } from '@/i18n/navigation';
 import { BRAND_NAME } from '@/lib/seo/site';
@@ -13,32 +14,39 @@ import { AccountMenu } from '../shared/AccountMenu';
 import { isCurrentPage, PATIENT_PAGES } from './nav';
 
 export function PatientPortalHeader({ user, className }: { user: User; className?: string }) {
-  const t = useTranslations('patientOverview');
+  const t = useTranslations('portal');
   const tUi = useTranslations('ui.menu');
+  const tDomain = useTranslations('domain.patient');
   const path = usePathname();
   const code = user.patientProfile?.patientCode;
 
   return (
     <header className={cn('sticky top-0 z-40 bg-glass backdrop-blur-2xl print:hidden', className)}>
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-1 px-4 md:h-16 md:px-6">
-        <Link href="/patient" className="focus-ring mr-auto flex items-center gap-2.5 rounded-xl text-[17px] font-bold tracking-[-0.02em] md:mr-6">
+        <Link
+          href="/patient"
+          className="focus-ring mr-auto flex items-center gap-2.5 rounded-xl text-[17px] font-bold tracking-[-0.02em] md:mr-4"
+        >
           <Image src="/logo.svg" alt="" width={32} height={32} priority />
-          <span className="max-[380px]:sr-only">{BRAND_NAME}</span>
+          <span className="max-[380px]:sr-only md:max-lg:sr-only">{BRAND_NAME}</span>
         </Link>
-        <nav aria-label={tUi('main')} className="mr-auto flex gap-0.5 max-md:hidden">
-          {PATIENT_PAGES.map(({ key, href }) => {
-            const isActive = isCurrentPage(path, href);
+        <nav aria-label={tUi('main')} className="mx-auto flex gap-0.5 max-md:hidden">
+          {PATIENT_PAGES.map((page) => {
+            const isActive = isCurrentPage(path, page);
             return (
               <Link
-                key={href}
-                href={href}
+                key={page.href}
+                href={page.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'focus-ring rounded-full px-3.5 py-2 font-medium whitespace-nowrap transition-colors',
-                  isActive ? 'bg-soft text-primary' : 'text-muted-ink hover:bg-fill hover:text-foreground',
+                  'focus-ring flex items-center gap-2 rounded-full px-3.5 py-2 font-medium whitespace-nowrap transition-colors',
+                  isActive
+                    ? 'bg-card font-semibold text-primary shadow-thumb'
+                    : 'text-muted-ink hover:bg-fill hover:text-foreground',
                 )}
               >
-                {t(`short.${key}`)}
+                <Icon icon={page.icon} size={19} active={isActive} className="md:max-lg:hidden" />
+                {t(`nav.${page.key}`)}
               </Link>
             );
           })}
@@ -47,10 +55,11 @@ export function PatientPortalHeader({ user, className }: { user: User; className
         <NotificationBell />
         <AccountMenu
           name={user.fullName}
-          detail={code && t('patientCode', { code })}
+          detail={code && tDomain('code', { code })}
           links={[
-            { href: '/patient/profile', label: t('myProfile'), icon: UserCircleIcon },
-            { href: '/patient/settings', label: t('settings'), icon: GearSixIcon },
+            { href: '/patient/account', label: t('nav.account'), icon: UserCircleIcon },
+            { href: '/patient/invoices', label: t('menu.invoices'), icon: ReceiptIcon },
+            { href: '/patient/chat', label: t('menu.chat'), icon: ChatCircleIcon },
           ]}
         />
       </div>

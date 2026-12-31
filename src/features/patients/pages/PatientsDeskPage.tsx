@@ -34,6 +34,7 @@ import {
   type PatientRow,
 } from '../api/patients-desk';
 import { MergeDialog } from '../components/desk/MergeDialog';
+import { OnlineChecks } from '../components/desk/OnlineChecks';
 import { PatientDialog } from '../components/desk/PatientDialog';
 import { missingBasics, missingDetails } from '../utils/missing-details';
 
@@ -157,6 +158,7 @@ function PatientsDeskPage({ asked }: { asked: string | null }) {
           {t(`duplicates.why.${pair.why}`)}: {pair.patients.map(({ patientCode }) => patientCode).join(', ')}
         </Notice>
       ))}
+      <OnlineChecks onChanged={reload} />
       <SearchBox label={t('search')} value={query} onValueChange={setQuery} className="sm:max-w-md" />
       <div className="flex items-start gap-5">
         <Panel isFlush className="flex-1">

@@ -10,7 +10,7 @@ export function LandingFooter() {
     { href: '/services', label: t('services') },
     { href: '/doctors', label: t('findDoctor') },
     { href: '/about', label: t('ourStory') },
-    { href: '/register', label: t('bookAppointment') },
+    { href: '/patient/book', label: t('bookAppointment') },
     { href: '/login', label: t('patientPortal') },
   ];
 

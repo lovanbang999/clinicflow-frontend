@@ -43,16 +43,6 @@
     "low": "low",
     "unusual": "unusual"
   },
-  "relations": {
-    "FATHER": "Father",
-    "MOTHER": "Mother",
-    "SPOUSE": "Spouse",
-    "CHILD": "Child",
-    "SIBLING": "Sibling",
-    "GRANDPARENT": "Grandparent",
-    "GUARDIAN": "Guardian",
-    "OTHER": "Other"
-  },
   "discountReasons": {
     "HARDSHIP": "Hardship",
     "STAFF_FAMILY": "Family of staff",
@@ -87,7 +77,8 @@
     "remove": "Remove {name}",
     "chooseFirst": "Choose yes or no.",
     "saved": "Allergies saved",
-    "edit": "Change allergies"
+    "edit": "Change allergies",
+    "reported": "Reported by the patient, please ask again."
   },
   "pregnancy": {
     "title": "Ask about pregnancy before the X-ray",
@@ -106,7 +97,6 @@
   "chooseDoctor": "Choose a doctor",
   "print": "Print",
   "result": {
-    "file": "File {number}",
     "critical": "Dangerous: {finding}",
     "abnormal": "Abnormal",
     "explanation": "Explained by the doctor"

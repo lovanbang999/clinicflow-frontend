@@ -80,6 +80,8 @@ interface TextFieldProps extends FieldProps {
   min?: string;
   max?: string;
   autoFocus?: boolean;
+  /** What the browser may fill in. Off by default: most fields are about somebody else. */
+  autoComplete?: string;
   disabled?: boolean;
   onBlur?: () => void;
 }
@@ -114,9 +116,9 @@ export function TextField({
           <div className="relative">
             <Input
               {...control}
+              autoComplete="off"
               {...rest}
               type={type ?? "text"}
-              autoComplete="off"
               value={value}
               onChange={(e) => onValueChange(e.target.value)}
               className={cn(unit && "pr-16")}

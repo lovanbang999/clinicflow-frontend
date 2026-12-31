@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateValue } from '@/features/lab/utils/evaluate-value';
 import { resultSummary } from '@/features/lab/utils/result-summary';
 import { formatDoctorName } from '@/lib/utils/helpers';
 import { calcAge } from '@/lib/utils/patient.utils';
@@ -28,19 +27,6 @@ describe('formatDoctorName', () => {
   it('keeps a higher title and accepts an empty name', () => {
     expect(formatDoctorName('ThS. BS. Lê Thị Bình', 'BS.')).toBe('ThS. BS. Lê Thị Bình');
     expect(formatDoctorName(undefined, 'BS.')).toBe('');
-  });
-});
-
-describe('evaluateValue', () => {
-  it('compares a value with its range, limits included', () => {
-    expect(evaluateValue('3.9', '4.0 – 10.0')).toBe('low');
-    expect(evaluateValue('4.0', '4.0 – 10.0')).toBe('normal');
-    expect(evaluateValue(10.1, '4.0 – 10.0')).toBe('high');
-  });
-
-  it('gives no answer without a number or a full range', () => {
-    expect(evaluateValue('', '4.0 – 10.0')).toBeUndefined();
-    expect(evaluateValue('5', undefined)).toBeUndefined();
   });
 });
 

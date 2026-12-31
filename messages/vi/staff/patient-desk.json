@@ -96,5 +96,35 @@
     "papersFirst": "Đối chiếu giấy tờ trước.",
     "maybe": "{name} có thể có hai hồ sơ"
   },
-  "maybeTwice": "Có thể trùng"
+  "maybeTwice": "Có thể trùng",
+  "online": {
+    "title": "Đăng ký online cần đối chiếu",
+    "text": "Xem giấy tờ khi người bệnh đến quầy.",
+    "addedBy": "{name} ({code}) thêm vào tài khoản. Quan hệ: {relation}.",
+    "newcomer": "Tài khoản mới, số {phone}.",
+    "alike": "Có thể trùng với {list}",
+    "verify": "Mở hồ sơ",
+    "verifyName": "Mở hồ sơ của {name}",
+    "refuse": "Không mở",
+    "refuseName": "Không mở hồ sơ của {name}",
+    "otherPerson": "Là người khác",
+    "otherPersonName": "{name} là người khác",
+    "checked": "Đã ghi là người khác",
+    "verifyTitle": "Cho {holder} xem hồ sơ của {name}?",
+    "verifyText": "Đối chiếu giấy tờ của cả hai và giấy chứng minh quan hệ.",
+    "refuseTitle": "Không mở hồ sơ của {name}?",
+    "refuseText": "{holder} đọc được lý do này. Họ vẫn đặt lịch cho {name} được.",
+    "note": "Giấy tờ đã xem",
+    "noteHint": "Ví dụ: CCCD của mẹ, giấy khai sinh của con.",
+    "noteNeeded": "Ghi giấy tờ đã xem.",
+    "reason": "Lý do",
+    "reasonHint": "Ví dụ: giấy tờ không khớp họ tên.",
+    "reasonNeeded": "Ghi lý do.",
+    "adult": "Người từ 18 tuổi phải tự đồng ý",
+    "adultText": "Hỏi riêng người đó tại quầy, không hỏi qua điện thoại.",
+    "agrees": "{name} có mặt và đồng ý",
+    "agreeNeeded": "Cần người đó đồng ý.",
+    "verified": "Đã mở hồ sơ",
+    "refused": "Đã trả lời"
+  }
 }

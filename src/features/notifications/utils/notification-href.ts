@@ -38,6 +38,7 @@ function targetsOf({ code, metadata = {} }: Told): string[] {
     case 'BOOKING_CREATED_DESK':
     case 'BOOKING_STATUS_DESK':
     case 'BOOKING_CANCELLED_DESK':
+    case 'BOOKING_MOVED_DESK':
       return ['/staff/calendar'];
     case 'LEAVE_REQUESTED':
       return ['/staff/overview', '/staff/schedule'];
@@ -58,8 +59,37 @@ function targetsOf({ code, metadata = {} }: Told): string[] {
   }
 }
 
+/** What patients are told about, in the patient area. */
+function patientHref({ code, metadata = {} }: Told): string | null {
+  const id = (name: string) => (typeof metadata?.[name] === 'string' ? (metadata[name] as string) : '');
+  switch (code) {
+    case 'BOOKING_PROCESSING':
+    case 'BOOKING_CONFIRMED':
+    case 'BOOKING_CANCELLED':
+    case 'BOOKING_REMINDER':
+    case 'BOOKING_PROMOTED':
+    case 'REQUEST_CONFIRMED':
+      return id('bookingId') ? `/patient/bookings/${id('bookingId')}` : '/patient/bookings';
+    case 'PATIENT_TURN':
+    case 'ORDERS_TO_PAY':
+    case 'PRESCRIPTION_READY':
+    case 'VISIT_FINISHED':
+    case 'RESULT_NEW':
+    case 'RESULTS_READY_PATIENT':
+      return id('visitId') ? `/patient/visits/${id('visitId')}` : '/patient/records';
+    case 'INVOICE_ISSUED':
+      return '/patient/invoices';
+    case 'FAMILY_VERIFIED':
+    case 'FAMILY_REFUSED':
+    case 'EMERGENCY_OPENED_PATIENT':
+      return '/patient/account';
+    default:
+      return null;
+  }
+}
+
 /** Where the work a notification is about gets done, or null when there is nothing to open. */
 export function notificationHref(notification: Told, user: Pick<User, 'accountType' | 'permissions' | 'roles'>) {
-  if (user.accountType !== 'STAFF') return null;
+  if (user.accountType !== 'STAFF') return patientHref(notification);
   return targetsOf(notification).find((href) => canOpenPage(user, href.split('?')[0])) ?? null;
 }

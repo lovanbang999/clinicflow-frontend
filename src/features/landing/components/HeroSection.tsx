@@ -76,7 +76,7 @@ export function Hero() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
               <Link
-                href="/register"
+                href="/patient/book"
                 className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2"
               >
                 {t('hero.cta')} <ArrowRightIcon className="text-sm" />

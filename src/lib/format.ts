@@ -34,6 +34,7 @@ export function createFormats(locale: string, timeZone: string = CLINIC_TIMEZONE
   const date = formatter({ day: '2-digit', month, year: 'numeric' });
   const time = formatter({ hour: '2-digit', minute: '2-digit' });
   const dayMonth = formatter({ day: '2-digit', month });
+  const monthYear = formatter({ month: 'long', year: 'numeric' });
   const numbers = new Intl.NumberFormat(intlLocale);
   const compact = new Intl.NumberFormat(intlLocale, {
     notation: 'compact',
@@ -56,8 +57,11 @@ export function createFormats(locale: string, timeZone: string = CLINIC_TIMEZONE
     longDate: formatter({ weekday: 'long', day: '2-digit', month, year: 'numeric' }),
     /** T2, Mon */
     weekday: formatter({ weekday: 'short' }),
-    /** tháng 12 năm 2026, December 2026 */
-    monthYear: formatter({ month: 'long', year: 'numeric' }),
+    /** Tháng 12 năm 2026, December 2026. Always a heading or a label. */
+    monthYear: (value: DateInput) => {
+      const text = monthYear(value);
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    },
     number: (value: Amount) => numbers.format(Number(value)),
     /** 1.250.000 đ, 1,250,000 đ */
     money: (amount: Amount) => `${numbers.format(Number(amount))}\u00a0đ`,
