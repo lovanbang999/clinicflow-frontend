@@ -11,15 +11,17 @@ const BASE: MessageGroup[] = ['common', 'ui', 'domain', 'errors', 'validation'];
 export const MESSAGE_SCOPES = {
   base: BASE,
   public: [...BASE, 'landing', 'doctors', 'services'],
-  auth: [...BASE, 'auth', 'staff'],
+  auth: [...BASE, 'auth', 'phoneLogin', 'staff'],
+  display: [...BASE, 'display'],
   patient: [
     ...BASE,
     'auth',
-    'booking',
     'chat',
+    'phoneLogin',
+    'portal',
+    'portalBooking',
+    'portalRecords',
     'emr',
-    'patientOverview',
-    'receptionistBilling',
   ],
   staff: [...BASE, 'auth', 'staff', 'emr', 'doctorPatients', 'doctorSettings', 'doctorWorkspace', 'receptionistSettings', 'care', 'patientDesk', 'reception', 'appointments', 'rota', 'cashier', 'vitalsDesk', 'doctorDesk', 'procedures', 'safety', 'dispensary', 'labDesk', 'consult', 'emrRecord', 'overview', 'reports', 'team', 'catalog', 'clinic', 'review', 'diseases', 'compliance'],
 } satisfies Record<string, MessageGroup[]>;

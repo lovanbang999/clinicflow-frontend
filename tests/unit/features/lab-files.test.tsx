@@ -1,14 +1,14 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { openLabFile } from '@/features/lab/api/lab-files';
-import { LabResultContent } from '@/features/lab/components/results/LabResultContent';
+import { ResultFiles } from '@/features/visits/components/ResultFiles';
 
 vi.mock('next-intl', () => ({
-  useTranslations: () => Object.assign((key: string) => key, { has: () => false }),
+  useTranslations: () => Object.assign((key: string) => key, { has: () => true }),
 }));
 
 const get = vi.hoisted(() => vi.fn());
-vi.mock('@/lib/api/client', () => ({ apiClient: { get } }));
+vi.mock('@/lib/api/client', () => ({ apiClient: { get }, ApiError: class extends Error {} }));
 
 const toastError = vi.hoisted(() => vi.fn());
 vi.mock('sonner', () => ({ toast: { error: toastError } }));
@@ -54,11 +54,10 @@ it('still opens an older public link directly', async () => {
 
 it('shows images and documents of one result separately, without a direct link', async () => {
   const { container, unmount } = render(
-    <LabResultContent text="Normal" fileUrls="/lab-files/a.png,/lab-files/b.pdf" />
+    <ResultFiles urls={['/lab-files/a.png', '/lab-files/b.pdf']} />
   );
 
-  const image = await screen.findByAltText('resultsTab.imageAlt');
-  expect(image.getAttribute('src')).toBe('blob:lab');
+  await waitFor(() => expect(container.querySelector('img')?.getAttribute('src')).toBe('blob:lab'));
   expect(get).toHaveBeenCalledTimes(1);
   expect(container.innerHTML).not.toContain('/lab-files/');
 
@@ -68,12 +67,12 @@ it('shows images and documents of one result separately, without a direct link',
 
 it('tells the user when the file may not be opened', async () => {
   get.mockRejectedValue(new Error('403'));
-  render(<LabResultContent text="" fileUrls="/lab-files/b.pdf" />);
+  render(<ResultFiles urls={['/lab-files/b.pdf']} />);
 
   await act(async () => {
     fireEvent.click(screen.getByRole('button'));
   });
 
-  await waitFor(() => expect(toastError).toHaveBeenCalledWith('openFileError'));
+  await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
   expect(tab.close).toHaveBeenCalled();
 });

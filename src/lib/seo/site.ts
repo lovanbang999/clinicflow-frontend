@@ -9,9 +9,7 @@ export const PUBLIC_ROUTES = ['/', '/about', '/services', '/doctors'] as const;
 
 export const PRIVATE_ROUTE_PREFIXES = [
   '/login',
-  '/register',
   '/forgot-password',
-  '/verify-email',
   '/change-password',
   '/admin',
   '/doctor',
@@ -19,6 +17,8 @@ export const PRIVATE_ROUTE_PREFIXES = [
   '/patient',
   '/technician',
   '/staff',
+  '/display',
+  '/dev',
 ] as const;
 
 export type AppLocale = (typeof routing.locales)[number];

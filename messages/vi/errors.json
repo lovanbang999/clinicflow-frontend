@@ -29,6 +29,19 @@
       "OTP_EXPIRED": "Mã đã hết hạn. Hãy xin mã mới.",
       "OTP_NOT_FOUND": "Chưa có mã nào được gửi cho email này. Hãy xin mã mới.",
       "OTP_USED": "Mã này đã dùng hoặc đã được thay bằng mã khác."
+    },
+    "PHONE": {
+      "INVALID": "Nhập số di động Việt Nam có 10 chữ số.",
+      "WAIT": "Đợi {seconds} giây rồi hãy xin mã mới.",
+      "DAY_LIMIT": "Hôm nay số này đã xin đủ {max} mã. Hãy thử lại ngày mai.",
+      "ADDRESS_LIMIT": "Có quá nhiều yêu cầu từ mạng của bạn. Hãy thử lại sau.",
+      "CODE_OVER": "Mã đã hết hạn. Hãy xin mã mới.",
+      "NO_TRIES": "Nhập sai quá nhiều lần. Hãy xin mã mới.",
+      "WRONG_CODE": "Mã không đúng. Bạn còn {count} lần thử.",
+      "BIRTHDAY": "Ngày sinh chưa đúng.",
+      "TOO_YOUNG": "Chưa đủ {age} tuổi thì dùng tài khoản của bố mẹ.",
+      "AGREE": "Cần đồng ý cho dùng dữ liệu để tạo tài khoản.",
+      "IN_USE": "Số này đã dùng cho tài khoản khác."
     }
   },
   "ACCESS": {
@@ -90,7 +103,8 @@
     "INVALID_STATUS": "Lịch hẹn này không nhận vào khám được.",
     "DOCTOR_NOT_FOUND": "Không tìm thấy bác sĩ đang làm việc.",
     "ALREADY_IN_QUEUE": "Bệnh nhân đã có trong hàng đợi.",
-    "SLOT_TAKEN": "Bác sĩ không còn trống giờ này. Hãy chọn giờ khác."
+    "SLOT_TAKEN": "Bác sĩ không còn trống giờ này. Hãy chọn giờ khác.",
+    "TOO_LATE": "Đã đến giờ hẹn nên không đổi hoặc hủy được. Hãy gọi phòng khám."
   },
   "CATALOGUE": {
     "UNKNOWN_LANGUAGE": "Hệ thống chưa có ngôn ngữ này.",
@@ -121,7 +135,8 @@
     "ORDER_CANCELLED": "Chỉ định này đã hủy.",
     "RECORD_INCOMPLETE": "Bệnh án còn thiếu thông tin nên chưa ký được.",
     "NOT_SIGNED": "Bệnh án chưa ký. Hãy sửa trực tiếp.",
-    "VERSION_CONFLICT": "Người khác vừa sửa bệnh án này. Hãy tải lại trước khi sửa tiếp."
+    "VERSION_CONFLICT": "Người khác vừa sửa bệnh án này. Hãy tải lại trước khi sửa tiếp.",
+    "EXPLAIN_FIRST": "Kết quả này cần được giải thích cho người bệnh trước."
   },
   "LAB": {
     "ORDER_NOT_FOUND": "Không tìm thấy phiếu chỉ định.",
@@ -377,7 +392,8 @@
     "NOTHING_TO_ORDER": "Không còn dịch vụ nào đã duyệt để chỉ định.",
     "NOT_FOUND": "Không tìm thấy yêu cầu này.",
     "NO_XRAY": "{service} cần bác sĩ khám rồi mới chỉ định.",
-    "REASON_NEEDED": "Hãy ghi lý do để người bệnh biết."
+    "REASON_NEEDED": "Hãy ghi lý do để người bệnh biết.",
+    "MORNING_ONLY": "Dịch vụ cần nhịn ăn, hãy chọn giờ trước {time}."
   },
   "RESULT": {
     "CALL_DOCTOR_FIRST": "Kết quả nguy hiểm: gọi báo bác sĩ trước khi duyệt.",
@@ -419,5 +435,23 @@
   "PRIVACY": {
     "DONE": "Yêu cầu này đã được trả lời.",
     "RECEIVED": "Ngày nhận không thể ở tương lai."
+  },
+  "MESSAGE": {
+    "NOT_CONNECTED": "Phòng khám chưa gửi được tin nhắn. Hãy gọi cho chúng tôi."
+  },
+  "FAMILY": {
+    "TOO_MANY": "Mỗi tài khoản có tối đa {max} người thân.",
+    "MUST_AGREE": "Người từ {age} tuổi phải có mặt và đồng ý.",
+    "HANDLED": "Yêu cầu này đã có người xử lý.",
+    "RECORD_CLOSED": "Hồ sơ của người này chưa mở. Mang giấy tờ đến quầy tiếp đón."
+  },
+  "DISPLAY": {
+    "NAME_TAKEN": "Đã có màn hình tên này.",
+    "CODE": "Mã không đúng hoặc đã hết hạn. Xin mã mới ở quầy.",
+    "CLOSED": "Màn hình đã bị gỡ. Xin mã mới ở quầy.",
+    "NOT_FOUND": "Không tìm thấy màn hình."
+  },
+  "COMMON": {
+    "NOT_FOUND": "Không tìm thấy."
   }
 }

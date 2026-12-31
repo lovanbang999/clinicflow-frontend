@@ -36,6 +36,15 @@ export const AUDIT_ACTIONS = [
   'DATA_REQUEST_NEW',
   'DATA_REQUEST_DONE',
   'DUTY_CHANGE',
+  'FAMILY_ADD',
+  'FAMILY_REMOVE',
+  'FAMILY_VERIFY',
+  'FAMILY_REFUSE',
+  'PHONE_CHANGE',
+  'PHONE_CHECKED',
+  'CONSENT_CHANGE',
+  'ALLERGY_REPORT',
+  'SCREEN_CHANGE',
 ] as const;
 
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
@@ -97,17 +106,13 @@ async function read<T>(request: Promise<{ data: ApiResponse<T> }>): Promise<T> {
 }
 
 export const accessApi = {
-  logDeniedPage: (path: string) =>
-    apiClient.post('/access/denied-pages', { path: path.slice(0, 191) }),
+  logDeniedPage: (path: string) => apiClient.post('/access/denied-pages', { path: path.slice(0, 191) }),
 
-  getLogs: (params: AuditLogQuery) =>
-    read<PaginatedResult<AuditLogEntry>>(apiClient.get('/access/logs', { params })),
+  getLogs: (params: AuditLogQuery) => read<PaginatedResult<AuditLogEntry>>(apiClient.get('/access/logs', { params })),
 
-  findPatient: (q: string) =>
-    read<EmergencyPatient>(apiClient.get('/access/emergency/patient', { params: { q } })),
+  findPatient: (q: string) => read<EmergencyPatient>(apiClient.get('/access/emergency/patient', { params: { q } })),
 
-  getMyOpenAccesses: () =>
-    read<EmergencyAccess[]>(apiClient.get('/access/emergency/active')),
+  getMyOpenAccesses: () => read<EmergencyAccess[]>(apiClient.get('/access/emergency/active')),
 
   openEmergency: (patientProfileId: string, reason: string) =>
     read<EmergencyAccess>(apiClient.post('/access/emergency', { patientProfileId, reason })),

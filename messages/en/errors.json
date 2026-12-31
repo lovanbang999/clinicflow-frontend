@@ -29,6 +29,19 @@
       "OTP_EXPIRED": "The code has expired. Ask for a new one.",
       "OTP_NOT_FOUND": "No code was sent to this email. Ask for one first.",
       "OTP_USED": "This code was already used or replaced by a newer one."
+    },
+    "PHONE": {
+      "INVALID": "Enter a Vietnamese mobile number with 10 digits.",
+      "WAIT": "Wait {seconds} seconds before asking for a new code.",
+      "DAY_LIMIT": "This number has asked for {max} codes today. Try again tomorrow.",
+      "ADDRESS_LIMIT": "Too many requests from your network. Try again later.",
+      "CODE_OVER": "The code has expired. Ask for a new one.",
+      "NO_TRIES": "Too many wrong tries. Ask for a new code.",
+      "WRONG_CODE": "Wrong code. {count, plural, one {# try} other {# tries}} left.",
+      "BIRTHDAY": "This date of birth is not possible.",
+      "TOO_YOUNG": "Under {age}, use the account of a parent.",
+      "AGREE": "You need to agree to the use of your data.",
+      "IN_USE": "This number belongs to another account."
     }
   },
   "ACCESS": {
@@ -90,7 +103,8 @@
     "INVALID_STATUS": "This booking cannot be checked in.",
     "DOCTOR_NOT_FOUND": "No active doctor was found.",
     "ALREADY_IN_QUEUE": "The patient is already in the queue.",
-    "SLOT_TAKEN": "The doctor is not free at this time. Choose another time."
+    "SLOT_TAKEN": "The doctor is not free at this time. Choose another time.",
+    "TOO_LATE": "The appointment time has come, so it cannot be changed. Please call the clinic."
   },
   "CATALOGUE": {
     "UNKNOWN_LANGUAGE": "The system does not have this language.",
@@ -121,7 +135,8 @@
     "ORDER_CANCELLED": "This order was cancelled.",
     "RECORD_INCOMPLETE": "The record is not complete, so it cannot be signed yet.",
     "NOT_SIGNED": "The record is not signed yet. Edit it directly.",
-    "VERSION_CONFLICT": "Somebody else has just changed this record. Load it again before you go on."
+    "VERSION_CONFLICT": "Somebody else has just changed this record. Load it again before you go on.",
+    "EXPLAIN_FIRST": "Explain this result to the patient first."
   },
   "LAB": {
     "ORDER_NOT_FOUND": "The test order was not found.",
@@ -377,7 +392,8 @@
     "NOTHING_TO_ORDER": "Everything that was approved is already ordered.",
     "NOT_FOUND": "This request was not found.",
     "NO_XRAY": "A doctor has to see you before ordering {service}.",
-    "REASON_NEEDED": "Tell the patient why."
+    "REASON_NEEDED": "Tell the patient why.",
+    "MORNING_ONLY": "These services need fasting. Choose a time before {time}."
   },
   "RESULT": {
     "CALL_DOCTOR_FIRST": "Dangerous result: call the doctor before approving it.",
@@ -419,5 +435,23 @@
   "PRIVACY": {
     "DONE": "This request was already answered.",
     "RECEIVED": "The day it came in cannot be in the future."
+  },
+  "MESSAGE": {
+    "NOT_CONNECTED": "The clinic cannot send messages yet. Please call us."
+  },
+  "FAMILY": {
+    "TOO_MANY": "An account can have at most {max} relatives.",
+    "MUST_AGREE": "Anyone aged {age} or over has to be there and agree.",
+    "HANDLED": "Somebody has already handled this.",
+    "RECORD_CLOSED": "This record is not open yet. Bring papers to the front desk."
+  },
+  "DISPLAY": {
+    "NAME_TAKEN": "Another screen has this name.",
+    "CODE": "Wrong or expired code. Get a new one at the desk.",
+    "CLOSED": "This screen was removed. Get a new code at the desk.",
+    "NOT_FOUND": "Screen not found."
+  },
+  "COMMON": {
+    "NOT_FOUND": "Not found."
   }
 }

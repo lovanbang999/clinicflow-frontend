@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { loadPaperTexts, PaperLanguage } from '@/components/clinic/PaperLanguage';
 import { PrintSheet } from '@/components/clinic/PrintSheet';
 import { officialText } from '@/features/catalogue/api/translations';
-import { useRecordedTexts } from '@/features/lab/hooks/useRecordedTexts';
 import { useMedicineUse } from '@/features/medical-records/hooks/useMedicineUse';
 import { officialFrequency } from '@/features/medical-records/utils/prescription';
 
@@ -39,15 +38,6 @@ describe('a prescription', () => {
     const { result } = renderHook(useMedicineUse, { wrapper: await inLanguage('en') });
     expect(result.current({ dosage: '1 viên', frequency: 'Sáng 1, tối 1' })).toBe('1 viên, Sáng 1, tối 1');
   });
-});
-
-it('shows a recorded lab answer in English and leaves free text alone', async () => {
-  const { result } = renderHook(useRecordedTexts, { wrapper: await inLanguage('en') });
-  const [option] = result.current.options('stable');
-  expect(option.value).toBe('Ổn định');
-  expect(result.current.show(option.value)).toBe(option.label);
-  expect(option.label).not.toBe(option.value);
-  expect(result.current.show('Theo dõi tại nhà')).toBe('Theo dõi tại nhà');
 });
 
 it.each(['vi', 'en'] as const)('signs a printed paper only in Vietnamese (%s)', async (language) => {

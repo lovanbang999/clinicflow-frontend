@@ -158,7 +158,16 @@
       "DISEASE_LIST_SIGN": "Signed the disease list",
       "DATA_REQUEST_NEW": "Received a data request",
       "DATA_REQUEST_DONE": "Answered a data request",
-      "DUTY_CHANGE": "Ticked a legal duty"
+      "DUTY_CHANGE": "Ticked a legal duty",
+      "FAMILY_ADD": "Added a relative",
+      "FAMILY_REMOVE": "Removed a relative",
+      "FAMILY_VERIFY": "Opened a record to a relative",
+      "FAMILY_REFUSE": "Refused a record to a relative",
+      "PHONE_CHANGE": "Changed the sign-in number",
+      "PHONE_CHECKED": "Checked a phone number",
+      "CONSENT_CHANGE": "Changed a consent",
+      "ALLERGY_REPORT": "Reported an allergy",
+      "SCREEN_CHANGE": "Changed a waiting-room screen"
     },
     "patientRole": "Patient",
     "showing": "Page {page} of {totalPages}, {total} entries",

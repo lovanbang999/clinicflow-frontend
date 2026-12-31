@@ -30,12 +30,12 @@ const AUTH_BYPASS_PATHS = [
   '/auth/staff/login',
   '/auth/refresh',
   '/auth/logout',
-  '/auth/register',
-  '/auth/verify-email',
-  '/auth/resend-otp',
   '/auth/forgot-password',
   '/auth/verify-reset-otp',
   '/auth/reset-password',
+  '/auth/phone/code',
+  '/auth/phone/login',
+  '/auth/phone/register',
 ];
 
 /** The language on screen, which is also the one the backend should answer in. */

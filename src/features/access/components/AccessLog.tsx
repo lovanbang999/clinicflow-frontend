@@ -31,7 +31,13 @@ export function AccessLog() {
   const t = useTranslations('staff.accessLog');
   const tRoles = useTranslations('domain.roles');
   const format = useFormat();
-  const [filters, setFilters] = useState({ search: '', action: ALL as AuditAction | typeof ALL, from: '', to: '', page: 1 });
+  const [filters, setFilters] = useState({
+    search: '',
+    action: ALL as AuditAction | typeof ALL,
+    from: '',
+    to: '',
+    page: 1,
+  });
   const query = useDebounce(filters, 300);
   const log = useBoard(
     () =>

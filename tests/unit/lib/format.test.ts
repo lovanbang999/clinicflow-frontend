@@ -14,6 +14,12 @@ describe('createFormats', () => {
     expect(vi.dayMonth(NIGHT)).toBe('28/12');
   });
 
+  it('starts a month heading with a capital letter', () => {
+    expect(vi.monthYear(NIGHT)).toBe('Tháng 12 năm 2026');
+    expect(en.monthYear(NIGHT)).toBe('December 2026');
+    expect(vi.monthYear('nonsense')).toBe('');
+  });
+
   it('writes nothing for a date that is not one', () => {
     expect(vi.date('nonsense')).toBe('');
     expect(vi.dateTime('nonsense')).toBe('');

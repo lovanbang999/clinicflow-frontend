@@ -43,16 +43,6 @@
     "low": "thấp",
     "unusual": "bất thường"
   },
-  "relations": {
-    "FATHER": "Cha",
-    "MOTHER": "Mẹ",
-    "SPOUSE": "Vợ hoặc chồng",
-    "CHILD": "Con",
-    "SIBLING": "Anh chị em",
-    "GRANDPARENT": "Ông bà",
-    "GUARDIAN": "Người giám hộ",
-    "OTHER": "Khác"
-  },
   "discountReasons": {
     "HARDSHIP": "Hoàn cảnh khó khăn",
     "STAFF_FAMILY": "Người nhà nhân viên",
@@ -87,7 +77,8 @@
     "remove": "Bỏ {name}",
     "chooseFirst": "Chọn có hoặc không.",
     "saved": "Đã ghi dị ứng",
-    "edit": "Sửa dị ứng"
+    "edit": "Sửa dị ứng",
+    "reported": "Người bệnh tự báo, hãy hỏi lại."
   },
   "pregnancy": {
     "title": "Hỏi thai trước khi chụp X-quang",
@@ -106,7 +97,6 @@
   "chooseDoctor": "Chọn bác sĩ",
   "print": "In",
   "result": {
-    "file": "Tệp {number}",
     "critical": "Nguy hiểm: {finding}",
     "abnormal": "Bất thường",
     "explanation": "Lời giải thích của bác sĩ"

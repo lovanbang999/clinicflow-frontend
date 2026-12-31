@@ -56,11 +56,7 @@ export default function EmergencyAccessPage() {
       showErrorToast: false,
       onSuccess: setPatient,
       onError: (error) =>
-        setSearchError(
-          error instanceof ApiError && error.statusCode === 404
-            ? t('notFound')
-            : errorText(error),
-        ),
+        setSearchError(error instanceof ApiError && error.statusCode === 404 ? t('notFound') : errorText(error)),
     });
   };
 

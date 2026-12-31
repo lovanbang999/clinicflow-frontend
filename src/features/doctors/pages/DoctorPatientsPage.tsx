@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { DataState } from '@/components/ui/data-state';
 import { EmptyState } from '@/components/ui/empty-state';
 import { SearchBox } from '@/components/ui/search-box';
-import { bookingsApi } from '@/features/booking/api/bookings';
+import { myPatientsApi } from '@/features/doctors/api/my-patients';
 import { DoctorPatientDrawer } from '@/features/medical-records/components/DoctorPatientDrawer';
 import { useApiData } from '@/hooks/useApiData';
 import { useDebounce } from '@/hooks/useDebounce';
@@ -31,8 +31,8 @@ export default function DoctorPatientsPage() {
   const page = place.search === search ? place.page : 1;
   const [opened, setOpened] = useState<DoctorPatientSummary | null>(null);
 
-  const list = useApiData<Awaited<ReturnType<typeof bookingsApi.getDoctorPatients>> | null>(
-    () => bookingsApi.getDoctorPatients({ page, limit: PAGE_SIZE, search: search || undefined }),
+  const list = useApiData<Awaited<ReturnType<typeof myPatientsApi.list>> | null>(
+    () => myPatientsApi.list({ page, limit: PAGE_SIZE, search: search || undefined }),
     null,
     [page, search],
   );

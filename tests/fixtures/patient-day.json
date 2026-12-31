@@ -1,0 +1,3447 @@
+{
+ "user": {
+  "id": "80c1fb73-0292-413c-926c-9379e76adc52",
+  "username": null,
+  "fullName": "Lê Thị Linh",
+  "phoneConfirmed": true,
+  "avatar": null,
+  "locale": "vi",
+  "accountType": "PATIENT",
+  "roles": [],
+  "permissions": [
+   "account.self",
+   "care.self"
+  ],
+  "isActive": true,
+  "isPasswordTemp": false,
+  "createdAt": "2026-12-30T15:57:59.278Z",
+  "updatedAt": "2026-12-31T02:15:30.572Z",
+  "patientProfile": {
+   "id": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+   "patientCode": "BN-2026-0002"
+  }
+ },
+ "visit": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+ "booking": "59aa9a08-ed81-4a4f-9da8-776f82b90e1b",
+ "now": "2026-12-31T02:25:25.754Z",
+ "answers": {
+  "/notifications/me": {
+   "notifications": [
+    {
+     "id": "5fc83e9e-5179-412a-ba15-3113dd9f5065",
+     "userId": "80c1fb73-0292-413c-926c-9379e76adc52",
+     "guestEmail": null,
+     "guestPhone": null,
+     "title": "Lịch hẹn đã bị hủy",
+     "content": "Lịch hẹn của Trần Minh Khôi ngày 04/01/2027 đã bị hủy.",
+     "code": "BOOKING_CANCELLED",
+     "params": {
+      "date": "2027-01-04T00:00:00.000Z",
+      "time": "08:30",
+      "serviceId": null,
+      "doctorName": "BS. Đặng Minh Thư",
+      "patientName": "Trần Minh Khôi"
+     },
+     "type": "BOOKING_CANCELLED",
+     "channel": "IN_APP",
+     "isRead": false,
+     "metadata": {
+      "bookingId": "7d078022-5f8c-4997-82f7-648d2072a0d7"
+     },
+     "sentAt": null,
+     "failedAt": null,
+     "errorMessage": null,
+     "readAt": null,
+     "retryCount": 0,
+     "maxRetries": 3,
+     "nextRetryAt": null,
+     "provider": null,
+     "createdAt": "2026-12-31T02:23:45.208Z"
+    },
+    {
+     "id": "6a3610b4-6368-4005-a1ec-30f9352dd7f7",
+     "userId": "80c1fb73-0292-413c-926c-9379e76adc52",
+     "guestEmail": null,
+     "guestPhone": null,
+     "title": "Đã giữ giờ hẹn",
+     "content": "Lê Thị Linh: hẹn BS. Lê Thị Bình ngày 03/01/2027 lúc 08:00. Phòng khám sẽ xác nhận.",
+     "code": "BOOKING_PROCESSING",
+     "params": {
+      "date": "2027-01-03T00:00:00.000Z",
+      "time": "08:00",
+      "serviceId": null,
+      "doctorName": "BS. Lê Thị Bình",
+      "patientName": "Lê Thị Linh"
+     },
+     "type": "BOOKING_CONFIRMED",
+     "channel": "IN_APP",
+     "isRead": false,
+     "metadata": {
+      "bookingId": "37aa8642-4a87-4ed2-ac33-c7f4827b8054"
+     },
+     "sentAt": null,
+     "failedAt": null,
+     "errorMessage": null,
+     "readAt": null,
+     "retryCount": 0,
+     "maxRetries": 3,
+     "nextRetryAt": null,
+     "provider": null,
+     "createdAt": "2026-12-31T02:23:39.599Z"
+    },
+    {
+     "id": "c2e69a61-f06f-42af-8fcc-d96a61e76ca3",
+     "userId": "80c1fb73-0292-413c-926c-9379e76adc52",
+     "guestEmail": null,
+     "guestPhone": null,
+     "title": "Đã giữ giờ hẹn",
+     "content": "Trần Minh Khôi: hẹn BS. Đặng Minh Thư ngày 02/01/2027 lúc 08:00. Phòng khám sẽ xác nhận.",
+     "code": "BOOKING_PROCESSING",
+     "params": {
+      "date": "2027-01-02T00:00:00.000Z",
+      "time": "08:00",
+      "serviceId": null,
+      "doctorName": "BS. Đặng Minh Thư",
+      "patientName": "Trần Minh Khôi"
+     },
+     "type": "BOOKING_CONFIRMED",
+     "channel": "IN_APP",
+     "isRead": false,
+     "metadata": {
+      "bookingId": "7d078022-5f8c-4997-82f7-648d2072a0d7"
+     },
+     "sentAt": null,
+     "failedAt": null,
+     "errorMessage": null,
+     "readAt": null,
+     "retryCount": 0,
+     "maxRetries": 3,
+     "nextRetryAt": null,
+     "provider": null,
+     "createdAt": "2026-12-31T02:23:38.348Z"
+    },
+    {
+     "id": "13231f90-dc31-4481-9893-d6b545a4257b",
+     "userId": "80c1fb73-0292-413c-926c-9379e76adc52",
+     "guestEmail": null,
+     "guestPhone": null,
+     "title": "Đã giữ giờ hẹn",
+     "content": "Lê Thị Linh: hẹn BS. Lê Thị Bình ngày 07/01/2027 lúc 08:00. Phòng khám sẽ xác nhận.",
+     "code": "BOOKING_PROCESSING",
+     "params": {
+      "date": "2027-01-07T00:00:00.000Z",
+      "time": "08:00",
+      "serviceId": null,
+      "doctorName": "BS. Lê Thị Bình",
+      "patientName": "Lê Thị Linh"
+     },
+     "type": "BOOKING_CONFIRMED",
+     "channel": "IN_APP",
+     "isRead": false,
+     "metadata": {
+      "bookingId": "437f1c0a-d591-48d5-999f-67780c1668fd"
+     },
+     "sentAt": null,
+     "failedAt": null,
+     "errorMessage": null,
+     "readAt": null,
+     "retryCount": 0,
+     "maxRetries": 3,
+     "nextRetryAt": null,
+     "provider": null,
+     "createdAt": "2026-12-31T02:16:19.202Z"
+    }
+   ],
+   "unreadCount": 8
+  },
+  "/clinic-profile": {},
+  "/me/home": {
+   "people": [
+    {
+     "id": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientCode": "BN-2026-0002",
+     "fullName": "Lê Thị Linh",
+     "dateOfBirth": "1988-10-02T00:00:00.000Z",
+     "gender": "FEMALE",
+     "phone": "0989999999",
+     "age": 38,
+     "isSelf": true,
+     "linkId": null,
+     "relation": null,
+     "status": "VERIFIED",
+     "canOpen": true
+    },
+    {
+     "id": "e4452f9f-8140-4e0e-8664-82bbe18db1b1",
+     "patientCode": "BN-2026-0005",
+     "fullName": "Trần Minh Khôi",
+     "dateOfBirth": "2018-06-15T00:00:00.000Z",
+     "gender": "MALE",
+     "phone": null,
+     "age": 8,
+     "isSelf": false,
+     "linkId": "02622c61-5b34-4db1-a2f3-bb91740eb8a7",
+     "relation": "CHILD",
+     "status": "VERIFIED",
+     "canOpen": true
+    },
+    {
+     "id": "8606ad0a-89d2-4022-b123-6c646f59b309",
+     "patientCode": null,
+     "fullName": "Nguyễn Thị Hoa",
+     "dateOfBirth": "1958-02-20T00:00:00.000Z",
+     "gender": "FEMALE",
+     "phone": null,
+     "age": 68,
+     "isSelf": false,
+     "linkId": "1568209d-d9da-4b0d-83fc-2bdefdb672bc",
+     "relation": "MOTHER",
+     "status": "WAITING",
+     "canOpen": false
+    }
+   ],
+   "here": [
+    {
+     "id": "354cadba-c84d-40d6-a71e-a70e4d8c87df",
+     "code": "V-20261231-0003",
+     "now": "VITALS",
+     "bookingId": null,
+     "patientProfileId": "e4452f9f-8140-4e0e-8664-82bbe18db1b1",
+     "patientName": "Trần Minh Khôi",
+     "visitDate": "2026-12-31T00:00:00.000Z",
+     "status": "OPEN",
+     "station": "WAITING_VITALS",
+     "missedCalls": 0,
+     "endReason": null,
+     "reason": null,
+     "doctor": {
+      "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+      "fullName": "BS. Hoàng Quý",
+      "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+      "doctorProfile": {
+       "id": "09548050-ec1f-4a94-bde1-738986592756",
+       "specialties": [
+        "Chấn thương chỉnh hình",
+        "Cơ xương khớp"
+       ],
+       "room": {
+        "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+        "name": "Phòng khám 103"
+       }
+      }
+     },
+     "currentDoctor": {
+      "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+      "fullName": "BS. Hoàng Quý",
+      "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+      "doctorProfile": {
+       "id": "09548050-ec1f-4a94-bde1-738986592756",
+       "specialties": [
+        "Chấn thương chỉnh hình",
+        "Cơ xương khớp"
+       ],
+       "room": {
+        "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+        "name": "Phòng khám 103"
+       }
+      }
+     },
+     "isSigned": false,
+     "diagnosisName": null,
+     "resultNames": [],
+     "hasPrescription": false,
+     "vitals": null,
+     "dueAmount": 0,
+     "ahead": null,
+     "hasNews": false
+    },
+    {
+     "id": "b516ad51-37d4-4b47-b8e0-8b1dedde5e8c",
+     "code": "V-20261231-0002",
+     "now": "QUEUE",
+     "bookingId": null,
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "visitDate": "2026-12-31T00:00:00.000Z",
+     "status": "OPEN",
+     "station": "WAITING_DOCTOR",
+     "missedCalls": 0,
+     "endReason": null,
+     "reason": null,
+     "doctor": {
+      "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+      "fullName": "BS. Hoàng Quý",
+      "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+      "doctorProfile": {
+       "id": "09548050-ec1f-4a94-bde1-738986592756",
+       "specialties": [
+        "Chấn thương chỉnh hình",
+        "Cơ xương khớp"
+       ],
+       "room": {
+        "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+        "name": "Phòng khám 103"
+       }
+      }
+     },
+     "currentDoctor": {
+      "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+      "fullName": "BS. Hoàng Quý",
+      "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+      "doctorProfile": {
+       "id": "09548050-ec1f-4a94-bde1-738986592756",
+       "specialties": [
+        "Chấn thương chỉnh hình",
+        "Cơ xương khớp"
+       ],
+       "room": {
+        "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+        "name": "Phòng khám 103"
+       }
+      }
+     },
+     "isSigned": false,
+     "diagnosisName": null,
+     "resultNames": [],
+     "hasPrescription": false,
+     "vitals": null,
+     "dueAmount": 0,
+     "ahead": 0,
+     "hasNews": false
+    },
+    {
+     "id": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+     "code": "V-20261231-0001",
+     "now": "PHARMACY",
+     "bookingId": null,
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "visitDate": "2026-12-31T00:00:00.000Z",
+     "status": "CLINICALLY_FINISHED",
+     "station": "CHECKOUT",
+     "missedCalls": 0,
+     "endReason": null,
+     "reason": null,
+     "doctor": {
+      "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+      "fullName": "BS. Hoàng Quý",
+      "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+      "doctorProfile": {
+       "id": "09548050-ec1f-4a94-bde1-738986592756",
+       "specialties": [
+        "Chấn thương chỉnh hình",
+        "Cơ xương khớp"
+       ],
+       "room": {
+        "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+        "name": "Phòng khám 103"
+       }
+      }
+     },
+     "currentDoctor": {
+      "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+      "fullName": "BS. Hoàng Quý",
+      "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+      "doctorProfile": {
+       "id": "09548050-ec1f-4a94-bde1-738986592756",
+       "specialties": [
+        "Chấn thương chỉnh hình",
+        "Cơ xương khớp"
+       ],
+       "room": {
+        "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+        "name": "Phòng khám 103"
+       }
+      }
+     },
+     "isSigned": true,
+     "diagnosisName": "Viêm phế quản cấp",
+     "resultNames": [
+      {
+       "serviceId": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+       "serviceName": "Đường huyết đói (FBS)"
+      },
+      {
+       "serviceId": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+       "serviceName": "Chức năng thận (Ure, Creatinin)"
+      }
+     ],
+     "hasPrescription": true,
+     "vitals": {
+      "systolic": 122,
+      "diastolic": 78,
+      "heartRate": 76,
+      "temperature": "36.7",
+      "respiratoryRate": 16,
+      "spO2": 98,
+      "weightKg": "54",
+      "heightCm": "160",
+      "bmi": "21.1"
+     },
+     "dueAmount": 0,
+     "ahead": null,
+     "hasNews": false
+    }
+   ],
+   "upcoming": [
+    {
+     "id": "37aa8642-4a87-4ed2-ac33-c7f4827b8054",
+     "bookingCode": "BK-20270103-0001",
+     "bookingDate": "2027-01-03T00:00:00.000Z",
+     "startTime": "08:00",
+     "endTime": "08:30",
+     "appointment": "BOOKED",
+     "reason": null,
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "doctor": {
+      "id": "e036e382-1249-4ca6-8fb5-25b69c0174ee",
+      "fullName": "BS. Lê Thị Bình",
+      "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+      "doctorProfile": {
+       "id": "1bc60bcf-8177-41c9-8f24-a9d424dfe72f",
+       "specialties": [
+        "Nội khoa",
+        "Tim mạch"
+       ],
+       "room": {
+        "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+        "name": "Phòng khám 102"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": null,
+     "clinicReason": null,
+     "isOpen": true,
+     "isConfirmed": false,
+     "isDoctorAway": false,
+     "request": {
+      "id": "8826726d-64f3-456a-ab0c-a3fabcf0567f",
+      "status": "WAITING",
+      "cancelReason": null,
+      "items": [
+       {
+        "id": "9dcaad39-0277-43ac-a617-7b06496c8a3c",
+        "decision": "WAITING",
+        "reason": null,
+        "price": 80000,
+        "changedToName": null,
+        "service": {
+         "id": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+         "name": "Đường huyết đói (FBS)",
+         "fastingHours": 8,
+         "preparationNotes": null
+        }
+       }
+      ],
+      "asksAboutDiabetes": false,
+      "lastMealAt": "2027-01-02T17:00:00.000Z"
+     }
+    },
+    {
+     "id": "59aa9a08-ed81-4a4f-9da8-776f82b90e1b",
+     "bookingCode": "BK-20270104-0001",
+     "bookingDate": "2027-01-04T00:00:00.000Z",
+     "startTime": "09:00",
+     "endTime": "09:30",
+     "appointment": "BOOKED",
+     "reason": "Khám định kỳ",
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "doctor": {
+      "id": "e036e382-1249-4ca6-8fb5-25b69c0174ee",
+      "fullName": "BS. Lê Thị Bình",
+      "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+      "doctorProfile": {
+       "id": "1bc60bcf-8177-41c9-8f24-a9d424dfe72f",
+       "specialties": [
+        "Nội khoa",
+        "Tim mạch"
+       ],
+       "room": {
+        "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+        "name": "Phòng khám 102"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": null,
+     "clinicReason": null,
+     "isOpen": true,
+     "isConfirmed": false,
+     "isDoctorAway": false,
+     "request": null
+    },
+    {
+     "id": "da273341-5abe-4897-b9eb-f68e9e52f941",
+     "bookingCode": "BK-20270105-0001",
+     "bookingDate": "2027-01-05T00:00:00.000Z",
+     "startTime": "09:00",
+     "endTime": "09:30",
+     "appointment": "BOOKED",
+     "reason": "Khám định kỳ",
+     "patientProfileId": "e4452f9f-8140-4e0e-8664-82bbe18db1b1",
+     "patientName": "Trần Minh Khôi",
+     "doctor": {
+      "id": "e036e382-1249-4ca6-8fb5-25b69c0174ee",
+      "fullName": "BS. Lê Thị Bình",
+      "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+      "doctorProfile": {
+       "id": "1bc60bcf-8177-41c9-8f24-a9d424dfe72f",
+       "specialties": [
+        "Nội khoa",
+        "Tim mạch"
+       ],
+       "room": {
+        "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+        "name": "Phòng khám 102"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": null,
+     "clinicReason": null,
+     "isOpen": true,
+     "isConfirmed": false,
+     "isDoctorAway": false,
+     "request": null
+    }
+   ],
+   "doctorAway": [
+    {
+     "id": "fbec934f-db43-474d-8e52-710b53521a6b",
+     "bookingCode": "BK-20270106-0001",
+     "bookingDate": "2027-01-06T00:00:00.000Z",
+     "startTime": "10:00",
+     "endTime": "10:30",
+     "appointment": "BOOKED",
+     "reason": "Tái khám",
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "doctor": {
+      "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+      "fullName": "BS. Hoàng Quý",
+      "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+      "doctorProfile": {
+       "id": "09548050-ec1f-4a94-bde1-738986592756",
+       "specialties": [
+        "Chấn thương chỉnh hình",
+        "Cơ xương khớp"
+       ],
+       "room": {
+        "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+        "name": "Phòng khám 103"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": null,
+     "clinicReason": null,
+     "isOpen": true,
+     "isConfirmed": false,
+     "isDoctorAway": true,
+     "request": null
+    }
+   ],
+   "replaced": [],
+   "news": [],
+   "followUps": [],
+   "recent": [],
+   "medicines": [],
+   "vitals": {
+    "id": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+    "code": "V-20261231-0001",
+    "now": "PHARMACY",
+    "bookingId": null,
+    "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+    "patientName": "Lê Thị Linh",
+    "visitDate": "2026-12-31T00:00:00.000Z",
+    "status": "CLINICALLY_FINISHED",
+    "station": "CHECKOUT",
+    "missedCalls": 0,
+    "endReason": null,
+    "reason": null,
+    "doctor": {
+     "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "doctorProfile": {
+      "id": "09548050-ec1f-4a94-bde1-738986592756",
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      }
+     }
+    },
+    "currentDoctor": {
+     "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "doctorProfile": {
+      "id": "09548050-ec1f-4a94-bde1-738986592756",
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      }
+     }
+    },
+    "isSigned": true,
+    "diagnosisName": "Viêm phế quản cấp",
+    "resultNames": [
+     {
+      "serviceId": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+      "serviceName": "Đường huyết đói (FBS)"
+     },
+     {
+      "serviceId": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+      "serviceName": "Chức năng thận (Ure, Creatinin)"
+     }
+    ],
+    "hasPrescription": true,
+    "vitals": {
+     "systolic": 122,
+     "diastolic": 78,
+     "heartRate": 76,
+     "temperature": "36.7",
+     "respiratoryRate": 16,
+     "spO2": 98,
+     "weightKg": "54",
+     "heightCm": "160",
+     "bmi": "21.1"
+    },
+    "dueAmount": 0,
+    "ahead": null,
+    "hasNews": false
+   }
+  },
+  "/me/people": [
+   {
+    "id": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+    "patientCode": "BN-2026-0002",
+    "fullName": "Lê Thị Linh",
+    "dateOfBirth": "1988-10-02T00:00:00.000Z",
+    "gender": "FEMALE",
+    "phone": "0989999999",
+    "age": 38,
+    "isSelf": true,
+    "linkId": null,
+    "relation": null,
+    "status": "VERIFIED",
+    "canOpen": true
+   },
+   {
+    "id": "e4452f9f-8140-4e0e-8664-82bbe18db1b1",
+    "patientCode": "BN-2026-0005",
+    "fullName": "Trần Minh Khôi",
+    "dateOfBirth": "2018-06-15T00:00:00.000Z",
+    "gender": "MALE",
+    "phone": null,
+    "age": 8,
+    "isSelf": false,
+    "linkId": "02622c61-5b34-4db1-a2f3-bb91740eb8a7",
+    "relation": "CHILD",
+    "status": "VERIFIED",
+    "canOpen": true
+   },
+   {
+    "id": "8606ad0a-89d2-4022-b123-6c646f59b309",
+    "patientCode": null,
+    "fullName": "Nguyễn Thị Hoa",
+    "dateOfBirth": "1958-02-20T00:00:00.000Z",
+    "gender": "FEMALE",
+    "phone": null,
+    "age": 68,
+    "isSelf": false,
+    "linkId": "1568209d-d9da-4b0d-83fc-2bdefdb672bc",
+    "relation": "MOTHER",
+    "status": "WAITING",
+    "canOpen": false
+   }
+  ],
+  "/me/appointments": {
+   "upcoming": [
+    {
+     "id": "37aa8642-4a87-4ed2-ac33-c7f4827b8054",
+     "bookingCode": "BK-20270103-0001",
+     "bookingDate": "2027-01-03T00:00:00.000Z",
+     "startTime": "08:00",
+     "endTime": "08:30",
+     "appointment": "BOOKED",
+     "reason": null,
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "doctor": {
+      "id": "e036e382-1249-4ca6-8fb5-25b69c0174ee",
+      "fullName": "BS. Lê Thị Bình",
+      "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+      "doctorProfile": {
+       "id": "1bc60bcf-8177-41c9-8f24-a9d424dfe72f",
+       "specialties": [
+        "Nội khoa",
+        "Tim mạch"
+       ],
+       "room": {
+        "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+        "name": "Phòng khám 102"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": null,
+     "clinicReason": null,
+     "isOpen": true,
+     "isConfirmed": false,
+     "isDoctorAway": false,
+     "request": {
+      "id": "8826726d-64f3-456a-ab0c-a3fabcf0567f",
+      "status": "WAITING",
+      "cancelReason": null,
+      "items": [
+       {
+        "id": "9dcaad39-0277-43ac-a617-7b06496c8a3c",
+        "decision": "WAITING",
+        "reason": null,
+        "price": 80000,
+        "changedToName": null,
+        "service": {
+         "id": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+         "name": "Đường huyết đói (FBS)",
+         "fastingHours": 8,
+         "preparationNotes": null
+        }
+       }
+      ],
+      "asksAboutDiabetes": false,
+      "lastMealAt": "2027-01-02T17:00:00.000Z"
+     }
+    },
+    {
+     "id": "59aa9a08-ed81-4a4f-9da8-776f82b90e1b",
+     "bookingCode": "BK-20270104-0001",
+     "bookingDate": "2027-01-04T00:00:00.000Z",
+     "startTime": "09:00",
+     "endTime": "09:30",
+     "appointment": "BOOKED",
+     "reason": "Khám định kỳ",
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "doctor": {
+      "id": "e036e382-1249-4ca6-8fb5-25b69c0174ee",
+      "fullName": "BS. Lê Thị Bình",
+      "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+      "doctorProfile": {
+       "id": "1bc60bcf-8177-41c9-8f24-a9d424dfe72f",
+       "specialties": [
+        "Nội khoa",
+        "Tim mạch"
+       ],
+       "room": {
+        "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+        "name": "Phòng khám 102"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": null,
+     "clinicReason": null,
+     "isOpen": true,
+     "isConfirmed": false,
+     "isDoctorAway": false,
+     "request": null
+    },
+    {
+     "id": "da273341-5abe-4897-b9eb-f68e9e52f941",
+     "bookingCode": "BK-20270105-0001",
+     "bookingDate": "2027-01-05T00:00:00.000Z",
+     "startTime": "09:00",
+     "endTime": "09:30",
+     "appointment": "BOOKED",
+     "reason": "Khám định kỳ",
+     "patientProfileId": "e4452f9f-8140-4e0e-8664-82bbe18db1b1",
+     "patientName": "Trần Minh Khôi",
+     "doctor": {
+      "id": "e036e382-1249-4ca6-8fb5-25b69c0174ee",
+      "fullName": "BS. Lê Thị Bình",
+      "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+      "doctorProfile": {
+       "id": "1bc60bcf-8177-41c9-8f24-a9d424dfe72f",
+       "specialties": [
+        "Nội khoa",
+        "Tim mạch"
+       ],
+       "room": {
+        "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+        "name": "Phòng khám 102"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": null,
+     "clinicReason": null,
+     "isOpen": true,
+     "isConfirmed": false,
+     "isDoctorAway": false,
+     "request": null
+    },
+    {
+     "id": "fbec934f-db43-474d-8e52-710b53521a6b",
+     "bookingCode": "BK-20270106-0001",
+     "bookingDate": "2027-01-06T00:00:00.000Z",
+     "startTime": "10:00",
+     "endTime": "10:30",
+     "appointment": "BOOKED",
+     "reason": "Tái khám",
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "doctor": {
+      "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+      "fullName": "BS. Hoàng Quý",
+      "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+      "doctorProfile": {
+       "id": "09548050-ec1f-4a94-bde1-738986592756",
+       "specialties": [
+        "Chấn thương chỉnh hình",
+        "Cơ xương khớp"
+       ],
+       "room": {
+        "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+        "name": "Phòng khám 103"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": null,
+     "clinicReason": null,
+     "isOpen": true,
+     "isConfirmed": false,
+     "isDoctorAway": true,
+     "request": null
+    },
+    {
+     "id": "437f1c0a-d591-48d5-999f-67780c1668fd",
+     "bookingCode": "BK-20270107-0001",
+     "bookingDate": "2027-01-07T00:00:00.000Z",
+     "startTime": "08:00",
+     "endTime": "08:30",
+     "appointment": "BOOKED",
+     "reason": null,
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "doctor": {
+      "id": "e036e382-1249-4ca6-8fb5-25b69c0174ee",
+      "fullName": "BS. Lê Thị Bình",
+      "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+      "doctorProfile": {
+       "id": "1bc60bcf-8177-41c9-8f24-a9d424dfe72f",
+       "specialties": [
+        "Nội khoa",
+        "Tim mạch"
+       ],
+       "room": {
+        "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+        "name": "Phòng khám 102"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": null,
+     "clinicReason": null,
+     "isOpen": true,
+     "isConfirmed": false,
+     "isDoctorAway": false,
+     "request": {
+      "id": "a2b4d043-ee06-4ad2-bce8-03a56218ce32",
+      "status": "WAITING",
+      "cancelReason": null,
+      "items": [
+       {
+        "id": "b396815c-80ea-42cb-a11a-2def3813bc09",
+        "decision": "WAITING",
+        "reason": null,
+        "price": 160000,
+        "changedToName": null,
+        "service": {
+         "id": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+         "name": "Chức năng thận (Ure, Creatinin)",
+         "fastingHours": 0,
+         "preparationNotes": null
+        }
+       },
+       {
+        "id": "000e806d-bde0-4b96-a8b4-c07b53d55d26",
+        "decision": "WAITING",
+        "reason": null,
+        "price": 150000,
+        "changedToName": null,
+        "service": {
+         "id": "f08d647f-a8f7-4cf1-a1a6-5d5c2ecdc6d1",
+         "name": "Tổng phân tích tế bào máu (CBC)",
+         "fastingHours": 0,
+         "preparationNotes": null
+        }
+       }
+      ],
+      "asksAboutDiabetes": false,
+      "lastMealAt": null
+     }
+    }
+   ],
+   "ended": [
+    {
+     "id": "7d078022-5f8c-4997-82f7-648d2072a0d7",
+     "bookingCode": "BK-20270102-0001",
+     "bookingDate": "2027-01-04T00:00:00.000Z",
+     "startTime": "08:30",
+     "endTime": "09:00",
+     "appointment": "CANCELLED",
+     "reason": "Sốt nhẹ",
+     "patientProfileId": "e4452f9f-8140-4e0e-8664-82bbe18db1b1",
+     "patientName": "Trần Minh Khôi",
+     "doctor": {
+      "id": "4a086c75-a1f0-4f67-aaac-a191587ac101",
+      "fullName": "BS. Đặng Minh Thư",
+      "avatar": "/images/avatar-seed/bs-dang-minh-thu.webp",
+      "doctorProfile": {
+       "id": "a948502a-9bb8-4b8d-bbff-17de04b82d5d",
+       "specialties": [
+        "Nhi khoa"
+       ],
+       "room": {
+        "id": "23c99db4-8aaa-4e54-b986-9afa16e924b3",
+        "name": "Phòng khám 201"
+       }
+      }
+     },
+     "visitId": null,
+     "cancelReason": "FEELS_BETTER",
+     "clinicReason": null,
+     "isOpen": false,
+     "isConfirmed": true,
+     "isDoctorAway": false,
+     "request": null
+    }
+   ],
+   "followUps": []
+  },
+  "/me/appointments/59aa9a08-ed81-4a4f-9da8-776f82b90e1b": {
+   "id": "59aa9a08-ed81-4a4f-9da8-776f82b90e1b",
+   "bookingCode": "BK-20270104-0001",
+   "bookingDate": "2027-01-04T00:00:00.000Z",
+   "startTime": "09:00",
+   "endTime": "09:30",
+   "appointment": "BOOKED",
+   "reason": "Khám định kỳ",
+   "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+   "patientName": "Lê Thị Linh",
+   "doctor": {
+    "id": "e036e382-1249-4ca6-8fb5-25b69c0174ee",
+    "fullName": "BS. Lê Thị Bình",
+    "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+    "doctorProfile": {
+     "id": "1bc60bcf-8177-41c9-8f24-a9d424dfe72f",
+     "specialties": [
+      "Nội khoa",
+      "Tim mạch"
+     ],
+     "room": {
+      "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+      "name": "Phòng khám 102"
+     }
+    }
+   },
+   "visitId": null,
+   "cancelReason": null,
+   "clinicReason": null,
+   "isOpen": true,
+   "isConfirmed": false,
+   "isDoctorAway": false,
+   "request": null
+  },
+  "/me/booking-options": {
+   "fastingUntil": "12:00",
+   "doctors": [
+    {
+     "id": "83f74aec-4f90-4c69-b43c-2b8b00278381",
+     "fullName": "BS. Bùi Tiến Dũng",
+     "avatar": "/images/avatar-seed/bs-bui-tien-dung.webp",
+     "doctorProfile": {
+      "id": "bc5952c2-d0aa-407f-aff8-e7943be95189",
+      "specialties": [
+       "Phục hồi chức năng"
+      ],
+      "room": {
+       "id": "b674ecba-16f1-45c3-a0ab-381d851517c5",
+       "name": "Phòng khám 101"
+      },
+      "bio": "Hỗ trợ bệnh nhân hồi phục sau phẫu thuật hoặc sau tai biến mạch máu não.",
+      "consultationFee": "250000",
+      "yearsOfExperience": 11
+     },
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "4a086c75-a1f0-4f67-aaac-a191587ac101",
+     "fullName": "BS. Đặng Minh Thư",
+     "avatar": "/images/avatar-seed/bs-dang-minh-thu.webp",
+     "doctorProfile": {
+      "id": "a948502a-9bb8-4b8d-bbff-17de04b82d5d",
+      "specialties": [
+       "Nhi khoa"
+      ],
+      "room": {
+       "id": "23c99db4-8aaa-4e54-b986-9afa16e924b3",
+       "name": "Phòng khám 201"
+      },
+      "bio": "Bác sĩ Nhi khoa tận tâm, yêu trẻ, có kinh nghiệm xử lý các bệnh lý nhi khoa phổ biến.",
+      "consultationFee": "250000",
+      "yearsOfExperience": 8
+     },
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "6b6279c9-7d0c-4bf2-ac37-e1cd52f4266c",
+     "fullName": "BS. Đỗ Lan Anh",
+     "avatar": "/images/avatar-seed/bs-do-lan-anh.webp",
+     "doctorProfile": {
+      "id": "414461e6-e1a2-4e30-bec6-833eed73affb",
+      "specialties": [
+       "Dị ứng",
+       "Miễn dịch lâm sàng"
+      ],
+      "room": {
+       "id": "23c99db4-8aaa-4e54-b986-9afa16e924b3",
+       "name": "Phòng khám 201"
+      },
+      "bio": "Chuyên điều trị các bệnh dị ứng, hen suyễn và các vấn đề miễn dịch hệ thống.",
+      "consultationFee": "250000",
+      "yearsOfExperience": 7
+     },
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "doctorProfile": {
+      "id": "09548050-ec1f-4a94-bde1-738986592756",
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      },
+      "bio": "Chuyên gia đầu ngành về chấn thương chỉnh hình với hơn 20 năm kinh nghiệm phẫu thuật.",
+      "consultationFee": "400000",
+      "yearsOfExperience": 20
+     },
+     "fee": 400000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "71727bf3-0706-4f9f-bc85-d8da8629128e",
+     "fullName": "BS. Lê Hữu Phước",
+     "avatar": "/images/avatar-seed/bs-le-huu-phuoc.webp",
+     "doctorProfile": {
+      "id": "e83df848-6269-4206-b39d-daf9903dfe2d",
+      "specialties": [
+       "Tai Mũi Họng"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      },
+      "bio": "Bác sĩ chuyên khoa Tai Mũi Họng, giàu kinh nghiệm điều trị viêm xoang, viêm họng mãn tính.",
+      "consultationFee": "250000",
+      "yearsOfExperience": 9
+     },
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "a97667f3-2b62-44e8-bd80-2e421273e888",
+     "fullName": "BS. Lê Thảo Nguyên",
+     "avatar": "/images/avatar-seed/bs-le-thao-nguyen.webp",
+     "doctorProfile": {
+      "id": "d89bad7e-9517-408f-b86f-c3608990f10b",
+      "specialties": [
+       "Hô hấp"
+      ],
+      "room": {
+       "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+       "name": "Phòng khám 102"
+      },
+      "bio": "Chuyên điều trị các bệnh lý phổi, viêm phế quản và tắc nghẽn phổi mãn tính COPD.",
+      "consultationFee": "300000",
+      "yearsOfExperience": 13
+     },
+     "fee": 300000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "e036e382-1249-4ca6-8fb5-25b69c0174ee",
+     "fullName": "BS. Lê Thị Bình",
+     "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+     "doctorProfile": {
+      "id": "1bc60bcf-8177-41c9-8f24-a9d424dfe72f",
+      "specialties": [
+       "Nội khoa",
+       "Tim mạch"
+      ],
+      "room": {
+       "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+       "name": "Phòng khám 102"
+      },
+      "bio": "Chuyên gia tim mạch với 12 năm kinh nghiệm, từng tu nghiệp tại Nhật Bản.",
+      "consultationFee": "300000",
+      "yearsOfExperience": 12
+     },
+     "fee": 300000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "023bb69c-3d68-4eed-b297-a8d7c94684d9",
+     "fullName": "BS. Ngô Minh Quân",
+     "avatar": "/images/avatar-seed/bs-ngo-minh-quan.webp",
+     "doctorProfile": {
+      "id": "7d1e6f27-126d-46b4-89cb-69e17e64ac34",
+      "specialties": [
+       "Thần kinh"
+      ],
+      "room": {
+       "id": "4c80c9c1-fd19-4d90-ac36-72d703bdc7a2",
+       "name": "Phòng khám 202"
+      },
+      "bio": "Chuyên gia thần kinh, điều trị đau đầu, mất ngủ, tiền đình và các bệnh lý não bộ.",
+      "consultationFee": "450000",
+      "yearsOfExperience": 22
+     },
+     "fee": 450000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "06acecdf-af47-4e99-b4b2-abd54f7dd901",
+     "fullName": "BS. Nguyễn Hoàng Nam",
+     "avatar": "/images/avatar-seed/bs-nguyen-hoang-nam.webp",
+     "doctorProfile": {
+      "id": "e900412f-e93c-4366-8ef4-2fcf50866813",
+      "specialties": [
+       "Nha khoa"
+      ],
+      "room": {
+       "id": "4c80c9c1-fd19-4d90-ac36-72d703bdc7a2",
+       "name": "Phòng khám 202"
+      },
+      "bio": "Bác sĩ nha khoa giỏi, chuyên về phục hình răng và nha khoa thẩm mỹ.",
+      "consultationFee": "300000",
+      "yearsOfExperience": 10
+     },
+     "fee": 300000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "10de377c-e9e8-48a2-9ab6-fb3e257459ce",
+     "fullName": "BS. Nguyễn Thanh Hà",
+     "avatar": "/images/avatar-seed/bs-nguyen-thanh-ha.webp",
+     "doctorProfile": {
+      "id": "2ab081fd-0245-4c65-b16b-669c769d5858",
+      "specialties": [
+       "Nội tiết",
+       "Tiểu đường"
+      ],
+      "room": {
+       "id": "ed603b3c-3d11-4ab1-99a8-b8fcad965430",
+       "name": "Phòng khám 102"
+      },
+      "bio": "Chuyên điều trị tiểu đường, cường giáp và các rối loạn nội tiết phức tạp.",
+      "consultationFee": "350000",
+      "yearsOfExperience": 18
+     },
+     "fee": 350000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "7de3e5ae-1f16-408a-be27-6dcea0894eda",
+     "fullName": "BS. Nguyễn Văn An",
+     "avatar": "/images/avatar-seed/bs-nguyen-van-an.webp",
+     "doctorProfile": {
+      "id": "f6e8c220-1de5-424b-9a24-cbbef84b3b28",
+      "specialties": [
+       "Nội khoa",
+       "Khám sức khỏe tổng quát"
+      ],
+      "room": {
+       "id": "b674ecba-16f1-45c3-a0ab-381d851517c5",
+       "name": "Phòng khám 101"
+      },
+      "bio": "Bác sĩ có 15 năm kinh nghiệm trong lĩnh vực nội tổng quát, tận tâm với bệnh nhân.",
+      "consultationFee": "250000",
+      "yearsOfExperience": 15
+     },
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "35b71a1f-dd4d-4e5e-b74b-50a5651eeba1",
+     "fullName": "BS. Phạm Gia Bảo",
+     "avatar": "/images/avatar-seed/bs-pham-gia-bao.webp",
+     "doctorProfile": {
+      "id": "2bc460a6-5b67-41b0-83be-7bb24c2f0265",
+      "specialties": [
+       "Tiêu hóa",
+       "Gan mật"
+      ],
+      "room": {
+       "id": "b674ecba-16f1-45c3-a0ab-381d851517c5",
+       "name": "Phòng khám 101"
+      },
+      "bio": "Chuyên gia nội soi tiêu hóa, điều trị các bệnh lý dạ dày, đại tràng và gan mật.",
+      "consultationFee": "250000",
+      "yearsOfExperience": 12
+     },
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "cb47532d-11ac-4191-9491-556817f17130",
+     "fullName": "BS. Phan Ngọc Mai",
+     "avatar": "/images/avatar-seed/bs-phan-ngoc-mai.webp",
+     "doctorProfile": {
+      "id": "2635d985-c35a-4e97-83a3-d14d6077dd2b",
+      "specialties": [
+       "Da liễu",
+       "Thẩm mỹ"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      },
+      "bio": "Chuyên da liễu và thẩm mỹ nội khoa, điều trị mụn, nám và trẻ hóa làn da.",
+      "consultationFee": "350000",
+      "yearsOfExperience": 9
+     },
+     "fee": 350000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "a655161e-0e31-46b8-979a-d24212e43b65",
+     "fullName": "BS. Trần Quang Huy",
+     "avatar": "/images/avatar-seed/bs-tran-quang-huy.webp",
+     "doctorProfile": {
+      "id": "93147a91-51e1-49c9-81bf-ea6be1307878",
+      "specialties": [
+       "Tâm lý lâm sàng",
+       "Sức khỏe tâm thần"
+      ],
+      "room": {
+       "id": "4c80c9c1-fd19-4d90-ac36-72d703bdc7a2",
+       "name": "Phòng khám 202"
+      },
+      "bio": "Chuyên gia tư vấn tâm lý, hỗ trợ điều trị trầm cảm, lo âu và các rối loạn tâm thần.",
+      "consultationFee": "500000",
+      "yearsOfExperience": 15
+     },
+     "fee": 500000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "f2e93133-69c3-4267-abae-640f29580da4",
+     "fullName": "BS. Trịnh Thu Hương",
+     "avatar": "/images/avatar-seed/bs-trinh-thu-huong.webp",
+     "doctorProfile": {
+      "id": "5ee1b9bb-fa7a-4ed2-ab31-dc45df1020d1",
+      "specialties": [
+       "Dinh dưỡng"
+      ],
+      "room": {
+       "id": "8fbc6194-e48f-4f69-b76d-7ae5c1707eac",
+       "name": "Phòng khám 203"
+      },
+      "bio": "Tư vấn chế độ dinh dưỡng cho người bệnh, trẻ em và người muốn giảm cân khoa học.",
+      "consultationFee": "200000",
+      "yearsOfExperience": 6
+     },
+     "fee": 200000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "ab9f7022-5ce3-4f74-8592-c2408492c5f1",
+     "fullName": "BS. Trương Mỹ Linh",
+     "avatar": "/images/avatar-seed/bs-truong-my-linh.webp",
+     "doctorProfile": {
+      "id": "4c44c5cd-dec3-4e0a-91fd-d297861fc34f",
+      "specialties": [
+       "Nhãn khoa"
+      ],
+      "room": {
+       "id": "23c99db4-8aaa-4e54-b986-9afa16e924b3",
+       "name": "Phòng khám 201"
+      },
+      "bio": "Chuyên gia nhãn khoa, chuyên khám và điều trị các bệnh lý về mắt và tật khúc xạ.",
+      "consultationFee": "250000",
+      "yearsOfExperience": 11
+     },
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    },
+    {
+     "id": "abbf7242-a958-4ce8-8d67-509371a623fb",
+     "fullName": "BS. Vương Tuyết Mai",
+     "avatar": "/images/avatar-seed/bs-vuong-tuyet-mai.webp",
+     "doctorProfile": {
+      "id": "c2551339-60b9-4f32-85f4-f40c49ef11cb",
+      "specialties": [
+       "Sản phụ khoa"
+      ],
+      "room": {
+       "id": "8fbc6194-e48f-4f69-b76d-7ae5c1707eac",
+       "name": "Phòng khám 203"
+      },
+      "bio": "Chuyên khám thai định kỳ, tư vấn sức khỏe sinh sản và điều trị phụ khoa.",
+      "consultationFee": "300000",
+      "yearsOfExperience": 10
+     },
+     "fee": 300000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ]
+    }
+   ],
+   "services": [
+    {
+     "id": "a212cf0c-450a-43e1-8c90-69cecb7e6c37",
+     "name": "Chức năng gan (AST, ALT, GGT)",
+     "description": "Đánh giá tình trạng viêm gan, tổn thương gan",
+     "preparationNotes": null,
+     "fastingHours": 0,
+     "durationMinutes": 30,
+     "price": 240000,
+     "category": {
+      "id": "600202e0-2cc0-4638-b50b-4522c1e32177",
+      "name": "Xét nghiệm (Lab)"
+     }
+    },
+    {
+     "id": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+     "name": "Chức năng thận (Ure, Creatinin)",
+     "description": "Đánh giá khả năng lọc của thận",
+     "preparationNotes": null,
+     "fastingHours": 0,
+     "durationMinutes": 30,
+     "price": 160000,
+     "category": {
+      "id": "600202e0-2cc0-4638-b50b-4522c1e32177",
+      "name": "Xét nghiệm (Lab)"
+     }
+    },
+    {
+     "id": "24ff9602-ac44-464e-93b6-6485b948aa92",
+     "name": "Dịch vụ kỹ thuật khác",
+     "description": "Các thủ thuật kỹ thuật chung",
+     "preparationNotes": null,
+     "fastingHours": 0,
+     "durationMinutes": 30,
+     "price": 100000,
+     "category": {
+      "id": "1f7eda83-04e7-450e-b506-b68553fa174b",
+      "name": "Chẩn đoán hình ảnh"
+     }
+    },
+    {
+     "id": "58198cd8-e197-4b23-b1e1-79d88d952ef5",
+     "name": "Điện tâm đồ (ECG)",
+     "description": "Ghi lại hoạt động điện của tim",
+     "preparationNotes": null,
+     "fastingHours": 0,
+     "durationMinutes": 30,
+     "price": 120000,
+     "category": {
+      "id": "1f7eda83-04e7-450e-b506-b68553fa174b",
+      "name": "Chẩn đoán hình ảnh"
+     }
+    },
+    {
+     "id": "0c33f044-be5e-44ec-a9a9-1942cf297871",
+     "name": "Đo chức năng hô hấp",
+     "description": "Tầm soát bệnh lý phổi tắc nghẽn",
+     "preparationNotes": null,
+     "fastingHours": 0,
+     "durationMinutes": 30,
+     "price": 200000,
+     "category": {
+      "id": "1f7eda83-04e7-450e-b506-b68553fa174b",
+      "name": "Chẩn đoán hình ảnh"
+     }
+    },
+    {
+     "id": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+     "name": "Đường huyết đói (FBS)",
+     "description": "Kiểm tra nồng độ đường trong máu",
+     "preparationNotes": null,
+     "fastingHours": 8,
+     "durationMinutes": 30,
+     "price": 80000,
+     "category": {
+      "id": "600202e0-2cc0-4638-b50b-4522c1e32177",
+      "name": "Xét nghiệm (Lab)"
+     }
+    },
+    {
+     "id": "970443a5-9143-498c-885e-90f4f8dc830a",
+     "name": "Nội soi dạ dày (không gây mê)",
+     "description": "Quan sát trực tiếp thực quản và dạ dày",
+     "preparationNotes": null,
+     "fastingHours": 8,
+     "durationMinutes": 30,
+     "price": 600000,
+     "category": {
+      "id": "1f7eda83-04e7-450e-b506-b68553fa174b",
+      "name": "Chẩn đoán hình ảnh"
+     }
+    },
+    {
+     "id": "7ab5ba96-e086-4ace-8ff5-d3e09e37858d",
+     "name": "Siêu âm ổ bụng tổng quát",
+     "description": "Quan sát các cơ quan nội tạng trong bụng",
+     "preparationNotes": null,
+     "fastingHours": 6,
+     "durationMinutes": 30,
+     "price": 250000,
+     "category": {
+      "id": "1f7eda83-04e7-450e-b506-b68553fa174b",
+      "name": "Chẩn đoán hình ảnh"
+     }
+    },
+    {
+     "id": "6bfaa8f3-4ca9-4b48-a950-8a19d5d55e25",
+     "name": "Siêu âm tim Doppler",
+     "description": "Kiểm tra cấu trúc và chức năng tim",
+     "preparationNotes": null,
+     "fastingHours": 0,
+     "durationMinutes": 30,
+     "price": 500000,
+     "category": {
+      "id": "1f7eda83-04e7-450e-b506-b68553fa174b",
+      "name": "Chẩn đoán hình ảnh"
+     }
+    },
+    {
+     "id": "8b104c22-195d-46b5-bbf0-f6171785372b",
+     "name": "Tổng phân tích nước tiểu (10 chỉ số)",
+     "description": "Kiểm tra các bệnh lý về tiết niệu, thận",
+     "preparationNotes": null,
+     "fastingHours": 0,
+     "durationMinutes": 30,
+     "price": 100000,
+     "category": {
+      "id": "600202e0-2cc0-4638-b50b-4522c1e32177",
+      "name": "Xét nghiệm (Lab)"
+     }
+    },
+    {
+     "id": "f08d647f-a8f7-4cf1-a1a6-5d5c2ecdc6d1",
+     "name": "Tổng phân tích tế bào máu (CBC)",
+     "description": "Kiểm tra các thành phần tế bào máu",
+     "preparationNotes": null,
+     "fastingHours": 0,
+     "durationMinutes": 30,
+     "price": 150000,
+     "category": {
+      "id": "600202e0-2cc0-4638-b50b-4522c1e32177",
+      "name": "Xét nghiệm (Lab)"
+     }
+    }
+   ]
+  },
+  "/me/visits": [
+   {
+    "id": "354cadba-c84d-40d6-a71e-a70e4d8c87df",
+    "code": "V-20261231-0003",
+    "now": "VITALS",
+    "bookingId": null,
+    "patientProfileId": "e4452f9f-8140-4e0e-8664-82bbe18db1b1",
+    "patientName": "Trần Minh Khôi",
+    "visitDate": "2026-12-31T00:00:00.000Z",
+    "status": "OPEN",
+    "station": "WAITING_VITALS",
+    "missedCalls": 0,
+    "endReason": null,
+    "reason": null,
+    "doctor": {
+     "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "doctorProfile": {
+      "id": "09548050-ec1f-4a94-bde1-738986592756",
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      }
+     }
+    },
+    "currentDoctor": {
+     "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "doctorProfile": {
+      "id": "09548050-ec1f-4a94-bde1-738986592756",
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      }
+     }
+    },
+    "isSigned": false,
+    "diagnosisName": null,
+    "resultNames": [],
+    "hasPrescription": false,
+    "vitals": null,
+    "dueAmount": 0,
+    "ahead": null,
+    "hasNews": false
+   },
+   {
+    "id": "b516ad51-37d4-4b47-b8e0-8b1dedde5e8c",
+    "code": "V-20261231-0002",
+    "now": "QUEUE",
+    "bookingId": null,
+    "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+    "patientName": "Lê Thị Linh",
+    "visitDate": "2026-12-31T00:00:00.000Z",
+    "status": "OPEN",
+    "station": "WAITING_DOCTOR",
+    "missedCalls": 0,
+    "endReason": null,
+    "reason": null,
+    "doctor": {
+     "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "doctorProfile": {
+      "id": "09548050-ec1f-4a94-bde1-738986592756",
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      }
+     }
+    },
+    "currentDoctor": {
+     "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "doctorProfile": {
+      "id": "09548050-ec1f-4a94-bde1-738986592756",
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      }
+     }
+    },
+    "isSigned": false,
+    "diagnosisName": null,
+    "resultNames": [],
+    "hasPrescription": false,
+    "vitals": null,
+    "dueAmount": 0,
+    "ahead": 0,
+    "hasNews": false
+   },
+   {
+    "id": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+    "code": "V-20261231-0001",
+    "now": "PHARMACY",
+    "bookingId": null,
+    "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+    "patientName": "Lê Thị Linh",
+    "visitDate": "2026-12-31T00:00:00.000Z",
+    "status": "CLINICALLY_FINISHED",
+    "station": "CHECKOUT",
+    "missedCalls": 0,
+    "endReason": null,
+    "reason": null,
+    "doctor": {
+     "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "doctorProfile": {
+      "id": "09548050-ec1f-4a94-bde1-738986592756",
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      }
+     }
+    },
+    "currentDoctor": {
+     "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "doctorProfile": {
+      "id": "09548050-ec1f-4a94-bde1-738986592756",
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "room": {
+       "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+       "name": "Phòng khám 103"
+      }
+     }
+    },
+    "isSigned": true,
+    "diagnosisName": "Viêm phế quản cấp",
+    "resultNames": [
+     {
+      "serviceId": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+      "serviceName": "Đường huyết đói (FBS)"
+     },
+     {
+      "serviceId": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+      "serviceName": "Chức năng thận (Ure, Creatinin)"
+     }
+    ],
+    "hasPrescription": true,
+    "vitals": {
+     "systolic": 122,
+     "diastolic": 78,
+     "heartRate": 76,
+     "temperature": "36.7",
+     "respiratoryRate": 16,
+     "spO2": 98,
+     "weightKg": "54",
+     "heightCm": "160",
+     "bmi": "21.1"
+    },
+    "dueAmount": 0,
+    "ahead": null,
+    "hasNews": false
+   }
+  ],
+  "/me/results": [
+   {
+    "id": "cf8f2321-a54d-48d0-b276-9a5683b4012a",
+    "serviceId": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+    "serviceName": "Đường huyết đói (FBS)",
+    "approvedAt": "2026-12-31T02:15:31.301Z",
+    "isWithheld": false,
+    "explanation": null,
+    "resultText": "Glucose: 6.9 mmol/L",
+    "isAbnormal": true,
+    "files": [],
+    "values": [
+     {
+      "code": "GLU",
+      "name": "Glucose",
+      "nameEn": "Glucose",
+      "unit": "mmol/L",
+      "low": "3.9",
+      "high": "6.4",
+      "value": "6.9",
+      "flag": "HIGH",
+      "previous": null
+     }
+    ],
+    "visitId": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+    "visitDate": "2026-12-31T00:00:00.000Z",
+    "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+    "patientName": "Lê Thị Linh"
+   },
+   {
+    "id": "85774da0-4549-4367-afde-0b39b5aa8237",
+    "serviceId": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+    "serviceName": "Chức năng thận (Ure, Creatinin)",
+    "approvedAt": "2026-12-31T02:15:31.566Z",
+    "isWithheld": false,
+    "explanation": null,
+    "resultText": "Ure: 5.1 mmol/L\nCreatinin: 71 µmol/L",
+    "isAbnormal": false,
+    "files": [],
+    "values": [
+     {
+      "code": "URE",
+      "name": "Ure",
+      "nameEn": "Urea",
+      "unit": "mmol/L",
+      "low": "2.5",
+      "high": "7.5",
+      "value": "5.1",
+      "flag": "NORMAL",
+      "previous": null
+     },
+     {
+      "code": "CRE",
+      "name": "Creatinin",
+      "nameEn": "Creatinine",
+      "unit": "µmol/L",
+      "low": "53",
+      "high": "106",
+      "value": "71",
+      "flag": "NORMAL",
+      "previous": null
+     }
+    ],
+    "visitId": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+    "visitDate": "2026-12-31T00:00:00.000Z",
+    "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+    "patientName": "Lê Thị Linh"
+   }
+  ],
+  "/me/visits/16b2fef1-6d3e-4876-ac3e-1f6d95bb2192": {
+   "id": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+   "code": "V-20261231-0001",
+   "now": "PHARMACY",
+   "bookingId": null,
+   "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+   "patientName": "Lê Thị Linh",
+   "visitDate": "2026-12-31T00:00:00.000Z",
+   "status": "CLINICALLY_FINISHED",
+   "station": "CHECKOUT",
+   "missedCalls": 0,
+   "endReason": null,
+   "reason": null,
+   "doctor": {
+    "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+    "fullName": "BS. Hoàng Quý",
+    "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+    "doctorProfile": {
+     "id": "09548050-ec1f-4a94-bde1-738986592756",
+     "specialties": [
+      "Chấn thương chỉnh hình",
+      "Cơ xương khớp"
+     ],
+     "room": {
+      "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+      "name": "Phòng khám 103"
+     }
+    }
+   },
+   "currentDoctor": {
+    "id": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+    "fullName": "BS. Hoàng Quý",
+    "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+    "doctorProfile": {
+     "id": "09548050-ec1f-4a94-bde1-738986592756",
+     "specialties": [
+      "Chấn thương chỉnh hình",
+      "Cơ xương khớp"
+     ],
+     "room": {
+      "id": "47ed8305-bb40-4473-86ea-b051bb35eaf0",
+      "name": "Phòng khám 103"
+     }
+    }
+   },
+   "isSigned": true,
+   "diagnosisName": "Viêm phế quản cấp",
+   "resultNames": [
+    {
+     "serviceId": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+     "serviceName": "Đường huyết đói (FBS)"
+    },
+    {
+     "serviceId": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+     "serviceName": "Chức năng thận (Ure, Creatinin)"
+    }
+   ],
+   "hasPrescription": true,
+   "vitals": {
+    "systolic": 122,
+    "diastolic": 78,
+    "heartRate": 76,
+    "temperature": "36.7",
+    "respiratoryRate": 16,
+    "spO2": 98,
+    "weightKg": "54",
+    "heightCm": "160",
+    "bmi": "21.1"
+   },
+   "dueAmount": 0,
+   "ahead": null,
+   "steps": [
+    {
+     "id": "cf8f2321-a54d-48d0-b276-9a5683b4012a",
+     "serviceId": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+     "serviceName": "Đường huyết đói (FBS)",
+     "progress": "SEEN",
+     "sentOutTo": null,
+     "expectedAt": null
+    },
+    {
+     "id": "85774da0-4549-4367-afde-0b39b5aa8237",
+     "serviceId": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+     "serviceName": "Chức năng thận (Ure, Creatinin)",
+     "progress": "SEEN",
+     "sentOutTo": null,
+     "expectedAt": null
+    }
+   ],
+   "record": {
+    "signedAt": "2026-12-31T02:15:31.723Z",
+    "signedBy": "BS. Hoàng Quý",
+    "reason": "Ho 5 ngày, sốt nhẹ về chiều",
+    "illnessHistory": "Ho khan rồi có đờm trắng, sốt 37,8 độ",
+    "diagnosisName": "Viêm phế quản cấp",
+    "secondaryDiagnoses": null,
+    "advice": "Uống nhiều nước ấm, nghỉ ngơi. Khám lại ngay nếu khó thở hoặc sốt trên 39 độ.",
+    "outcome": "STABLE_HOME",
+    "followUpDate": "2027-01-05T00:00:00.000Z",
+    "followUpNote": null,
+    "hasTransferLetter": false,
+    "addenda": []
+   },
+   "otherDoctors": [],
+   "prescription": {
+    "id": "afe6d04b-0b37-46f8-9c86-73c6cce00304",
+    "code": "00001ckp9bcl-C",
+    "signedAt": "2026-12-31T02:15:31.723Z",
+    "fulfilledAt": null,
+    "dispenseStatus": "WAITING",
+    "replaceReason": null,
+    "replaces": null,
+    "items": [
+     {
+      "id": "8aaebddb-2739-41a2-b193-77cef033e4d5",
+      "medicineName": "Paracetamol 500mg",
+      "medicineId": "1ed0c3f9-5fab-4976-9cb4-f8779a856b73",
+      "dosage": "1 viên",
+      "frequency": "2 lần/ngày",
+      "routeCode": "ORAL",
+      "frequencyCode": "TWICE_DAILY",
+      "timingCode": null,
+      "durationDays": 4,
+      "quantity": 8,
+      "unit": "viên",
+      "instructions": null
+     },
+     {
+      "id": "263fc679-fb8b-47f4-b0fa-e9f1f3597cde",
+      "medicineName": "Omeprazole 20mg",
+      "medicineId": "860d2d1d-2a4a-48b9-9711-23b637635c5d",
+      "dosage": "1 viên",
+      "frequency": "1 lần/ngày",
+      "routeCode": "ORAL",
+      "frequencyCode": "ONCE_DAILY",
+      "timingCode": null,
+      "durationDays": 10,
+      "quantity": 10,
+      "unit": "viên",
+      "instructions": null
+     }
+    ]
+   },
+   "results": [
+    {
+     "id": "cf8f2321-a54d-48d0-b276-9a5683b4012a",
+     "serviceId": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+     "serviceName": "Đường huyết đói (FBS)",
+     "approvedAt": "2026-12-31T02:15:31.301Z",
+     "isWithheld": false,
+     "explanation": null,
+     "resultText": "Glucose: 6.9 mmol/L",
+     "isAbnormal": true,
+     "files": [],
+     "values": [
+      {
+       "code": "GLU",
+       "name": "Glucose",
+       "nameEn": "Glucose",
+       "unit": "mmol/L",
+       "low": "3.9",
+       "high": "6.4",
+       "value": "6.9",
+       "flag": "HIGH",
+       "previous": null
+      }
+     ]
+    },
+    {
+     "id": "85774da0-4549-4367-afde-0b39b5aa8237",
+     "serviceId": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+     "serviceName": "Chức năng thận (Ure, Creatinin)",
+     "approvedAt": "2026-12-31T02:15:31.566Z",
+     "isWithheld": false,
+     "explanation": null,
+     "resultText": "Ure: 5.1 mmol/L\nCreatinin: 71 µmol/L",
+     "isAbnormal": false,
+     "files": [],
+     "values": [
+      {
+       "code": "URE",
+       "name": "Ure",
+       "nameEn": "Urea",
+       "unit": "mmol/L",
+       "low": "2.5",
+       "high": "7.5",
+       "value": "5.1",
+       "flag": "NORMAL",
+       "previous": null
+      },
+      {
+       "code": "CRE",
+       "name": "Creatinin",
+       "nameEn": "Creatinine",
+       "unit": "µmol/L",
+       "low": "53",
+       "high": "106",
+       "value": "71",
+       "flag": "NORMAL",
+       "previous": null
+      }
+     ]
+    }
+   ],
+   "resultsToCome": false
+  },
+  "/me/medicines": {
+   "people": [
+    {
+     "id": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "fullName": "Lê Thị Linh",
+     "allergyStatus": "KNOWN",
+     "allergyList": [
+      {
+       "id": "69bc2c09-6025-4416-a7ae-8e74d2977736",
+       "substance": "Tôm",
+       "reaction": null,
+       "needsConfirming": true
+      }
+     ]
+    },
+    {
+     "id": "e4452f9f-8140-4e0e-8664-82bbe18db1b1",
+     "fullName": "Trần Minh Khôi",
+     "allergyStatus": "NONE",
+     "allergyList": []
+    }
+   ],
+   "courses": [
+    {
+     "id": "8aaebddb-2739-41a2-b193-77cef033e4d5",
+     "medicineName": "Paracetamol 500mg",
+     "medicineId": "1ed0c3f9-5fab-4976-9cb4-f8779a856b73",
+     "dosage": "1 viên",
+     "frequency": "2 lần/ngày",
+     "routeCode": "ORAL",
+     "frequencyCode": "TWICE_DAILY",
+     "timingCode": null,
+     "durationDays": 4,
+     "quantity": 8,
+     "unit": "viên",
+     "instructions": null,
+     "endsOn": "2027-01-03T00:00:00.000Z",
+     "daysLeft": 4,
+     "isCurrent": false,
+     "isWaiting": true,
+     "dayParts": [
+      "MORNING",
+      "EVENING"
+     ],
+     "visitId": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+     "visitDate": "2026-12-31T00:00:00.000Z",
+     "diagnosisName": "Viêm phế quản cấp",
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "doctorId": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "isPaid": true
+    },
+    {
+     "id": "263fc679-fb8b-47f4-b0fa-e9f1f3597cde",
+     "medicineName": "Omeprazole 20mg",
+     "medicineId": "860d2d1d-2a4a-48b9-9711-23b637635c5d",
+     "dosage": "1 viên",
+     "frequency": "1 lần/ngày",
+     "routeCode": "ORAL",
+     "frequencyCode": "ONCE_DAILY",
+     "timingCode": null,
+     "durationDays": 10,
+     "quantity": 10,
+     "unit": "viên",
+     "instructions": null,
+     "endsOn": "2027-01-09T00:00:00.000Z",
+     "daysLeft": 10,
+     "isCurrent": false,
+     "isWaiting": true,
+     "dayParts": [
+      "MORNING"
+     ],
+     "visitId": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+     "visitDate": "2026-12-31T00:00:00.000Z",
+     "diagnosisName": "Viêm phế quản cấp",
+     "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+     "patientName": "Lê Thị Linh",
+     "doctorId": "a8658442-31fa-4be8-828b-fd7ab7a02430",
+     "isPaid": true
+    }
+   ],
+   "replaced": []
+  },
+  "/me/invoices": [
+   {
+    "id": "354cadba-c84d-40d6-a71e-a70e4d8c87df",
+    "code": "V-20261231-0003",
+    "visitDate": "2026-12-31T00:00:00.000Z",
+    "status": "OPEN",
+    "patientProfileId": "e4452f9f-8140-4e0e-8664-82bbe18db1b1",
+    "charges": [
+     {
+      "id": "6dbec8b1-2491-47ae-87c8-87d85bc83817",
+      "kind": "CONSULTATION",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "status": "PAID",
+      "refundDue": false,
+      "serviceName": "Phí khám"
+     }
+    ],
+    "receipts": [
+     {
+      "id": "abe5d7a0-101f-4c08-810f-a82911e6468e",
+      "number": "PT261231-0005",
+      "kind": "PAYMENT",
+      "method": "BANK_TRANSFER",
+      "amount": 400000,
+      "createdAt": "2026-12-31T02:15:43.436Z"
+     }
+    ],
+    "patientName": "Trần Minh Khôi",
+    "paid": 400000,
+    "due": 0,
+    "refunded": 0,
+    "taxInvoices": []
+   },
+   {
+    "id": "b516ad51-37d4-4b47-b8e0-8b1dedde5e8c",
+    "code": "V-20261231-0002",
+    "visitDate": "2026-12-31T00:00:00.000Z",
+    "status": "OPEN",
+    "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+    "charges": [
+     {
+      "id": "7a25a631-aae2-4935-83ca-4d844da94d03",
+      "kind": "CONSULTATION",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 200000,
+      "amount": 200000,
+      "status": "PAID",
+      "refundDue": false,
+      "serviceName": "Phí khám"
+     }
+    ],
+    "receipts": [
+     {
+      "id": "1e3f5994-900d-4f60-aa62-aa2ae83413f8",
+      "number": "PT261231-0004",
+      "kind": "PAYMENT",
+      "method": "BANK_TRANSFER",
+      "amount": 200000,
+      "createdAt": "2026-12-31T02:15:31.945Z"
+     }
+    ],
+    "patientName": "Lê Thị Linh",
+    "paid": 200000,
+    "due": 0,
+    "refunded": 0,
+    "taxInvoices": []
+   },
+   {
+    "id": "16b2fef1-6d3e-4876-ac3e-1f6d95bb2192",
+    "code": "V-20261231-0001",
+    "visitDate": "2026-12-31T00:00:00.000Z",
+    "status": "CLINICALLY_FINISHED",
+    "patientProfileId": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+    "charges": [
+     {
+      "id": "2dc50e8b-a820-4c95-b041-2d34a91e6944",
+      "kind": "CONSULTATION",
+      "quantity": 1,
+      "listPrice": 400000,
+      "discount": 0,
+      "amount": 400000,
+      "status": "PAID",
+      "refundDue": false,
+      "serviceName": "Phí khám"
+     },
+     {
+      "id": "9eb03917-4046-4c6b-8a90-4d726b726c88",
+      "kind": "SERVICE",
+      "quantity": 1,
+      "listPrice": 80000,
+      "discount": 0,
+      "amount": 80000,
+      "status": "PAID",
+      "refundDue": false,
+      "serviceId": "2f58fb52-7d2f-4d75-9063-80e685c74ede",
+      "serviceName": "Đường huyết đói (FBS)"
+     },
+     {
+      "id": "0f11d791-d05f-464c-918f-7eb4de2db692",
+      "kind": "SERVICE",
+      "quantity": 1,
+      "listPrice": 160000,
+      "discount": 0,
+      "amount": 160000,
+      "status": "PAID",
+      "refundDue": false,
+      "serviceId": "8fbc82df-ebe3-4534-935d-fa6331bdf136",
+      "serviceName": "Chức năng thận (Ure, Creatinin)"
+     },
+     {
+      "id": "a21a5228-6ad0-4854-8ec7-2ef37ffe92f2",
+      "kind": "MEDICINE",
+      "quantity": 8,
+      "listPrice": 16000,
+      "discount": 0,
+      "amount": 16000,
+      "status": "PAID",
+      "refundDue": false,
+      "serviceName": "Paracetamol 500mg"
+     },
+     {
+      "id": "d8b9a34c-6dde-45f1-8c7f-5ad3bdb425c9",
+      "kind": "MEDICINE",
+      "quantity": 10,
+      "listPrice": 80000,
+      "discount": 0,
+      "amount": 80000,
+      "status": "PAID",
+      "refundDue": false,
+      "serviceName": "Omeprazole 20mg"
+     }
+    ],
+    "receipts": [
+     {
+      "id": "b9b0381d-0fbf-40e6-a78b-b8ef59e5db39",
+      "number": "PT261231-0001",
+      "kind": "PAYMENT",
+      "method": "BANK_TRANSFER",
+      "amount": 400000,
+      "createdAt": "2026-12-31T02:15:30.840Z"
+     },
+     {
+      "id": "61ec5a6f-8eb1-4295-be7a-58fc68a123f4",
+      "number": "PT261231-0002",
+      "kind": "PAYMENT",
+      "method": "BANK_TRANSFER",
+      "amount": 240000,
+      "createdAt": "2026-12-31T02:15:31.143Z"
+     },
+     {
+      "id": "8380a596-f102-44b7-852f-f80cfb3a1bd6",
+      "number": "PT261231-0003",
+      "kind": "PAYMENT",
+      "method": "BANK_TRANSFER",
+      "amount": 96000,
+      "createdAt": "2026-12-31T02:15:31.821Z"
+     }
+    ],
+    "patientName": "Lê Thị Linh",
+    "paid": 736000,
+    "due": 0,
+    "refunded": 0,
+    "taxInvoices": []
+   }
+  ],
+  "/me/account": {
+   "id": "a3380e8a-b581-4d8e-9506-e2ff0b81fb7a",
+   "patientCode": "BN-2026-0002",
+   "fullName": "Lê Thị Linh",
+   "dateOfBirth": "1988-10-02T00:00:00.000Z",
+   "gender": "FEMALE",
+   "phone": "0989999999",
+   "address": null,
+   "occupation": null,
+   "nationalId": null,
+   "emergencyContactName": null,
+   "emergencyContactPhone": null,
+   "emergencyContactRelation": null,
+   "allergyStatus": "KNOWN",
+   "allergyList": [
+    {
+     "id": "69bc2c09-6025-4416-a7ae-8e74d2977736",
+     "substance": "Tôm",
+     "reaction": null,
+     "needsConfirming": true
+    }
+   ],
+   "chronicConditions": null,
+   "familyHistory": null,
+   "bloodType": "A+",
+   "dataNoticeAt": "2026-12-30T15:57:59.276Z",
+   "allowsReminders": true,
+   "allowsStatistics": false,
+   "loginPhone": "0989999999",
+   "remindersSince": "2026-12-31T02:22:24.168Z",
+   "statisticsSince": null,
+   "requests": [],
+   "openedBy": [
+    {
+     "id": "d3f11637-960c-482a-83d5-532fd6939416",
+     "action": "RECORD_EDIT",
+     "createdAt": "2026-12-31T02:15:31.988Z",
+     "by": "ĐD. Võ Thị Ngân",
+     "roles": [
+      "NURSE"
+     ]
+    },
+    {
+     "id": "d077a35a-69de-4104-acad-b5a5513888cc",
+     "action": "RECORD_EDIT",
+     "createdAt": "2026-12-31T02:15:31.970Z",
+     "by": "ĐD. Võ Thị Ngân",
+     "roles": [
+      "NURSE"
+     ]
+    },
+    {
+     "id": "a8dc01b5-1562-4beb-b94a-caea101ca003",
+     "action": "RECORD_VIEW",
+     "createdAt": "2026-12-31T02:15:31.912Z",
+     "by": "Phạm Thu Hà",
+     "roles": [
+      "CASHIER"
+     ]
+    },
+    {
+     "id": "7253f9b0-6247-424e-ba35-aa60ca7335f2",
+     "action": "RECORD_VIEW",
+     "createdAt": "2026-12-31T02:15:31.795Z",
+     "by": "Phạm Thu Hà",
+     "roles": [
+      "CASHIER"
+     ]
+    },
+    {
+     "id": "3214b21e-f038-483d-9fce-0d980fd890d7",
+     "action": "RECORD_EDIT",
+     "createdAt": "2026-12-31T02:15:31.655Z",
+     "by": "BS. Hoàng Quý",
+     "roles": [
+      "DOCTOR"
+     ]
+    },
+    {
+     "id": "b147b3bc-75ea-4f7f-a746-d000c7b25f9a",
+     "action": "RECORD_VIEW",
+     "createdAt": "2026-12-31T02:15:31.596Z",
+     "by": "BS. Hoàng Quý",
+     "roles": [
+      "DOCTOR"
+     ]
+    },
+    {
+     "id": "ad3df738-e614-47d6-936d-4908fc70af1b",
+     "action": "RECORD_VIEW",
+     "createdAt": "2026-12-31T02:15:31.445Z",
+     "by": "BS. Hoàng Quý",
+     "roles": [
+      "DOCTOR"
+     ]
+    },
+    {
+     "id": "eddd9fc2-c666-4607-a6ba-ab450021dcd3",
+     "action": "RECORD_EDIT",
+     "createdAt": "2026-12-31T02:15:31.370Z",
+     "by": "BS. Hoàng Quý",
+     "roles": [
+      "DOCTOR"
+     ]
+    },
+    {
+     "id": "88ea9af8-6ca2-46eb-a646-5507096b1117",
+     "action": "RECORD_EDIT",
+     "createdAt": "2026-12-31T02:15:31.328Z",
+     "by": "BS. Hoàng Quý",
+     "roles": [
+      "DOCTOR"
+     ]
+    },
+    {
+     "id": "6d08700c-93e2-47f1-860c-fe0b1c7f6422",
+     "action": "RECORD_VIEW",
+     "createdAt": "2026-12-31T02:15:31.320Z",
+     "by": "BS. Hoàng Quý",
+     "roles": [
+      "DOCTOR"
+     ]
+    },
+    {
+     "id": "aeeb2caa-ba9c-41b8-a356-0e5082c51c8c",
+     "action": "RECORD_VIEW",
+     "createdAt": "2026-12-31T02:15:31.102Z",
+     "by": "Phạm Thu Hà",
+     "roles": [
+      "CASHIER"
+     ]
+    },
+    {
+     "id": "464cd400-b63b-4fad-b445-1be06c1ac145",
+     "action": "RECORD_EDIT",
+     "createdAt": "2026-12-31T02:15:31.026Z",
+     "by": "BS. Hoàng Quý",
+     "roles": [
+      "DOCTOR"
+     ]
+    },
+    {
+     "id": "475a1aba-fab0-4bb3-a9d3-90b9d266050c",
+     "action": "RECORD_EDIT",
+     "createdAt": "2026-12-31T02:15:30.904Z",
+     "by": "ĐD. Võ Thị Ngân",
+     "roles": [
+      "NURSE"
+     ]
+    },
+    {
+     "id": "02b6d741-eb4e-4b29-9a99-7d7abd437858",
+     "action": "RECORD_EDIT",
+     "createdAt": "2026-12-31T02:15:30.883Z",
+     "by": "ĐD. Võ Thị Ngân",
+     "roles": [
+      "NURSE"
+     ]
+    },
+    {
+     "id": "85ca51e0-a7ff-4ca8-b888-47cbacbfc3e5",
+     "action": "RECORD_VIEW",
+     "createdAt": "2026-12-31T02:15:30.801Z",
+     "by": "Phạm Thu Hà",
+     "roles": [
+      "CASHIER"
+     ]
+    }
+   ]
+  },
+  "/schedules/available-slots": {
+   "availableSlots": [
+    {
+     "time": "08:00",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "08:30",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "09:00",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "09:30",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "10:00",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "10:30",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "11:00",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "11:30",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "12:00",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "12:30",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "13:00",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "13:30",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "14:00",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "14:30",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "15:00",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "15:30",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "16:00",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    },
+    {
+     "time": "16:30",
+     "bookedCount": 0,
+     "maxSlots": 1,
+     "available": true
+    }
+   ],
+   "total": 18,
+   "debug": {
+    "doctorId": "4a086c75-a1f0-4f67-aaac-a191587ac101",
+    "date": "2027-01-03",
+    "dayOfWeek": "SUNDAY",
+    "workingHours": {
+     "startTime": "08:00",
+     "endTime": "17:00",
+     "isActive": true
+    },
+    "offDay": null,
+    "breakTimesCount": 0,
+    "allSlotsCount": 18,
+    "slotsAfterBreaksCount": 18,
+    "requestedDateStr": "2027-01-03T00:00:00.000Z",
+    "serverTime": "2026-12-31T02:25:24.871Z",
+    "serverTimezoneOffset": -420
+   }
+  }
+ }
+}

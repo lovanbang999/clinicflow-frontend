@@ -3,7 +3,6 @@ import { toggleInSet } from '@/lib/utils/collections';
 import { downloadCsv, getExportDateStamp, toCsvRow } from '@/lib/utils/download';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
 import { getInitials, getLeadingInitials } from '@/lib/utils/helpers';
-import { getPageRange } from '@/lib/utils/pagination';
 
 describe('getClinicDateString', () => {
   it('uses the Vietnamese calendar date, not the UTC one', () => {
@@ -20,13 +19,6 @@ describe('initials', () => {
   });
 });
 
-describe('getPageRange', () => {
-  it('handles empty, full and partial pages', () => {
-    expect(getPageRange(1, 10, 0)).toEqual({ from: 0, to: 0 });
-    expect(getPageRange(2, 10, 45)).toEqual({ from: 11, to: 20 });
-    expect(getPageRange(5, 10, 45)).toEqual({ from: 41, to: 45 });
-  });
-});
 
 describe('toggleInSet', () => {
   it('adds and removes without mutating the input', () => {

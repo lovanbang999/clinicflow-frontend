@@ -11,7 +11,7 @@ import { Icon } from '@/components/ui/icon';
 import { labOrdersApi } from '@/features/lab/api/lab-orders';
 import { resultSummary } from '@/features/lab/utils/result-summary';
 import { orderWorkApi } from '@/features/visits/api/order-work';
-import { ResultFiles } from '@/features/visits/components/ResultView';
+import { ResultFiles } from '@/features/visits/components/ResultFiles';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
 import { useFormat } from '@/hooks/useFormat';

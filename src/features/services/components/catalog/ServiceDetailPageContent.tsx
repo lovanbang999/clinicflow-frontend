@@ -199,7 +199,7 @@ export function ServiceDetailPageContent() {
               </div>
 
               <Link
-                href="/register"
+                href="/patient/services"
                 className="block w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-4 rounded-xl transition-all shadow-lg active:scale-[0.98] mb-4 text-center"
               >
                 {t('bookService')}

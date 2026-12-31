@@ -8,8 +8,7 @@ type StepOf = Pick<BoardVisit, 'status' | 'station' | 'owes' | 'medicineStep'>;
 /** Before the doctor: nothing starts while the consultation is not paid. */
 const isAtStart = ({ station }: StepOf) => station === 'WAITING_VITALS' || station === 'WAITING_DOCTOR';
 
-export const isHere = ({ status }: Pick<BoardVisit, 'status'>) =>
-  status === 'OPEN' || status === 'CLINICALLY_FINISHED';
+export const isHere = ({ status }: Pick<BoardVisit, 'status'>) => status === 'OPEN' || status === 'CLINICALLY_FINISHED';
 
 const needsMedicine = ({ medicineStep }: StepOf) => medicineStep === 'WAITING' || medicineStep === 'READY';
 
@@ -68,7 +67,10 @@ const TRACK_STEP: Record<Exclude<ReturnType<typeof visitStep>, 'DONE' | 'LEFT'>,
 };
 
 /** The steps of this visit and the one it is at, for VisitTrack. */
-export function trackOf(visit: StepOf & Pick<BoardVisit, 'orders'>): { steps: VisitTrackStep[]; current: VisitTrackStep | null } {
+export function trackOf(visit: StepOf & Pick<BoardVisit, 'orders'>): {
+  steps: VisitTrackStep[];
+  current: VisitTrackStep | null;
+} {
   const steps: VisitTrackStep[] = [
     'CHECK_IN',
     'PAYMENT',

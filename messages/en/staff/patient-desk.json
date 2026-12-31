@@ -96,5 +96,35 @@
     "papersFirst": "Compare the papers first.",
     "maybe": "{name} may have two profiles"
   },
-  "maybeTwice": "Maybe twice"
+  "maybeTwice": "Maybe twice",
+  "online": {
+    "title": "Online accounts to check",
+    "text": "Compare papers when they come to the desk.",
+    "addedBy": "Added by {name} ({code}). Relation: {relation}.",
+    "newcomer": "New account, phone {phone}.",
+    "alike": "May be the same person as {list}",
+    "verify": "Open record",
+    "verifyName": "Open the record of {name}",
+    "refuse": "Keep closed",
+    "refuseName": "Keep the record of {name} closed",
+    "otherPerson": "Another person",
+    "otherPersonName": "{name} is another person",
+    "checked": "Marked as another person",
+    "verifyTitle": "Let {holder} read the record of {name}?",
+    "verifyText": "Compare papers for both and proof of how they are related.",
+    "refuseTitle": "Keep the record of {name} closed?",
+    "refuseText": "{holder} will read this reason. They can still book for {name}.",
+    "note": "Papers you saw",
+    "noteHint": "For example: ID of the mother, birth certificate of the child.",
+    "noteNeeded": "Note which papers you saw.",
+    "reason": "Reason",
+    "reasonHint": "For example: the names on the papers do not match.",
+    "reasonNeeded": "Give a reason.",
+    "adult": "An adult has to agree in person",
+    "adultText": "Ask them at the desk, not by phone.",
+    "agrees": "{name} is here and agrees",
+    "agreeNeeded": "They have to agree.",
+    "verified": "Record opened",
+    "refused": "Answer sent"
+  }
 }

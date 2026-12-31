@@ -30,6 +30,7 @@
   --primary: #0b766c;
   --primary-foreground: #fff;
   --deep: #0a5a53;
+  --on-deep: #fff;
   --soft: #e2f3f0;
   --bar: #a9bac7;
   --avatar: #586878;
@@ -96,6 +97,7 @@
     --primary: #5cc9b8;
     --primary-foreground: #06231f;
     --deep: #0f4a44;
+    --on-deep: #f1f6f5;
     --soft: #17332f;
     --bar: #5d6c79;
     --avatar: #586878;
@@ -154,6 +156,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
   --color-soft: var(--soft);
   --color-bar: var(--bar);
   --color-avatar: var(--avatar);

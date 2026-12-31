@@ -14,7 +14,7 @@ export function CTA() {
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">{t('cta.title')}</h2>
           <p className="text-primary-foreground text-lg md:text-xl mb-10 max-w-2xl mx-auto font-medium">{t('cta.subtitle')}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/register">
+            <Link href="/patient/book">
               <button className="group w-full sm:w-auto bg-card text-primary px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-xl flex items-center justify-center gap-2 hover:bg-surface cursor-pointer">
                 {t('cta.button')}
               </button>

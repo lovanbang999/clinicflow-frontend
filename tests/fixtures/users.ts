@@ -67,13 +67,7 @@ const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'schedule.own',
     'report.own',
   ],
-  TECHNICIAN: [
-    'account.self',
-    'order.read',
-    'result.read',
-    'result.write',
-    'incident.report',
-  ],
+  TECHNICIAN: ['account.self', 'order.read', 'result.read', 'result.write', 'incident.report'],
   PHARMACIST: [
     'account.self',
     'allergy.read',

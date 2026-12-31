@@ -245,5 +245,16 @@
     "nowServing": "Now serving",
     "next": "Up next",
     "none": "Nobody waiting"
-  }
+  },
+  "relation": {
+    "FATHER": "Father",
+    "MOTHER": "Mother",
+    "SPOUSE": "Spouse",
+    "CHILD": "Child",
+    "SIBLING": "Sibling",
+    "GRANDPARENT": "Grandparent",
+    "GUARDIAN": "Guardian",
+    "OTHER": "Other"
+  },
+  "file": "File {number}"
 }

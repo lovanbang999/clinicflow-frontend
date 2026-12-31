@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { PlusIcon } from '@phosphor-icons/react';
+import { PlusIcon, TelevisionIcon } from '@phosphor-icons/react';
 import { askedPage } from '@/components/clinic/askedPage';
 import { CountTabs } from '@/components/clinic/CountTabs';
+import { ScreensDialog } from '@/features/display/components/ScreensDialog';
 import { StaffPage } from '@/components/clinic/StaffPage';
 import { Button } from '@/components/ui/button';
 import { DataState } from '@/components/ui/data-state';
@@ -27,6 +28,7 @@ function ClinicSettingsPage({ asked }: { asked: string | null }) {
   const { run, isBusy } = useAction();
   const [tab, setTab] = useState<Tab>(TABS.find((one) => one === asked) ?? 'flow');
   const [isAdding, setIsAdding] = useState(false);
+  const [showsScreens, setShowsScreens] = useState(false);
   // Not a board: a reload while somebody types would throw the form away
   const settings = useApiData<AdminSettings | null>(() => settingsApi.getAllSettings(), null, []);
   const rooms = useBoard(async () => (await adminRoomsApi.getRooms({ limit: 100 })).rooms);
@@ -37,10 +39,16 @@ function ClinicSettingsPage({ asked }: { asked: string | null }) {
       subtitle={t('subtitle')}
       actions={
         tab === 'rooms' && (
-          <Button onClick={() => setIsAdding(true)}>
-            <Icon icon={PlusIcon} size={18} />
-            {t('rooms.add')}
-          </Button>
+          <>
+            <Button variant="secondary" onClick={() => setShowsScreens(true)}>
+              <Icon icon={TelevisionIcon} size={18} />
+              {t('rooms.screens')}
+            </Button>
+            <Button onClick={() => setIsAdding(true)}>
+              <Icon icon={PlusIcon} size={18} />
+              {t('rooms.add')}
+            </Button>
+          </>
         )
       }
     >
@@ -77,6 +85,7 @@ function ClinicSettingsPage({ asked }: { asked: string | null }) {
           </DataState>
         )}
       </CountTabs>
+      {showsScreens && <ScreensDialog onClose={() => setShowsScreens(false)} />}
     </StaffPage>
   );
 }

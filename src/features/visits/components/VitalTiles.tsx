@@ -29,11 +29,18 @@ export function VitalTiles({ vitals, unusual = [], isFull = false, className }: 
     { keys: ['temperature'], label: t('temperature'), value: one('temperature'), unit: '°C' },
     { keys: ['spO2'], label: t('spO2'), value: one('spO2'), unit: '%' },
     ...(isFull
-      ? ([
-          { keys: ['respiratoryRate'], label: t('respiratoryRate'), value: one('respiratoryRate'), unit: t('perMinute') },
-          { keys: ['weightKg'], label: t('weightKg'), value: one('weightKg'), unit: 'kg' },
-          { keys: ['heightCm'], label: t('heightCm'), value: one('heightCm'), unit: 'cm' },
-        ] as const).map((tile) => ({ ...tile, keys: [...tile.keys] }))
+      ? (
+          [
+            {
+              keys: ['respiratoryRate'],
+              label: t('respiratoryRate'),
+              value: one('respiratoryRate'),
+              unit: t('perMinute'),
+            },
+            { keys: ['weightKg'], label: t('weightKg'), value: one('weightKg'), unit: 'kg' },
+            { keys: ['heightCm'], label: t('heightCm'), value: one('heightCm'), unit: 'cm' },
+          ] as const
+        ).map((tile) => ({ ...tile, keys: [...tile.keys] }))
       : []),
   ];
 

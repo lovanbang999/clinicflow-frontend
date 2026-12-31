@@ -1,0 +1,313 @@
+{
+  "nav": {
+    "home": "Home",
+    "bookings": "Bookings",
+    "records": "Records",
+    "medicines": "Medicines",
+    "account": "Account"
+  },
+  "menu": {
+    "invoices": "Invoices",
+    "chat": "Ask the assistant"
+  },
+  "footer": {
+    "license": "Operating licence no. {number}",
+    "contact": "Contact",
+    "emergency": "Emergency: call 115",
+    "rights": "Your rights",
+    "privacy": "Data and privacy",
+    "records": "View and print records",
+    "prices": "Service prices"
+  },
+  "who": {
+    "label": "Whose",
+    "all": "Everyone",
+    "me": "Me"
+  },
+  "closed": {
+    "title": "The record of {names} is not open yet",
+    "text": "You can still book for them. To read the record, bring papers for both of you to the front desk at the next visit."
+  },
+  "person": {
+    "title": "Add a relative",
+    "text": "You can book for them right away. Their record opens after the front desk has seen papers.",
+    "save": "Add",
+    "added": "Relative added",
+    "fullName": "Full name",
+    "dateOfBirth": "Date of birth",
+    "gender": "Sex",
+    "relation": "Who are they to you",
+    "phone": "Phone number",
+    "phoneHint": "Leave empty if they share your number.",
+    "choose": "Choose",
+    "nameNeeded": "Enter the full name.",
+    "birthNeeded": "Enter the date of birth.",
+    "genderNeeded": "Choose the sex.",
+    "relationNeeded": "Choose the relation.",
+    "phoneWrong": "A phone number has 10 digits and starts with 0."
+  },
+  "vitals": {
+    "bloodPressure": "Blood pressure",
+    "heartRate": "Heart rate",
+    "temperature": "Temperature",
+    "weight": "Weight",
+    "perMinute": "per minute"
+  },
+  "now": {
+    "number": "Your number",
+    "CALLED_ABSENT": {
+      "title": "We called, but you were not there",
+      "text": "Tell the front desk so we can call you again."
+    },
+    "PAY_FIRST": {
+      "title": "Please go to the cashier",
+      "text": "{amount} to pay before the consultation."
+    },
+    "VITALS": {
+      "title": "Waiting for vital signs",
+      "text": "The nurse will call you."
+    },
+    "QUEUE": {
+      "title": "{count, plural, =0 {You are next} one {# person before you} other {# people before you}}",
+      "text": "Please wait near {room}."
+    },
+    "WITH_DOCTOR": {
+      "title": "With the doctor",
+      "text": "{room}"
+    },
+    "PAY_TESTS": {
+      "title": "Pay for the tests",
+      "text": "{amount} to pay at the cashier before they start."
+    },
+    "TESTS": {
+      "title": "Go for your tests",
+      "text": "The visit page shows what to do."
+    },
+    "RESULTS": {
+      "title": "Waiting for results",
+      "text": "The doctor calls you in when they are ready."
+    },
+    "PAY_REST": {
+      "title": "Please go to the cashier",
+      "text": "{amount} still to pay."
+    },
+    "PHARMACY": {
+      "title": "Collect your medicines",
+      "text": "Please go to the clinic pharmacy."
+    },
+    "FINISHED": {
+      "title": "All done",
+      "text": "The visit page has the advice and the prescription."
+    }
+  },
+  "dayPart": {
+    "MORNING": "Morning",
+    "NOON": "Noon",
+    "EVENING": "Evening",
+    "AS_NEEDED": "When needed",
+    "OTHER": "As written",
+    "none": "No medicines today."
+  },
+  "home": {
+    "here": "At the clinic now",
+    "upcoming": "Coming up",
+    "allBookings": "All bookings",
+    "noUpcoming": "No appointments yet.",
+    "recent": "Recent visits",
+    "allRecords": "All records",
+    "noRecent": "Records appear here after the first visit.",
+    "medicines": "Medicines today",
+    "detail": "Details",
+    "family": "Family",
+    "manage": "Manage",
+    "closed": "Not open yet",
+    "noFamily": "Add your parents or children to book for them.",
+    "vitals": "My measurements",
+    "measured": "Measured on {date}",
+    "hello": "Hello {name}",
+    "nearest": "Next appointment: {time}, {date}, {doctor}.",
+    "nothing": "You have no appointments coming up.",
+    "book": "Book a doctor",
+    "services": "Book tests",
+    "attention": {
+      "title": "For your attention",
+      "away": "The doctor is away, please change the time",
+      "move": "Change time",
+      "replaced": "A prescription was replaced",
+      "replacedText": "{name}: only use the new one.",
+      "seePrescription": "See new one",
+      "news": "News from the visit on {date}",
+      "see": "View",
+      "followUp": "Follow-up around {date}",
+      "followUpLate": "The follow-up on {date} has passed",
+      "book": "Book",
+      "phone": "Confirm your phone number",
+      "phoneText": "Next time you sign in with a code sent to this number.",
+      "confirmPhone": "Confirm"
+    },
+    "clinic": {
+      "title": "The clinic",
+      "address": "Address",
+      "phone": "Phone",
+      "emergency": "Emergency",
+      "emergencyText": "Call 115. The clinic does not take emergencies."
+    }
+  },
+  "medicines": {
+    "title": "Medicines",
+    "report": "Report an allergy",
+    "replaced": "{name}: prescription {code} was replaced",
+    "newOne": "See new one",
+    "stopped": "Stop taking: {list}.",
+    "waiting": "Not collected yet",
+    "collect": "Collect at the pharmacy",
+    "payFirst": "Pay first",
+    "current": "Taking now",
+    "none": "No medicines right now",
+    "noneHint": "Medicines the doctor prescribes appear here.",
+    "old": "Finished",
+    "oldHint": "Ask the doctor before using these again.",
+    "today": "Today",
+    "allergies": "Allergies",
+    "unconfirmed": "To be confirmed",
+    "noAllergy": "No known allergies.",
+    "allergyUnknown": "Not asked yet.",
+    "openVisit": "See the visit",
+    "daysLeft": "{count, plural, =0 {Last day} one {# day left} other {# days left}}",
+    "until": "Until {date}"
+  },
+  "allergy": {
+    "title": "Report an allergy",
+    "text": "Doctors see it at once when they prescribe. Staff will ask you about it at the next visit.",
+    "save": "Send",
+    "needSubstance": "Enter the medicine or substance.",
+    "saved": "Allergy noted",
+    "person": "Who has it",
+    "substance": "Allergic to",
+    "substanceHint": "For example: penicillin, shrimp, pollen.",
+    "reaction": "Reaction",
+    "reactionHint": "For example: rash, short of breath. Leave empty if you do not remember."
+  },
+  "invoices": {
+    "title": "Invoices",
+    "back": "Account",
+    "paidThisYear": "Paid in {year}",
+    "due": "Still to pay",
+    "none": "No invoices yet",
+    "noneHint": "Invoices appear here after the first visit.",
+    "payThere": "Pay at the cashier in cash, by card or by bank transfer.",
+    "owed": "To pay",
+    "settled": "Paid",
+    "discount": "Price {price}, discount {amount}",
+    "refundedOne": "Refunded",
+    "paid": "Paid",
+    "refunded": "Refunded",
+    "receipt": "Receipt {number}",
+    "refundPaper": "Refund slip {number}",
+    "taxInvoice": "E-invoice {number}",
+    "open": "View or PDF",
+    "openNumber": "View or download {number}"
+  },
+  "account": {
+    "title": "Account",
+    "details": "My details",
+    "changePhone": "Change sign-in number",
+    "addPhone": "Add sign-in number",
+    "name": "Full name",
+    "code": "Patient ID",
+    "born": "Date of birth",
+    "gender": "Sex",
+    "loginPhone": "Sign-in number",
+    "phone": "Contact number",
+    "nationalId": "National ID",
+    "endsIn": "Ends in {digits}",
+    "address": "Address",
+    "occupation": "Occupation",
+    "emergency": "Emergency contact",
+    "detailsHint": "These details are part of the medical record, so the front desk changes them after seeing your papers.",
+    "invoices": "Invoices",
+    "invoicesText": "Paid, owed, receipts"
+  },
+  "family": {
+    "title": "Family",
+    "add": "Add",
+    "status": {
+      "WAITING": "Waiting for papers",
+      "VERIFIED": "Record open",
+      "REFUSED": "Record stays closed"
+    },
+    "remove": "Remove",
+    "removeName": "Remove {name}",
+    "none": "Nobody yet.",
+    "hint": "To read a relative's record, bring papers for both of you to the front desk. Anyone aged 18 or over has to be there and agree.",
+    "removeTitle": "Remove {name} from your account?",
+    "removeText": "You can no longer read their record or book for them. The clinic keeps the record.",
+    "removed": "Removed from your account"
+  },
+  "privacy": {
+    "title": "Data and privacy",
+    "allowsReminders": {
+      "title": "Appointment reminders",
+      "text": "Messages only have the date and time, never an illness or specialty."
+    },
+    "allowsStatistics": {
+      "title": "Anonymous statistics",
+      "text": "Data without names, used to improve the clinic."
+    },
+    "agreedOn": "Agreed on {date}.",
+    "withdrawnOn": "Withdrawn on {date}.",
+    "agreed": "Agreement saved",
+    "withdrawn": "Agreement withdrawn",
+    "careData": "Data needed for your care is kept by law and does not depend on these choices.",
+    "requests": "Data requests",
+    "ask": "New request",
+    "kind": {
+      "COPY": "Copy of my data",
+      "CORRECT": "Correct my data",
+      "DELETE": "Delete my data"
+    },
+    "short": {
+      "COPY": "Copy",
+      "CORRECT": "Correct",
+      "DELETE": "Delete"
+    },
+    "about": {
+      "COPY": "The clinic answers with a copy within 10 days.",
+      "CORRECT": "The clinic answers within 10 days. In a signed record the doctor adds a note.",
+      "DELETE": "The clinic answers within 20 days. Signed medical records must be kept by law and cannot be deleted."
+    },
+    "answer": "Answer: {text}",
+    "due": "Answer by {date}",
+    "done": "Done",
+    "refused": "Not possible",
+    "askTitle": "Data request",
+    "send": "Send",
+    "needDetail": "Say what you need.",
+    "sent": "Request sent",
+    "what": "You would like to",
+    "detail": "Details"
+  },
+  "health": {
+    "title": "Health",
+    "blood": "Blood type",
+    "allergies": "Allergies",
+    "noAllergy": "No known allergies",
+    "conditions": "Long-term conditions",
+    "family": "Family history",
+    "unknown": "Not noted",
+    "toMedicines": "Medicines and allergies"
+  },
+  "openedBy": {
+    "title": "Who opened my record",
+    "somebody": "Clinic staff",
+    "action": {
+      "RECORD_VIEW": "viewed it",
+      "RECORD_EDIT": "wrote in it",
+      "RECORD_PRINT": "printed it",
+      "RECORD_EXPORT": "exported a copy",
+      "EMERGENCY_OPEN": "opened it in an emergency"
+    },
+    "none": "Nobody yet.",
+    "all": "See all {count}"
+  }
+}

@@ -158,7 +158,16 @@
       "DISEASE_LIST_SIGN": "Ký danh sách bệnh phải báo",
       "DATA_REQUEST_NEW": "Nhận yêu cầu dữ liệu",
       "DATA_REQUEST_DONE": "Trả lời yêu cầu dữ liệu",
-      "DUTY_CHANGE": "Đánh dấu việc pháp lý"
+      "DUTY_CHANGE": "Đánh dấu việc pháp lý",
+      "FAMILY_ADD": "Thêm người thân",
+      "FAMILY_REMOVE": "Bỏ người thân",
+      "FAMILY_VERIFY": "Mở hồ sơ cho người thân",
+      "FAMILY_REFUSE": "Không mở hồ sơ cho người thân",
+      "PHONE_CHANGE": "Đổi số đăng nhập",
+      "PHONE_CHECKED": "Đối chiếu số điện thoại",
+      "CONSENT_CHANGE": "Đổi lựa chọn đồng ý",
+      "ALLERGY_REPORT": "Tự báo dị ứng",
+      "SCREEN_CHANGE": "Đổi màn hình phòng chờ"
     },
     "patientRole": "Người bệnh",
     "showing": "Trang {page}/{totalPages}, {total} mục",

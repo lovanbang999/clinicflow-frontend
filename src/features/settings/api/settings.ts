@@ -41,7 +41,7 @@ export interface AdminSettings {
 }
 
 /** Details printed on invoices, receipts and medical records. */
-export type PrintedClinicProfile = Partial<Pick<ClinicProfile, 'name' | 'address' | 'phone' | 'taxId'>>;
+export type PrintedClinicProfile = Partial<Pick<ClinicProfile, 'name' | 'address' | 'phone' | 'taxId' | 'licenseNumber'>>;
 
 export const settingsApi = {
   getClinicProfile: async (): Promise<PrintedClinicProfile> => {

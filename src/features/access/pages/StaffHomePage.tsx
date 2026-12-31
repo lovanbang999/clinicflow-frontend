@@ -17,9 +17,7 @@ export default function StaffHomePage() {
       <h1 className="text-2xl font-bold tracking-tight text-foreground">
         {t('home.greeting', { name: user.fullName })}
       </h1>
-      <p className="mt-1.5 text-sm text-muted-ink">
-        {t(pages.length > 1 ? 'home.intro' : 'home.limited')}
-      </p>
+      <p className="mt-1.5 text-sm text-muted-ink">{t(pages.length > 1 ? 'home.intro' : 'home.limited')}</p>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {pages.map(({ key, href, icon: PageIcon }) => (
           <li key={href}>

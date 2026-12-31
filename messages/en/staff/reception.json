@@ -90,5 +90,24 @@
     "dropTitle": "Drop {doctor}?",
     "dropText": "A fee already paid is refunded at the cashier."
   },
-  "priorityDone": "Order updated"
+  "priorityDone": "Order updated",
+  "screens": {
+    "open": "Waiting screens",
+    "title": "Waiting room screens",
+    "text": "Screens show numbers and partly hidden names, never a specialty or illness.",
+    "add": "Add screen",
+    "needName": "Enter a name to add a screen.",
+    "code": "Code: {code}",
+    "codeText": "On the screen, open {address} and enter the code within {minutes} minutes.",
+    "none": "No screens yet.",
+    "seen": "Last active {time}",
+    "neverOpened": "Not opened yet",
+    "newCode": "New code",
+    "newCodeFor": "New code for {name}",
+    "remove": "Remove",
+    "removeName": "Remove {name}",
+    "removed": "Screen removed",
+    "name": "Screen name",
+    "nameHint": "For example: Ground floor hall."
+  }
 }

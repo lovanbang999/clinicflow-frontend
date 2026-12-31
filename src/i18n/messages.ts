@@ -13,14 +13,16 @@ export const MESSAGE_FILES = {
   landing: 'landing',
   auth: 'auth',
   doctors: 'doctors',
-  booking: 'booking',
   services: 'services',
   doctorWorkspace: 'doctor/workspace',
   doctorPatients: 'doctor/patients',
   doctorSettings: 'doctor/settings',
-  receptionistBilling: 'receptionist/billing',
   receptionistSettings: 'receptionist/settings',
-  patientOverview: 'patient/overview',
+  portal: 'patient/portal',
+  portalBooking: 'patient/booking',
+  portalRecords: 'patient/records',
+  phoneLogin: 'phone-login',
+  display: 'display',
   emr: 'emr/index',
   chat: 'chat',
   care: 'staff/care',
@@ -59,14 +61,16 @@ export interface AppMessages {
   landing: (typeof import('../../messages/vi/landing.json'));
   auth: (typeof import('../../messages/vi/auth.json'));
   doctors: (typeof import('../../messages/vi/doctors.json'));
-  booking: (typeof import('../../messages/vi/booking.json'));
   services: (typeof import('../../messages/vi/services.json'));
   doctorWorkspace: (typeof import('../../messages/vi/doctor/workspace.json'));
   doctorPatients: (typeof import('../../messages/vi/doctor/patients.json'));
   doctorSettings: (typeof import('../../messages/vi/doctor/settings.json'));
-  receptionistBilling: (typeof import('../../messages/vi/receptionist/billing.json'));
   receptionistSettings: (typeof import('../../messages/vi/receptionist/settings.json'));
-  patientOverview: (typeof import('../../messages/vi/patient/overview.json'));
+  portal: (typeof import('../../messages/vi/patient/portal.json'));
+  portalBooking: (typeof import('../../messages/vi/patient/booking.json'));
+  portalRecords: (typeof import('../../messages/vi/patient/records.json'));
+  phoneLogin: (typeof import('../../messages/vi/phone-login.json'));
+  display: (typeof import('../../messages/vi/display.json'));
   emr: (typeof import('../../messages/vi/emr/index.json'));
   chat: (typeof import('../../messages/vi/chat.json'));
   care: (typeof import('../../messages/vi/staff/care.json'));

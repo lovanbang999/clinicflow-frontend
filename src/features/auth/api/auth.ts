@@ -4,9 +4,6 @@ import type {
   LoginRequest, 
   LoginResponse, 
   StaffLoginRequest,
-  RegisterRequest, 
-  RegisterResponse,
-  VerifyEmailRequest
 } from '@/types/auth';
 import type { ApiResponse, User } from '@/types';
 
@@ -28,24 +25,6 @@ export const authApi = {
     const response = await apiClient.get<ApiResponse<User>>('/auth/profile');
     if (!response.data.data) throw new Error('Failed to fetch profile');
     return response.data.data;
-  },
-
-  // Register
-  register: async (data: RegisterRequest): Promise<RegisterResponse> => {
-    const response = await apiClient.post<RegisterResponse>('/auth/register', data);
-    return response.data;
-  },
-
-  // Verify email with OTP
-  verifyEmail: async (data: VerifyEmailRequest): Promise<{ success: boolean; message: string }> => {
-    const response = await apiClient.post('/auth/verify-email', data);
-    return response.data;
-  },
-
-  // Resend verification email
-  resendVerification: async (email: string): Promise<{ success: boolean; message: string }> => {
-    const response = await apiClient.post('/auth/resend-otp', { email });
-    return response.data;
   },
 
   /** Signs out here even when the backend cannot be reached. */

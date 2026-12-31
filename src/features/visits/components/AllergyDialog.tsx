@@ -13,7 +13,7 @@ import type { VisitPatient } from '@/types';
 
 export interface AllergyForm {
   answer: 'NONE' | 'KNOWN' | '';
-  list: { substance: string; reaction: string }[];
+  list: { substance: string; reaction: string; needsConfirming?: boolean }[];
 }
 
 const EMPTY_LINE = { substance: '', reaction: '' };
@@ -21,7 +21,11 @@ const EMPTY_LINE = { substance: '', reaction: '' };
 export const allergyFormOf = ({ allergyStatus, allergyList }: Partial<VisitPatient>): AllergyForm => ({
   answer: !allergyStatus || allergyStatus === 'UNKNOWN' ? '' : allergyStatus,
   list: allergyList?.length
-    ? allergyList.map(({ substance, reaction }) => ({ substance, reaction: reaction ?? '' }))
+    ? allergyList.map(({ substance, reaction, needsConfirming }) => ({
+        substance,
+        reaction: reaction ?? '',
+        needsConfirming,
+      }))
     : [EMPTY_LINE],
 });
 
@@ -43,7 +47,13 @@ export const saveAllergies = (patientId: string, { answer, list }: AllergyForm) 
   });
 
 /** Yes or no, and to what. Always asked aloud, never guessed. */
-export function AllergyFields({ form, onChange }: { form: AllergyForm; onChange: (change: Partial<AllergyForm>) => void }) {
+export function AllergyFields({
+  form,
+  onChange,
+}: {
+  form: AllergyForm;
+  onChange: (change: Partial<AllergyForm>) => void;
+}) {
   const t = useTranslations('care.allergy');
   const change = (index: number, part: Partial<(typeof form.list)[number]>) =>
     onChange({ list: form.list.map((line, i) => (i === index ? { ...line, ...part } : line)) });
@@ -59,7 +69,7 @@ export function AllergyFields({ form, onChange }: { form: AllergyForm; onChange:
       {form.answer === 'KNOWN' && (
         <>
           {form.list.map((line, index) => (
-            <div key={index} className="grid grid-cols-[1fr_1fr_auto] items-end gap-2">
+            <div key={index} className="grid grid-cols-[1fr_1fr_auto] items-end gap-x-2 gap-y-1.5">
               <TextField
                 label={t('substance')}
                 value={line.substance}
@@ -82,6 +92,7 @@ export function AllergyFields({ form, onChange }: { form: AllergyForm; onChange:
               >
                 <Icon icon={XIcon} size={18} />
               </Button>
+              {line.needsConfirming && <p className="col-span-full text-sm text-warn">{t('reported')}</p>}
             </div>
           ))}
           <Button

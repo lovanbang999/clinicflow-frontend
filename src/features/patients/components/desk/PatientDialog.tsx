@@ -35,7 +35,7 @@ interface PatientDialogProps {
 /** Everything the desk writes down about a person. Nothing about their health. */
 export function PatientDialog({ file, onClose, onSaved }: PatientDialogProps) {
   const t = useTranslations('patientDesk');
-  const tRelation = useTranslations('care.relations');
+  const tRelation = useTranslations('domain.relation');
   const { run, isBusy } = useAction();
   const [person, setPerson] = useForm<PersonForm>(() => ({
     fullName: file?.fullName ?? '',

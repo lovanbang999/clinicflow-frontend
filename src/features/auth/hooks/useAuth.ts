@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { useAuthStore } from '@/lib/store/authStore';
 import { authApi } from '@/features/auth/api/auth';
 import { markActivity } from '@/lib/auth/idle';
-import type { LoginRequest, RegisterRequest, StaffLoginRequest } from '@/types/auth';
+import type { LoginRequest, StaffLoginRequest } from '@/types/auth';
 import type { User } from '@/types';
 import { toast } from 'sonner';
 import { useApiHandler } from '@/hooks/useApiHandler';
@@ -42,20 +42,6 @@ export const useAuth = () => {
   const staffLogin = (credentials: StaffLoginRequest) =>
     signIn(() => authApi.staffLogin(credentials));
 
-  const register = async (data: RegisterRequest) => {
-    return execute(
-      async () => {
-        setLoading(true);
-        const response = await authApi.register(data);
-        router.push(`/verify-email?email=${encodeURIComponent(data.email)}`);
-        return response;
-      },
-      {
-        onSuccessMsg: t('register.success'),
-        errorFallbackMsg: t('register.failed'),
-      }
-    ).finally(() => setLoading(false));
-  };
 
   const logout = async () => {
     const isStaff = user?.accountType === 'STAFF';
@@ -68,33 +54,7 @@ export const useAuth = () => {
     router.push(isStaff ? '/staff/login' : '/login');
   };
 
-  const verifyEmail = async (email: string, otp: string) => {
-    return execute(
-      async () => {
-        setLoading(true);
-        const response = await authApi.verifyEmail({ email, code: otp });
-        setTimeout(() => router.push('/login'), 2000);
-        return response;
-      },
-      {
-        onSuccessMsg: t('verify.success'),
-        errorFallbackMsg: t('verify.failed'),
-      }
-    ).finally(() => setLoading(false));
-  };
 
-  const resendVerification = async (email: string) => {
-    return execute(
-      async () => {
-        setLoading(true);
-        return await authApi.resendVerification(email);
-      },
-      {
-        onSuccessMsg: t('verify.resendSuccess'),
-        errorFallbackMsg: t('verify.resendFailed'),
-      }
-    ).finally(() => setLoading(false));
-  };
 
   const forgotPassword = async (email: string) => {
     return execute(
@@ -141,10 +101,7 @@ export const useAuth = () => {
     isLoading: storeLoading || actionLoading,
     login,
     staffLogin,
-    register,
     logout,
-    verifyEmail,
-    resendVerification,
     forgotPassword,
     verifyResetOtp,
     resetPassword,

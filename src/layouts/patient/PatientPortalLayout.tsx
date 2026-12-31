@@ -11,7 +11,6 @@ export function PatientPortalLayout({ children }: { children: React.ReactNode })
   const path = usePathname();
   // The chat fills the screen and scrolls by itself
   const isChat = path.startsWith('/patient/chat');
-  const isBooking = path.startsWith('/patient/book');
 
   return (
     <SessionGate accountType="PATIENT">
@@ -22,12 +21,12 @@ export function PatientPortalLayout({ children }: { children: React.ReactNode })
             className={
               isChat
                 ? 'flex min-h-0 flex-1 flex-col'
-                : cn('mx-auto w-full max-w-6xl flex-1 px-4 py-4 md:px-6', isBooking && 'max-md:pb-28')
+                : 'mx-auto w-full max-w-6xl flex-1 px-4 py-4 md:px-6 md:py-6'
             }
           >
             {children}
           </main>
-          {!isChat && !isBooking && <PatientPortalFooter />}
+          {!isChat && <PatientPortalFooter />}
           {!isChat && <PatientTabBar />}
         </div>
       )}

@@ -245,5 +245,16 @@
     "nowServing": "Đang mời",
     "next": "Tiếp theo",
     "none": "Chưa có ai chờ"
-  }
+  },
+  "relation": {
+    "FATHER": "Cha",
+    "MOTHER": "Mẹ",
+    "SPOUSE": "Vợ hoặc chồng",
+    "CHILD": "Con",
+    "SIBLING": "Anh chị em",
+    "GRANDPARENT": "Ông bà",
+    "GUARDIAN": "Người giám hộ",
+    "OTHER": "Khác"
+  },
+  "file": "Tệp {number}"
 }

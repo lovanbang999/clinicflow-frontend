@@ -109,7 +109,12 @@ export function ReferDialog({ visit, onClose, onDone }: VisitDialogProps) {
   const t = useTranslations('reception.refer');
   const tCare = useTranslations('care');
   const { options } = useDoctorOptions();
-  const [form, set] = useForm({ doctorId: '', question: '', back: 'returns' as 'returns' | 'takesOver', agreed: false });
+  const [form, set] = useForm({
+    doctorId: '',
+    question: '',
+    back: 'returns' as 'returns' | 'takesOver',
+    agreed: false,
+  });
   const { run, isBusy } = useAction();
   const involved = visit.doctors.filter(({ status }) => status !== 'CANCELLED').map(({ doctorId }) => doctorId);
 
@@ -153,7 +158,13 @@ export function ReferDialog({ visit, onClose, onDone }: VisitDialogProps) {
         value={form.doctorId}
         onValueChange={(doctorId) => set({ doctorId })}
       />
-      <TextField label={t('question')} value={form.question} onValueChange={(question) => set({ question })} rows={2} maxLength={500} />
+      <TextField
+        label={t('question')}
+        value={form.question}
+        onValueChange={(question) => set({ question })}
+        rows={2}
+        maxLength={500}
+      />
       <ChoiceField
         label={t('back')}
         value={form.back}
@@ -194,7 +205,15 @@ export function DropReferralDialog({ visit, invited, onClose, onDone }: VisitDia
   );
 }
 
-export function NoShowDialog({ appointment, onClose, onDone }: { appointment: Appointment; onClose: () => void; onDone: () => void }) {
+export function NoShowDialog({
+  appointment,
+  onClose,
+  onDone,
+}: {
+  appointment: Appointment;
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const t = useTranslations('reception.noShow');
   const tMenu = useTranslations('reception.menu');
   const tCare = useTranslations('care');

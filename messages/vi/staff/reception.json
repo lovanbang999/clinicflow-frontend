@@ -90,5 +90,24 @@
     "dropTitle": "Bỏ khám {doctor}?",
     "dropText": "Phí đã trả được hoàn ở thu ngân."
   },
-  "priorityDone": "Đã cập nhật thứ tự"
+  "priorityDone": "Đã cập nhật thứ tự",
+  "screens": {
+    "open": "Màn hình chờ",
+    "title": "Màn hình phòng chờ",
+    "text": "Màn hình chỉ hiện số và tên đã che bớt, không hiện chuyên khoa hay bệnh.",
+    "add": "Thêm màn hình",
+    "needName": "Nhập tên màn hình để thêm.",
+    "code": "Mã: {code}",
+    "codeText": "Trên màn hình, mở {address} rồi nhập mã trong {minutes} phút.",
+    "none": "Chưa có màn hình nào.",
+    "seen": "Hoạt động lúc {time}",
+    "neverOpened": "Chưa mở",
+    "newCode": "Mã mới",
+    "newCodeFor": "Mã mới cho {name}",
+    "remove": "Gỡ",
+    "removeName": "Gỡ {name}",
+    "removed": "Đã gỡ màn hình",
+    "name": "Tên màn hình",
+    "nameHint": "Ví dụ: Sảnh tầng 1."
+  }
 }
