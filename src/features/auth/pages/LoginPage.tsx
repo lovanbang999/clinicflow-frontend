@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { ArrowLeftIcon } from '@phosphor-icons/react';
 import { CheckField, SelectField, TextField } from '@/components/clinic/fields';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+import { LearningNotice } from '@/components/shared/LearningNotice';
 import { BirthDateInput } from '@/components/ui/birth-date-input';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -75,6 +76,7 @@ export default function LoginPage() {
         <Image src="/images/patient/kham.jpg" alt="" fill priority sizes="(min-width: 1024px) 50vw, 1px" className="object-cover" />
       </div>
       <div className="flex flex-col px-3 sm:px-8">
+        <LearningNotice className="pt-0" />
         <div className="flex items-center justify-between py-3">
           <Link href="/" className="focus-ring flex items-center gap-2.5 rounded-xl text-[17px] font-bold tracking-[-0.02em]">
             <Image src="/logo.svg" alt="" width={32} height={32} priority />

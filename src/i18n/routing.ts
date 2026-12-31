@@ -19,4 +19,6 @@ export const routing = defineRouting({
   defaultLocale: 'vi',
   // Visitors start in Vietnamese and choose for themselves
   localeDetection: false,
+  // Written once, in the metadata of each page: see lib/seo/metadata.ts
+  alternateLinks: false,
 });

@@ -47,6 +47,10 @@
     "outsideLab": {
       "label": "Có gửi mẫu xét nghiệm ra ngoài",
       "hint": "Tắt: mọi mẫu làm tại phòng khám"
+    },
+    "assistant": {
+      "label": "Trợ lý trả lời người bệnh",
+      "hint": "Tắt: không ai trò chuyện được. Bật: tin nhắn được gửi tới Google, Groq hoặc Cloudflare ở nước ngoài"
     }
   },
   "fees": {
@@ -85,7 +89,13 @@
     "nameNeeded": "Nhập tên phòng khám.",
     "emailWrong": "Email chưa đúng dạng.",
     "unchanged": "Chưa có gì thay đổi.",
-    "save": "Lưu thông tin"
+    "save": "Lưu thông tin",
+    "hours": "Giờ mở cửa",
+    "hoursText": "Hiện ở trang công khai và trợ lý dùng để trả lời. Giờ đặt được lịch theo giờ làm của từng bác sĩ.",
+    "openDays": "Ngày mở cửa",
+    "openTime": "Mở cửa lúc",
+    "closeTime": "Đóng cửa lúc",
+    "hoursWrong": "Chọn ngày mở cửa, và giờ đóng cửa sau giờ mở cửa."
   },
   "rooms": {
     "add": "Thêm phòng",

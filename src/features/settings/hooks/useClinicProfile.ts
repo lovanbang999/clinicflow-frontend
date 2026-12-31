@@ -19,8 +19,9 @@ function load() {
     });
 }
 
-export function setClinicProfile(profile: PrintedClinicProfile) {
-  useStore.setState({ profile });
+/** After saving. The answer only holds what was changed. */
+export function setClinicProfile(change: PrintedClinicProfile) {
+  useStore.setState(({ profile }) => ({ profile: profile && { ...profile, ...change } }));
 }
 
 /**

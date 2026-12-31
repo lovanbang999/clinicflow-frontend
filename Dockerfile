@@ -24,6 +24,11 @@ COPY . .
 # NEXT_PUBLIC_API_URL will be injected at build time via --build-arg
 ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+# Both optional: without them there is no sitemap and search engines stay out
+ARG NEXT_PUBLIC_SITE_URL
+ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
+ARG NEXT_PUBLIC_ALLOW_INDEXING=false
+ENV NEXT_PUBLIC_ALLOW_INDEXING=${NEXT_PUBLIC_ALLOW_INDEXING}
 
 RUN yarn build
 

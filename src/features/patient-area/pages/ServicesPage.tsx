@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { ArrowLeftIcon } from '@phosphor-icons/react';
 import { CheckField, ChoiceField, TextField } from '@/components/clinic/fields';
@@ -69,8 +70,9 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
   const [step, setStep] = useState(0);
   const [search, setSearch] = useState('');
   const [version, setVersion] = useState(0);
+  const asked = useSearchParams().get('serviceId');
   const [form, set] = useForm({
-    serviceIds: [] as string[],
+    serviceIds: options.services.filter(({ id }) => id === asked).map(({ id }) => id),
     personId: who ?? known.find(({ isSelf }) => isSelf)?.id ?? '',
     symptoms: '' as Answer,
     pregnant: '' as Answer,

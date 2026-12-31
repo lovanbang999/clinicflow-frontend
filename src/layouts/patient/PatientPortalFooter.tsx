@@ -9,7 +9,7 @@ export function PatientPortalFooter() {
   const t = useTranslations('portal.footer');
   const { name, address, phone, licenseNumber } = useClinicProfile();
   const links = [
-    { href: '/patient/account', label: t('privacy') },
+    { href: '/privacy', label: t('privacy') },
     { href: '/patient/records', label: t('records') },
     { href: '/services', label: t('prices') },
   ];

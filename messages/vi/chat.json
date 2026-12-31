@@ -1,62 +1,59 @@
 {
-  "title": "{brand}",
-  "status": "Trợ lý AI đang trực tuyến",
-  "welcome": "Chào bạn, tôi là trợ lý ảo {brand}. Vui lòng cho tôi biết bạn đang gặp phải triệu chứng gì?",
-  "placeholder": "Nhập tin nhắn của bạn...",
-  "warning": "AI có thể đưa ra câu trả lời không chính xác. Vui lòng tham khảo ý kiến bác sĩ.",
-  "ctaTitle": "Cần hỗ trợ gấp?",
-  "ctaSubtitle": "Liên hệ Trợ lý AI nhen",
-  "today": "Hôm nay",
-  "you": "Bạn",
-  "aiName": "{brand} AI",
-  "seen": "Đã xem",
-  "noSlots": "Không có lịch hẹn nào phù hợp.",
-  "clearChat": "Cuộc trò chuyện mới",
-  "reportIssue": "Báo cáo lỗi / Góp ý",
-  "healthAssistant": "Trợ lý sức khỏe",
-  "newChat": "Cuộc trò chuyện mới",
-  "noSessions": "Chưa có cuộc trò chuyện nào",
-  "messagesCount": "{count} tin",
-  "backToPatientPage": "Về trang bệnh nhân",
-  "groupToday": "Hôm nay",
-  "groupYesterday": "Hôm qua",
-  "groupLast7Days": "7 ngày qua",
-  "groupOlder": "Cũ hơn",
-  "loadingHistory": "Đang tải lịch sử trò chuyện...",
-  "sessionNotFound": "Không tìm thấy cuộc trò chuyện này",
-  "backToChat": "Quay lại trang chat",
-  "chatDetails": "Chi tiết chat",
-  "readOnly": "Chỉ xem",
-  "noMessages": "Cuộc trò chuyện này không có tin nhắn",
-  "readOnlyRecord": "Đây là bản ghi lại cuộc trò chuyện cũ (Chỉ xem)",
-  "startNewChat": "Bắt đầu cuộc trò chuyện mới",
-  "outcomeBookingMade": "Đã đặt lịch",
-  "outcomeOngoing": "Đang diễn ra",
-  "outcomeAbandoned": "Kết thúc",
-  "outcomeReported": "Đã báo cáo",
-  "exploreNow": "Khám phá ngay",
-  "aiSuggestions": "{aiName}: Gợi ý bắt đầu",
-  "confirmBookingPrefix": "Tôi muốn đặt lịch này:",
-  "confirmBookingDoctor": "Bác sĩ: {doctorName}",
-  "confirmBookingDateTime": "Ngày: {date} | Giờ: {startTime} - {endTime}",
-  "confirmBookingRoom": "Phòng: {roomName}",
-  "confirmBookingWidget": "Tôi xác nhận đặt lịch khám với {doctorName} vào lúc {startTime} - {endTime} ngày {date}{roomSuffix}.",
-  "confirmBookingWidgetRoomSuffix": ", phòng {roomName}",
-  "openHistory": "Mở lịch sử",
-  "quickPrompt1Label": "Triệu chứng & Chuyên khoa",
-  "quickPrompt1Prompt": "Tôi đang bị đau đầu và chóng mặt, tôi nên khám chuyên khoa nào?",
-  "quickPrompt2Label": "Đặt lịch khám",
-  "quickPrompt2Prompt": "Tôi muốn đặt lịch khám bệnh",
-  "quickPrompt3Label": "Xem lịch hẹn của tôi",
-  "quickPrompt3Prompt": "Tôi có lịch hẹn nào sắp tới không?",
-  "quickPrompt4Label": "Tìm bác sĩ theo chuyên khoa",
-  "quickPrompt4Prompt": "Cho tôi xem danh sách bác sĩ tim mạch",
-  "quickPrompt5Label": "Kiểm tra sức khỏe tổng quát",
-  "quickPrompt5Prompt": "Tôi muốn đặt lịch khám sức khỏe tổng quát định kỳ",
-  "quickPrompt6Label": "Hỏi về chi phí khám",
-  "quickPrompt6Prompt": "Chi phí khám bệnh tại phòng khám là bao nhiêu?",
-  "errors": {
-    "tooSlow": "Câu trả lời đến quá lâu. Hãy thử lại hoặc hỏi ngắn hơn.",
-    "failed": "Trợ lý chưa trả lời được. Hãy thử lại."
+  "title": "Trợ lý",
+  "subtitle": "Trả lời tự động về đặt lịch, giờ mở cửa, giá và đường đi",
+  "conversation": "Cuộc trò chuyện",
+  "new": "Cuộc trò chuyện mới",
+  "earlier": "Đã hỏi",
+  "ask": "Bạn cần tìm gì?",
+  "suggestions": {
+    "hours": "Hôm nay mở cửa đến mấy giờ?",
+    "price": "Khám nhi giá bao nhiêu?",
+    "times": "Sáng mai bác sĩ nào còn giờ?",
+    "address": "Phòng khám ở đâu?"
+  },
+  "question": "Câu hỏi của bạn",
+  "placeholder": "Hỏi giờ khám hoặc giá",
+  "send": "Gửi",
+  "careful": "Đừng gõ triệu chứng. Trợ lý có thể trả lời sai.",
+  "answering": "Đang trả lời",
+  "times": "Giờ còn trống",
+  "remove": "Xóa cuộc trò chuyện: {title}",
+  "removeTitle": "Xóa cuộc trò chuyện này?",
+  "removeText": "Không lấy lại được sau khi xóa.",
+  "removeSubmit": "Xóa",
+  "off": "Trợ lý đang tắt",
+  "offHint": "Bạn hãy gọi phòng khám để hỏi.",
+  "notice": {
+    "title": "Trước khi bắt đầu",
+    "abroad": {
+      "title": "Đừng gõ triệu chứng, tên bệnh hoặc thông tin riêng.",
+      "text": "Câu bạn gõ được gửi tới Google, Groq hoặc Cloudflare ở nước ngoài."
+    },
+    "four": {
+      "title": "Trợ lý chỉ giúp bốn việc:",
+      "text": "tìm giờ khám, giờ mở cửa, giá và đường đi."
+    },
+    "danger": {
+      "title": "Khó thở, đau ngực, co giật, chảy máu nhiều:",
+      "text": "gọi 115 ngay."
+    },
+    "start": "Tôi hiểu, bắt đầu",
+    "orCall": "Bạn cũng có thể gọi <call></call>.",
+    "orBook": "Bạn có thể tự <book>đặt lịch khám</book>. Xem <privacy>cách phòng khám dùng dữ liệu</privacy>."
+  },
+  "fixed": {
+    "call": "Gọi {phone}",
+    "HEALTH": {
+      "title": "Câu này cần người có chuyên môn",
+      "text": "Trợ lý không trả lời được câu hỏi về triệu chứng, bệnh, thuốc hay kết quả xét nghiệm. Hãy gọi phòng khám, hoặc đặt lịch gặp bác sĩ."
+    },
+    "DANGER": {
+      "title": "Gọi 115 ngay",
+      "text": "Nếu đây là trường hợp khẩn cấp, hãy gọi 115 hoặc đến khoa cấp cứu gần nhất. Đừng chờ trả lời ở đây và đừng đặt lịch."
+    },
+    "UNAVAILABLE": {
+      "title": "Trợ lý chưa trả lời được lúc này",
+      "text": "Bạn thử lại sau, hoặc gọi phòng khám."
+    }
   }
 }

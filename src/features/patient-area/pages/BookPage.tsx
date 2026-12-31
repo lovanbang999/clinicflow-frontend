@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { TestTubeIcon } from '@phosphor-icons/react';
@@ -22,6 +22,13 @@ import { DoctorChoice, PersonChoice } from '../components/Choices';
 import { PatientPage } from '../components/PatientPage';
 import { TimePicker, useHeldTime } from '../components/TimePicker';
 import { useWho } from '../hooks/useWho';
+
+/** What a free time on another page brought along. */
+interface Asked {
+  doctorId: string | null;
+  date: string | null;
+  startTime: string | null;
+}
 
 interface Start {
   options: BookingOptions;
@@ -46,13 +53,18 @@ export default function BookPage() {
   return (
     <PatientPage title={t('title')} subtitle={t('subtitle')} back={{ href: '/patient/bookings', label: t('back') }}>
       <DataState {...start} onRetry={start.refetch} loading={<Skeleton className="h-120 rounded-2xl" />}>
-        {(found) => <BookForm {...found} askedDoctor={query.get('doctorId')} />}
+        {(found) => (
+          <BookForm
+            {...found}
+            asked={{ doctorId: query.get('doctorId'), date: query.get('date'), startTime: query.get('time') }}
+          />
+        )}
       </DataState>
     </PatientPage>
   );
 }
 
-function BookForm({ options, people: known, followUp, askedDoctor }: Start & { askedDoctor: string | null }) {
+function BookForm({ options, people: known, followUp, asked }: Start & { asked: Asked }) {
   const t = useTranslations('portalBooking.book');
   const router = useRouter();
   const format = useFormat();
@@ -60,8 +72,11 @@ function BookForm({ options, people: known, followUp, askedDoctor }: Start & { a
   const [people, setPeople] = useState(known);
   const { who } = useWho(people);
   const [personId, setPersonId] = useState(followUp?.patientProfileId ?? who ?? people.find((p) => p.isSelf)?.id ?? '');
-  const [doctorId, setDoctorId] = useState(followUp?.doctor.id ?? askedDoctor ?? '');
-  const [date, setDate] = useState('');
+  const [doctorId, setDoctorId] = useState(followUp?.doctor.id ?? asked.doctorId ?? '');
+  const [date, setDate] = useState(() => {
+    const days = options.doctors.find(({ id }) => id === doctorId)?.days;
+    return days?.some((day) => day.isOpen && day.date === asked.date) ? asked.date! : '';
+  });
   const [startTime, setStartTime] = useState('');
   const [reason, setReason] = useState(followUp ? t('followUpReason') : '');
   const [version, setVersion] = useState(0);
@@ -93,6 +108,13 @@ function BookForm({ options, people: known, followUp, askedDoctor }: Start & { a
       },
     });
   };
+
+  // Kept for them from the start, or said to be gone
+  useEffect(() => {
+    if (asked.startTime && date && personId) pickTime(asked.startTime);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const book = () =>
     void run(() => meApi.book({ patientProfileId: personId, doctorId, date, startTime, reason: reason.trim() }), {
       then: ({ id }) => {

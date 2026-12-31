@@ -1,5 +1,6 @@
 import { apiClient } from '@/lib/api/client';
 import { dataOf } from '@/lib/api/data';
+import type { WeekdayCode } from '@/lib/weekdays';
 import type { ApiResponse, FlowConfig } from '@/types';
 
 export interface ClinicProfile {
@@ -13,6 +14,9 @@ export interface ClinicProfile {
   facilityCode: string;
   healthStationName: string;
   healthStationPhone: string;
+  openDays: WeekdayCode[];
+  openTime: string;
+  closeTime: string;
 }
 
 export interface BookingRules {

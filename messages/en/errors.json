@@ -58,7 +58,11 @@
   "AI": {
     "SESSION": {
       "NOT_FOUND": "This conversation was not found."
-    }
+    },
+    "ASSISTANT": {
+      "OFF": "The assistant is switched off. Please call the clinic."
+    },
+    "NOTICE_NEEDED": "Please read and accept the notice first."
   },
   "BILLING": {
     "INVOICE_ALREADY_PAID": "This invoice is already paid.",

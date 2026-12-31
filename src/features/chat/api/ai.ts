@@ -1,48 +1,43 @@
 import { apiClient } from '@/lib/api/client';
+import { dataOf } from '@/lib/api/data';
 
-export interface AiSessionSummary {
+/** HEALTH, DANGER and UNAVAILABLE are fixed texts of the clinic, not words of a model. */
+export type ReplyKind = 'ANSWER' | 'HEALTH' | 'DANGER' | 'UNAVAILABLE';
+
+export interface OfferedTime {
+  doctorId: string;
+  doctorName: string;
+  date: string;
+  startTime: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: 'USER' | 'MODEL';
+  content: string;
+  kind: ReplyKind | null;
+  times: OfferedTime[] | null;
+}
+
+export interface ChatSession {
   id: string;
   startedAt: string;
-  endedAt: string | null;
-  outcome: 'ONGOING' | 'BOOKING_MADE' | 'ABANDONED' | 'REPORTED';
-  totalTokens: number;
-  messageCount: number;
   firstMessage: string | null;
 }
 
-export interface AiMessage {
-  id: string;
-  role: 'USER' | 'MODEL' | 'TOOL';
-  content: string;
-  toolName: string | null;
-  createdAt: string;
-}
-
-export interface AiSessionDetail {
-  session: {
-    id: string;
-    startedAt: string;
-    endedAt: string | null;
-    outcome: string;
-  };
-  messages: AiMessage[];
+export interface ChatAnswer {
+  sessionId: string;
+  reply: { kind: ReplyKind; text: string; times: OfferedTime[] };
 }
 
 export const aiApi = {
-  listSessions: async (
-    page = 1,
-    limit = 30,
-  ): Promise<{ data: AiSessionSummary[]; meta: { total: number } }> => {
-    const response = await apiClient.get<{
-      data: { data: AiSessionSummary[]; meta: { total: number } };
-    }>('/ai/sessions', { params: { page, limit } });
-    return response.data.data;
-  },
-
-  getSessionMessages: async (sessionId: string): Promise<AiSessionDetail> => {
-    const response = await apiClient.get<{
-      data: { data: AiSessionDetail };
-    }>(`/ai/session/${sessionId}/messages`);
-    return response.data.data.data;
-  },
+  /** The first question also says that the notice was read. */
+  ask: (message: string, sessionId?: string) =>
+    dataOf<ChatAnswer>(
+      apiClient.post('/ai/chat', { message, ...(sessionId ? { sessionId } : { hasReadNotice: true }) }),
+    ),
+  sessions: () => dataOf<ChatSession[]>(apiClient.get('/ai/sessions')),
+  session: (id: string) =>
+    dataOf<{ id: string; startedAt: string; messages: ChatMessage[] }>(apiClient.get(`/ai/sessions/${id}`)),
+  remove: (id: string) => apiClient.delete(`/ai/sessions/${id}`),
 };

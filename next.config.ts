@@ -67,6 +67,11 @@ const MOVED: [from: string, to: string][] = [
 ];
 
 const nextConfig: NextConfig = {
+  // Pictures and files have no metadata of their own, a header covers them too
+  headers: async () =>
+    process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true'
+      ? []
+      : [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }],
   redirects: async () =>
     MOVED.map(([from, to]) => ({
       source: `/:locale(vi|en|en-XA)${from}`,

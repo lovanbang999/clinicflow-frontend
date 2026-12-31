@@ -43,10 +43,18 @@ export default defineConfig({
   ],
 
   /* Run your local dev server before starting the tests */
-  webServer: {
-    command: 'rm -rf .next && PLAYWRIGHT_TEST=true yarn dev --port 3005',
-    url: 'http://127.0.0.1:3005',
-    reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
-  },
+  webServer: [
+    {
+      command: 'node tests/fixtures/public-api.mjs 3006',
+      url: 'http://127.0.0.1:3006',
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command:
+        'rm -rf .next && PLAYWRIGHT_TEST=true API_INTERNAL_URL=http://127.0.0.1:3006/api yarn dev --port 3005',
+      url: 'http://127.0.0.1:3005',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120 * 1000,
+    },
+  ],
 });

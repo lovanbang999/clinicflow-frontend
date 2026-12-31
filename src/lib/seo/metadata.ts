@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { routing } from '@/i18n/routing';
 import {
+  alternateUrls,
   BRAND_NAME,
+  canBeIndexed,
   getAbsoluteUrl,
   getLocalizedPath,
   getSiteUrl,
@@ -21,12 +23,7 @@ function createAlternates(locale: string, path: string): Metadata['alternates'] 
 
   return {
     canonical: getLocalizedPath(locale, path),
-    languages: Object.fromEntries(
-      routing.locales.map((supportedLocale) => [
-        supportedLocale,
-        getLocalizedPath(supportedLocale, path),
-      ]),
-    ),
+    languages: alternateUrls(path),
   };
 }
 
@@ -35,7 +32,7 @@ export function createPageMetadata({
   path,
   title,
   description,
-  noIndex = false,
+  noIndex = !canBeIndexed(),
 }: PageMetadataInput): Metadata {
   const siteUrl = getSiteUrl();
   const absoluteUrl = getAbsoluteUrl(locale, path);

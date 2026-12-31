@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { TextField } from '@/components/clinic/fields';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+import { LearningNotice } from '@/components/shared/LearningNotice';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAction } from '@/hooks/useAction';
@@ -40,6 +41,7 @@ export default function DisplayPage() {
   );
   return (
     <main data-theme="dark" className="flex min-h-dvh flex-col bg-canvas text-foreground">
+      <LearningNotice />
       {key === null && <OpenForm />}
       {key && <Board accessKey={key} />}
     </main>
