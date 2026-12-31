@@ -46,6 +46,7 @@ export const MESSAGE_FILES = {
   review: 'staff/review',
   diseases: 'staff/diseases',
   compliance: 'staff/compliance',
+  connections: 'staff/connections',
   staff: 'staff',
 } as const;
 
@@ -93,6 +94,7 @@ export interface AppMessages {
   review: (typeof import('../../messages/vi/staff/review.json'));
   diseases: (typeof import('../../messages/vi/staff/diseases.json'));
   compliance: (typeof import('../../messages/vi/staff/compliance.json'));
+  connections: (typeof import('../../messages/vi/staff/connections.json'));
   staff: (typeof import('../../messages/vi/staff.json'));
 }
 

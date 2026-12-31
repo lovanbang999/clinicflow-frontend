@@ -11,10 +11,12 @@ export interface StaffFormValues {
   roles: StaffRole[];
   licenseNumber: string;
   licenseIssuedAt: string;
+  /** Of a doctor, at the national prescription system. */
+  prescriberCode: string;
 }
 
 /** Values are keys under `staff.form.errors`. */
-export type StaffFormErrors = Partial<Record<keyof StaffFormValues, keyof StaffFormValues | 'licenseInFuture'>>;
+export type StaffFormErrors = Partial<Record<keyof StaffFormValues, Exclude<keyof StaffFormValues, 'prescriberCode'> | 'licenseInFuture'>>;
 
 export const EMPTY_STAFF_FORM: StaffFormValues = {
   fullName: '',
@@ -24,6 +26,7 @@ export const EMPTY_STAFF_FORM: StaffFormValues = {
   roles: [],
   licenseNumber: '',
   licenseIssuedAt: '',
+  prescriberCode: '',
 };
 
 export const toStaffForm = (
@@ -32,6 +35,7 @@ export const toStaffForm = (
     phone?: string | null;
     licenseNumber?: string | null;
     licenseIssuedAt?: string | null;
+    prescriberCode?: string | null;
   },
 ): StaffFormValues => ({
   fullName: user.fullName,
@@ -41,6 +45,7 @@ export const toStaffForm = (
   roles: user.roles,
   licenseNumber: user.licenseNumber ?? '',
   licenseIssuedAt: user.licenseIssuedAt?.slice(0, 10) ?? '',
+  prescriberCode: user.prescriberCode ?? '',
 });
 
 export const needsLicense = (roles: readonly StaffRole[]) =>
@@ -76,6 +81,8 @@ export const toStaffPayload = (values: StaffFormValues): AdminCreateUserDto => (
   roles: values.roles,
   licenseNumber: values.licenseNumber.trim() || undefined,
   licenseIssuedAt: values.licenseIssuedAt || undefined,
+  // Empty takes it away
+  prescriberCode: values.roles.includes('DOCTOR') ? values.prescriberCode.trim() : undefined,
 });
 
 const TITLES = /^((GS|PGS|TS|ThS|BSCK\S*|BS|DS|KTV|\S?D)\.\s*)+/i;

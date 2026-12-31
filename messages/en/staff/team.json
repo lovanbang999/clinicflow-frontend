@@ -39,6 +39,8 @@
     "save": "Save",
     "email": "Email, for a code when the password is forgotten",
     "license": "Licence number",
+    "prescriberCode": "Prescriber code",
+    "prescriberCodeHint": "The doctor's code on the national prescription system. Without it, prescriptions are not sent.",
     "one": "A clinic has only one clinical lead.",
     "after": "After saving you get a temporary password to hand over.",
     "doctor": "Doctor details",

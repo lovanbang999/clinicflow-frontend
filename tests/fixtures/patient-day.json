@@ -3170,6 +3170,7 @@
    "bloodType": "A+",
    "dataNoticeAt": "2026-12-30T15:57:59.276Z",
    "allowsReminders": true,
+   "messageChannel": "SMS",
    "allowsStatistics": false,
    "loginPhone": "0989999999",
    "remindersSince": "2026-12-31T02:22:24.168Z",

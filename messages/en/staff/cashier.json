@@ -47,6 +47,8 @@
     "short": "{amount} short",
     "givenHint": "Enter the cash to see the change.",
     "invoice": "The patient wants an invoice",
+    "qr": "Show QR code",
+    "qrText": "The receipt is made by itself when the money comes in.",
     "discounted": "{amount} off, {reason}",
     "openShift": "Open a shift before you take cash.",
     "pending": "The owner has not answered about the {percent}% discount yet.",
@@ -54,6 +56,31 @@
     "dropped": "Request dropped",
     "done": "Received {amount}",
     "refused": "Marked as refused"
+  },
+  "qr": {
+    "title": "Pay {amount} by QR code",
+    "for": "{name}, payment code {code}",
+    "simulated": "Simulated payment",
+    "simulatedText": "No bank accepts this code. No money moves.",
+    "image": "QR code for the payment",
+    "waiting": "Waiting for the money. The code works until {time}.",
+    "expired": "This code has expired. Go back to make a new one.",
+    "other": "Pay another way",
+    "simulate": "Simulate money received",
+    "check": "{amount} came in, but there is no receipt. It is on the list of the cashier page.",
+    "came": "{amount} came in from {name} without a receipt",
+    "details": "Visit {code}, transfer {bankRef}.",
+    "problems": {
+      "WRONG_AMOUNT": "The amount is not what was asked for.",
+      "NOTHING_DUE": "It was already paid, or the bill has changed.",
+      "PAID_TWICE": "The same code was paid twice."
+    },
+    "settle": "Mark as handled",
+    "settleTitle": "What was done with {amount}?",
+    "settleText": "Return the money or take it as a payment first. Then write down what you did.",
+    "note": "What was done",
+    "noteHint": "For example: returned to the same account, with the transfer number.",
+    "settled": "Marked as handled"
   },
   "discount": {
     "title": "Discount",
@@ -171,7 +198,11 @@
     "adjustTitle": "Make an adjustment invoice",
     "adjustText": "{amount} was refunded after invoice {number}.",
     "needsAdjust": "Refunded, needs adjustment",
-    "seen": "Invoices of today"
+    "seen": "Invoices of today",
+    "simulated": "Simulated: these invoices are samples and not valid for tax.",
+    "print": "Print",
+    "printLabel": "Print invoice {number}",
+    "xmlLabel": "Download the XML file of invoice {number}"
   },
   "approvals": {
     "title": "Discounts to approve",

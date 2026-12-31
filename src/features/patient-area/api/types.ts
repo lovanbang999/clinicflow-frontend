@@ -1,4 +1,4 @@
-import type { AllergyStatus, Gender, OrderProgress } from '@/types';
+import type { AllergyStatus, Gender, MessageChannel, OrderProgress } from '@/types';
 import type { VisitOutcome } from '@/features/visits/api/visits';
 
 export const RELATIONS = [
@@ -343,6 +343,8 @@ export type DataRequestKind = (typeof DATA_REQUESTS)[number];
 
 export interface Consents {
   allowsReminders: boolean;
+  /** How reminders come. SMS follows when Zalo cannot. */
+  messageChannel: MessageChannel;
   allowsStatistics: boolean;
 }
 

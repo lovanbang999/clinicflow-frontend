@@ -248,6 +248,7 @@ interface PatientDetailsProps {
 function PatientDetails({ file, mayMerge, mayRead, onEdit, onUndo }: PatientDetailsProps) {
   const t = useTranslations('patientDesk');
   const tCare = useTranslations('care');
+  const tChannel = useTranslations('domain.channel');
   const format = useFormat();
   const doctorName = useDoctorName();
   const age = ageOf(file.dateOfBirth);
@@ -284,7 +285,10 @@ function PatientDetails({ file, mayMerge, mayRead, onEdit, onUndo }: PatientDeta
             file.relatives.map(({ fullName, phone }) => [fullName, phone].filter(Boolean).join(', ')).join('; '),
           ],
           [t('file.notice'), file.dataNoticeAt ? format.date(file.dataNoticeAt) : t('file.notGiven')],
-          [t('file.reminders'), tCare(file.allowsReminders ? 'yes' : 'no')],
+          [
+            t('file.reminders'),
+            file.allowsReminders ? t('file.remindersBy', { channel: tChannel(file.messageChannel) }) : tCare('no'),
+          ],
           [t('file.statistics'), tCare(file.allowsStatistics ? 'yes' : 'no')],
         ]}
       />

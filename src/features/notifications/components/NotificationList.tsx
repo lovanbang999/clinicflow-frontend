@@ -43,7 +43,7 @@ const CODE_ICONS: [pattern: RegExp, icon: Glyph][] = [
   [/^(PRESCRIPTION|MEDICINE)_/, PillIcon],
   [/^(DISCOUNT|PAYMENT|DIRECT_SERVICES)_/, WalletIcon],
   [/^(LEAVE|OFF_DAY)_/, CalendarBlankIcon],
-  [/^REQUEST_/, CalendarCheckIcon],
+  [/^(REQUEST_|BOOKING_MOVED)/, CalendarCheckIcon],
 ];
 
 const iconOf = ({ code, type }: InAppNotification) =>

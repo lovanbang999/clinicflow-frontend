@@ -1,5 +1,6 @@
 import { apiClient } from '@/lib/api/client';
 import { dataOf } from '@/lib/api/data';
+import type { ConnectionJob } from '@/features/connections/api/connections';
 import type { Receipt, StaffMember } from '@/types';
 
 /** Dong notes, the biggest first. */
@@ -74,7 +75,32 @@ export interface TaxInvoice {
   corrections: { id: string; number: string; kind: TaxInvoice['kind'] }[];
   createdAt: string;
   createdBy: string | null;
+  officialNumber: string | null;
+  job: ConnectionJob | null;
+  isSimulated: boolean;
 }
+
+/** Money asked for with a QR code. */
+export interface QrPayment {
+  id: string;
+  code: string;
+  visitId: string;
+  amount: number;
+  status: 'WAITING' | 'PAID' | 'CANCELLED' | 'NEEDS_CHECK' | 'SETTLED';
+  qrText: string;
+  expiresAt: string;
+  isExpired: boolean;
+  isSimulated: boolean;
+  receivedAmount: number | null;
+  receivedAt: string | null;
+  receiptId: string | null;
+  problem: 'WRONG_AMOUNT' | 'NOTHING_DUE' | 'PAID_TWICE' | null;
+  bankRef: string | null;
+}
+
+export type QrProblem = QrPayment & {
+  visit: { id: string; code: string; patientProfile: { fullName: string } } | null;
+};
 
 export interface Buyer {
   buyerName?: string;
@@ -104,4 +130,18 @@ export const cashApi = {
     dataOf<TaxInvoice>(apiClient.post(`tax-invoices/${id}/replace`, input)),
   adjustInvoice: (id: string, input: { refundId: string; reason: string }) =>
     dataOf<TaxInvoice>(apiClient.post(`tax-invoices/${id}/adjust`, input)),
+  invoiceHtml: async (id: string) =>
+    (await apiClient.get<string>(`tax-invoices/${id}/document`, { responseType: 'text' })).data,
+  invoiceFile: async (id: string) =>
+    (await apiClient.get<Blob>(`tax-invoices/${id}/file`, { responseType: 'blob' })).data,
+
+  qrOptions: () => dataOf<{ isConnected: boolean }>(apiClient.get('qr-payments/options')),
+  qrProblems: () => dataOf<QrProblem[]>(apiClient.get('qr-payments/problems')),
+  newQr: (visitId: string, input: { chargeIds: string[]; amount: number }) =>
+    dataOf<QrPayment>(apiClient.post(`visits/${visitId}/qr-payments`, input)),
+  qr: (id: string) => dataOf<QrPayment>(apiClient.get(`qr-payments/${id}`)),
+  cancelQr: (id: string) => dataOf<QrPayment>(apiClient.post(`qr-payments/${id}/cancel`)),
+  simulateQr: (id: string) => dataOf<QrPayment>(apiClient.post(`qr-payments/${id}/simulate`, {})),
+  settleQr: (id: string, note: string) =>
+    dataOf<QrPayment>(apiClient.post(`qr-payments/${id}/settle`, { note })),
 };

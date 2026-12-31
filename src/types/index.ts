@@ -1,4 +1,5 @@
 // Export all types
+export * from './messages';
 export * from './auth';
 export * from './booking';
 export * from './schedule';

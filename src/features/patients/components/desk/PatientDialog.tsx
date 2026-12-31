@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
-import type { Relative } from '@/types';
+import { MESSAGE_CHANNELS, type MessageChannel, type Relative } from '@/types';
 import { patientsDeskApi, RELATIONS, type PatientFile, type Relation } from '../../api/patients-desk';
 import { missingIn, PatientFields, toNewPatient, type PersonForm } from './PatientFields';
 
@@ -36,6 +36,7 @@ interface PatientDialogProps {
 export function PatientDialog({ file, onClose, onSaved }: PatientDialogProps) {
   const t = useTranslations('patientDesk');
   const tRelation = useTranslations('domain.relation');
+  const tChannel = useTranslations('domain.channel');
   const { run, isBusy } = useAction();
   const [person, setPerson] = useForm<PersonForm>(() => ({
     fullName: file?.fullName ?? '',
@@ -48,11 +49,12 @@ export function PatientDialog({ file, onClose, onSaved }: PatientDialogProps) {
   const [texts, setTexts] = useForm(
     () => Object.fromEntries(TEXTS.map((name) => [name, file?.[name] ?? ''])) as Record<(typeof TEXTS)[number], string>,
   );
-  const [more, setMore] = useForm<{ relatives: Relative[]; notice: boolean; reminders: boolean; statistics: boolean }>(
+  const [more, setMore] = useForm<{ relatives: Relative[]; notice: boolean; reminders: boolean; channel: MessageChannel; statistics: boolean }>(
     () => ({
       relatives: file?.relatives.map(({ fullName, relation, phone, isGuardian }) => ({ fullName, relation, phone, isGuardian })) ?? [],
       notice: !!file?.dataNoticeAt,
       reminders: file?.allowsReminders ?? false,
+      channel: file?.messageChannel ?? 'SMS',
       statistics: file?.allowsStatistics ?? false,
     }),
   );
@@ -75,6 +77,7 @@ export function PatientDialog({ file, onClose, onSaved }: PatientDialogProps) {
         })),
       dataNotice: more.notice,
       allowsReminders: more.reminders,
+      messageChannel: more.channel,
       allowsStatistics: more.statistics,
     });
   };
@@ -179,6 +182,16 @@ export function PatientDialog({ file, onClose, onSaved }: PatientDialogProps) {
           checked={more.reminders}
           onCheckedChange={(reminders) => setMore({ reminders })}
         />
+        {more.reminders && (
+          <SelectField
+            className="max-w-sm"
+            label={t('form.messageChannel')}
+            hint={t('form.messageChannelHint')}
+            value={more.channel}
+            onValueChange={(channel) => setMore({ channel })}
+            options={MESSAGE_CHANNELS.map((value) => ({ value, label: tChannel(value) }))}
+          />
+        )}
         <CheckField
           label={t('form.allowsStatistics')}
           checked={more.statistics}

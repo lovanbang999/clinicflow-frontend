@@ -1,0 +1,112 @@
+{
+  "title": "Connections",
+  "allGood": "Nothing needs attention.",
+  "attention": "Needs attention",
+  "waiting": "{count, plural, =0 {Nothing waiting} other {# waiting}}",
+  "refused": "{count, plural, one {# needs attention} other {# need attention}}",
+  "last": "Last:",
+  "never": "Nothing yet",
+  "retry": "Send again",
+  "retryLabel": "Send again: {name}",
+  "sending": "Sending",
+  "answer": "Their answer: {answer}",
+  "nextTry": "{count, plural, one {Tried once} other {Tried # times}}, next try at {time}.",
+  "columns": {
+    "system": "System",
+    "mode": "Kind",
+    "status": "State",
+    "last": "Last sent",
+    "what": "What",
+    "actions": "Actions"
+  },
+  "modes": {
+    "NONE": "Not connected",
+    "SIMULATED": "Simulated",
+    "REAL": "Connected"
+  },
+  "names": {
+    "PRESCRIPTION": "National prescription system",
+    "SIGNATURE": "Electronic signatures",
+    "INVOICE": "E-invoices",
+    "PAYMENT": "QR payments",
+    "MESSAGE": "Messages"
+  },
+  "texts": {
+    "PRESCRIPTION": "Gets every signed prescription",
+    "SIGNATURE": "Signs the PDF of records, prescriptions and additions",
+    "INVOICE": "Issues the invoices of the cashier",
+    "PAYMENT": "Makes QR codes and reports the money",
+    "MESSAGE": "Reminders and changed appointments, by SMS or Zalo"
+  },
+  "kinds": {
+    "SIGN_RECORD": "Sign the record",
+    "SIGN_PRESCRIPTION": "Sign the prescription",
+    "SIGN_ADDENDUM": "Sign the addition",
+    "SEND_PRESCRIPTION": "Send the prescription",
+    "SEND_INVOICE": "Issue the invoice",
+    "SEND_MESSAGE": "Send a message"
+  },
+  "problems": {
+    "NO_ANSWER": "The other system does not answer.",
+    "REFUSED": "The other system refused it.",
+    "SIGN_IN": "The other system did not accept the clinic's account.",
+    "FAILED": "Something went wrong on our side.",
+    "ORIGINAL_FIRST": "The invoice it corrects has to be issued first.",
+    "NO_PRESCRIBER_CODE": "The doctor has no prescriber code. The owner adds it under Staff.",
+    "BAD_SIGNATURE": "The signature that came back is not right.",
+    "TOO_LATE": "The appointment has already started."
+  },
+  "files": {
+    "title": "Signed files",
+    "record": "Record",
+    "prescription": "Prescription",
+    "addition": "Addition {number}",
+    "national": "National prescription system",
+    "fhir": "Data for another system",
+    "fhirText": "FHIR R4, not signed",
+    "saved": "File downloaded",
+    "downloadLabel": "Download: {name}",
+    "before": "Signed before electronic signatures were connected.",
+    "simulated": "Simulated: the signatures are technically real but have no legal value, and nothing leaves this computer."
+  },
+  "check": {
+    "button": "Check a signed file",
+    "good": "Signed here and not changed",
+    "stranger": "Not changed, but not signed here",
+    "changed": "Changed after it was signed",
+    "file": "File",
+    "signer": "Name in the signature",
+    "signedAt": "Signed at"
+  },
+  "simulator": {
+    "title": "Simulated systems",
+    "text": "Make another system slow or broken and see what the clinic does. This page only exists while developing.",
+    "services": {
+      "prescriptions": "National prescription system",
+      "signatures": "Electronic signatures",
+      "invoices": "E-invoices",
+      "messages": "SMS",
+      "zalo": "Zalo",
+      "payments": "QR payments"
+    },
+    "modes": {
+      "ok": "Works",
+      "slow": "Slow",
+      "error": "Error 500",
+      "duplicate": "Answers get lost",
+      "refuse": "Refuses"
+    },
+    "hints": {
+      "ok": "Answers at once.",
+      "slow": "Does the work, but answers too late.",
+      "error": "Does nothing and fails.",
+      "duplicate": "The first answer gets lost, so everything is asked twice. Payments are reported twice.",
+      "refuse": "Says no to everything."
+    },
+    "log": "Last requests",
+    "none": "No requests yet",
+    "time": "Time",
+    "request": "Request",
+    "answer": "Answer"
+  }
+}

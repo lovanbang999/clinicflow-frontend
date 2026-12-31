@@ -23,6 +23,8 @@
   "neverShare": "Không đưa mã cho ai, kể cả nhân viên phòng khám.",
   "simulated": "Tin nhắn mô phỏng",
   "simulatedText": "Không có tin nhắn thật. Xem mã trong hộp thư thử nghiệm của lập trình viên.",
+  "demo": "Số dùng thử",
+  "demoText": "Ai cũng thử được số này. Mã là {code}.",
   "signIn": "Đăng nhập",
   "otherPhone": "Dùng số khác",
   "usePhone": "Dùng số điện thoại",

@@ -6135,6 +6135,7 @@
      "dateOfBirth": "1955-11-30T00:00:00.000Z",
      "phone": "0903111204",
      "allowsReminders": false,
+     "messageChannel": "SMS",
      "relatives": []
     },
     "booking": {
@@ -6172,6 +6173,7 @@
      "dateOfBirth": "1987-01-15T00:00:00.000Z",
      "phone": "0903111205",
      "allowsReminders": false,
+     "messageChannel": "SMS",
      "relatives": []
     },
     "booking": {
@@ -6209,6 +6211,7 @@
      "dateOfBirth": "2001-12-24T00:00:00.000Z",
      "phone": "0903111208",
      "allowsReminders": false,
+     "messageChannel": "SMS",
      "relatives": []
     },
     "booking": null,

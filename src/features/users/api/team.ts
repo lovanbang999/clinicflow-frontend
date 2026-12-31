@@ -12,6 +12,7 @@ export interface TeamMember {
   roles: StaffRole[];
   licenseNumber: string | null;
   licenseIssuedAt: string | null;
+  prescriberCode: string | null;
   isActive: boolean;
   lockReason: string | null;
   /** PAUSED: too many wrong passwords. NEW: still on the temporary password. */
@@ -37,6 +38,7 @@ export interface StaffInput {
   roles: StaffRole[];
   licenseNumber?: string;
   licenseIssuedAt?: string;
+  prescriberCode?: string;
   doctor?: {
     specialties: string[];
     roomId?: string;

@@ -250,6 +250,11 @@
       "title": "Appointment reminders",
       "text": "Messages only have the date and time, never an illness or specialty."
     },
+    "messageChannel": {
+      "title": "Send them by",
+      "text": "If a message cannot be sent by Zalo, it comes by SMS.",
+      "saved": "Saved"
+    },
     "allowsStatistics": {
       "title": "Anonymous statistics",
       "text": "Data without names, used to improve the clinic."

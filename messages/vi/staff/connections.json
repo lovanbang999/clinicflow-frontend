@@ -1,0 +1,112 @@
+{
+  "title": "Kết nối",
+  "allGood": "Không có gì cần xử lý.",
+  "attention": "Cần xử lý",
+  "waiting": "{count, plural, =0 {Không có gì đang chờ} other {# đang chờ}}",
+  "refused": "{count, plural, other {# cần xử lý}}",
+  "last": "Gần nhất:",
+  "never": "Chưa có",
+  "retry": "Gửi lại",
+  "retryLabel": "Gửi lại: {name}",
+  "sending": "Đang gửi",
+  "answer": "Bên kia trả lời: {answer}",
+  "nextTry": "{count, plural, other {Đã thử # lần}}, thử lại lúc {time}.",
+  "columns": {
+    "system": "Hệ thống",
+    "mode": "Loại",
+    "status": "Tình trạng",
+    "last": "Lần gửi gần nhất",
+    "what": "Nội dung",
+    "actions": "Thao tác"
+  },
+  "modes": {
+    "NONE": "Chưa kết nối",
+    "SIMULATED": "Giả lập",
+    "REAL": "Đã kết nối"
+  },
+  "names": {
+    "PRESCRIPTION": "Hệ thống đơn thuốc quốc gia",
+    "SIGNATURE": "Chữ ký điện tử",
+    "INVOICE": "Hóa đơn điện tử",
+    "PAYMENT": "Thanh toán QR",
+    "MESSAGE": "Tin nhắn"
+  },
+  "texts": {
+    "PRESCRIPTION": "Nhận mọi đơn thuốc đã ký",
+    "SIGNATURE": "Ký tệp PDF của bệnh án, đơn thuốc và phần bổ sung",
+    "INVOICE": "Phát hành hóa đơn của thu ngân",
+    "PAYMENT": "Tạo mã QR và báo khi tiền về",
+    "MESSAGE": "Nhắc hẹn và báo đổi giờ, qua SMS hoặc Zalo"
+  },
+  "kinds": {
+    "SIGN_RECORD": "Ký bệnh án",
+    "SIGN_PRESCRIPTION": "Ký đơn thuốc",
+    "SIGN_ADDENDUM": "Ký phần bổ sung",
+    "SEND_PRESCRIPTION": "Gửi đơn thuốc",
+    "SEND_INVOICE": "Phát hành hóa đơn",
+    "SEND_MESSAGE": "Gửi tin nhắn"
+  },
+  "problems": {
+    "NO_ANSWER": "Hệ thống bên kia không trả lời.",
+    "REFUSED": "Hệ thống bên kia từ chối.",
+    "SIGN_IN": "Hệ thống bên kia không nhận tài khoản của phòng khám.",
+    "FAILED": "Có lỗi ở phía phòng khám.",
+    "ORIGINAL_FIRST": "Hóa đơn gốc phải được phát hành trước.",
+    "NO_PRESCRIBER_CODE": "Bác sĩ chưa có mã liên thông. Chủ phòng khám thêm ở mục Nhân viên.",
+    "BAD_SIGNATURE": "Chữ ký nhận về không đúng.",
+    "TOO_LATE": "Đã qua giờ hẹn."
+  },
+  "files": {
+    "title": "Tệp đã ký",
+    "record": "Bệnh án",
+    "prescription": "Đơn thuốc",
+    "addition": "Bổ sung {number}",
+    "national": "Hệ thống đơn thuốc quốc gia",
+    "fhir": "Dữ liệu cho hệ thống khác",
+    "fhirText": "FHIR R4, không có chữ ký",
+    "saved": "Đã tải tệp",
+    "downloadLabel": "Tải về: {name}",
+    "before": "Đã ký trước khi có chữ ký điện tử.",
+    "simulated": "Giả lập: chữ ký đúng về kỹ thuật nhưng không có giá trị pháp lý, và không có gì rời khỏi máy này."
+  },
+  "check": {
+    "button": "Kiểm tra tệp đã ký",
+    "good": "Ký tại đây và chưa bị sửa",
+    "stranger": "Chưa bị sửa, nhưng không ký tại đây",
+    "changed": "Đã bị sửa sau khi ký",
+    "file": "Tệp",
+    "signer": "Tên trong chữ ký",
+    "signedAt": "Thời điểm ký"
+  },
+  "simulator": {
+    "title": "Các hệ thống giả lập",
+    "text": "Cho một hệ thống chạy chậm hoặc hỏng để xem phòng khám xử lý ra sao. Trang này chỉ có khi phát triển.",
+    "services": {
+      "prescriptions": "Hệ thống đơn thuốc quốc gia",
+      "signatures": "Chữ ký điện tử",
+      "invoices": "Hóa đơn điện tử",
+      "messages": "SMS",
+      "zalo": "Zalo",
+      "payments": "Thanh toán QR"
+    },
+    "modes": {
+      "ok": "Bình thường",
+      "slow": "Chậm",
+      "error": "Lỗi 500",
+      "duplicate": "Mất câu trả lời",
+      "refuse": "Từ chối"
+    },
+    "hints": {
+      "ok": "Trả lời ngay.",
+      "slow": "Có làm, nhưng trả lời quá muộn.",
+      "error": "Không làm gì và báo lỗi.",
+      "duplicate": "Câu trả lời đầu tiên bị mất nên mọi thứ được hỏi hai lần. Tiền về được báo hai lần.",
+      "refuse": "Từ chối mọi thứ."
+    },
+    "log": "Yêu cầu gần đây",
+    "none": "Chưa có yêu cầu nào",
+    "time": "Thời gian",
+    "request": "Yêu cầu",
+    "answer": "Trả lời"
+  }
+}

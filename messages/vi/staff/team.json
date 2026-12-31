@@ -39,6 +39,8 @@
     "save": "Lưu",
     "email": "Email, nhận mã khi quên mật khẩu",
     "license": "Số giấy phép hành nghề",
+    "prescriberCode": "Mã liên thông bác sĩ",
+    "prescriberCodeHint": "Mã của bác sĩ trên hệ thống đơn thuốc quốc gia. Thiếu mã này thì đơn thuốc không gửi được.",
     "one": "Mỗi phòng khám chỉ có một người phụ trách chuyên môn.",
     "after": "Lưu xong máy tạo mật khẩu tạm để bạn giao cho nhân viên.",
     "doctor": "Thông tin bác sĩ",

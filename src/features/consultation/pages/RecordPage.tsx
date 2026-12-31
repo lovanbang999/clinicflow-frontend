@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { DataState } from '@/components/ui/data-state';
 import { Icon } from '@/components/ui/icon';
 import { AUDIT_ACTIONS } from '@/features/access/api/access';
+import { SignedFilesPanel } from '@/features/connections/components/SignedFilesPanel';
 import { missingDetails } from '@/features/patients/utils/missing-details';
 import { visitsApi, type AccessLogEntry, type DocumentKind } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
@@ -177,6 +178,15 @@ function RecordView({ visit, record, firstTab, isReplacing, onChanged }: RecordV
 
         <aside className="grid gap-4">
           <StatusPanel visit={visit} record={record} />
+          {record.signedAt && (
+            <SignedFilesPanel
+              visitId={visit.id}
+              visitCode={visit.code}
+              prescription={prescription}
+              additions={record.addenda}
+              maySign={!!user && can(user, 'emr.sign')}
+            />
+          )}
           {tab === 'prescription' && prescription && (
             <VersionsPanel
               record={record}

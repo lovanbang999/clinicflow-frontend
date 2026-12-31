@@ -378,7 +378,10 @@
     "CANNOT_REPLACE": "Only an invoice for one patient can be replaced.",
     "NOTHING_LEFT": "Everything is on an invoice already.",
     "NOT_IN_USE": "This invoice is no longer in use.",
-    "ONE_PATIENT": "One invoice is for one visit."
+    "ONE_PATIENT": "One invoice is for one visit.",
+    "NOT_FOUND": "This invoice was not found.",
+    "NOT_SENT": "The provider does not have this invoice yet.",
+    "NO_ANSWER": "The invoice provider does not answer. Try again later."
   },
   "PROCEDURE": {
     "ALLERGIES_FIRST": "Ask about allergies before using medicine.",
@@ -457,5 +460,19 @@
   },
   "COMMON": {
     "NOT_FOUND": "Not found."
+  },
+  "CONNECTION": {
+    "NOT_FOUND": "This was not found. It may have been replaced.",
+    "NOT_YOURS": "Somebody with another role sends this again."
+  },
+  "QR_PAYMENT": {
+    "BAD_SIGNATURE": "The signature of this notice is wrong.",
+    "NOT_CONNECTED": "No payment provider is connected.",
+    "NOT_FOUND": "This payment was not found, or somebody has already handled it.",
+    "NOT_SIMULATED": "Real payments cannot be simulated.",
+    "NO_ANSWER": "The payment provider does not answer. Take the money another way."
+  },
+  "SIGNED_DOCUMENT": {
+    "NO_SIGNATURE": "There is no electronic signature in this file."
   }
 }

@@ -250,6 +250,11 @@
       "title": "Nhắn tin nhắc lịch",
       "text": "Tin nhắn chỉ ghi ngày giờ, không ghi tên bệnh hay chuyên khoa."
     },
+    "messageChannel": {
+      "title": "Nhận tin qua",
+      "text": "Nếu không gửi được qua Zalo, tin sẽ đến bằng SMS.",
+      "saved": "Đã lưu"
+    },
     "allowsStatistics": {
       "title": "Thống kê ẩn danh",
       "text": "Dữ liệu đã bỏ tên, dùng để cải thiện phòng khám."
