@@ -22,18 +22,18 @@ const PHONES = [
 export function AfterVisit() {
   const t = useTranslations('site.home.after');
   return (
-    <section className="grid grid-cols-[minmax(0,1fr)] gap-5 overflow-hidden rounded-[28px] bg-deep text-on-deep md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
-      <div className="self-center px-5.5 pt-8 md:py-12 md:pr-0 md:pl-10">
+    <section className="group grid grid-cols-[minmax(0,1fr)] gap-6 overflow-hidden rounded-3xl bg-deep text-on-deep shadow-float lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="self-center px-6 pt-9 md:px-10 md:pt-11 lg:py-13 lg:pr-0 lg:pl-12">
         <h2 className={cn(H2, 'text-[27px] md:text-[32px]')}>{t('title')}</h2>
-        <p className="mt-2.5 text-[16px] text-on-deep/85">{t('text')}</p>
-        <ul className="mt-6.5 mb-7.5 grid gap-4">
+        <p className="mt-3 max-w-[40ch] text-[16px] leading-relaxed text-on-deep/85">{t('text')}</p>
+        <ul className="mt-7 mb-8 grid gap-4.5">
           {POINTS.map(({ key, icon }) => (
-            <li key={key} className="grid grid-cols-[38px_minmax(0,1fr)] items-center gap-x-3.5">
-              <span className="row-span-2 grid size-9.5 place-items-center rounded-full bg-on-deep/15">
-                <Icon icon={icon} active />
+            <li key={key} className="grid grid-cols-[40px_minmax(0,1fr)] items-center gap-x-3.5 gap-y-0.5">
+              <span className="row-span-2 grid size-10 place-items-center rounded-xl bg-on-deep/15">
+                <Icon icon={icon} active size={20} />
               </span>
-              <h3 className="text-[16px] font-semibold tracking-[-0.015em]">{t(key)}</h3>
-              <p className="text-on-deep/85">{t(`${key}Text`)}</p>
+              <h3 className="text-[15.5px] font-semibold tracking-[-0.015em]">{t(key)}</h3>
+              <p className="text-sm text-on-deep/80">{t(`${key}Text`)}</p>
             </li>
           ))}
         </ul>
@@ -41,13 +41,13 @@ export function AfterVisit() {
           <Link href="/patient/records">{t('open')}</Link>
         </Button>
       </div>
-      <div className="flex h-80 justify-center gap-3 pt-5 sm:h-100 md:h-125 md:gap-4.5 md:pt-11">
+      <div className="flex h-80 justify-center gap-3 pt-5 sm:h-100 lg:h-126 lg:gap-4.5 lg:pt-11 lg:pr-7">
         {PHONES.map(({ name, alt }, index) => (
           <div
             key={name}
             className={cn(
-              'w-[min(164px,43vw)] shrink-0 self-start overflow-hidden rounded-3xl border-4 border-black/85 sm:w-50 lg:w-59 lg:rounded-[34px]',
-              index === 1 && 'mt-9 md:mt-13',
+              'w-[min(164px,43vw)] shrink-0 self-start overflow-hidden rounded-[26px] border-[5px] border-black/85 shadow-float transition-transform duration-300 ease-out sm:w-50 xl:w-58 lg:rounded-[34px]',
+              index === 0 ? 'group-hover:-translate-y-1.5' : 'mt-9 group-hover:-translate-y-2.5 lg:mt-13',
             )}
           >
             {['', '-dark'].map((theme) => (

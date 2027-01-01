@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { answerWith } from '../fixtures/answers';
 import recorded from '../fixtures/public-api.json';
+import { signInAsPatient } from '../fixtures/signed-in';
 
 const site = recorded.vi;
 const [first, second] = site['/public/booking-options'].doctors;
@@ -40,6 +41,15 @@ test('a visitor picks a doctor, a day and a time on the first page', async ({ pa
     'href',
     `/vi/patient/book?doctorId=${second.id}&date=${day}&time=10%3A00`,
   );
+});
+
+test('the suggested package chooses all of its services at once', async ({ page }) => {
+  await open(page, '/vi');
+  const checkup = [/tế bào máu/, /Đường huyết/, /Chức năng gan/, /Siêu âm ổ bụng/].map(service);
+  const query = checkup.map(({ id }) => `serviceId=${id}`).join('&');
+  const card = page.getByRole('link', { name: /Kiểm tra sức khỏe cơ bản/ });
+  await expect(card).toHaveAttribute('href', `/vi/patient/services?${query}`);
+  await expect(card).toContainText('720.000');
 });
 
 test('the booking bar works with the keyboard alone', async ({ page }) => {
@@ -131,4 +141,54 @@ test('the menu of a phone opens, closes and leads to the rules', async ({ page }
   await expect(page).toHaveURL(/\/vi\/privacy/);
   await expect(page.getByRole('main')).toContainText('Seedwell Clinic');
   await expect(page.getByRole('main')).not.toContainText('{brand}');
+});
+
+test('the theme button shows the moon in light and the sun in dark', async ({ page }) => {
+  await open(page, '/vi');
+  const icons = page.getByRole('button', { name: 'Đổi nền sáng, tối' }).locator('svg');
+  const [moon, sun] = [icons.first(), icons.last()];
+  await expect(moon).toBeVisible();
+  await expect(sun).toBeHidden();
+
+  await page.getByRole('button', { name: 'Đổi nền sáng, tối' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(moon).toBeHidden();
+  await expect(sun).toBeVisible();
+});
+
+test('a change of language keeps the theme and logs no error', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  await open(page, '/vi');
+  await page.getByRole('button', { name: 'Đổi nền sáng, tối' }).click();
+  await page.getByRole('button', { name: /Tiếng Việt/ }).click();
+  await page.getByRole('menuitemradio', { name: 'English' }).click();
+
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.getByRole('button', { name: 'Switch light or dark' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(errors.filter((text) => text.includes('script tag') || text.includes('hydrat'))).toEqual([]);
+});
+
+test('on a phone the menu holds the language, the theme and the way to sign in', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/vi');
+  const header = page.getByRole('banner');
+  await expect(header.getByRole('link')).toHaveCount(1);
+  await expect(header.getByRole('button')).toHaveCount(1);
+
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await header.getByRole('button', { name: 'Mở menu' }).click();
+  await expect(menu.getByRole('link', { name: 'Đăng nhập' })).toHaveAttribute('href', '/vi/login');
+  await expect(menu.getByRole('radiogroup', { name: 'Giao diện' }).getByRole('radio')).toHaveCount(2);
+  await menu.getByRole('radio', { name: 'Tối' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await menu.getByRole('radio', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/en$/);
+
+  await signInAsPatient(page);
+  await page.goto('/vi');
+  await header.getByRole('button', { name: 'Mở menu' }).click();
+  await expect(menu.getByRole('link', { name: 'Trang của tôi' })).toHaveAttribute('href', '/vi/patient');
+  await expect(menu.getByRole('link', { name: 'Đăng nhập' })).toHaveCount(0);
 });

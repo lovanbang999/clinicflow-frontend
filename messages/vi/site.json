@@ -7,8 +7,7 @@
     "signIn": "Đăng nhập",
     "mine": "Trang của tôi",
     "skip": "Tới nội dung chính",
-    "theme": "Đổi nền sáng, tối",
-    "close": "Đóng menu"
+    "theme": "Đổi nền sáng, tối"
   },
   "footer": {
     "patients": "Người bệnh",
@@ -44,64 +43,73 @@
   },
   "home": {
     "title": "Đi khám <calm>nhẹ nhàng hơn</calm>",
-    "subtitle": "Chọn bác sĩ, chọn giờ và biết giá trước khi đến.",
-    "photo": "Bác sĩ đang nghe người bệnh kể triệu chứng",
+    "subtitle": "Chọn bác sĩ, chọn giờ và biết rõ chi phí trước khi bạn bước qua cửa phòng khám.",
+    "openToday": "Mở cửa hôm nay · {from} đến {to}",
+    "closedToday": "Hôm nay phòng khám nghỉ",
+    "pillTitle": "Phòng khám đa khoa",
+    "pillSubtitle": "Khám {count} chuyên khoa",
+    "photo": "Bác sĩ đang lắng nghe người bệnh mô tả triệu chứng",
     "visit": {
-      "title": "Sáu bước trong một lần khám",
-      "text": "Điện thoại cho bạn biết bước tiếp theo và cần tới phòng nào.",
+      "title": "Một lần khám, sáu bước rõ ràng",
+      "text": "Điện thoại luôn báo bước tiếp theo và phòng cần đến, để bạn không phải hỏi thăm nhiều lần.",
       "steps": {
         "RECEPTION": {
           "title": "Tới quầy",
-          "text": "Đưa mã lịch hẹn, nhận số thứ tự."
+          "text": "Đưa mã lịch hẹn, nhận số thứ tự ngay."
         },
         "CASHIER": {
           "title": "Trả phí khám",
-          "text": "Tiền mặt, chuyển khoản hoặc thẻ."
+          "text": "Tiền mặt, chuyển khoản QR hoặc thẻ."
         },
         "VITALS": {
           "title": "Đo sinh hiệu",
-          "text": "Mạch, huyết áp, nhiệt độ, hỏi dị ứng."
+          "text": "Mạch, huyết áp, nhiệt độ và xác nhận dị ứng."
         },
         "DOCTOR": {
           "title": "Gặp bác sĩ",
-          "text": "Khám, giải thích và trả lời câu hỏi."
+          "text": "Khám kỹ, giải thích dễ hiểu và trả lời mọi câu hỏi."
         },
         "LAB": {
           "title": "Xét nghiệm",
-          "text": "Chỉ khi cần. Bạn biết giá và đồng ý rồi mới làm."
+          "text": "Chỉ khi thật cần. Bạn thấy giá và đồng ý mới làm."
         },
         "PHARMACY": {
           "title": "Nhận thuốc",
-          "text": "Mua tại đây hoặc mang đơn ra ngoài."
+          "text": "Mua tại nhà thuốc hoặc mang đơn ra ngoài."
         }
       }
     },
     "tests": {
       "title": "Dịch vụ đặt trước được",
       "all": "Xem bảng giá đầy đủ",
+      "badge": "Gói gợi ý",
       "several": "Chọn nhiều dịch vụ cùng lúc",
-      "severalText": "Bác sĩ xem lại từng dịch vụ trước khi làm."
+      "severalText": "Bác sĩ xem lại từng dịch vụ trước khi làm.",
+      "text": "Chọn gói cơ bản hoặc từng xét nghiệm riêng, biết trước lưu ý nhịn ăn.",
+      "checkup": "Kiểm tra sức khỏe cơ bản"
     },
     "doctors": {
-      "title": "Bác sĩ của phòng khám",
-      "all": "Xem mọi người hành nghề",
+      "title": "Bác sĩ trực tiếp thăm khám",
+      "all": "Xem tất cả bác sĩ",
       "free": "Trống {time}, {day}"
     },
     "after": {
       "title": "Về nhà vẫn xem lại được",
-      "text": "Mỗi lần khám nằm trong hồ sơ của bạn, đọc được trên điện thoại.",
+      "text": "Mỗi lần khám được lưu gọn trong hồ sơ của bạn, mở xem bất cứ lúc nào trên điện thoại.",
       "results": "Kết quả có lời giải thích",
-      "resultsText": "Bác sĩ ghi kết quả đó có nghĩa gì với bạn.",
+      "resultsText": "Bác sĩ ghi rõ kết quả có ý nghĩa gì với sức khỏe của bạn.",
       "medicines": "Đơn thuốc và giờ uống",
-      "medicinesText": "Uống gì, lúc nào, còn đủ mấy ngày.",
-      "family": "Hồ sơ của cả nhà",
-      "familyText": "Theo dõi giúp con nhỏ và cha mẹ.",
+      "medicinesText": "Uống thuốc gì, lúc nào và còn đủ cho mấy ngày.",
+      "family": "Hồ sơ của cả gia đình",
+      "familyText": "Theo dõi lịch hẹn và kết quả giúp con nhỏ hoặc cha mẹ.",
       "open": "Mở hồ sơ của tôi",
       "phoneVisit": "Trang xem lại một lần khám trên điện thoại",
       "phoneMedicines": "Trang thuốc đang dùng trên điện thoại"
     },
+    "clinicSubtitle": "Đặt lịch online hoặc đến trực tiếp trong giờ làm việc.",
     "questions": {
       "title": "Câu hỏi thường gặp",
+      "subtitle": "Những điều người bệnh hay hỏi trước lần khám đầu tiên tại phòng khám.",
       "list": {
         "insurance": {
           "question": "Phòng khám có nhận bảo hiểm y tế không?",

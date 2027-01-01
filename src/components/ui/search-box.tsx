@@ -89,7 +89,7 @@ export function SearchBox<T extends Suggestion>({
         }}
         onFocus={() => setIsOpen(true)}
         onKeyDown={onKeyDown}
-        className="rounded-full pr-11 pl-10 [&::-webkit-search-cancel-button]:hidden"
+        className="pr-11 pl-10 [&::-webkit-search-cancel-button]:hidden"
         {...(suggestions && {
           role: 'combobox',
           'aria-autocomplete': 'list',
@@ -103,7 +103,7 @@ export function SearchBox<T extends Suggestion>({
           type="button"
           aria-label={t('clearSearch')}
           onClick={() => onValueChange('')}
-          className="focus-ring absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-foreground"
+          className="focus-ring absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:text-foreground"
         >
           <Icon icon={XIcon} size={16} />
         </button>

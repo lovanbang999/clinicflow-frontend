@@ -2,14 +2,13 @@
 
 import { useTheme } from 'next-themes';
 import { useTranslations } from 'next-intl';
-import { DesktopIcon, MoonIcon, SunIcon } from '@phosphor-icons/react';
+import { MoonIcon, SunIcon } from '@phosphor-icons/react';
 import { Icon } from '@/components/ui/icon';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 
 const THEMES = [
   { value: 'light', icon: SunIcon },
   { value: 'dark', icon: MoonIcon },
-  { value: 'system', icon: DesktopIcon },
 ] as const;
 
 type Theme = (typeof THEMES)[number]['value'];
@@ -17,8 +16,9 @@ type Theme = (typeof THEMES)[number]['value'];
 /** `compact` shows icons only, for menus. Needs the browser: do not render it on the server. */
 export function ThemeSwitch({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('ui.theme');
-  const { theme, setTheme } = useTheme();
-  const current = (theme ?? 'light') as Theme;
+  // The resolved one: a browser may still remember "same as device" from before
+  const { resolvedTheme, setTheme } = useTheme();
+  const current: Theme = resolvedTheme === 'dark' ? 'dark' : 'light';
 
   return (
     <SegmentedControl<Theme>

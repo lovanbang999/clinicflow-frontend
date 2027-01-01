@@ -48,7 +48,7 @@ function CloseButton() {
   return (
     <DialogPrimitive.Close
       aria-label={t('close')}
-      className="focus-ring absolute top-4 right-4 grid size-9 place-items-center rounded-full bg-fill text-muted-ink transition-colors hover:bg-fill-strong max-sm:size-11"
+      className="focus-ring absolute top-4 right-4 grid size-9 place-items-center rounded-lg bg-fill text-muted-ink transition-colors hover:bg-fill-strong max-sm:size-11"
     >
       <XIcon size={18} aria-hidden />
     </DialogPrimitive.Close>

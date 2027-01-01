@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { answerWith } from '../fixtures/answers';
 import { openPatientScreen, patientDay } from '../fixtures/patient-day';
+import recorded from '../fixtures/patient-day.json';
 import { signInAs, signInAsPatient } from '../fixtures/signed-in';
 
 const time = /^\d\d:\d\d$/;
@@ -63,6 +64,16 @@ test('a request for services warns about symptoms and is sent after both agreeme
     hasDiabetes: false,
     serviceIds: [expect.any(String)],
   });
+});
+
+test('a package from the first page arrives with all of its services chosen', async ({ page }) => {
+  const names = [/Đường huyết/, /Siêu âm ổ bụng/];
+  const ids = names.map(
+    (name) => recorded.answers['/me/booking-options'].services.find((each) => name.test(each.name))!.id,
+  );
+  await openPatientScreen(page, `/services?${ids.map((id) => `serviceId=${id}`).join('&')}`);
+  for (const name of names) await expect(page.getByRole('checkbox', { name })).toBeChecked();
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(names.length);
 });
 
 test('an appointment is cancelled only with a reason', async ({ page }) => {

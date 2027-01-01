@@ -72,7 +72,7 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-dvh bg-canvas p-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <div className="relative overflow-hidden rounded-[28px] max-lg:hidden">
+      <div className="relative overflow-hidden rounded-3xl max-lg:hidden">
         <Image src="/images/patient/kham.jpg" alt="" fill priority sizes="(min-width: 1024px) 50vw, 1px" className="object-cover" />
       </div>
       <div className="flex flex-col px-3 sm:px-8">

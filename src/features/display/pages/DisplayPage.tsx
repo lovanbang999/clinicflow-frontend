@@ -144,7 +144,7 @@ function Board({ accessKey }: { accessKey: string }) {
         </p>
       )}
       <div className="grid flex-1 auto-rows-fr gap-4 p-6 sm:grid-cols-2 xl:grid-cols-[repeat(auto-fit,minmax(min(100%,24rem),1fr))] xl:px-10">
-        {!board && !isLost && <Skeleton className="min-h-80 rounded-[28px]" />}
+        {!board && !isLost && <Skeleton className="min-h-80 rounded-3xl" />}
         {board?.rooms.map((room) => (
           <Room key={room.id} room={room} />
         ))}
@@ -161,7 +161,7 @@ function Board({ accessKey }: { accessKey: string }) {
 function Room({ room: { name, current, next, waiting, missed } }: { room: QueueRoom }) {
   const t = useTranslations('display');
   return (
-    <section className="flex min-w-0 flex-col rounded-[28px] bg-card p-6">
+    <section className="flex min-w-0 flex-col rounded-3xl bg-card p-6">
       <h2 className="text-[24px] font-semibold tracking-[-0.02em]">{name}</h2>
       <div aria-live="polite" className="mt-4 rounded-2xl bg-soft px-5 py-6 text-center text-primary">
         <p className="text-[17px] font-medium">{t('now')}</p>

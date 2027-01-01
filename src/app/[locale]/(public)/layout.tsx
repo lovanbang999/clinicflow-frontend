@@ -19,10 +19,10 @@ export default async function PublicLayout({ children, params }: PublicLayoutPro
   ]);
   return (
     <ScopedMessages scope="public">
-      <div className="flex min-h-dvh flex-col bg-canvas">
+      <div className="flex min-h-dvh flex-col bg-surface dark:bg-canvas">
         <a
           href="#main"
-          className="focus-ring sr-only z-50 rounded-full bg-card px-4.5 py-2.5 font-medium focus:not-sr-only focus:absolute focus:top-2 focus:left-4"
+          className="focus-ring sr-only z-50 rounded-lg bg-card px-4.5 py-2.5 font-medium focus:not-sr-only focus:absolute focus:top-2 focus:left-4"
         >
           {t('skip')}
         </a>

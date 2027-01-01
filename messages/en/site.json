@@ -7,8 +7,7 @@
     "signIn": "Sign in",
     "mine": "My page",
     "skip": "Skip to main content",
-    "theme": "Switch light or dark",
-    "close": "Close the menu"
+    "theme": "Switch light or dark"
   },
   "footer": {
     "patients": "Patients",
@@ -44,64 +43,73 @@
   },
   "home": {
     "title": "A calmer way <calm>to see a doctor</calm>",
-    "subtitle": "Pick your doctor and time, and know the price before you come.",
+    "subtitle": "Pick your doctor, choose your time, and know the exact price before you walk through the door.",
+    "openToday": "Open today · {from} to {to}",
+    "closedToday": "Closed today",
+    "pillTitle": "General outpatient clinic",
+    "pillSubtitle": "{count, plural, one {# specialty} other {# specialties}}",
     "photo": "A doctor listening to a patient describe their symptoms",
     "visit": {
-      "title": "One visit, six steps",
-      "text": "Your phone shows the next step and which room to go to.",
+      "title": "One visit, six clear steps",
+      "text": "Your phone shows the next step and room at every stage, with no guesswork.",
       "steps": {
         "RECEPTION": {
           "title": "Check in",
-          "text": "Show your booking code and get a queue number."
+          "text": "Show your booking code and receive your queue number."
         },
         "CASHIER": {
           "title": "Pay the visit fee",
-          "text": "Cash, bank transfer or card."
+          "text": "Cash, bank transfer QR, or card."
         },
         "VITALS": {
           "title": "Vital signs",
-          "text": "Pulse, blood pressure, temperature, allergies."
+          "text": "Pulse, blood pressure, temperature, and allergy check."
         },
         "DOCTOR": {
           "title": "See the doctor",
-          "text": "An examination, an explanation and your questions."
+          "text": "A thorough exam, a clear explanation, and time for questions."
         },
         "LAB": {
           "title": "Have tests",
-          "text": "Only if needed. You see the price and agree first."
+          "text": "Only when needed. You review the price and agree first."
         },
         "PHARMACY": {
           "title": "Collect medicine",
-          "text": "Buy it here or take the prescription elsewhere."
+          "text": "Pick up at our pharmacy or take your prescription elsewhere."
         }
       }
     },
     "tests": {
       "title": "Tests you can book ahead",
       "all": "See the full price list",
+      "badge": "Suggested package",
       "several": "Choose several at once",
-      "severalText": "A doctor checks each one before it is done."
+      "severalText": "A doctor checks each one before it is done.",
+      "text": "Choose a basic check-up package or individual tests, with fasting notes shown upfront.",
+      "checkup": "Basic health check"
     },
     "doctors": {
       "title": "Our doctors",
-      "all": "See everyone who practises here",
+      "all": "See all doctors",
       "free": "Free {time}, {day}"
     },
     "after": {
       "title": "Look back at any visit",
-      "text": "Each visit is kept in your record, ready to read on your phone.",
+      "text": "Every visit stays organised in your record, ready to read on your phone whenever you need it.",
       "results": "Results with an explanation",
-      "resultsText": "The doctor writes what each result means for you.",
+      "resultsText": "Your doctor writes what the results mean for you in plain language.",
       "medicines": "Prescriptions and dose times",
-      "medicinesText": "What to take, when, and how many days are left.",
+      "medicinesText": "What to take, when to take it, and how many days remain.",
       "family": "Records for the whole family",
-      "familyText": "Keep track for your children and parents.",
+      "familyText": "Keep track of visits and results for your children and parents.",
       "open": "Open my records",
       "phoneVisit": "A past visit shown on a phone",
       "phoneMedicines": "Current medicines shown on a phone"
     },
+    "clinicSubtitle": "Book online in advance or walk in during opening hours.",
     "questions": {
       "title": "Common questions",
+      "subtitle": "Practical answers patients ask before their first visit.",
       "list": {
         "insurance": {
           "question": "Do you accept public health insurance?",

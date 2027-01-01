@@ -35,7 +35,7 @@ export function AboutPage({ clinic, doctors }: { clinic: PublicClinic | null; do
     <SubPage>
       <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12">
         <PageTitle title={t('title')}>{t('subtitle')}</PageTitle>
-        <FrontDesk isFirst className="aspect-5/4 rounded-[28px]" />
+        <FrontDesk isFirst className="aspect-5/4 rounded-3xl" />
       </div>
 
       <Section title={t('how')}>

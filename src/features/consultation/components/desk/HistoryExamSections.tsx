@@ -89,7 +89,7 @@ export function ExamFields(props: DraftSectionProps) {
                 key={organ}
                 type="button"
                 onClick={() => setOpened([...opened, organ])}
-                className="focus-ring h-9 rounded-full bg-fill px-3.5 text-sm font-medium hover:bg-fill-strong"
+                className="focus-ring h-9 rounded-lg bg-fill px-3.5 text-sm font-medium hover:bg-fill-strong"
               >
                 {t(`organs.${organ}`)}
               </button>

@@ -22,7 +22,7 @@ export function Toaster() {
           background: 'var(--card)',
           color: 'var(--foreground)',
           border: 0,
-          borderRadius: 20,
+          borderRadius: 12,
           boxShadow: 'var(--elevation-float)',
           fontFamily: 'inherit',
           fontSize: 15,

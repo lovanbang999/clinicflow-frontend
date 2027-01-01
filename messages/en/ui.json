@@ -21,8 +21,7 @@
   "theme": {
     "label": "Appearance",
     "light": "Light",
-    "dark": "Dark",
-    "system": "Same as device"
+    "dark": "Dark"
   },
   "money": {
     "unit": "dong"
@@ -43,6 +42,7 @@
     "description": "Try again. If it keeps happening, reload the page."
   },
   "menu": {
+    "title": "Menu",
     "open": "Open the menu",
     "main": "Main menu",
     "account": "Account"

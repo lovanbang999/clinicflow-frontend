@@ -41,7 +41,7 @@ export default function ServicesPage() {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 pb-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className="sticky top-22 h-[min(34rem,calc(100dvh-7rem))] self-start overflow-hidden rounded-[28px] max-lg:hidden">
+      <div className="sticky top-22 h-[min(34rem,calc(100dvh-7rem))] self-start overflow-hidden rounded-3xl max-lg:hidden">
         <Image
           src="/images/patient/huyet-ap.jpg"
           alt=""
@@ -70,9 +70,9 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
   const [step, setStep] = useState(0);
   const [search, setSearch] = useState('');
   const [version, setVersion] = useState(0);
-  const asked = useSearchParams().get('serviceId');
+  const asked = useSearchParams().getAll('serviceId');
   const [form, set] = useForm({
-    serviceIds: options.services.filter(({ id }) => id === asked).map(({ id }) => id),
+    serviceIds: options.services.filter(({ id }) => asked.includes(id)).map(({ id }) => id),
     personId: who ?? known.find(({ isSelf }) => isSelf)?.id ?? '',
     symptoms: '' as Answer,
     pregnant: '' as Answer,

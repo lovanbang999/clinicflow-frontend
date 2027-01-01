@@ -47,7 +47,7 @@ export function StationTile({ station, count, hint, isLate, className, ...props 
       )}
       {...props}
     >
-      <span className={cn('grid size-9 place-items-center rounded-[11px] text-white', colour)}>
+      <span className={cn('grid size-9 place-items-center rounded-lg text-white', colour)}>
         <Icon icon={icon} active size={20} />
       </span>
       <span

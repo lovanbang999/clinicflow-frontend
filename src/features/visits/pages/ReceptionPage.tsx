@@ -343,7 +343,7 @@ export default function ReceptionPage() {
             className="min-w-56 flex-1 sm:max-w-xs"
           />
           <Select value={doctorId} onValueChange={setDoctorId}>
-            <SelectTrigger aria-label={tCare('pickDoctor')} className="w-52 rounded-full">
+            <SelectTrigger aria-label={tCare('pickDoctor')} className="w-52">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

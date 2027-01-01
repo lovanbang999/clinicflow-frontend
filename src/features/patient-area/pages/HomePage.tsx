@@ -39,7 +39,7 @@ import { shortName } from '../utils/person';
 export default function HomePage() {
   const home = useBoard(meApi.home);
   return (
-    <DataState {...home} onRetry={home.reload} loading={<Skeleton className="h-80 rounded-[28px]" />}>
+    <DataState {...home} onRetry={home.reload} loading={<Skeleton className="h-80 rounded-3xl" />}>
       {(data) => <Home home={data} />}
     </DataState>
   );
@@ -161,7 +161,7 @@ function Hero({ home: { people, upcoming } }: { home: HomeData }) {
   const [nearest] = upcoming;
   const me = people.find(({ isSelf }) => isSelf);
   return (
-    <section className="grid overflow-hidden rounded-[28px] bg-deep text-on-deep md:grid-cols-[minmax(0,1fr)_42%]">
+    <section className="grid overflow-hidden rounded-3xl bg-deep text-on-deep md:grid-cols-[minmax(0,1fr)_42%]">
       <div className="flex flex-col justify-center gap-3 p-6 md:p-10">
         <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] md:text-[38px]">
           {t('hello', { name: shortName(me?.fullName ?? '') })}

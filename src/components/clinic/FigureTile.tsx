@@ -21,7 +21,7 @@ interface FigureTileProps {
 export function FigureTile({ label, value, icon, colour, hint }: FigureTileProps) {
   return (
     <div className="grid content-start gap-0.5 rounded-2xl bg-card px-5 py-4 shadow-card print:shadow-none">
-      <span className={cn('mb-2 grid size-9 place-items-center rounded-[11px] text-white print:hidden', COLOURS[colour])}>
+      <span className={cn('mb-2 grid size-9 place-items-center rounded-lg text-white print:hidden', COLOURS[colour])}>
         <Icon icon={icon} active size={20} />
       </span>
       <span className="text-[24px] leading-tight font-bold tracking-[-0.03em] tabular-nums">{value}</span>

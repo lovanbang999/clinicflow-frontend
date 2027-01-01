@@ -51,7 +51,7 @@ export function DiagnosisSection({ draft: { form, set }, gaps, canEdit }: Diagno
         {others.length > 0 && (
           <ul className="flex flex-wrap gap-2">
             {others.map(({ code, name }) => (
-              <li key={code} className="flex items-center gap-1 rounded-full bg-fill py-1 pr-1 pl-3.5">
+              <li key={code} className="flex items-center gap-1 rounded-lg bg-fill py-1 pr-1 pl-3.5">
                 {code} {name}
                 {canEdit && (
                   <Button
