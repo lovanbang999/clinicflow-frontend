@@ -19,6 +19,7 @@ import { Crumb } from '../components/Crumb';
 import { CARD, PageTitle, Section, SubPage } from '../components/layout';
 import { PriceRow } from '../components/PriceRow';
 import { usePreparation } from '../hooks/usePreparation';
+import { servicesLink } from '../utils/links';
 
 const OTHERS = 3;
 
@@ -99,7 +100,7 @@ export function ServicePage({ service, services }: { service: PublicService; ser
           </dl>
           <Button asChild size="lg" className="w-full">
             {service.bookableOnline ? (
-              <Link href={`/patient/services?serviceId=${service.id}`}>{t('book')}</Link>
+              <Link href={servicesLink([service.id])}>{t('book')}</Link>
             ) : (
               <Link href="/patient/book">{t('visit')}</Link>
             )}

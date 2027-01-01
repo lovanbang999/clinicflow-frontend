@@ -127,7 +127,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                 <CalendarDotsIcon className="h-3.5 w-3.5 text-muted-foreground" />
                 {tEmr('history.timeline.booking')}
               </div>
-              <div className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+              <div className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-sm">
                 {visit.booking ? formatDate(visit.booking.bookingDate) : tEmr('history.timeline.walkIn')}
               </div>
             </div>
@@ -152,7 +152,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                     <UserCircleIcon className="h-3.5 w-3.5 text-muted-foreground" />
                     {tEmr('history.timeline.checkIn')}
                   </div>
-                  <div className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                  <div className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-sm">
                     {formatDateTime(visit.visit?.arrivedAt ?? visit.createdAt)}
                   </div>
                 </div>
@@ -167,7 +167,7 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                     <ClipboardTextIcon className="h-3.5 w-3.5 text-muted-foreground" />
                     {tEmr('history.timeline.symptoms')}
                   </div>
-                  <div className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                  <div className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-sm">
                     {formatDateTime(symptomsTime)}
                   </div>
                 </div>

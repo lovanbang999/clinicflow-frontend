@@ -1,9 +1,9 @@
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { phoneLink } from '@/features/public-site/utils/links';
 import { Link } from '@/i18n/navigation';
 import type { PublicClinic } from '@/lib/api/public-data';
 import { BRAND_NAME } from '@/lib/seo/site';
+import { LogoMark } from './LogoMark';
 
 const LINK = 'focus-ring inline-block rounded-md py-1.5 hover:text-primary hover:underline md:py-0.5';
 
@@ -33,10 +33,10 @@ export function PublicFooter({ clinic }: { clinic: PublicClinic | null }) {
 
   return (
     <footer className="border-t border-input text-muted-foreground print:hidden">
-      <div className="mx-auto grid max-w-[1080px] grid-cols-2 gap-x-7 gap-y-6 px-4 pt-8 pb-10 md:grid-cols-[1.5fr_1fr_1fr] md:px-6">
+      <div className="mx-auto grid max-w-[1160px] grid-cols-2 gap-x-7 gap-y-6 px-4 pt-8 pb-10 md:grid-cols-[1.5fr_1fr_1fr] md:px-6">
         <div className="max-md:col-span-2">
           <p className="mb-2.5 flex items-center gap-2.5 font-semibold text-foreground">
-            <Image src="/logo.svg" alt="" width={32} height={32} />
+            <LogoMark />
             {BRAND_NAME}
           </p>
           {clinic && (

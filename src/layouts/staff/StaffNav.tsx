@@ -56,7 +56,7 @@ export function StaffNav({ user, isCollapsed = false, onNavigate }: StaffNavProp
                   aria-label={isCollapsed ? label : undefined}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'focus-ring flex min-h-10 items-center gap-[11px] rounded-[13px] font-medium transition-colors max-md:min-h-11',
+                    'focus-ring flex min-h-10 items-center gap-[11px] rounded-lg font-medium transition-colors max-md:min-h-11',
                     isCollapsed ? 'justify-center' : 'px-3',
                     isActive
                       ? 'bg-primary text-primary-foreground'

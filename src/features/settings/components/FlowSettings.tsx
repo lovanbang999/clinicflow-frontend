@@ -22,7 +22,7 @@ function Route({ steps, isLoop }: { steps: string[]; isLoop?: boolean }) {
         <Fragment key={step}>
           <li
             className={cn(
-              'rounded-full px-3.5 py-2 text-sm font-semibold',
+              'rounded-lg px-3.5 py-2 text-sm font-semibold',
               isLoop ? 'bg-muted' : 'bg-accent text-accent-foreground',
             )}
           >

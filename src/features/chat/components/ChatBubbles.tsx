@@ -17,7 +17,7 @@ export function ChatBubble({ message, phone }: { message: ChatMessage; phone?: s
   const { role, kind, content, times } = message;
   if (role === 'USER') {
     return (
-      <p className="max-w-[90%] self-end rounded-[20px] rounded-br-md bg-soft px-4 py-2.5 wrap-anywhere whitespace-pre-line md:max-w-[78%]">
+      <p className="max-w-[90%] self-end rounded-2xl rounded-br-xs bg-soft px-4 py-2.5 wrap-anywhere whitespace-pre-line md:max-w-[78%]">
         {content}
       </p>
     );

@@ -39,7 +39,7 @@ export function PatientPortalHeader({ user, hasAssistant }: { user: User; hasAss
                 href={page.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'focus-ring flex items-center gap-2 rounded-full px-3.5 py-2 font-medium whitespace-nowrap transition-colors',
+                  'focus-ring flex items-center gap-2 rounded-lg px-3.5 py-2 font-medium whitespace-nowrap transition-colors',
                   isActive
                     ? 'bg-card font-semibold text-primary shadow-thumb'
                     : 'text-muted-ink hover:bg-fill hover:text-foreground',

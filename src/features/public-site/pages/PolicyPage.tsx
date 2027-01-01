@@ -26,7 +26,7 @@ export function PolicyPage({ policy, texts }: { policy: Policy; texts: AppMessag
               key={key}
               href={path}
               aria-current={key === policy ? 'page' : undefined}
-              className="focus-ring flex min-h-11 shrink-0 items-center rounded-full px-3.5 font-medium text-muted-ink transition-colors hover:bg-fill aria-[current]:bg-card aria-[current]:font-semibold aria-[current]:text-primary aria-[current]:shadow-thumb"
+              className="focus-ring flex min-h-11 shrink-0 items-center rounded-lg px-3.5 font-medium text-muted-ink transition-colors hover:bg-fill aria-[current]:bg-card aria-[current]:font-semibold aria-[current]:text-primary aria-[current]:shadow-thumb"
             >
               {texts[key].short}
             </Link>

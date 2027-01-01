@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { CaretRightIcon } from '@phosphor-icons/react/ssr';
+import { CaretRightIcon, ClockIcon, MapPinIcon, PhoneIcon, StethoscopeIcon } from '@phosphor-icons/react/ssr';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Link } from '@/i18n/navigation';
@@ -13,7 +13,8 @@ import { BookingBar } from '../components/BookingBar';
 import { ClinicHours, EmergencyNotice } from '../components/Clinic';
 import { DoctorCard } from '../components/DoctorCard';
 import { HowVisit } from '../components/HowVisit';
-import { CARD, H2, Section, WIDTH } from '../components/layout';
+import { H2_HOME, Section, WIDTH } from '../components/layout';
+import { isOpenOn } from '../utils/hours';
 import { phoneLink } from '../utils/links';
 
 const QUESTIONS = ['insurance', 'change', 'tests', 'family', 'bring'] as const;
@@ -30,33 +31,49 @@ export function HomePage({ clinic, services, doctors }: HomePageProps) {
   const t = useTranslations('site.home');
   const tBar = useTranslations('site.bar');
   const free = doctors?.filter(({ nextFree }) => nextFree) ?? [];
+  const specialties = new Set(doctors?.flatMap((doctor) => doctor.specialties));
 
   return (
-    <div className={cn(WIDTH, 'grid grid-cols-[minmax(0,1fr)] gap-14 pt-3.5 pb-12 md:gap-20 md:pt-5 md:pb-22')}>
-      <div>
-        <section className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[28px] bg-deep text-on-deep motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-3 md:min-h-114 md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
-          <div className="self-center px-5.5 pt-6 pb-19 md:px-10 md:pt-11 md:pb-24">
-            <h1 className="text-[36px] font-bold leading-[1.12] tracking-[-0.045em] max-[360px]:text-[32px] md:text-[34px] lg:text-[50px]">
-              {t.rich('title', { calm: (words) => <span className="inline-block">{words}</span> })}
+    <div className={cn(WIDTH, 'grid grid-cols-[minmax(0,1fr)] gap-16 pt-4 pb-14 md:gap-24 md:pt-8 md:pb-24')}>
+      <div className="grid gap-6 md:gap-7">
+        <section className="grid grid-cols-[minmax(0,1fr)] items-center gap-7 md:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] md:gap-10">
+          <div className="grid gap-4.5 motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-3">
+            <OpenToday clinic={clinic} />
+            <h1 className="text-[38px] font-bold leading-[1.08] tracking-[-0.045em] text-foreground max-[360px]:text-[32px] md:text-[46px] lg:text-[56px]">
+              {t.rich('title', {
+                calm: (words) => <span className="block text-primary">{words}</span>,
+              })}
             </h1>
-            <p className="mt-2.5 max-w-[30ch] text-[16px] text-on-deep/85 md:mt-4 md:text-[18px]">{t('subtitle')}</p>
+            <p className="max-w-[38ch] text-[16px] leading-[1.58] text-muted-ink md:text-[18px]">{t('subtitle')}</p>
           </div>
-          <div className="relative h-58 max-md:order-first md:h-auto">
+          <div className="relative aspect-5/4 overflow-hidden rounded-3xl bg-muted ring-1 ring-border/70 shadow-card motion-safe:animate-in motion-safe:duration-700 motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-3">
             <Image
               src="/images/patient/kham.jpg"
               alt={t('photo')}
               fill
               priority
-              sizes="(min-width: 768px) 560px, 100vw"
-              className="object-cover object-[46%_25%]"
+              sizes="(min-width: 768px) 540px, 100vw"
+              className="object-cover object-[44%_22%]"
             />
+            <div className="absolute right-3 bottom-3 left-3 flex items-center gap-3 rounded-lg border border-border/80 bg-card/90 px-4 py-2.5 backdrop-blur-md shadow-card sm:right-auto sm:bottom-4.5 sm:left-4.5">
+              <Icon icon={StethoscopeIcon} size={20} className="shrink-0 text-primary" />
+              <div>
+                <b className="block text-sm leading-tight font-semibold text-foreground">{t('pillTitle')}</b>
+                {specialties.size > 0 && (
+                  <span className="block text-[13px] leading-snug text-muted-foreground">
+                    {t('pillSubtitle', { count: specialties.size })}
+                  </span>
+                )}
+              </div>
+            </div>
           </div>
         </section>
-        <div className="relative z-10 mx-3 -mt-13 motion-safe:animate-in motion-safe:duration-700 motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-3 md:mx-6">
+
+        <div className="relative z-10 motion-safe:animate-in motion-safe:duration-700 motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-3">
           {doctors?.length ? (
             <BookingBar doctors={doctors} />
           ) : (
-            <div className="flex rounded-3xl bg-card p-3 shadow-float dark:bg-surface">
+            <div className="flex rounded-3xl border border-border bg-card p-2.5 shadow-card dark:bg-surface">
               <Button asChild size="lg" className="flex-1">
                 <Link href="/patient/book">{tBar('book')}</Link>
               </Button>
@@ -70,8 +87,8 @@ export function HomePage({ clinic, services, doctors }: HomePageProps) {
       {!!services?.length && <BookableTests services={services} />}
 
       {free.length > 0 && (
-        <Section title={t('doctors.title')} link={{ href: '/doctors', label: t('doctors.all') }}>
-          <ul className="grid grid-cols-[minmax(0,1fr)] gap-3.5 sm:grid-cols-3 lg:gap-5">
+        <Section title={t('doctors.title')} link={{ href: '/doctors', label: t('doctors.all') }} isHome>
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3 lg:gap-5">
             {free.slice(0, DOCTORS).map((doctor) => (
               <DoctorCard key={doctor.id} doctor={doctor} />
             ))}
@@ -83,10 +100,15 @@ export function HomePage({ clinic, services, doctors }: HomePageProps) {
 
       <section>
         {clinic && (
-          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-9">
-            <FrontDesk className="aspect-16/10" />
-            <div>
-              <h2 className={cn(H2, 'mb-4.5')}>{clinic.name}</h2>
+          <div className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-3xl border border-border bg-card md:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
+            <FrontDesk className="h-full min-h-60 rounded-none max-md:aspect-16/10" />
+            <div className="grid content-center gap-6 px-6 py-7 md:px-10 md:py-9">
+              <div>
+                <h2 className="text-[23px] font-bold leading-[1.22] tracking-[-0.03em] text-balance md:text-[26px]">
+                  {clinic.name}
+                </h2>
+                <p className="mt-1.5 text-[15px] text-muted-ink">{t('clinicSubtitle')}</p>
+              </div>
               <ClinicFacts clinic={clinic} />
             </div>
           </div>
@@ -94,23 +116,51 @@ export function HomePage({ clinic, services, doctors }: HomePageProps) {
         <EmergencyNotice />
       </section>
 
-      <Section id="questions" title={t('questions.title')}>
-        <div className={cn(CARD, 'overflow-hidden')}>
+      <section
+        id="questions"
+        className="scroll-mt-22 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10"
+      >
+        <div className="lg:sticky lg:top-24">
+          <h2 className={H2_HOME}>{t('questions.title')}</h2>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted-ink">{t('questions.subtitle')}</p>
+        </div>
+        <div className="overflow-hidden rounded-3xl border border-border bg-card">
           {QUESTIONS.map((key) => (
             <details key={key} name="questions" className="group border-border not-first:border-t">
-              <summary className="focus-ring flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 px-5 py-2.5 text-[16px] font-semibold -outline-offset-3 hover:bg-surface [&::-webkit-details-marker]:hidden">
+              <summary className="focus-ring flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-[15.5px] font-semibold -outline-offset-3 transition-colors hover:bg-surface md:px-6 [&::-webkit-details-marker]:hidden">
                 {t(`questions.list.${key}.question`)}
                 <Icon
                   icon={CaretRightIcon}
-                  size={18}
-                  className="text-muted-foreground transition-transform group-open:rotate-90"
+                  size={17}
+                  className="shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-90 group-open:text-primary"
                 />
               </summary>
-              <p className="max-w-[70ch] px-5 pb-5 text-muted-ink">{t(`questions.list.${key}.answer`)}</p>
+              <p className="max-w-[66ch] px-5 pb-5 text-[15px] leading-[1.62] text-muted-ink md:px-6">
+                {t(`questions.list.${key}.answer`)}
+              </p>
             </details>
           ))}
         </div>
-      </Section>
+      </section>
+    </div>
+  );
+}
+
+/** Says nothing when the opening hours are not known. */
+function OpenToday({ clinic }: { clinic: PublicClinic | null }) {
+  const t = useTranslations('site.home');
+  if (!clinic?.openDays?.length || !clinic.openTime || !clinic.closeTime) return null;
+  const isOpen = isOpenOn(clinic.openDays);
+  return (
+    <div className="inline-flex w-fit items-center gap-2 rounded-lg border border-border bg-card py-1.5 pr-3.5 pl-2.5 text-[13px] font-semibold text-muted-ink">
+      <span
+        className={cn(
+          'size-2 rounded-full ring-3',
+          isOpen ? 'bg-done ring-done-soft' : 'bg-muted-foreground ring-muted',
+        )}
+        aria-hidden="true"
+      />
+      {isOpen ? t('openToday', { from: clinic.openTime, to: clinic.closeTime }) : t('closedToday')}
     </div>
   );
 }
@@ -133,27 +183,39 @@ export function FrontDesk({ className, isFirst }: { className?: string; isFirst?
 function ClinicFacts({ clinic }: { clinic: PublicClinic }) {
   const t = useTranslations('site.clinic');
   return (
-    <dl className="grid grid-cols-[104px_minmax(0,1fr)] gap-x-3 gap-y-2.5 [&>dt]:text-muted-foreground">
+    <ul className="grid gap-4">
       {clinic.address && (
-        <>
-          <dt>{t('address')}</dt>
-          <dd>{clinic.address}</dd>
-        </>
+        <li className="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-x-3.5 gap-y-0.5">
+          <span className="row-span-2 grid size-9 place-items-center rounded-lg bg-surface text-primary">
+            <Icon icon={MapPinIcon} size={18} />
+          </span>
+          <span className="text-[13px] text-muted-foreground">{t('address')}</span>
+          <span className="font-semibold text-foreground">{clinic.address}</span>
+        </li>
       )}
-      <dt>{t('hours')}</dt>
-      <dd>
-        <ClinicHours clinic={clinic} />
-      </dd>
+      <li className="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-x-3.5 gap-y-0.5">
+        <span className="row-span-2 grid size-9 place-items-center rounded-lg bg-surface text-primary">
+          <Icon icon={ClockIcon} size={18} />
+        </span>
+        <span className="text-[13px] text-muted-foreground">{t('hours')}</span>
+        <span className="font-semibold text-foreground">
+          <ClinicHours clinic={clinic} />
+        </span>
+      </li>
       {clinic.phone && (
-        <>
-          <dt>{t('phone')}</dt>
-          <dd>
-            <a href={phoneLink(clinic.phone)} className="focus-ring rounded-md text-primary hover:underline">
-              {clinic.phone}
-            </a>
-          </dd>
-        </>
+        <li className="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-x-3.5 gap-y-0.5">
+          <span className="row-span-2 grid size-9 place-items-center rounded-lg bg-surface text-primary">
+            <Icon icon={PhoneIcon} size={18} />
+          </span>
+          <span className="text-[13px] text-muted-foreground">{t('phone')}</span>
+          <a
+            href={phoneLink(clinic.phone)}
+            className="focus-ring w-fit rounded-md font-semibold text-primary hover:underline"
+          >
+            {clinic.phone}
+          </a>
+        </li>
       )}
-    </dl>
+    </ul>
   );
 }

@@ -30,8 +30,8 @@ export function ClinicHours({ clinic }: { clinic: PublicClinic }) {
 export function EmergencyNotice() {
   const t = useTranslations('site.clinic');
   return (
-    <div className="mt-5 flex items-center gap-3.5 rounded-2xl bg-destructive-soft px-5 py-4 text-destructive max-sm:items-start">
-      <Icon icon={WarningCircleIcon} active size={26} />
+    <div className="mt-4 flex items-center gap-3.5 rounded-3xl border border-destructive/20 bg-destructive-soft px-5 py-4 text-[14.5px] text-destructive max-sm:items-start">
+      <Icon icon={WarningCircleIcon} active size={22} className="shrink-0" />
       <p>
         <b className="font-semibold">{t('emergency')}.</b> {t('emergencyText')}
       </p>

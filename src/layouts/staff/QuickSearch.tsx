@@ -79,7 +79,7 @@ export function QuickSearch({ user, onDone, className }: { user: User; onDone?: 
         }}
       />
       {query === '' && (
-        <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-full bg-fill px-2 font-sans text-xs text-muted-ink max-md:hidden">
+        <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-sm bg-fill px-2 font-sans text-xs text-muted-ink max-md:hidden">
           {t('quickSearch.shortcut')}
         </kbd>
       )}

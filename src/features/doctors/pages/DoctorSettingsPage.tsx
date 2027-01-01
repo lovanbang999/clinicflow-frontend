@@ -136,7 +136,7 @@ export default function DoctorSettingsPage() {
             {specialties.length > 0 && (
               <div className="flex gap-1.5 mt-2 flex-wrap">
                 {specialties.map((sp) => (
-                  <span key={sp} className="text-xs bg-soft text-primary border border-primary/25 px-2 py-0.5 rounded-full cursor-default">
+                  <span key={sp} className="text-xs bg-soft text-primary border border-primary/25 px-2 py-0.5 rounded-sm cursor-default">
                     {sp}
                   </span>
                 ))}

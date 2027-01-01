@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 /** A label with words in it. Colour alone never carries the meaning. */
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium leading-[21px] [&_svg]:-ml-0.5 [&_svg]:size-[15px] [&_svg]:shrink-0",
+  "inline-flex items-center gap-1 whitespace-nowrap rounded-sm px-2 py-0.5 text-xs font-medium leading-[21px] [&_svg]:-ml-0.5 [&_svg]:size-[15px] [&_svg]:shrink-0",
   {
     variants: {
       variant: {

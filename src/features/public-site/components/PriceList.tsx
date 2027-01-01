@@ -68,7 +68,7 @@ export function PriceList({ services, doctors }: PriceListProps) {
             type="button"
             aria-pressed={each === group}
             onClick={() => setGroup(each)}
-            className="focus-ring flex min-h-11 shrink-0 items-center justify-between gap-2.5 rounded-full px-3.5 py-1 text-left font-medium text-muted-ink transition-colors hover:bg-fill aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-primary aria-pressed:shadow-thumb"
+            className="focus-ring flex min-h-11 shrink-0 items-center justify-between gap-2.5 rounded-lg px-3.5 py-1 text-left font-medium text-muted-ink transition-colors hover:bg-fill aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-primary aria-pressed:shadow-thumb"
           >
             {each ? t(`group.${each}`) : t('all')}
             <span className="text-sm font-normal">

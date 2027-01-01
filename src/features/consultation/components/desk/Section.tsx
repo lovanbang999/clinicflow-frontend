@@ -55,7 +55,7 @@ export function Contents({ label, items }: { label: string; items: { id: Section
             <button
               type="button"
               onClick={() => jumpTo(id)}
-              className="focus-ring h-9 rounded-full bg-fill px-3.5 text-sm font-medium whitespace-nowrap hover:bg-fill-strong"
+              className="focus-ring h-9 rounded-lg bg-fill px-3.5 text-sm font-medium whitespace-nowrap hover:bg-fill-strong"
             >
               {title}
             </button>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { groupOf, type WorkingDay } from '@/features/public-site/api/site';
-import { hoursLines } from '@/features/public-site/utils/hours';
+import { hoursLines, isOpenOn } from '@/features/public-site/utils/hours';
 import { bookingLink, phoneLink } from '@/features/public-site/utils/links';
 
 const day = (dayOfWeek: WorkingDay['dayOfWeek'], startTime = '08:00', endTime = '17:00') => ({
@@ -41,4 +41,16 @@ it('groups the price list', () => {
   expect(groupOf(category('LAB'))).toBe('lab');
   expect(groupOf(category('SPECIALIST'))).toBe('consultation');
   expect(groupOf({ ...(category('LAB') as object), isProcedure: true } as never)).toBe('procedure');
+});
+
+describe('isOpenOn', () => {
+  const monToSat = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'] as const;
+
+  it.each([
+    ['2027-01-02T05:00:00Z', true], // Saturday noon in Vietnam
+    ['2027-01-02T18:00:00Z', false], // Already Sunday there, still Saturday in UTC
+    ['2027-01-03T18:00:00Z', true], // Already Monday there
+  ])('looks at the day in Vietnam: %s', (now, isOpen) => {
+    expect(isOpenOn(monToSat, new Date(now))).toBe(isOpen);
+  });
 });

@@ -54,12 +54,12 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
     <div
       role="group"
       aria-label={t('label')}
-      className="grid grid-cols-2 gap-2 rounded-3xl bg-card p-3 shadow-float lg:grid-cols-[1.75fr_1fr_.85fr_auto] dark:bg-surface"
+      className="grid grid-cols-2 gap-2 rounded-3xl border border-border bg-card p-2.5 shadow-card lg:grid-cols-[1.65fr_1fr_.85fr_auto] lg:gap-0 lg:p-2 dark:bg-surface"
     >
       <Segment
         icon={StethoscopeIcon}
         label={t('doctor')}
-        value={`${doctor.specialties[0] ? `${specialtyName(doctor.specialties[0])}, ` : ''}${format.money(doctor.fee)}`}
+        value={`${doctor.specialties[0] ? `${specialtyName(doctor.specialties[0])} · ` : ''}${format.money(doctor.fee)}`}
         className="max-lg:col-span-2"
         contentClassName="w-[min(430px,calc(100vw-2rem))]"
       >
@@ -91,6 +91,7 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
         icon={CalendarBlankIcon}
         label={t('day')}
         value={date ? `${format.weekday(date)}, ${format.dayMonth(date)}` : t('full')}
+        divider
         contentClassName="w-[min(460px,calc(100vw-2rem))]"
       >
         {(close) => (
@@ -108,7 +109,7 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
                 }}
                 className={cn(OPTION, 'min-h-14 px-1 py-1.5')}
               >
-                <span className="block text-xs font-medium">{format.weekday(day)}</span>
+                <span className="block text-[13px] font-medium">{format.weekday(day)}</span>
                 {format.dayMonth(day)}
               </button>
             ))}
@@ -119,6 +120,7 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
         icon={ClockIcon}
         label={t('time')}
         value={startTime || (isLoading && date ? '...' : t('full'))}
+        divider
         contentClassName="w-[min(380px,calc(100vw-2rem))]"
         align="end"
       >
@@ -153,7 +155,7 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
           )
         }
       </Segment>
-      <Button asChild size="lg" className="h-auto min-h-13 px-7.5 max-lg:col-span-2 lg:min-h-16">
+      <Button asChild size="lg" className="h-auto min-h-13 rounded-lg px-7 max-lg:col-span-2 lg:ml-2 lg:min-h-15.5">
         <Link
           href={bookingLink(doctorId, startTime ? { date, startTime } : null)}
           aria-label={startTime ? `${t('book')}: ${startTime}, ${format.longDate(date)}` : undefined}
@@ -169,30 +171,42 @@ interface SegmentProps {
   icon: Glyph;
   label: string;
   value: string;
+  divider?: boolean;
   className?: string;
   contentClassName: string;
   align?: 'start' | 'end';
   children: (close: () => void) => React.ReactNode;
 }
 
-function Segment({ icon, label, value, className, contentClassName, align = 'start', children }: SegmentProps) {
+function Segment({
+  icon,
+  label,
+  value,
+  divider,
+  className,
+  contentClassName,
+  align = 'start',
+  children,
+}: SegmentProps) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger
         className={cn(
-          'focus-ring group flex min-h-16 min-w-0 items-center gap-3 rounded-xl bg-field px-3.5 text-left transition-colors hover:bg-soft data-[state=open]:bg-soft',
+          'focus-ring group relative flex min-h-15.5 min-w-0 items-center gap-3 rounded-lg bg-field px-4 text-left transition-colors hover:bg-surface data-[state=open]:bg-surface lg:bg-transparent lg:hover:bg-surface dark:lg:hover:bg-muted dark:lg:data-[state=open]:bg-muted',
+          divider &&
+            'lg:before:absolute lg:before:top-3.5 lg:before:bottom-3.5 lg:before:left-0 lg:before:w-px lg:before:bg-border',
           className,
         )}
       >
-        <Icon icon={icon} size={22} active={isOpen} className="text-primary max-sm:hidden" />
+        <Icon icon={icon} size={20} active={isOpen} className="text-primary max-sm:hidden" />
         <span className="min-w-0 flex-1">
-          <span className="block text-sm text-muted-foreground">{label}</span>
-          <span className="block truncate text-[16px] font-semibold tracking-[-0.018em]">{value}</span>
+          <span className="block text-[13px] text-muted-foreground">{label}</span>
+          <span className="block truncate text-[15px] font-semibold tracking-[-0.015em] text-foreground">{value}</span>
         </span>
         <Icon
           icon={CaretDownIcon}
-          size={15}
+          size={14}
           className="text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
         />
       </PopoverTrigger>
@@ -202,7 +216,7 @@ function Segment({ icon, label, value, className, contentClassName, align = 'sta
         collisionPadding={16}
         aria-label={label}
         className={cn(
-          'custom-scrollbar max-h-[min(26rem,var(--radix-popover-content-available-height))] overflow-y-auto rounded-3xl p-2',
+          'custom-scrollbar max-h-[min(26rem,var(--radix-popover-content-available-height))] overflow-y-auto rounded-3xl border border-border p-2',
           contentClassName,
         )}
       >
