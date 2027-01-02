@@ -1,12 +1,13 @@
 import { CaretRightIcon } from '@phosphor-icons/react/ssr';
 import { Icon } from '@/components/ui/icon';
+import { SURFACE_CLASS } from '@/components/ui/card';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 /** The width of every public page. */
 export const WIDTH = 'mx-auto w-full max-w-[1160px] px-4 md:px-6';
 
-export const CARD = 'rounded-2xl bg-card shadow-card';
+export const CARD = SURFACE_CLASS;
 
 export const H2 = 'text-[23px] font-bold leading-tight tracking-[-0.032em] text-balance md:text-[26px]';
 

@@ -11,6 +11,7 @@ import {
 } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import { OptionButton } from '@/components/ui/option-button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { schedulesApi } from '@/features/schedules/api/schedules';
 import { useApiData } from '@/hooks/useApiData';
@@ -23,9 +24,6 @@ import type { TimeSlot } from '@/types';
 import type { BookingDoctor } from '../api/site';
 import { bookingLink } from '../utils/links';
 import { DoctorFigure } from './DoctorFigure';
-
-const OPTION =
-  'focus-ring rounded-xl font-semibold transition-colors enabled:hover:bg-muted disabled:font-normal disabled:text-muted-foreground disabled:line-through aria-pressed:bg-primary aria-pressed:text-primary-foreground enabled:aria-pressed:hover:bg-primary';
 
 /** Starts with the first free time, so one press is enough to book. */
 export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
@@ -65,17 +63,16 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
       >
         {(close) =>
           doctors.map((each) => (
-            <button
+            <OptionButton
               key={each.id}
-              type="button"
-              aria-pressed={each.id === doctorId}
+              selected={each.id === doctorId}
               disabled={!each.nextFree}
               onClick={() => {
                 setDoctorId(each.id);
                 setChosen(each.nextFree);
                 close();
               }}
-              className={cn(OPTION, 'flex w-full items-center gap-3 py-2 pr-4 pl-2 text-left')}
+              className="flex w-full items-center gap-3 py-2 pr-4 pl-2 text-left"
             >
               <DoctorFigure doctor={each} sizes="46px" className="size-11.5 shrink-0 rounded-full" />
               <span className="min-w-0 flex-1">
@@ -83,7 +80,7 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
                 <span className="block text-sm font-normal">{doctorName(each.fullName)}</span>
               </span>
               <span className="text-sm">{each.nextFree ? format.money(each.fee) : t('full')}</span>
-            </button>
+            </OptionButton>
           ))
         }
       </Segment>
@@ -97,21 +94,20 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
         {(close) => (
           <div className="grid grid-cols-4 gap-1 sm:grid-cols-7">
             {doctor.days.map(({ date: day, isOpen }) => (
-              <button
+              <OptionButton
                 key={day}
-                type="button"
-                aria-pressed={day === date}
+                size="day"
+                selected={day === date}
                 aria-label={format.longDate(day)}
                 disabled={!isOpen}
                 onClick={() => {
                   setChosen({ date: day, startTime: '' });
                   close();
                 }}
-                className={cn(OPTION, 'min-h-14 px-1 py-1.5')}
               >
                 <span className="block text-[13px] font-medium">{format.weekday(day)}</span>
                 {format.dayMonth(day)}
-              </button>
+              </OptionButton>
             ))}
           </div>
         )}
@@ -137,19 +133,18 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
           ) : (
             <div className="grid grid-cols-4 gap-1">
               {data.map(({ time, available }) => (
-                <button
+                <OptionButton
                   key={time}
-                  type="button"
-                  aria-pressed={time === startTime}
+                  size="slot"
+                  selected={time === startTime}
                   disabled={!available}
                   onClick={() => {
                     setChosen({ date, startTime: time });
                     close();
                   }}
-                  className={cn(OPTION, 'min-h-11.5')}
                 >
                   {time}
-                </button>
+                </OptionButton>
               ))}
             </div>
           )

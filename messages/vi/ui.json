@@ -32,11 +32,6 @@
     "year": "Năm",
     "invalid": "Ngày sinh không đúng."
   },
-  "notFound": {
-    "title": "Không tìm thấy trang",
-    "description": "Địa chỉ này không có hoặc đã được đổi.",
-    "home": "Về trang đầu"
-  },
   "crash": {
     "title": "Trang này gặp lỗi",
     "description": "Thử lại. Nếu vẫn lỗi, hãy tải lại trang."

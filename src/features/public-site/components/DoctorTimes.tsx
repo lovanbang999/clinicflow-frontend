@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { InlineError } from '@/components/ui/inline-error';
+import { OptionButton } from '@/components/ui/option-button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { schedulesApi } from '@/features/schedules/api/schedules';
 import { useApiData } from '@/hooks/useApiData';
@@ -39,17 +40,17 @@ export function DoctorTimes({ doctor }: { doctor: Pick<BookingDoctor, 'id' | 'da
           <p className="mt-3.5 mb-2 text-sm text-muted-ink">{t('freeTimes')}</p>
           <div role="group" aria-label={t('day')} className="grid grid-cols-3 gap-1.5">
             {days.map(({ date: day }) => (
-              <button
+              <OptionButton
                 key={day}
-                type="button"
-                aria-pressed={day === date}
+                variant="soft"
+                selected={day === date}
                 aria-label={format.longDate(day)}
                 onClick={() => setDate(day)}
-                className="focus-ring rounded-xl px-1 py-2 font-semibold transition-colors hover:bg-fill aria-pressed:bg-soft aria-pressed:text-primary"
+                className="px-1 py-2"
               >
                 <span className="block text-sm font-medium">{format.weekday(day)}</span>
                 {format.dayMonth(day)}
-              </button>
+              </OptionButton>
             ))}
           </div>
         </>

@@ -106,6 +106,25 @@ test('consultations and unknown addresses have no page', async ({ page }) => {
   }
 });
 
+test('an unknown address says so and leads to real pages', async ({ page }) => {
+  for (const [path, title, home] of [
+    ['/vi/khong-co-trang-nay', 'Không tìm thấy trang', 'Về trang đầu'],
+    ['/en/doctors/nothing', 'Page not found', 'Go to the home page'],
+    ['/en/patient/nothing-here', 'Page not found', 'Go to the home page'],
+  ]) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await expect(page).toHaveTitle(new RegExp(title));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page.getByRole('link', { name: home })).toBeVisible();
+  }
+  await page
+    .getByRole('main')
+    .getByRole('link', { name: /^Services/ })
+    .click();
+  await expect(page).toHaveURL(/\/en\/services$/);
+});
+
 test('everyone who practises is named with a licence number', async ({ page }) => {
   await open(page, '/en/doctors');
   const people = recorded.en['/public/practitioners'];

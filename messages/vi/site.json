@@ -23,6 +23,16 @@
     "license": "Giấy phép hoạt động {number}.",
     "sample": "Mọi tên người, giá và số giấy phép trên trang này là dữ liệu mẫu. Đừng nhập thông tin sức khỏe thật."
   },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Địa chỉ này không có hoặc đã được đổi. Hãy kiểm tra lại đường dẫn bạn vừa mở.",
+    "home": "Về trang đầu",
+    "places": "Các trang hay được xem",
+    "services": "Giá khám, xét nghiệm và cách chuẩn bị",
+    "doctors": "Chuyên khoa, phí khám và giờ còn trống",
+    "questions": "Đặt lịch, hủy lịch và chi phí",
+    "contact": "Địa chỉ, số điện thoại và giờ mở cửa"
+  },
   "meta": {
     "home": "Đặt lịch khám, xem giá và giờ trống của từng bác sĩ trước khi đến phòng khám.",
     "services": "Giá khám, xét nghiệm, chẩn đoán hình ảnh và thủ thuật, kèm cách chuẩn bị.",

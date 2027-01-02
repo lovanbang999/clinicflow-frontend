@@ -51,8 +51,7 @@ export function StepEmail({
     try {
       await onSubmitApi(email);
       onSuccess();
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (_) {
+    } catch {
       // error toast already shown by useAuth
     }
   };

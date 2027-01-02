@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params;
   const [t, services] = await Promise.all([getTranslations({ locale, namespace: 'site' }), loadServices(locale)]);
   const service = services?.find((each) => each.id === id);
-  if (!service) return { title: t('nav.services') };
+  if (!service) return { title: t(services ? 'notFound.title' : 'nav.services') };
   const price = createFormats(locale).money(service.price);
   return createPageMetadata({
     locale,
