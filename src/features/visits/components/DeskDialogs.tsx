@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { CheckField, ChoiceField, SelectField, TextField } from '@/components/clinic/fields';
-import { Notice } from '@/components/clinic/Notice';
+import { FormDialog } from '@/components/core/FormDialog';
+import { CheckField, ChoiceField, SelectField, TextField } from '@/components/core/fields';
+import { Notice } from '@/components/core/Notice';
 import { appointmentsApi, type Appointment } from '@/features/appointments/api/appointments';
 import { useDoctorOptions } from '@/features/doctors/hooks/useDoctorOptions';
 import { visitsApi } from '@/features/visits/api/visits';
@@ -53,9 +53,15 @@ export function LeaveDialog({ visit, onClose, onDone }: VisitDialogProps) {
         })
       }
     >
-      {!!visit.dueAmount && <Notice tone="warn" title={t('owes', { amount: format.money(visit.dueAmount) })} />}
+      {!!visit.dueAmount && (
+        <Notice tone="warn" title={t('owes', { amount: format.money(visit.dueAmount) })} />
+      )}
       <Notice
-        title={visit.refundAmount ? t('refund', { amount: format.money(visit.refundAmount) }) : t('refundLater')}
+        title={
+          visit.refundAmount
+            ? t('refund', { amount: format.money(visit.refundAmount) })
+            : t('refundLater')
+        }
       />
       <TextField label={t('reason')} value={reason} onValueChange={setReason} maxLength={500} />
     </FormDialog>
@@ -116,7 +122,9 @@ export function ReferDialog({ visit, onClose, onDone }: VisitDialogProps) {
     agreed: false,
   });
   const { run, isBusy } = useAction();
-  const involved = visit.doctors.filter(({ status }) => status !== 'CANCELLED').map(({ doctorId }) => doctorId);
+  const involved = visit.doctors
+    .filter(({ status }) => status !== 'CANCELLED')
+    .map(({ doctorId }) => doctorId);
 
   const blocked = () => {
     if (!form.doctorId) return tCare('chooseDoctor');
@@ -172,12 +180,21 @@ export function ReferDialog({ visit, onClose, onDone }: VisitDialogProps) {
         options={(['returns', 'takesOver'] as const).map((value) => ({ value, label: t(value) }))}
       />
       <Notice title={t('fee')} />
-      <CheckField label={t('agreed')} checked={form.agreed} onCheckedChange={(agreed) => set({ agreed })} />
+      <CheckField
+        label={t('agreed')}
+        checked={form.agreed}
+        onCheckedChange={(agreed) => set({ agreed })}
+      />
     </FormDialog>
   );
 }
 
-export function DropReferralDialog({ visit, invited, onClose, onDone }: VisitDialogProps & { invited: VisitDoctor }) {
+export function DropReferralDialog({
+  visit,
+  invited,
+  onClose,
+  onDone,
+}: VisitDialogProps & { invited: VisitDoctor }) {
   const t = useTranslations('reception.refer');
   const doctorName = useDoctorName();
   const { run, isBusy } = useAction();

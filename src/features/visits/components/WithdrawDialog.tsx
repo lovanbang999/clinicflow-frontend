@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { SelectField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { SelectField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import type { VisitDetail } from '@/types';
@@ -34,7 +34,8 @@ export function WithdrawDialog({ order, onClose, onDone }: WithdrawDialogProps) 
       isBusy={isBusy}
       blocked={!reason && tCare('required')}
       onSubmit={() =>
-        reason && run(() => visitsApi.declineOrder(order.id, t(reason)), { done: t('done'), then: onDone })
+        reason &&
+        run(() => visitsApi.declineOrder(order.id, t(reason)), { done: t('done'), then: onDone })
       }
     >
       <SelectField

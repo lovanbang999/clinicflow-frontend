@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'next-intl';
 import { PhoneIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { bookingLink, phoneLink } from '@/features/public-site/utils/links';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
@@ -60,7 +60,13 @@ function Times({ times }: { times: OfferedTime[] }) {
 }
 
 /** What the clinic itself says, never a model: call somebody. */
-function FixedAnswer({ kind, phone }: { kind: 'HEALTH' | 'DANGER' | 'UNAVAILABLE'; phone?: string }) {
+function FixedAnswer({
+  kind,
+  phone,
+}: {
+  kind: 'HEALTH' | 'DANGER' | 'UNAVAILABLE';
+  phone?: string;
+}) {
   const t = useTranslations('chat.fixed');
   const isDanger = kind === 'DANGER';
   const number = isDanger ? EMERGENCY : phone;
@@ -72,18 +78,17 @@ function FixedAnswer({ kind, phone }: { kind: 'HEALTH' | 'DANGER' | 'UNAVAILABLE
         isDanger ? 'bg-destructive-soft' : 'bg-warn-soft',
       )}
     >
-      <h2 className={cn('mb-1 text-[16px] font-semibold', isDanger ? 'text-destructive' : 'text-warn')}>
+      <h2
+        className={cn(
+          'mb-1 text-[16px] font-semibold',
+          isDanger ? 'text-destructive' : 'text-warn',
+        )}
+      >
         {t(`${kind}.title`)}
       </h2>
       <p>{t(`${kind}.text`)}</p>
       {number && (
-        <Button
-          asChild
-          className={cn(
-            'mt-3.5 min-h-11.5 text-card',
-            isDanger ? 'bg-destructive hover:bg-destructive/90' : 'bg-warn hover:bg-warn/90',
-          )}
-        >
+        <Button asChild variant={isDanger ? 'danger' : 'warn'} className="mt-3.5">
           <a href={phoneLink(number)}>
             <Icon icon={PhoneIcon} active />
             {t('call', { phone: number })}

@@ -3,19 +3,20 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { askedPage } from '@/components/clinic/askedPage';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Notice } from '@/components/clinic/Notice';
+import { CountTabs } from '@/components/core/CountTabs';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Notice } from '@/components/core/Notice';
 import { AllergyBadge } from '@/components/clinic/PatientBanner';
 import { allergiesOf, Person } from '@/components/clinic/Person';
-import { SidePanel } from '@/components/clinic/SidePanel';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
+import { SidePanel } from '@/components/core/SidePanel';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { SearchBox } from '@/components/ui/search-box';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { SearchBox } from '@/components/core/SearchBox';
 import { boardsApi } from '@/features/visits/api/boards';
 import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
@@ -39,7 +40,9 @@ type Dialog =
 const isWaiting = ({ prescription }: PharmacyVisit) =>
   prescription.dispenseStatus === 'WAITING' || prescription.dispenseStatus === 'READY';
 const nameOf = ({ genericName, concentration }: StockedMedicine) =>
-  concentration && !genericName.includes(concentration) ? `${genericName} ${concentration}` : genericName;
+  concentration && !genericName.includes(concentration)
+    ? `${genericName} ${concentration}`
+    : genericName;
 
 function PharmacyPage({ asked: askedVisit }: { asked: string | null }) {
   const t = useTranslations('dispensary');
@@ -53,7 +56,10 @@ function PharmacyPage({ asked: askedVisit }: { asked: string | null }) {
   const [batchId, setBatchId] = useState<string | null>(null);
   const [asked, setAsked] = useState(askedVisit);
   const board = useBoard(async () => {
-    const [visits, stock] = await Promise.all([boardsApi.pharmacy(), mayStock ? stockApi.list() : []]);
+    const [visits, stock] = await Promise.all([
+      boardsApi.pharmacy(),
+      mayStock ? stockApi.list() : [],
+    ]);
     return { visits, stock };
   }, [mayStock]);
   const reload = () => void board.reload();
@@ -68,14 +74,21 @@ function PharmacyPage({ asked: askedVisit }: { asked: string | null }) {
 
   const visits = board.data?.visits ?? [];
   const stock = board.data?.stock ?? [];
-  const batches: BatchRow[] = stock.flatMap((medicine) => medicine.batches.map((batch) => ({ ...batch, medicine })));
+  const batches: BatchRow[] = stock.flatMap((medicine) =>
+    medicine.batches.map((batch) => ({ ...batch, medicine })),
+  );
   const waiting = visits.filter(isWaiting);
   const done = visits.filter((visit) => !isWaiting(visit));
   const shownStock = stock.filter((medicine) =>
     matchesText([medicine.genericName, medicine.brandName, medicine.code].join(' '), query),
   );
   const shownBatches = batches
-    .filter((batch) => matchesText([batch.lot, batch.medicine.genericName, batch.medicine.brandName].join(' '), query))
+    .filter((batch) =>
+      matchesText(
+        [batch.lot, batch.medicine.genericName, batch.medicine.brandName].join(' '),
+        query,
+      ),
+    )
     .sort(
       (a, b) =>
         Number(b.state === 'HELD') - Number(a.state === 'HELD') ||
@@ -95,7 +108,9 @@ function PharmacyPage({ asked: askedVisit }: { asked: string | null }) {
     );
   const isShort = (visit: PharmacyVisit) =>
     mayStock &&
-    [...wanted(visit)].some(([id, quantity]) => (stock.find((medicine) => medicine.id === id)?.usable ?? 0) < quantity);
+    [...wanted(visit)].some(
+      ([id, quantity]) => (stock.find((medicine) => medicine.id === id)?.usable ?? 0) < quantity,
+    );
 
   const visitColumns: Column<PharmacyVisit>[] = [
     {
@@ -131,12 +146,17 @@ function PharmacyPage({ asked: askedVisit }: { asked: string | null }) {
       key: 'state',
       header: tCare('columns.status'),
       cell: (visit) => {
-        if (!isWaiting(visit)) return <StatusBadge kind="medicine" status={visit.prescription.dispenseStatus} />;
+        if (!isWaiting(visit))
+          return <StatusBadge kind="medicine" status={visit.prescription.dispenseStatus} />;
         if (isShort(visit)) return <Badge variant="destructive">{t('badges.short')}</Badge>;
         return (
           <span className="flex flex-wrap gap-1.5">
-            <Badge variant={visit.isPaid ? 'done' : 'warn'}>{t(visit.isPaid ? 'badges.paid' : 'badges.unpaid')}</Badge>
-            {visit.prescription.dispenseStatus === 'READY' && <StatusBadge kind="medicine" status="READY" />}
+            <Badge variant={visit.isPaid ? 'done' : 'warn'}>
+              {t(visit.isPaid ? 'badges.paid' : 'badges.unpaid')}
+            </Badge>
+            {visit.prescription.dispenseStatus === 'READY' && (
+              <StatusBadge kind="medicine" status="READY" />
+            )}
           </span>
         );
       },
@@ -274,10 +294,19 @@ function PharmacyPage({ asked: askedVisit }: { asked: string | null }) {
     const label = t(`tabs.${tab}`);
     switch (tab) {
       case 'stock':
-        return shownStock.length ? <ListTable label={label} columns={stockColumns} rows={shownStock} /> : none;
+        return shownStock.length ? (
+          <ListTable label={label} columns={stockColumns} rows={shownStock} />
+        ) : (
+          none
+        );
       case 'batches':
         return shownBatches.length ? (
-          <ListTable label={label} columns={batchColumns} rows={shownBatches} selectedId={batchId} />
+          <ListTable
+            label={label}
+            columns={batchColumns}
+            rows={shownBatches}
+            selectedId={batchId}
+          />
         ) : (
           none
         );
@@ -311,9 +340,16 @@ function PharmacyPage({ asked: askedVisit }: { asked: string | null }) {
             ]}
           >
             {(tab === 'stock' || tab === 'batches') && (
-              <SearchBox label={t('stock.search')} value={query} onValueChange={setQuery} className="sm:max-w-sm" />
+              <SearchBox
+                label={t('stock.search')}
+                value={query}
+                onValueChange={setQuery}
+                className="sm:max-w-sm"
+              />
             )}
-            {tab === 'stock' && lowCount > 0 && <Notice tone="warn" title={t('stock.lowNote', { count: lowCount })} />}
+            {tab === 'stock' && lowCount > 0 && (
+              <Notice tone="warn" title={t('stock.lowNote', { count: lowCount })} />
+            )}
             {tab === 'batches' && heldCount > 0 && (
               <Notice tone="danger" title={t('batch.heldCount', { count: heldCount })} />
             )}
@@ -329,11 +365,15 @@ function PharmacyPage({ asked: askedVisit }: { asked: string | null }) {
         </SidePanel>
       </div>
 
-      {opened && isWaiting(opened) && <DispenseDialog visit={opened} onClose={closeDialog} onDone={finish} />}
+      {opened && isWaiting(opened) && (
+        <DispenseDialog visit={opened} onClose={closeDialog} onDone={finish} />
+      )}
       {dialog?.kind === 'receive' && (
         <ReceiveDialog medicine={dialog.medicine} onClose={closeDialog} onDone={finish} />
       )}
-      {dialog?.kind === 'count' && <CountDialog batch={dialog.batch} onClose={closeDialog} onDone={finish} />}
+      {dialog?.kind === 'count' && (
+        <CountDialog batch={dialog.batch} onClose={closeDialog} onDone={finish} />
+      )}
     </StaffPage>
   );
 }

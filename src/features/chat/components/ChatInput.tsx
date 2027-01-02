@@ -2,9 +2,10 @@
 
 import { useTranslations } from 'next-intl';
 import { ArrowUpIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
-import { InlineError } from '@/components/ui/inline-error';
+import { Textarea } from '@/components/core/Textarea';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
+import { InlineError } from '@/components/core/InlineError';
 
 const MAX_LENGTH = 1000;
 
@@ -30,7 +31,7 @@ export function ChatInput({ value, error, isBusy, onValueChange, onSend, ref }: 
     >
       <InlineError>{error}</InlineError>
       <div className="flex items-end gap-2.5">
-        <textarea
+        <Textarea
           ref={ref}
           rows={1}
           maxLength={MAX_LENGTH}
@@ -44,9 +45,14 @@ export function ChatInput({ value, error, isBusy, onValueChange, onSend, ref }: 
             event.preventDefault();
             onSend();
           }}
-          className="focus-ring custom-scrollbar field-sizing-content max-h-35 min-h-12 min-w-0 flex-1 resize-none rounded-3xl bg-field px-4.5 py-3 placeholder:text-muted-foreground"
+          className="custom-scrollbar field-sizing-content max-h-35 min-h-12 min-w-0 flex-1 resize-none rounded-3xl px-4.5 py-3"
         />
-        <Button size="icon" aria-label={t('send')} disabled={isBusy || !value.trim()} className="size-12">
+        <Button
+          size="icon"
+          aria-label={t('send')}
+          disabled={isBusy || !value.trim()}
+          className="size-12"
+        >
           <Icon icon={ArrowUpIcon} size={21} />
         </Button>
       </div>

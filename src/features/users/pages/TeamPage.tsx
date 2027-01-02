@@ -3,22 +3,23 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { DotsThreeIcon, PlusIcon } from '@phosphor-icons/react';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Avatar } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Avatar } from '@/components/core/Avatar';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/components/core/Icon';
 import { MissingTranslations } from '@/features/catalogue/components/MissingTranslations';
 import { HoursForm } from '@/features/appointments/components/HoursForm';
 import { useAction } from '@/hooks/useAction';
@@ -28,14 +29,22 @@ import { useDoctorName } from '@/hooks/useDoctorName';
 import { STAFF_ROLES } from '@/lib/auth/permissions';
 import { teamApi, type TeamMember } from '../api/team';
 import { StaffDialog, type NewAccount } from '../components/StaffDialog';
-import { TemporaryPasswordDialog, type TemporaryPassword } from '../components/TemporaryPasswordDialog';
+import {
+  TemporaryPasswordDialog,
+  type TemporaryPassword,
+} from '../components/TemporaryPasswordDialog';
 
 type Dialog =
   | { kind: 'form'; member: TeamMember | null }
   | { kind: 'reset' | 'lock'; member: TeamMember }
   | { kind: 'hours'; doctor: { id: string; fullName: string } };
 
-const STATE_TONES = { IN_USE: 'done', NEW: 'warn', PAUSED: 'destructive', LOCKED: 'secondary' } as const;
+const STATE_TONES = {
+  IN_USE: 'done',
+  NEW: 'warn',
+  PAUSED: 'destructive',
+  LOCKED: 'secondary',
+} as const;
 
 /** Everybody who has an account here, what they may do, and whether they can get in. */
 export default function TeamPage() {
@@ -81,8 +90,12 @@ export default function TeamPage() {
         <div className="flex items-center gap-3">
           <Avatar name={member.fullName} />
           <div className="min-w-0">
-            <p className="font-semibold">{member.doctor ? doctorName(member.fullName) : member.fullName}</p>
-            <p className="text-sm break-all text-muted-foreground">{member.username ?? member.email}</p>
+            <p className="font-semibold">
+              {member.doctor ? doctorName(member.fullName) : member.fullName}
+            </p>
+            <p className="text-sm break-all text-muted-foreground">
+              {member.username ?? member.email}
+            </p>
           </div>
         </div>
       ),
@@ -104,7 +117,8 @@ export default function TeamPage() {
       key: 'license',
       header: t('columns.license'),
       className: '@max-2xl:hidden',
-      cell: ({ licenseNumber }) => licenseNumber ?? <span className="text-muted-foreground">{t('noLicense')}</span>,
+      cell: ({ licenseNumber }) =>
+        licenseNumber ?? <span className="text-muted-foreground">{t('noLicense')}</span>,
     },
     {
       key: 'account',
@@ -114,7 +128,9 @@ export default function TeamPage() {
           <Badge variant={STATE_TONES[state]}>{t(`state.${state}`)}</Badge>
           {doctor && isActive && !doctor.hasHours && <Badge variant="warn">{t('noHours')}</Badge>}
           {state === 'LOCKED' && lockReason && (
-            <span className="block w-full text-sm text-muted-foreground">{t('because', { reason: lockReason })}</span>
+            <span className="block w-full text-sm text-muted-foreground">
+              {t('because', { reason: lockReason })}
+            </span>
           )}
         </div>
       ),
@@ -130,7 +146,9 @@ export default function TeamPage() {
             <Button
               size="sm"
               disabled={isBusy}
-              onClick={() => run(() => teamApi.unlock(member.id), { done: t('unlocked'), then: finish })}
+              onClick={() =>
+                run(() => teamApi.unlock(member.id), { done: t('unlocked'), then: finish })
+              }
             >
               {t('unlock')}
             </Button>
@@ -150,7 +168,9 @@ export default function TeamPage() {
               variant="secondary"
               aria-label={`${t('reopen')}: ${member.fullName}`}
               disabled={isBusy}
-              onClick={() => run(() => teamApi.setActive(member.id, true), { done: t('reopened'), then: finish })}
+              onClick={() =>
+                run(() => teamApi.setActive(member.id, true), { done: t('reopened'), then: finish })
+              }
             >
               {t('reopen')}
             </Button>
@@ -158,7 +178,11 @@ export default function TeamPage() {
           {member.isActive && member.id !== ownId && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="icon-sm" variant="ghost" aria-label={t('more', { name: member.fullName })}>
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={t('more', { name: member.fullName })}
+                >
                   <Icon icon={DotsThreeIcon} />
                 </Button>
               </DropdownMenuTrigger>
@@ -168,8 +192,13 @@ export default function TeamPage() {
                     {t('hours')}
                   </DropdownMenuItem>
                 )}
-                <DropdownMenuItem onSelect={() => open({ kind: 'reset', member })}>{t('reset')}</DropdownMenuItem>
-                <DropdownMenuItem variant="destructive" onSelect={() => open({ kind: 'lock', member })}>
+                <DropdownMenuItem onSelect={() => open({ kind: 'reset', member })}>
+                  {t('reset')}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  variant="destructive"
+                  onSelect={() => open({ kind: 'lock', member })}
+                >
                   {t('lock')}
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -230,7 +259,11 @@ export default function TeamPage() {
           onSubmit={() =>
             run(() => teamApi.resetPassword(dialog.member.id), {
               then: (password) => {
-                setIssued({ fullName: dialog.member.fullName, username: dialog.member.username, password });
+                setIssued({
+                  fullName: dialog.member.fullName,
+                  username: dialog.member.username,
+                  password,
+                });
                 finish();
               },
             })
@@ -254,14 +287,29 @@ export default function TeamPage() {
           }
         >
           {dialog.member.patientsWaiting > 0 && (
-            <Notice tone="warn" title={t('lockWaiting', { count: dialog.member.patientsWaiting })} />
+            <Notice
+              tone="warn"
+              title={t('lockWaiting', { count: dialog.member.patientsWaiting })}
+            />
           )}
-          <TextField label={t('lockReason')} value={reason} onValueChange={setReason} maxLength={500} autoFocus />
+          <TextField
+            label={t('lockReason')}
+            value={reason}
+            onValueChange={setReason}
+            maxLength={500}
+            autoFocus
+          />
         </FormDialog>
       )}
       {dialog?.kind === 'hours' && (
         <HoursForm
-          doctor={{ ...dialog.doctor, workingHours: [], doctorProfile: null, offDays: [], breakTimes: [] }}
+          doctor={{
+            ...dialog.doctor,
+            workingHours: [],
+            doctorProfile: null,
+            offDays: [],
+            breakTimes: [],
+          }}
           onClose={close}
           onDone={finish}
         />

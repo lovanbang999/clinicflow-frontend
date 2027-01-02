@@ -9,7 +9,7 @@ import {
   UserIcon,
   WarningCircleIcon,
 } from '@phosphor-icons/react';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/core/Badge';
 import { SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useFormat } from '@/hooks/useFormat';
 import type { PatientHistoryResponse } from '@/features/medical-records/api/medical-records';
@@ -54,12 +54,7 @@ export function PatientDrawerHeader({ patient, profile }: PatientDrawerHeaderPro
               <SheetTitle className="text-3xl leading-tight font-bold tracking-tight text-foreground">
                 {fullName}
               </SheetTitle>
-              <Badge
-                variant="outline"
-                className="h-6 rounded-lg border-primary/25 bg-soft px-2.5 py-0.5 text-xs font-medium text-primary"
-              >
-                {patientCode}
-              </Badge>
+              <Badge>{patientCode}</Badge>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-muted-foreground opacity-80 md:justify-start">
               <span className="flex items-center gap-1.5">

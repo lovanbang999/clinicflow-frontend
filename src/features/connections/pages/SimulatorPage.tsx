@@ -1,12 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { SelectField } from '@/components/clinic/fields';
-import { ListTable } from '@/components/clinic/ListTable';
-import { Panel } from '@/components/clinic/StaffPage';
+import { SelectField } from '@/components/core/fields';
+import { ListTable } from '@/components/core/ListTable';
+import { Panel } from '@/components/core/Panel';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
@@ -39,7 +39,9 @@ export default function SimulatorPage() {
                     value={mode}
                     disabled={isBusy}
                     onValueChange={(next) =>
-                      run(() => connectionsApi.setSimulator(service, next), { then: () => void board.reload() })
+                      run(() => connectionsApi.setSimulator(service, next), {
+                        then: () => void board.reload(),
+                      })
                     }
                     options={MODES.map((value) => ({ value, label: t(`modes.${value}`) }))}
                   />
@@ -58,7 +60,12 @@ export default function SimulatorPage() {
                       header: t('request'),
                       cell: ({ path }) => <span className="break-all">{path}</span>,
                     },
-                    { key: 'status', header: t('answer'), align: 'right', cell: ({ status }) => status },
+                    {
+                      key: 'status',
+                      header: t('answer'),
+                      align: 'right',
+                      cell: ({ status }) => status,
+                    },
                   ]}
                 />
               ) : (

@@ -2,14 +2,23 @@
 
 import { useState } from 'react';
 import { useLocale } from 'next-intl';
-import { SearchBox } from '@/components/ui/search-box';
-import { medicalRecordsApi, type ICD10Record } from '@/features/medical-records/api/medical-records';
+import { SearchBox } from '@/components/core/SearchBox';
+import {
+  medicalRecordsApi,
+  type ICD10Record,
+} from '@/features/medical-records/api/medical-records';
 import { useApiData } from '@/hooks/useApiData';
 import { useDebounce } from '@/hooks/useDebounce';
 import { routing } from '@/i18n/routing';
 
 /** The record keeps the ministry's Vietnamese name, in whatever language the doctor searches. */
-export function DiseasePicker({ label, onPick }: { label: string; onPick: (disease: { code: string; name: string }) => void }) {
+export function DiseasePicker({
+  label,
+  onPick,
+}: {
+  label: string;
+  onPick: (disease: { code: string; name: string }) => void;
+}) {
   const locale = useLocale();
   const [text, setText] = useState('');
   const query = useDebounce(text.trim(), 250);

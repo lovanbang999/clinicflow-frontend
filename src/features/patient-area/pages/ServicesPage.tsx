@@ -4,15 +4,16 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { ArrowLeftIcon } from '@phosphor-icons/react';
-import { CheckField, ChoiceField, TextField } from '@/components/clinic/fields';
+import { BackLink } from '@/components/core/TextLink';
+import { Surface } from '@/components/core/Surface';
+import { ChoiceTile } from '@/components/core/ChoiceTile';
+import { CheckField, ChoiceField, TextField } from '@/components/core/fields';
 import { MoneyRow } from '@/components/clinic/MoneyRow';
-import { Notice } from '@/components/clinic/Notice';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
-import { SearchBox } from '@/components/ui/search-box';
+import { Notice } from '@/components/core/Notice';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { SearchBox } from '@/components/core/SearchBox';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
@@ -23,7 +24,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { withoutAccents } from '@/lib/utils/helpers';
 import { meApi } from '../api/me';
 import type { BookingOptions, FamilyMember } from '../api/types';
-import { CHOICE, DoctorChoice, PersonChoice } from '../components/Choices';
+import { DoctorChoice, PersonChoice } from '../components/Choices';
 import { TimePicker, useHeldTime } from '../components/TimePicker';
 import { useWho } from '../hooks/useWho';
 import { longestFast } from '../utils/bookable';
@@ -51,14 +52,24 @@ export default function ServicesPage() {
           className="object-cover"
         />
       </div>
-      <DataState {...start} onRetry={start.refetch} loading={<Skeleton className="h-140 rounded-2xl" />}>
+      <DataState
+        {...start}
+        onRetry={start.refetch}
+        loading={<Skeleton className="h-140 rounded-2xl" />}
+      >
         {(found) => <ServicesForm {...found} />}
       </DataState>
     </div>
   );
 }
 
-function ServicesForm({ options, people: known }: { options: BookingOptions; people: FamilyMember[] }) {
+function ServicesForm({
+  options,
+  people: known,
+}: {
+  options: BookingOptions;
+  people: FamilyMember[];
+}) {
   const t = useTranslations('portalBooking.services');
   const router = useRouter();
   const format = useFormat();
@@ -97,7 +108,11 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
 
   const isDone = {
     choose: chosen.length > 0,
-    who: !!person && !!form.symptoms && (!asksPregnant || !!form.pregnant) && (!fast || !!form.diabetes),
+    who:
+      !!person &&
+      !!form.symptoms &&
+      (!asksPregnant || !!form.pregnant) &&
+      (!fast || !!form.diabetes),
     time: !!form.startTime,
     review: form.understands && form.agrees,
   };
@@ -150,24 +165,13 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
     >
       <div>
         {step === 0 ? (
-          <Link
-            href="/patient/book"
-            className="focus-ring -ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 font-medium text-muted-ink hover:text-primary"
-          >
-            <Icon icon={ArrowLeftIcon} size={18} />
-            {t('back')}
-          </Link>
+          <BackLink href="/patient/book">{t('back')}</BackLink>
         ) : (
-          <button
-            type="button"
-            onClick={() => goTo(step - 1)}
-            className="focus-ring -ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 font-medium text-muted-ink hover:text-primary"
-          >
-            <Icon icon={ArrowLeftIcon} size={18} />
-            {t('back')}
-          </button>
+          <BackLink onClick={() => goTo(step - 1)}>{t('back')}</BackLink>
         )}
-        <h1 className="text-[28px] font-bold leading-tight tracking-[-0.03em]">{t(`title.${current}`)}</h1>
+        <h1 className="text-[28px] font-bold leading-tight tracking-[-0.03em]">
+          {t(`title.${current}`)}
+        </h1>
         <p className="mt-1 text-muted-foreground" aria-live="polite">
           {t('step', { step: step + 1, count: STEPS.length })}
         </p>
@@ -179,23 +183,27 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
           <SearchBox label={t('search')} value={search} onValueChange={setSearch} />
           <div role="group" aria-label={t('title.choose')} className="grid gap-2">
             {listed.map(({ id, name, description, fastingHours, price }) => (
-              <label key={id} className={`${CHOICE} bg-card shadow-card`}>
-                <input
-                  type="checkbox"
-                  checked={form.serviceIds.includes(id)}
-                  onChange={(event) =>
-                    set({
-                      serviceIds: event.target.checked
-                        ? [...form.serviceIds, id]
-                        : form.serviceIds.filter((known) => known !== id),
-                      ...clearTime(),
-                    })
-                  }
-                  className="size-5 shrink-0 accent-primary"
-                />
+              <ChoiceTile
+                key={id}
+                look="raised"
+                type="checkbox"
+                checked={form.serviceIds.includes(id)}
+                onChange={(event) =>
+                  set({
+                    serviceIds: event.target.checked
+                      ? [...form.serviceIds, id]
+                      : form.serviceIds.filter((known) => known !== id),
+                    ...clearTime(),
+                  })
+                }
+              >
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{name}</span>
-                  {description && <span className="line-clamp-2 text-sm text-muted-foreground">{description}</span>}
+                  {description && (
+                    <span className="line-clamp-2 text-sm text-muted-foreground">
+                      {description}
+                    </span>
+                  )}
                   <span className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                     {fastingHours ? (
                       <Badge variant="warn">{t('fast', { hours: fastingHours })}</Badge>
@@ -205,9 +213,11 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
                     <span className="font-semibold">{format.money(price)}</span>
                   </span>
                 </span>
-              </label>
+              </ChoiceTile>
             ))}
-            {!listed.length && <p className="py-6 text-center text-muted-foreground">{t('noMatch')}</p>}
+            {!listed.length && (
+              <p className="py-6 text-center text-muted-foreground">{t('noMatch')}</p>
+            )}
           </div>
         </div>
       )}
@@ -218,7 +228,9 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
             people={people}
             value={form.personId}
             onPeopleChange={setPeople}
-            onValueChange={(personId) => set({ personId, pregnant: '', diabetes: '', ...clearTime() })}
+            onValueChange={(personId) =>
+              set({ personId, pregnant: '', diabetes: '', ...clearTime() })
+            }
           />
           <ChoiceField
             label={t('symptoms')}
@@ -263,7 +275,9 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
       {current === 'time' && (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
           {isMorningOnly && (
-            <Notice title={t('morning', { time: options.fastingUntil })}>{t('morningText', { hours: fast })}</Notice>
+            <Notice title={t('morning', { time: options.fastingUntil })}>
+              {t('morningText', { hours: fast })}
+            </Notice>
           )}
           <DoctorChoice
             doctors={options.doctors}
@@ -304,7 +318,7 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
 
       {current === 'review' && (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-          <section className="rounded-2xl bg-card p-5 shadow-card">
+          <Surface as="section">
             <p className="font-semibold">{person?.fullName}</p>
             <p className="text-muted-foreground">
               {form.startTime}, {format.longDate(form.date)}
@@ -318,7 +332,7 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
               <MoneyRow isTotal label={t('total')} amount={total} />
             </div>
             <p className="mt-2 text-sm text-muted-foreground">{t('payLater')}</p>
-          </section>
+          </Surface>
           <TextField
             label={t('note')}
             hint={t('noteHint')}
@@ -332,19 +346,29 @@ function ServicesForm({ options, people: known }: { options: BookingOptions; peo
             checked={form.understands}
             onCheckedChange={(understands) => set({ understands })}
           />
-          <CheckField label={t('agrees')} checked={form.agrees} onCheckedChange={(agrees) => set({ agrees })} />
+          <CheckField
+            label={t('agrees')}
+            checked={form.agrees}
+            onCheckedChange={(agrees) => set({ agrees })}
+          />
         </div>
       )}
 
-      <div className="sticky bottom-24 z-10 flex items-center justify-between gap-4 rounded-2xl bg-card px-4 py-3 shadow-float md:bottom-4">
+      <Surface
+        look="floating"
+        padding="none"
+        className="sticky bottom-24 z-10 flex items-center justify-between gap-4 px-4 py-3 md:bottom-4"
+      >
         <p className="min-w-0">
-          <span className="block text-sm text-muted-foreground">{t('count', { count: chosen.length })}</span>
+          <span className="block text-sm text-muted-foreground">
+            {t('count', { count: chosen.length })}
+          </span>
           <span className="block text-[17px] font-bold">{format.money(total)}</span>
         </p>
         <Button type="submit" size="lg" disabled={!isDone[current] || isBusy}>
           {t(current === 'review' ? 'send' : 'next')}
         </Button>
-      </div>
+      </Surface>
     </form>
   );
 }

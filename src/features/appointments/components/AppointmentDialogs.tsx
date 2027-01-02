@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { TextField } from '@/components/clinic/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { TextField } from '@/components/core/fields';
 import { appointmentsApi, type Slot } from '@/features/appointments/api/appointments';
 import { useDoctorOptions } from '@/features/doctors/hooks/useDoctorOptions';
 import { useAction } from '@/hooks/useAction';
@@ -96,7 +96,13 @@ export function CancelDialog({ appointment, onClose, onDone }: AppointmentDialog
         })
       }
     >
-      <TextField label={t('reason')} hint={t('reasonHint')} value={reason} onValueChange={setReason} rows={2} />
+      <TextField
+        label={t('reason')}
+        hint={t('reasonHint')}
+        value={reason}
+        onValueChange={setReason}
+        rows={2}
+      />
     </FormDialog>
   );
 }

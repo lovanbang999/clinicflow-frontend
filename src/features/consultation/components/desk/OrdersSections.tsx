@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
+import { TextField } from '@/components/core/fields';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import { orderWorkApi } from '@/features/visits/api/order-work';
 import { ResultView } from '@/features/visits/components/ResultView';
 import { orderStep } from '@/features/visits/utils/order-step';
@@ -69,9 +69,14 @@ export function TestsSection({ visit, canEdit, onAction }: OrdersProps) {
         <li key={order.id} className="grid gap-3 py-4 first:pt-0 last:pb-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-semibold">{order.serviceName}</h3>
-            <StatusBadge kind="progress" status={orderStep({ ...order, isPaid: isPaid(visit, order) })} />
+            <StatusBadge
+              kind="progress"
+              status={orderStep({ ...order, isPaid: isPaid(visit, order) })}
+            />
           </div>
-          {order.progress === 'NOT_DONE' && <p className="text-sm text-muted-foreground">{notDone(order)}</p>}
+          {order.progress === 'NOT_DONE' && (
+            <p className="text-sm text-muted-foreground">{notDone(order)}</p>
+          )}
           {hasResult(order) && (
             <>
               {/* The box below shows and changes the explanation */}
@@ -116,16 +121,23 @@ export function ProceduresSection({ visit, canEdit, me, onAction }: OrdersProps 
           <li key={order.id} className="grid gap-2 py-4 first:pt-0 last:pb-0">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-semibold">{order.serviceName}</h3>
-              <StatusBadge kind="progress" status={orderStep({ ...order, isPaid: isMine || isPaid(visit, order) })} />
+              <StatusBadge
+                kind="progress"
+                status={orderStep({ ...order, isPaid: isMine || isPaid(visit, order) })}
+              />
             </div>
             {order.orderNote && <p className="text-sm text-muted-foreground">{order.orderNote}</p>}
-            {order.progress === 'NOT_DONE' && <p className="text-sm text-muted-foreground">{notDone(order)}</p>}
+            {order.progress === 'NOT_DONE' && (
+              <p className="text-sm text-muted-foreground">{notDone(order)}</p>
+            )}
             {procedure && (
               <p className="text-sm">
                 {[
                   procedure.note,
                   format.time(procedure.doneAt),
-                  ...procedure.medicines.map(({ name, dose, lot }) => [name, dose, lot].filter(Boolean).join(', ')),
+                  ...procedure.medicines.map(({ name, dose, lot }) =>
+                    [name, dose, lot].filter(Boolean).join(', '),
+                  ),
                 ]
                   .filter(Boolean)
                   .join('. ')}
@@ -149,7 +161,12 @@ export function ProceduresSection({ visit, canEdit, me, onAction }: OrdersProps 
                   </Button>
                 )}
                 {order.progress === 'ORDERED' && (
-                  <Button type="button" size="sm" variant="secondary" onClick={() => onAction('withdraw', order)}>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => onAction('withdraw', order)}
+                  >
                     {tOrders('withdraw')}
                   </Button>
                 )}

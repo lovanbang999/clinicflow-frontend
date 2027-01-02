@@ -47,3 +47,10 @@ it('keeps Vietnamese in the translation files', () =>
       'src/lib/utils/helpers.ts',
     ]),
   ).toEqual([]));
+
+it('draws cards with Surface or Panel', () =>
+  expect(
+    breaking(/^(?=.*\brounded-[23]xl\b)(?=.*\bbg-card\b(?!\/))(?=.*\bshadow-card\b)/).filter(
+      (place) => !/^src\/components\/(ui|core)\//.test(place),
+    ),
+  ).toEqual([]));

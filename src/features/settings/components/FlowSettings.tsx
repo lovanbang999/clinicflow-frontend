@@ -3,14 +3,22 @@
 import { Fragment, useId } from 'react';
 import { useTranslations } from 'next-intl';
 import { CaretRightIcon } from '@phosphor-icons/react';
-import { SelectField } from '@/components/clinic/fields';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Icon } from '@/components/ui/icon';
-import { Switch } from '@/components/ui/switch';
+import { SelectField } from '@/components/core/fields';
+import { Panel } from '@/components/core/Panel';
+import { Icon } from '@/components/core/Icon';
+import { Switch } from '@/components/core/Switch';
 import { cn } from '@/lib/utils';
 import type { FlowConfig } from '@/types';
 
-const SWITCHES = ['payBefore', 'vitals', 'approveResults', 'pharmacy', 'procedures', 'outsideLab', 'assistant'] as const;
+const SWITCHES = [
+  'payBefore',
+  'vitals',
+  'approveResults',
+  'pharmacy',
+  'procedures',
+  'outsideLab',
+  'assistant',
+] as const;
 const FEES = [100, 50, 0];
 const GRACE_DAYS = [0, 3, 7];
 const DISCOUNTS = [0, 10, 20, 50];

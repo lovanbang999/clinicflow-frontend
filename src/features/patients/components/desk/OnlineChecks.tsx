@@ -2,12 +2,12 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { CheckField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { Person } from '@/components/clinic/Person';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
+import { Panel } from '@/components/core/Panel';
+import { Button } from '@/components/core/Button';
 import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
 import { can } from '@/lib/auth/permissions';
@@ -42,7 +42,10 @@ function Checks({ onChanged }: { onChanged: () => void }) {
       <p className="-mt-2 text-muted-foreground">{t('text')}</p>
       <ul className="mt-1 divide-y divide-border">
         {data.links.map((check) => (
-          <li key={check.id} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 py-4 last:pb-0">
+          <li
+            key={check.id}
+            className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 py-4 last:pb-0"
+          >
             <div className="min-w-0 flex-1 basis-72">
               <Person patient={check.relative} code={check.relative.patientCode} />
               <p className="mt-1 text-sm">
@@ -74,7 +77,10 @@ function Checks({ onChanged }: { onChanged: () => void }) {
           </li>
         ))}
         {data.newcomers.map(({ alike, ...person }) => (
-          <li key={person.id} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 py-4 last:pb-0">
+          <li
+            key={person.id}
+            className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 py-4 last:pb-0"
+          >
             <div className="min-w-0 flex-1 basis-72">
               <Person patient={person} code={person.patientCode} />
               <p className="mt-1 text-sm">{t('newcomer', { phone: person.phone ?? '' })}</p>
@@ -85,7 +91,12 @@ function Checks({ onChanged }: { onChanged: () => void }) {
               variant="secondary"
               disabled={isBusy}
               aria-label={t('otherPersonName', { name: person.fullName })}
-              onClick={() => void run(() => patientsDeskApi.phoneChecked(person.id), { done: t('checked'), then: done })}
+              onClick={() =>
+                void run(() => patientsDeskApi.phoneChecked(person.id), {
+                  done: t('checked'),
+                  then: done,
+                })
+              }
             >
               {t('otherPerson')}
             </Button>
@@ -102,7 +113,9 @@ function Alike({ people }: { people: OnlinePerson[] }) {
   if (!people.length) return null;
   return (
     <p className="mt-1 text-sm font-medium text-warn">
-      {t('alike', { list: people.map(({ fullName, patientCode }) => `${fullName} (${patientCode})`).join(', ') })}
+      {t('alike', {
+        list: people.map(({ fullName, patientCode }) => `${fullName} (${patientCode})`).join(', '),
+      })}
     </p>
   );
 }
@@ -114,7 +127,12 @@ interface DecideDialogProps {
   onDone: () => void;
 }
 
-function DecideDialog({ check: { id, relative, holder, mustAgree }, opens, onClose, onDone }: DecideDialogProps) {
+function DecideDialog({
+  check: { id, relative, holder, mustAgree },
+  opens,
+  onClose,
+  onDone,
+}: DecideDialogProps) {
   const t = useTranslations('patientDesk.online');
   const { run, isBusy } = useAction();
   const [text, setText] = useState('');
@@ -138,7 +156,10 @@ function DecideDialog({ check: { id, relative, holder, mustAgree }, opens, onClo
       }
       onSubmit={() =>
         void run(
-          () => (opens ? patientsDeskApi.verifyFamily(id, { note: said, agrees }) : patientsDeskApi.refuseFamily(id, said)),
+          () =>
+            opens
+              ? patientsDeskApi.verifyFamily(id, { note: said, agrees })
+              : patientsDeskApi.refuseFamily(id, said),
           { done: t(opens ? 'verified' : 'refused'), then: onDone },
         )
       }

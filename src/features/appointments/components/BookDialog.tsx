@@ -1,9 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ChoiceField, TextField } from '@/components/clinic/fields';
-import { Notice } from '@/components/clinic/Notice';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ChoiceField, TextField } from '@/components/core/fields';
+import { Notice } from '@/components/core/Notice';
 import { useDoctorOptions } from '@/features/doctors/hooks/useDoctorOptions';
 import { patientsDeskApi, type PatientRow } from '@/features/patients/api/patients-desk';
 import {
@@ -55,9 +55,17 @@ export function BookDialog({ patient = null, start, onClose, onDone }: BookDialo
   };
 
   const book = async () => {
-    const who = form.kind === 'known' && form.patient ? form.patient : await patientsDeskApi.create(toNewPatient(person));
-    if (form.kind === 'new') set({ kind: 'known', patient: { ...who, lastVisit: null, oldCodes: [] } });
-    return appointmentsApi.book({ ...form.slot, patientProfileId: who.id, note: form.reason.trim() });
+    const who =
+      form.kind === 'known' && form.patient
+        ? form.patient
+        : await patientsDeskApi.create(toNewPatient(person));
+    if (form.kind === 'new')
+      set({ kind: 'known', patient: { ...who, lastVisit: null, oldCodes: [] } });
+    return appointmentsApi.book({
+      ...form.slot,
+      patientProfileId: who.id,
+      note: form.reason.trim(),
+    });
   };
 
   return (
@@ -90,9 +98,16 @@ export function BookDialog({ patient = null, start, onClose, onDone }: BookDialo
       ) : (
         <PatientFields form={person} onChange={setPerson} />
       )}
-      <TextField label={t('reason')} value={form.reason} onValueChange={(reason) => set({ reason })} maxLength={500} />
+      <TextField
+        label={t('reason')}
+        value={form.reason}
+        onValueChange={(reason) => set({ reason })}
+        maxLength={500}
+      />
       <SlotPicker value={form.slot} onValueChange={(slot) => set({ slot })} doctors={options} />
-      {fee != null && <p className="text-muted-foreground">{t('fee', { amount: format.money(fee) })}</p>}
+      {fee != null && (
+        <p className="text-muted-foreground">{t('fee', { amount: format.money(fee) })}</p>
+      )}
       <Notice tone="warn" title={t('emergency')} />
     </FormDialog>
   );

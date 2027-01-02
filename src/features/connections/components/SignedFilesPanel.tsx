@@ -1,15 +1,16 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { DownloadSimpleIcon } from '@phosphor-icons/react';
-import { Facts } from '@/components/clinic/Facts';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel } from '@/components/clinic/StaffPage';
+import { FileButton } from '@/components/core/FileButton';
+import { Facts } from '@/components/core/Facts';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
 import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
@@ -29,11 +30,20 @@ interface SignedFilesPanelProps {
 }
 
 /** The signed files of a visit, where its prescription is, and a check of a file somebody brings. */
-export function SignedFilesPanel({ visitId, visitCode, prescription, additions, maySign }: SignedFilesPanelProps) {
+export function SignedFilesPanel({
+  visitId,
+  visitCode,
+  prescription,
+  additions,
+  maySign,
+}: SignedFilesPanelProps) {
   const t = useTranslations('connections');
   const { run, isBusy } = useAction();
   // Signing takes a moment after the doctor has pressed the button
-  const board = useBoard(() => connectionsApi.ofVisit(visitId), [visitId, prescription?.id, additions.length]);
+  const board = useBoard(
+    () => connectionsApi.ofVisit(visitId),
+    [visitId, prescription?.id, additions.length],
+  );
 
   const save = (get: () => Promise<Blob>, name: string) =>
     run(get, { done: t('files.saved'), then: (file) => downloadBlob(file, name) });
@@ -79,7 +89,9 @@ export function SignedFilesPanel({ visitId, visitCode, prescription, additions, 
             <div className="grid gap-3">
               <ul className="divide-y divide-border">
                 {files.map(({ key, kind, name, text, refId, job }) => {
-                  const file = documents.find((one) => one.kind === kind && (!refId || one.refId === refId));
+                  const file = documents.find(
+                    (one) => one.kind === kind && (!refId || one.refId === refId),
+                  );
                   return (
                     <li key={key} className="grid gap-1.5 py-3 first:pt-0">
                       <div className="flex items-center justify-between gap-2">
@@ -91,7 +103,10 @@ export function SignedFilesPanel({ visitId, visitCode, prescription, additions, 
                             disabled={isBusy}
                             aria-label={t('files.downloadLabel', { name })}
                             onClick={() =>
-                              save(() => connectionsApi.signedPdf(visitId, file.id), `${visitCode}-${key}.pdf`)
+                              save(
+                                () => connectionsApi.signedPdf(visitId, file.id),
+                                `${visitCode}-${key}.pdf`,
+                              )
                             }
                           >
                             <Icon icon={DownloadSimpleIcon} size={16} />
@@ -101,10 +116,16 @@ export function SignedFilesPanel({ visitId, visitCode, prescription, additions, 
                           job && <StatusBadge kind="job" status={job.status} />
                         )}
                       </div>
-                      {text && <p className="text-sm wrap-anywhere text-muted-foreground">{text}</p>}
-                      {!job && !file && <p className="text-sm text-muted-foreground">{t('files.before')}</p>}
+                      {text && (
+                        <p className="text-sm wrap-anywhere text-muted-foreground">{text}</p>
+                      )}
+                      {!job && !file && (
+                        <p className="text-sm text-muted-foreground">{t('files.before')}</p>
+                      )}
                       {job && !file && <JobProblem job={job} />}
-                      {job && maySign && <RetryButton job={job} label={name} onDone={board.reload} />}
+                      {job && maySign && (
+                        <RetryButton job={job} label={name} onDone={board.reload} />
+                      )}
                     </li>
                   );
                 })}
@@ -115,7 +136,9 @@ export function SignedFilesPanel({ visitId, visitCode, prescription, additions, 
                       <StatusBadge kind="job" status={sent.status} />
                     </div>
                     <JobProblem job={sent} />
-                    {maySign && <RetryButton job={sent} label={t('files.national')} onDone={board.reload} />}
+                    {maySign && (
+                      <RetryButton job={sent} label={t('files.national')} onDone={board.reload} />
+                    )}
                   </li>
                 )}
                 <li className="flex items-center justify-between gap-2 py-3">
@@ -128,7 +151,9 @@ export function SignedFilesPanel({ visitId, visitCode, prescription, additions, 
                     variant="secondary"
                     disabled={isBusy}
                     aria-label={t('files.downloadLabel', { name: t('files.fhir') })}
-                    onClick={() => save(() => connectionsApi.fhir(visitId), `${visitCode}.fhir.json`)}
+                    onClick={() =>
+                      save(() => connectionsApi.fhir(visitId), `${visitCode}.fhir.json`)
+                    }
                   >
                     <Icon icon={DownloadSimpleIcon} size={16} />
                     FHIR
@@ -152,40 +177,26 @@ function CheckFile() {
   const t = useTranslations('connections.check');
   const format = useFormat();
   const { run, isBusy } = useAction();
-  const input = useRef<HTMLInputElement>(null);
   const [result, setResult] = useState<(CheckedDocument & { file: string }) | null>(null);
   const isGood = result?.isIntact && result.isFromHere;
 
   return (
     <div className="grid gap-3">
-      <input
-        ref={input}
-        type="file"
+      <FileButton
         accept="application/pdf"
-        className="sr-only"
-        tabIndex={-1}
-        aria-label={t('button')}
-        onChange={({ target }) => {
-          const file = target.files?.[0];
-          // The same file may be chosen again
-          target.value = '';
-          setResult(null);
-          if (file) {
-            void run(() => connectionsApi.check(file), {
-              then: (checked) => setResult({ ...checked, file: file.name }),
-            });
-          }
-        }}
-      />
-      <Button
         size="sm"
         variant="secondary"
         className="justify-self-start"
         disabled={isBusy}
-        onClick={() => input.current?.click()}
+        onFiles={([file]) => {
+          setResult(null);
+          void run(() => connectionsApi.check(file), {
+            then: (checked) => setResult({ ...checked, file: file.name }),
+          });
+        }}
       >
         {t('button')}
-      </Button>
+      </FileButton>
       {result && (
         <div role="status">
           <Notice

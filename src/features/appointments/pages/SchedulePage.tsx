@@ -2,16 +2,18 @@
 
 import { Fragment, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CaretLeftIcon, CaretRightIcon, PlusIcon } from '@phosphor-icons/react';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
+import { PlusIcon } from '@phosphor-icons/react';
+import { Stepper } from '@/components/core/Stepper';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Avatar } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
+import { Avatar } from '@/components/core/Avatar';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
 import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
 import { useDoctorName } from '@/hooks/useDoctorName';
@@ -21,7 +23,12 @@ import { can } from '@/lib/auth/permissions';
 import { useAuthStore } from '@/lib/store/authStore';
 import { cn } from '@/lib/utils';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
-import { appointmentsApi, type Appointment, type CalendarDoctor, type DayPart } from '../api/appointments';
+import {
+  appointmentsApi,
+  type Appointment,
+  type CalendarDoctor,
+  type DayPart,
+} from '../api/appointments';
 import { leavesApi, type Leave } from '../api/leaves';
 import { MoveDialog } from '../components/AppointmentDialogs';
 import { HoursForm } from '../components/HoursForm';
@@ -47,10 +54,14 @@ function workIn(doctor: CalendarDoctor, day: string, span: readonly [number, num
     if (rest.from <= from) from = Math.max(from, rest.to);
     if (rest.to >= to) to = Math.min(to, rest.from);
   }
-  return { hours: to > from ? `${clock(from)} - ${clock(to)}` : null, isAway: rests.some(({ why }) => why === 'off') };
+  return {
+    hours: to > from ? `${clock(from)} - ${clock(to)}` : null,
+    isAway: rests.some(({ why }) => why === 'off'),
+  };
 }
 
-const mondayOf = (day: string) => addDays(day, -((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7));
+const mondayOf = (day: string) =>
+  addDays(day, -((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7));
 
 export default function SchedulePage() {
   const t = useTranslations('rota');
@@ -90,7 +101,9 @@ export default function SchedulePage() {
     void coming.reload();
   };
 
-  const doctors = [...(week.data?.doctors ?? [])].sort((a, b) => Number(b.id === user?.id) - Number(a.id === user?.id));
+  const doctors = [...(week.data?.doctors ?? [])].sort(
+    (a, b) => Number(b.id === user?.id) - Number(a.id === user?.id),
+  );
   const toMove = (coming.data?.bookings ?? []).filter((booking) => {
     const doctor = coming.data?.doctors.find(({ id }) => id === booking.doctorId);
     return (
@@ -124,10 +137,16 @@ export default function SchedulePage() {
         key={part}
         className={cn(
           'rounded-xl px-2.5 py-2 text-sm',
-          hours ? 'bg-live-soft text-live' : isAway ? 'bg-warn-soft text-warn' : 'bg-muted text-muted-foreground',
+          hours
+            ? 'bg-live-soft text-live'
+            : isAway
+              ? 'bg-warn-soft text-warn'
+              : 'bg-muted text-muted-foreground',
         )}
       >
-        <span className="block font-semibold whitespace-nowrap">{hours ?? t(isAway ? 'away' : 'notWorking')}</span>
+        <span className="block font-semibold whitespace-nowrap">
+          {hours ?? t(isAway ? 'away' : 'notWorking')}
+        </span>
         <span className="block">
           {t(`part.${part}`)}
           {count > 0 && `, ${t('booked', { count })}`}
@@ -162,10 +181,11 @@ export default function SchedulePage() {
       <Panel
         title={t('week', { from: format.dayMonth(days[0]), to: format.date(days[5]) })}
         actions={
-          <span className="flex items-center gap-1">
-            <Button variant="ghost" size="icon" aria-label={t('previous')} onClick={() => setMonday(addDays(monday, -7))}>
-              <Icon icon={CaretLeftIcon} size={18} />
-            </Button>
+          <Stepper
+            labels={{ previous: t('previous'), next: t('next') }}
+            onPrevious={() => setMonday(addDays(monday, -7))}
+            onNext={() => setMonday(addDays(monday, 7))}
+          >
             <Button
               variant="secondary"
               size="sm"
@@ -174,10 +194,7 @@ export default function SchedulePage() {
             >
               {t('thisWeek')}
             </Button>
-            <Button variant="ghost" size="icon" aria-label={t('next')} onClick={() => setMonday(addDays(monday, 7))}>
-              <Icon icon={CaretRightIcon} size={18} />
-            </Button>
-          </span>
+          </Stepper>
         }
       >
         <DataState {...week} onRetry={week.reload}>
@@ -185,7 +202,13 @@ export default function SchedulePage() {
             <div className="grid gap-x-2 gap-y-3 lg:grid-cols-[210px_repeat(6,minmax(0,1fr))]">
               <span className="max-lg:hidden" />
               {days.map((day) => (
-                <p key={day} className={cn('px-1 text-sm max-lg:hidden', day === today && 'font-semibold text-primary')}>
+                <p
+                  key={day}
+                  className={cn(
+                    'px-1 text-sm max-lg:hidden',
+                    day === today && 'font-semibold text-primary',
+                  )}
+                >
                   {t(`days.${weekdayOf(day)}`)}
                   <span className="block text-base font-semibold">{format.dayMonth(day)}</span>
                 </p>
@@ -193,10 +216,12 @@ export default function SchedulePage() {
               {doctors.map((doctor) => (
                 <Fragment key={doctor.id}>
                   <div className="flex items-start gap-3 border-t border-border pt-3">
-                    <Avatar name={doctor.fullName} className="size-9 text-sm" />
+                    <Avatar name={doctor.fullName} size="sm" />
                     <div className="min-w-0">
                       <h3 className="font-semibold">{doctorName(doctor.fullName)}</h3>
-                      <p className="text-sm text-muted-foreground">{specialty(doctor.doctorProfile?.specialties[0])}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {specialty(doctor.doctorProfile?.specialties[0])}
+                      </p>
                       {isOwner && (
                         <Button
                           variant="link"
@@ -215,7 +240,12 @@ export default function SchedulePage() {
                       key={day}
                       className="grid content-start gap-1.5 border-t border-border pt-3 max-lg:grid-cols-[84px_1fr_1fr] max-lg:items-center max-lg:border-0 max-lg:pt-0"
                     >
-                      <span className={cn('text-sm lg:sr-only', day === today && 'font-semibold text-primary')}>
+                      <span
+                        className={cn(
+                          'text-sm lg:sr-only',
+                          day === today && 'font-semibold text-primary',
+                        )}
+                      >
                         {format.weekday(day)} {format.dayMonth(day)}
                       </span>
                       {PARTS.map((part) => cell(doctor, day, part))}
@@ -235,19 +265,28 @@ export default function SchedulePage() {
               toMove.length ? (
                 <ul className="divide-y divide-border">
                   {toMove.map((booking) => (
-                    <li key={booking.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+                    <li
+                      key={booking.id}
+                      className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                    >
                       <span className="min-w-0">
                         <span className="block font-semibold">
                           {booking.startTime}, {format.date(booking.bookingDate)}
                         </span>
                         <span className="block text-sm text-muted-foreground">
-                          {[isDesk && booking.patientProfile.fullName, isDesk && booking.patientProfile.phone]
+                          {[
+                            isDesk && booking.patientProfile.fullName,
+                            isDesk && booking.patientProfile.phone,
+                          ]
                             .filter(Boolean)
                             .join(', ')}
                         </span>
                       </span>
                       {isDesk ? (
-                        <Button size="sm" onClick={() => setDialog({ kind: 'move', appointment: booking })}>
+                        <Button
+                          size="sm"
+                          onClick={() => setDialog({ kind: 'move', appointment: booking })}
+                        >
                           {t('move')}
                         </Button>
                       ) : (
@@ -269,15 +308,24 @@ export default function SchedulePage() {
               leaves.length ? (
                 <ul className="divide-y divide-border">
                   {leaves.map((leave) => (
-                    <li key={leave.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+                    <li
+                      key={leave.id}
+                      className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                    >
                       <span className="min-w-0">
                         <span className="block font-semibold">
                           {leave.doctorId ? doctorName(leave.doctorName) : t('clinic')}
                         </span>
                         <span className="block text-sm text-muted-foreground">{period(leave)}</span>
-                        {leave.reason && <span className="block text-sm text-muted-foreground">{leave.reason}</span>}
+                        {leave.reason && (
+                          <span className="block text-sm text-muted-foreground">
+                            {leave.reason}
+                          </span>
+                        )}
                         {isOwner && leave.status === 'PENDING' && !!leave.affected && (
-                          <span className="block text-sm text-warn">{t('affected', { count: leave.affected })}</span>
+                          <span className="block text-sm text-warn">
+                            {t('affected', { count: leave.affected })}
+                          </span>
                         )}
                         {leave.refuseReason && (
                           <span className="block text-sm text-muted-foreground">
@@ -301,7 +349,12 @@ export default function SchedulePage() {
                             <Button
                               size="sm"
                               disabled={isBusy}
-                              onClick={() => run(() => leavesApi.approve(leave.id), { done: t('approved'), then: reload })}
+                              onClick={() =>
+                                run(() => leavesApi.approve(leave.id), {
+                                  done: t('approved'),
+                                  then: reload,
+                                })
+                              }
                             >
                               {t('approve')}
                             </Button>
@@ -309,13 +362,17 @@ export default function SchedulePage() {
                         ) : (
                           <>
                             <StatusBadge kind="leave" status={leave.status} />
-                            {((leave.status === 'PENDING' && leave.isOwn) || (leave.status === 'APPROVED' && isOwner)) && (
+                            {((leave.status === 'PENDING' && leave.isOwn) ||
+                              (leave.status === 'APPROVED' && isOwner)) && (
                               <Button
                                 size="sm"
                                 variant="secondary"
                                 disabled={isBusy}
                                 onClick={() =>
-                                  run(() => leavesApi.withdraw(leave.id), { done: t('withdrawn'), then: reload })
+                                  run(() => leavesApi.withdraw(leave.id), {
+                                    done: t('withdrawn'),
+                                    then: reload,
+                                  })
                                 }
                               >
                                 {t(isOwner ? 'drop' : 'withdraw')}
@@ -336,12 +393,23 @@ export default function SchedulePage() {
       </div>
 
       {dialog?.kind === 'leave' && user && (
-        <LeaveForm mayChoose={isOwner} ownId={user.id} doctors={doctors} onClose={closeDialog} onDone={reload} />
+        <LeaveForm
+          mayChoose={isOwner}
+          ownId={user.id}
+          doctors={doctors}
+          onClose={closeDialog}
+          onDone={reload}
+        />
       )}
-      {dialog?.kind === 'hours' && <HoursForm doctor={dialog.doctor} onClose={closeDialog} onDone={reload} />}
+      {dialog?.kind === 'hours' && (
+        <HoursForm doctor={dialog.doctor} onClose={closeDialog} onDone={reload} />
+      )}
       {dialog?.kind === 'move' && (
         <MoveDialog
-          appointment={{ ...dialog.appointment, patientName: dialog.appointment.patientProfile.fullName }}
+          appointment={{
+            ...dialog.appointment,
+            patientName: dialog.appointment.patientProfile.fullName,
+          }}
           onClose={closeDialog}
           onDone={reload}
         />
@@ -365,7 +433,12 @@ export default function SchedulePage() {
             })
           }
         >
-          <TextField label={t('refuseReason')} value={refusal} onValueChange={setRefusal} maxLength={500} />
+          <TextField
+            label={t('refuseReason')}
+            value={refusal}
+            onValueChange={setRefusal}
+            maxLength={500}
+          />
         </FormDialog>
       )}
     </StaffPage>

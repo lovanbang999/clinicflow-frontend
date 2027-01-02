@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
@@ -50,14 +50,19 @@ export function DiscountDialog({ visit, limit, onClose, onDone }: DiscountDialog
           ? t('choose')
           : form.reason === 'OTHER' && form.note.trim().length < 5 && t('noteNeeded')
       }
-      onSubmit={() => run(save, { done: needsOwner ? t('asked') : t('applied', { percent }), then: onDone })}
+      onSubmit={() =>
+        run(save, { done: needsOwner ? t('asked') : t('applied', { percent }), then: onDone })
+      }
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <SelectField
           label={t('percent')}
           value={form.percent}
           onValueChange={(next) => set({ percent: next })}
-          options={LEVELS.map((level) => ({ value: String(level), label: level === 100 ? t('free') : `${level}%` }))}
+          options={LEVELS.map((level) => ({
+            value: String(level),
+            label: level === 100 ? t('free') : `${level}%`,
+          }))}
         />
         <SelectField
           label={t('reason')}
@@ -67,7 +72,12 @@ export function DiscountDialog({ visit, limit, onClose, onDone }: DiscountDialog
         />
       </div>
       {(needsOwner || form.reason === 'OTHER') && (
-        <TextField label={t('note')} value={form.note} onValueChange={(note) => set({ note })} maxLength={500} />
+        <TextField
+          label={t('note')}
+          value={form.note}
+          onValueChange={(note) => set({ note })}
+          maxLength={500}
+        />
       )}
       <p className="text-muted-foreground">
         {percent > 0 &&

@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { ReferenceRange } from '@/components/clinic/ReferenceRange';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/core/Badge';
 import { splitLabFileUrls } from '@/features/lab/api/lab-files';
 import { wordsBeside } from '@/features/lab/utils/result-summary';
 import { useParameterName } from '@/hooks/useParameterName';
@@ -14,7 +14,14 @@ const numberOf = (value: number | string | null | undefined) =>
 
 type Result = Pick<
   VisitOrder,
-  'values' | 'resultText' | 'specialistNote' | 'explanation' | 'isAbnormal' | 'files' | 'resultFileUrl' | 'alert'
+  | 'values'
+  | 'resultText'
+  | 'specialistNote'
+  | 'explanation'
+  | 'isAbnormal'
+  | 'files'
+  | 'resultFileUrl'
+  | 'alert'
 >;
 
 /** What was found: numbers with their range, then words, then pictures. */
@@ -26,7 +33,11 @@ export function ResultView({ order }: { order: Result }) {
 
   return (
     <div className="grid gap-2">
-      {order.alert && <p className="font-medium text-destructive">{t('critical', { finding: order.alert.finding })}</p>}
+      {order.alert && (
+        <p className="font-medium text-destructive">
+          {t('critical', { finding: order.alert.finding })}
+        </p>
+      )}
       {!!order.values?.length && (
         <div className="divide-y divide-border">
           {order.values.map((value) => (
@@ -42,7 +53,9 @@ export function ResultView({ order }: { order: Result }) {
         </div>
       )}
       {text && <p className="whitespace-pre-line">{text}</p>}
-      {order.specialistNote && <p className="whitespace-pre-line text-muted-foreground">{order.specialistNote}</p>}
+      {order.specialistNote && (
+        <p className="whitespace-pre-line text-muted-foreground">{order.specialistNote}</p>
+      )}
       {order.isAbnormal && !order.values?.some(({ isAbnormal }) => isAbnormal) && (
         <Badge variant="warn" className="justify-self-start">
           {t('abnormal')}

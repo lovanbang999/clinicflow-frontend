@@ -5,7 +5,7 @@ interface StepIndicatorProps {
 
 export function StepIndicator({ currentIndex, totalSteps = 3 }: StepIndicatorProps) {
   return (
-    <div className="flex justify-center gap-2">
+    <div className="flex gap-2">
       {Array.from({ length: totalSteps }, (_, i) => (
         <span
           key={i}

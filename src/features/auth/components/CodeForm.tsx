@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
+import { TextField } from '@/components/core/fields';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
 import type { SentCode } from '../api/phone';
 
 interface CodeFieldProps {

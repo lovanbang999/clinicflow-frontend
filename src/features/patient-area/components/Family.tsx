@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { LockSimpleIcon } from '@phosphor-icons/react';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { SelectField, TextField } from '@/components/clinic/fields';
-import { BirthDateInput } from '@/components/ui/birth-date-input';
-import { Icon } from '@/components/ui/icon';
-import { SegmentedControl } from '@/components/ui/segmented-control';
+import { FormDialog } from '@/components/core/FormDialog';
+import { SelectField, TextField } from '@/components/core/fields';
+import { BirthDateInput } from '@/components/core/BirthDateInput';
+import { Icon } from '@/components/core/Icon';
+import { SegmentedControl } from '@/components/core/SegmentedControl';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
 import type { Gender } from '@/types';
@@ -30,7 +30,10 @@ export function WhoFilter({ people }: { people: readonly FamilyMember[] }) {
       onValueChange={(next) => pick(next === ALL ? null : next)}
       options={[
         { value: ALL, label: t('all') },
-        ...people.map(({ id, isSelf, fullName }) => ({ value: id, label: isSelf ? t('me') : shortName(fullName) })),
+        ...people.map(({ id, isSelf, fullName }) => ({
+          value: id,
+          label: isSelf ? t('me') : shortName(fullName),
+        })),
       ]}
     />
   );

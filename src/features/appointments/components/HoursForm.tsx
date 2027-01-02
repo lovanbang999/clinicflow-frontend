@@ -2,21 +2,47 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Input } from '@/components/ui/input';
+import { CheckField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Input } from '@/components/core/Input';
 import { schedulesApi } from '@/features/schedules/api/schedules';
 import { useAction } from '@/hooks/useAction';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import type { CalendarDoctor, Weekday } from '../api/appointments';
 
-const DAYS: Weekday[] = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
-const USUAL = { startTime: '08:00', endTime: '17:00', breakStartTime: '12:00', breakEndTime: '13:30' };
+const DAYS: Weekday[] = [
+  'MONDAY',
+  'TUESDAY',
+  'WEDNESDAY',
+  'THURSDAY',
+  'FRIDAY',
+  'SATURDAY',
+  'SUNDAY',
+];
+const USUAL = {
+  startTime: '08:00',
+  endTime: '17:00',
+  breakStartTime: '12:00',
+  breakEndTime: '13:30',
+};
 const TIMES = ['startTime', 'breakStartTime', 'breakEndTime', 'endTime'] as const;
-const LABELS = { startTime: 'start', breakStartTime: 'breakStart', breakEndTime: 'breakEnd', endTime: 'end' } as const;
+const LABELS = {
+  startTime: 'start',
+  breakStartTime: 'breakStart',
+  breakEndTime: 'breakEnd',
+  endTime: 'end',
+} as const;
 
 /** The same hours every week. */
-export function HoursForm({ doctor, onClose, onDone }: { doctor: CalendarDoctor; onClose: () => void; onDone: () => void }) {
+export function HoursForm({
+  doctor,
+  onClose,
+  onDone,
+}: {
+  doctor: CalendarDoctor;
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const t = useTranslations('rota');
   const tCare = useTranslations('care');
   const doctorName = useDoctorName();
@@ -38,7 +64,9 @@ export function HoursForm({ doctor, onClose, onDone }: { doctor: CalendarDoctor;
     setWeek((now) => now.map((day) => (day.dayOfWeek === dayOfWeek ? { ...day, ...part } : day)));
 
   const wrong = week.find((day) => {
-    const times = [day.startTime, day.breakStartTime, day.breakEndTime, day.endTime].filter(Boolean);
+    const times = [day.startTime, day.breakStartTime, day.breakEndTime, day.endTime].filter(
+      Boolean,
+    );
     return day.enabled && times.some((time, index) => index > 0 && time <= times[index - 1]);
   });
 
@@ -74,7 +102,10 @@ export function HoursForm({ doctor, onClose, onDone }: { doctor: CalendarDoctor;
     >
       <div className="grid gap-3">
         {week.map((day) => (
-          <fieldset key={day.dayOfWeek} className="grid items-center gap-2 rounded-2xl bg-muted px-4 py-3 sm:grid-cols-[130px_1fr]">
+          <fieldset
+            key={day.dayOfWeek}
+            className="grid items-center gap-2 rounded-2xl bg-muted px-4 py-3 sm:grid-cols-[130px_1fr]"
+          >
             <legend className="sr-only">{t(`days.${day.dayOfWeek}`)}</legend>
             <CheckField
               label={t(`days.${day.dayOfWeek}`)}

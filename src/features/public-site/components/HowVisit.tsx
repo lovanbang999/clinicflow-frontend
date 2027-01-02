@@ -7,7 +7,7 @@ import {
   StethoscopeIcon,
   WalletIcon,
 } from '@phosphor-icons/react/ssr';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/components/core/Icon';
 import { Section } from './layout';
 
 const STEPS = [
@@ -34,8 +34,12 @@ export function HowVisit() {
                 <Icon icon={icon} size={19} />
               </span>
             </div>
-            <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-foreground">{t(`steps.${key}.title`)}</h3>
-            <p className="text-[14.5px] leading-[1.55] text-muted-foreground">{t(`steps.${key}.text`)}</p>
+            <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-foreground">
+              {t(`steps.${key}.title`)}
+            </h3>
+            <p className="text-[14.5px] leading-[1.55] text-muted-foreground">
+              {t(`steps.${key}.text`)}
+            </p>
           </li>
         ))}
       </ol>

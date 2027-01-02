@@ -4,18 +4,19 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PrinterIcon } from '@phosphor-icons/react';
 import { askedPage } from '@/components/clinic/askedPage';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { Facts } from '@/components/clinic/Facts';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Notice } from '@/components/clinic/Notice';
+import { CountTabs } from '@/components/core/CountTabs';
+import { Facts } from '@/components/core/Facts';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Notice } from '@/components/core/Notice';
 import { Person, PriorityBadge } from '@/components/clinic/Person';
-import { SidePanel } from '@/components/clinic/SidePanel';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
+import { SidePanel } from '@/components/core/SidePanel';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
 import { boardsApi } from '@/features/visits/api/boards';
 import { ResultView } from '@/features/visits/components/ResultView';
 import { useBoard } from '@/hooks/useBoard';
@@ -23,7 +24,12 @@ import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
 import type { CriticalAlert, WorkOrder } from '@/types';
-import { ApproveDialog, CallDialog, RedoDialog, SendOutDialog } from '../components/desk/CheckDialogs';
+import {
+  ApproveDialog,
+  CallDialog,
+  RedoDialog,
+  SendOutDialog,
+} from '../components/desk/CheckDialogs';
 import { ResultDialog } from '../components/desk/ResultDialog';
 import { StartDialog } from '../components/desk/StartDialog';
 import { TubeLabelDialog } from '../components/desk/TubeLabel';
@@ -154,9 +160,12 @@ function LabDeskPage({ asked }: { asked: string | null }) {
         <Person patient={order.visit.patientProfile}>
           <PriorityBadge {...order.visit} />
           {alertBadge(order)}
-          {order.sentOutTo && order.progress === 'IN_PROGRESS' && !!order.expectedAt && order.expectedAt.slice(0, 10) < today && (
-            <Badge variant="destructive">{t('late')}</Badge>
-          )}
+          {order.sentOutTo &&
+            order.progress === 'IN_PROGRESS' &&
+            !!order.expectedAt &&
+            order.expectedAt.slice(0, 10) < today && (
+              <Badge variant="destructive">{t('late')}</Badge>
+            )}
         </Person>
       ),
     },
@@ -188,7 +197,13 @@ function LabDeskPage({ asked }: { asked: string | null }) {
       className: 'max-lg:hidden',
       cell: ({ orderedByName, visit }) => doctorName(orderedByName ?? visit.doctor.fullName),
     },
-    { key: 'actions', header: tCare('columns.actions'), align: 'right', isAction: true, cell: actionOf },
+    {
+      key: 'actions',
+      header: tCare('columns.actions'),
+      align: 'right',
+      isAction: true,
+      cell: actionOf,
+    },
   ];
 
   return (
@@ -202,7 +217,11 @@ function LabDeskPage({ asked }: { asked: string | null }) {
             isAlert
             title={order.alert!.finding}
             action={
-              <Button size="sm" variant="destructive" className="bg-card" onClick={() => setDialog({ kind: 'call', order })}>
+              <Button
+                size="sm"
+                variant="on-tint"
+                onClick={() => setDialog({ kind: 'call', order })}
+              >
                 {t('alert.call')}
               </Button>
             }
@@ -223,7 +242,11 @@ function LabDeskPage({ asked }: { asked: string | null }) {
               setTab(next);
               setSelectedId(null);
             }}
-            tabs={TABS.map((value) => ({ value, label: t(`tabs.${value}`), count: lists[value].length }))}
+            tabs={TABS.map((value) => ({
+              value,
+              label: t(`tabs.${value}`),
+              count: lists[value].length,
+            }))}
           >
             <Panel isFlush>
               <DataState {...board} onRetry={board.reload}>
@@ -243,11 +266,17 @@ function LabDeskPage({ asked }: { asked: string | null }) {
             </Panel>
           </CountTabs>
         </div>
-        <SidePanel title={selected?.serviceName ?? ''} isOpen={!!selected} onClose={() => setSelectedId(null)}>
+        <SidePanel
+          title={selected?.serviceName ?? ''}
+          isOpen={!!selected}
+          onClose={() => setSelectedId(null)}
+        >
           {selected && (
             <div className="grid gap-4">
               <div>
-                <h2 className="text-[18px] font-semibold tracking-[-0.018em]">{selected.serviceName}</h2>
+                <h2 className="text-[18px] font-semibold tracking-[-0.018em]">
+                  {selected.serviceName}
+                </h2>
                 <p className="text-muted-foreground">{selected.visit.patientProfile.fullName}</p>
               </div>
               <ResultView order={selected} />
@@ -260,7 +289,10 @@ function LabDeskPage({ asked }: { asked: string | null }) {
                 ]}
               />
               {tabOf(selected) === 'done' && selected.visit.status === 'OPEN' && (
-                <Button variant="secondary" onClick={() => setDialog({ kind: 'result', order: selected })}>
+                <Button
+                  variant="secondary"
+                  onClick={() => setDialog({ kind: 'result', order: selected })}
+                >
                   {t('correct')}
                 </Button>
               )}
@@ -280,8 +312,12 @@ function LabDeskPage({ asked }: { asked: string | null }) {
           }}
         />
       )}
-      {dialog?.kind === 'label' && <TubeLabelDialog order={dialog.order} code={dialog.code} onClose={closeDialog} />}
-      {dialog?.kind === 'result' && <ResultDialog order={dialog.order} onClose={closeDialog} onDone={afterResult} />}
+      {dialog?.kind === 'label' && (
+        <TubeLabelDialog order={dialog.order} code={dialog.code} onClose={closeDialog} />
+      )}
+      {dialog?.kind === 'result' && (
+        <ResultDialog order={dialog.order} onClose={closeDialog} onDone={afterResult} />
+      )}
       {dialog?.kind === 'approve' && (
         <ApproveDialog
           order={dialog.order}
@@ -298,8 +334,12 @@ function LabDeskPage({ asked }: { asked: string | null }) {
           onDone={finish}
         />
       )}
-      {dialog?.kind === 'call' && <CallDialog order={dialog.order} onClose={closeDialog} onDone={finish} />}
-      {dialog?.kind === 'sendOut' && <SendOutDialog order={dialog.order} onClose={closeDialog} onDone={finish} />}
+      {dialog?.kind === 'call' && (
+        <CallDialog order={dialog.order} onClose={closeDialog} onDone={finish} />
+      )}
+      {dialog?.kind === 'sendOut' && (
+        <SendOutDialog order={dialog.order} onClose={closeDialog} onDone={finish} />
+      )}
     </StaffPage>
   );
 }

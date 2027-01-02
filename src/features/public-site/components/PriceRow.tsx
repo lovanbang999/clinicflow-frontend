@@ -1,8 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import { CaretRightIcon, StethoscopeIcon, SyringeIcon, TestTubeIcon, type Icon as Glyph } from '@phosphor-icons/react';
-import { Icon } from '@/components/ui/icon';
+import {
+  CaretRightIcon,
+  StethoscopeIcon,
+  SyringeIcon,
+  TestTubeIcon,
+  type Icon as Glyph,
+} from '@phosphor-icons/react';
+import { Icon } from '@/components/core/Icon';
 import { useFormat } from '@/hooks/useFormat';
 import { Link } from '@/i18n/navigation';
 import { resolveMediaUrl } from '@/lib/utils/media-url';
@@ -25,7 +31,11 @@ export interface PriceItem {
   picture?: string | null;
 }
 
-export function PriceRow({ item: { href, group, name, note, price, picture } }: { item: PriceItem }) {
+export function PriceRow({
+  item: { href, group, name, note, price, picture },
+}: {
+  item: PriceItem;
+}) {
   const format = useFormat();
   // Older services have the name of an icon there
   const source = picture?.includes('/') ? resolveMediaUrl(picture) : null;
@@ -52,7 +62,9 @@ export function PriceRow({ item: { href, group, name, note, price, picture } }: 
           <span className="block text-[16px] font-semibold tracking-[-0.015em]">{name}</span>
           <span className="block text-sm text-muted-foreground">{note}</span>
         </span>
-        <strong className="text-[16px] font-semibold whitespace-nowrap">{format.money(price)}</strong>
+        <strong className="text-[16px] font-semibold whitespace-nowrap">
+          {format.money(price)}
+        </strong>
         <Icon icon={CaretRightIcon} size={15} className="text-muted-foreground max-sm:hidden" />
       </Link>
     </li>

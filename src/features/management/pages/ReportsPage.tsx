@@ -2,15 +2,23 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { DownloadSimpleIcon, MoneyIcon, PrinterIcon, ReceiptIcon, TagIcon, UsersIcon } from '@phosphor-icons/react';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { TextField } from '@/components/clinic/fields';
-import { FigureTile } from '@/components/clinic/FigureTile';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  DownloadSimpleIcon,
+  MoneyIcon,
+  PrinterIcon,
+  ReceiptIcon,
+  TagIcon,
+  UsersIcon,
+} from '@phosphor-icons/react';
+import { SelectBox } from '@/components/core/SelectBox';
+import { CountTabs } from '@/components/core/CountTabs';
+import { DateField } from '@/components/core/fields';
+import { FigureTile } from '@/components/core/FigureTile';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
 import { useFormat } from '@/hooks/useFormat';
@@ -33,7 +41,9 @@ function Figures({ total, before }: Pick<Report, 'total' | 'before'>) {
     const percent = changeOf(now, then);
     if (percent === null) return null;
     if (percent === 0) return t('delta.same');
-    return t(percent > 0 ? 'delta.up' : 'delta.down', { percent: format.number(Math.abs(percent)) });
+    return t(percent > 0 ? 'delta.up' : 'delta.down', {
+      percent: format.number(Math.abs(percent)),
+    });
   };
 
   return (
@@ -90,7 +100,9 @@ export default function ReportsPage() {
     from === to ? format.date(from) : t('span', { from: format.date(from), to: format.date(to) });
   const subtitle = isBackwards
     ? undefined
-    : [span(period), period.to === today && t('untilNow', { time: format.time(new Date()) })].filter(Boolean).join(', ');
+    : [span(period), period.to === today && t('untilNow', { time: format.time(new Date()) })]
+        .filter(Boolean)
+        .join(', ');
 
   return (
     <StaffPage
@@ -99,25 +111,22 @@ export default function ReportsPage() {
       className="print:p-0"
       actions={
         <div className="contents print:hidden">
-          <Select
+          <SelectBox
+            aria-label={t('period')}
             value={name}
             onValueChange={(next: PeriodName) => {
               setName(next);
               if (next !== 'CUSTOM') setPeriod(periodOf(next, today));
             }}
+            options={PERIODS.map((value) => ({ value, label: t(`periods.${value}`) }))}
+            className="min-w-40 max-sm:basis-full print:hidden"
+          />
+          <Button
+            variant="secondary"
+            className="print:hidden"
+            disabled={!data}
+            onClick={() => window.print()}
           >
-            <SelectTrigger aria-label={t('period')} className="min-w-40 max-sm:basis-full print:hidden">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {PERIODS.map((option) => (
-                <SelectItem key={option} value={option}>
-                  {t(`periods.${option}`)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Button variant="secondary" className="print:hidden" disabled={!data} onClick={() => window.print()}>
             <Icon icon={PrinterIcon} size={18} />
             {t('print')}
           </Button>
@@ -140,20 +149,19 @@ export default function ReportsPage() {
     >
       {name === 'CUSTOM' && (
         <div className="grid max-w-md grid-cols-2 gap-4 [--field:var(--card)] print:hidden">
-          <TextField
+          <DateField
             label={t('from')}
-            type="date"
             max={today}
             value={period.from}
-            onValueChange={(from) => setPeriod({ ...period, from })}
+            // Nothing to count until the whole day is written
+            onValueChange={(from) => from && setPeriod({ ...period, from })}
             error={isBackwards && t('order')}
           />
-          <TextField
+          <DateField
             label={t('to')}
-            type="date"
             max={today}
             value={period.to}
-            onValueChange={(to) => setPeriod({ ...period, to })}
+            onValueChange={(to) => to && setPeriod({ ...period, to })}
           />
         </div>
       )}

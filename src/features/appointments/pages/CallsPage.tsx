@@ -2,15 +2,17 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { TextLink } from '@/components/core/TextLink';
+import { CountTabs } from '@/components/core/CountTabs';
+import { SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
@@ -27,7 +29,11 @@ const ADULT = 16;
 const TABS = ['todo', 'done'] as const;
 
 /** A child does not pick up the phone: the guardian does. */
-function whomToCall({ patient }: CallTask): { name: string | null; relation: string | null; phone: string | null } {
+function whomToCall({ patient }: CallTask): {
+  name: string | null;
+  relation: string | null;
+  phone: string | null;
+} {
   const age = calcAge(patient.dateOfBirth);
   const guardian =
     age !== null && age < ADULT
@@ -53,15 +59,11 @@ function Whom({ task }: { task: CallTask }) {
         `${t('guardian', {
           name,
           relation:
-            relation && tRelation.has(relation as 'MOTHER') ? tRelation(relation as 'MOTHER').toLowerCase() : '',
+            relation && tRelation.has(relation as 'MOTHER')
+              ? tRelation(relation as 'MOTHER').toLowerCase()
+              : '',
         })}. `}
-      {phone ? (
-        <a href={`tel:${phone}`} className="focus-ring rounded font-medium text-primary hover:underline">
-          {phone}
-        </a>
-      ) : (
-        tCare('noPhone')
-      )}
+      {phone ? <TextLink href={`tel:${phone}`}>{phone}</TextLink> : tCare('noPhone')}
     </span>
   );
 }
@@ -73,12 +75,18 @@ export default function CallsPage() {
   const doctorName = useDoctorName();
   const clinic = useClinicProfile();
   const [tab, setTab] = useState<(typeof TABS)[number]>('todo');
-  const [dialog, setDialog] = useState<{ kind: 'record' | 'text' | 'move' | 'book'; task: CallTask } | null>(null);
+  const [dialog, setDialog] = useState<{
+    kind: 'record' | 'text' | 'move' | 'book';
+    task: CallTask;
+  } | null>(null);
   const [form, set] = useForm({ result: '' as CallResult | '', note: '' });
   const { run, isBusy } = useAction();
   const board = useBoard(() => callsApi.list());
   const all = board.data ?? [];
-  const lists = { todo: all.filter(({ doneAt }) => !doneAt), done: all.filter(({ doneAt }) => doneAt) };
+  const lists = {
+    todo: all.filter(({ doneAt }) => !doneAt),
+    done: all.filter(({ doneAt }) => doneAt),
+  };
 
   const closeDialog = () => setDialog(null);
   const openRecord = (task: CallTask) => {
@@ -102,7 +110,11 @@ export default function CallsPage() {
   const messageOf = ({ kind, booking, dueDate }: CallTask) => {
     const words = { clinic: clinic.name ?? 'Seedwell Clinic', phone: clinic.phone ?? '' };
     return kind === 'REMINDER' && booking
-      ? t('sms.REMINDER', { ...words, time: booking.startTime ?? '', date: format.date(booking.bookingDate) })
+      ? t('sms.REMINDER', {
+          ...words,
+          time: booking.startTime ?? '',
+          date: format.date(booking.bookingDate),
+        })
       : t('sms.FOLLOW_UP', { ...words, date: format.date(dueDate) });
   };
 
@@ -157,7 +169,11 @@ export default function CallsPage() {
         !task.doneAt && (
           <span className="inline-flex gap-2">
             {mayText(task) && (
-              <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'text', task })}>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => setDialog({ kind: 'text', task })}
+              >
                 {t('text')}
               </Button>
             )}
@@ -181,7 +197,11 @@ export default function CallsPage() {
         label={t('title')}
         value={tab}
         onValueChange={setTab}
-        tabs={TABS.map((value) => ({ value, label: t(`tabs.${value}`), count: lists[value].length }))}
+        tabs={TABS.map((value) => ({
+          value,
+          label: t(`tabs.${value}`),
+          count: lists[value].length,
+        }))}
       >
         <Panel isFlush>
           <DataState {...board} onRetry={board.reload} isEmpty={() => false}>
@@ -222,7 +242,12 @@ export default function CallsPage() {
               .filter((result) => result !== 'TEXT_SENT')
               .map((value) => ({ value, label: t(`result.${value}`) }))}
           />
-          <TextField label={tCare('note')} value={form.note} onValueChange={(note) => set({ note })} maxLength={500} />
+          <TextField
+            label={tCare('note')}
+            value={form.note}
+            onValueChange={(note) => set({ note })}
+            maxLength={500}
+          />
         </FormDialog>
       )}
       {dialog?.kind === 'text' && (

@@ -1,3 +1,5 @@
+import { Surface } from '@/components/core/Surface';
+import { Button } from '@/components/core/Button';
 /** Where a link of the contents or of the checklist leads. */
 export type SectionId =
   | 'part'
@@ -19,10 +21,11 @@ interface SectionProps {
 
 export function Section({ id, title, actions, children }: SectionProps) {
   return (
-    <section
+    <Surface
+      as="section"
       data-jump={id}
       aria-labelledby={`consult-${id}`}
-      className="min-w-0 scroll-mt-16 rounded-2xl bg-card p-5 shadow-card"
+      className="min-w-0 scroll-mt-16"
     >
       <div className="mb-3 flex min-h-9 flex-wrap items-center justify-between gap-2">
         <h2 id={`consult-${id}`} className="text-[18px] font-semibold tracking-[-0.018em]">
@@ -31,11 +34,12 @@ export function Section({ id, title, actions, children }: SectionProps) {
         {actions}
       </div>
       {children}
-    </section>
+    </Surface>
   );
 }
 
-const FIELDS = 'textarea:not(:disabled), input:not(:disabled), [role="combobox"]:not(:disabled), button:not(:disabled)';
+const FIELDS =
+  'textarea:not(:disabled), input:not(:disabled), [role="combobox"]:not(:disabled), button:not(:disabled)';
 
 /** Scrolls there and puts the cursor into the first field. */
 export function jumpTo(target: string): void {
@@ -46,19 +50,24 @@ export function jumpTo(target: string): void {
 }
 
 /** The sections of the page, always in reach. */
-export function Contents({ label, items }: { label: string; items: { id: SectionId; title: string }[] }) {
+export function Contents({
+  label,
+  items,
+}: {
+  label: string;
+  items: { id: SectionId; title: string }[];
+}) {
   return (
-    <nav aria-label={label} className="sticky top-0 z-10 -mx-4 bg-canvas px-4 py-2 md:-mx-6 md:px-6 xl:mr-0 xl:pr-0">
+    <nav
+      aria-label={label}
+      className="sticky top-0 z-10 -mx-4 bg-canvas px-4 py-2 md:-mx-6 md:px-6 xl:mr-0 xl:pr-0"
+    >
       <ul className="no-scrollbar flex gap-1.5 overflow-x-auto">
         {items.map(({ id, title }) => (
           <li key={id}>
-            <button
-              type="button"
-              onClick={() => jumpTo(id)}
-              className="focus-ring h-9 rounded-lg bg-fill px-3.5 text-sm font-medium whitespace-nowrap hover:bg-fill-strong"
-            >
+            <Button type="button" variant="secondary" size="sm" onClick={() => jumpTo(id)}>
               {title}
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

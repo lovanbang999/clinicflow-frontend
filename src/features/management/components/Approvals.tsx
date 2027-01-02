@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Panel } from '@/components/core/Panel';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import { leavesApi, type Leave } from '@/features/appointments/api/leaves';
 import { visitsApi, type WaitingDiscount } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
@@ -18,7 +18,15 @@ type Refusal = { kind: 'discount'; discount: WaitingDiscount } | { kind: 'leave'
 
 const REASON_MIN = 3;
 
-function Request({ title, lines, children }: { title: string; lines: (string | null | false)[]; children: React.ReactNode }) {
+function Request({
+  title,
+  lines,
+  children,
+}: {
+  title: string;
+  lines: (string | null | false)[];
+  children: React.ReactNode;
+}) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0">
       <div className="min-w-0 flex-1 basis-52">
@@ -63,7 +71,9 @@ export function Approvals({ onChange }: { onChange: () => void }) {
   const nameOf = (leave: Leave) => (leave.doctorId ? doctorName(leave.doctorName) : t('clinic'));
   const period = ({ fromDate, toDate, part }: Leave) =>
     [
-      fromDate === toDate ? format.date(fromDate) : tRota('week', { from: format.date(fromDate), to: format.date(toDate) }),
+      fromDate === toDate
+        ? format.date(fromDate)
+        : tRota('week', { from: format.date(fromDate), to: format.date(toDate) }),
       tRota(`part.${part ?? 'ALL'}`),
     ].join(', ');
 
@@ -88,17 +98,28 @@ export function Approvals({ onChange }: { onChange: () => void }) {
                     after: format.money(discount.total * (1 - discount.percent / 100)),
                   }),
                   [tReason(discount.reason), discount.note].filter(Boolean).join('. '),
-                  tDiscount('from', { name: discount.requestedBy, time: format.time(discount.createdAt) }),
+                  tDiscount('from', {
+                    name: discount.requestedBy,
+                    time: format.time(discount.createdAt),
+                  }),
                 ]}
               >
-                <Button size="sm" variant="secondary" disabled={isBusy} onClick={() => refuse({ kind: 'discount', discount })}>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={isBusy}
+                  onClick={() => refuse({ kind: 'discount', discount })}
+                >
                   {tDiscount('refuse')}
                 </Button>
                 <Button
                   size="sm"
                   disabled={isBusy}
                   onClick={() =>
-                    run(() => visitsApi.decideDiscount(discount.id, true), { done: tDiscount('approved'), then: finish })
+                    run(() => visitsApi.decideDiscount(discount.id, true), {
+                      done: tDiscount('approved'),
+                      then: finish,
+                    })
                   }
                 >
                   {tDiscount('approve')}
@@ -109,15 +130,29 @@ export function Approvals({ onChange }: { onChange: () => void }) {
               <Request
                 key={leave.id}
                 title={t('leave', { name: nameOf(leave) })}
-                lines={[period(leave), leave.reason, !!leave.affected && t('moves', { count: leave.affected })]}
+                lines={[
+                  period(leave),
+                  leave.reason,
+                  !!leave.affected && t('moves', { count: leave.affected }),
+                ]}
               >
-                <Button size="sm" variant="secondary" disabled={isBusy} onClick={() => refuse({ kind: 'leave', leave })}>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={isBusy}
+                  onClick={() => refuse({ kind: 'leave', leave })}
+                >
                   {tRota('refuse')}
                 </Button>
                 <Button
                   size="sm"
                   disabled={isBusy}
-                  onClick={() => run(() => leavesApi.approve(leave.id), { done: tRota('approved'), then: finish })}
+                  onClick={() =>
+                    run(() => leavesApi.approve(leave.id), {
+                      done: tRota('approved'),
+                      then: finish,
+                    })
+                  }
                 >
                   {tRota('approve')}
                 </Button>
@@ -137,7 +172,10 @@ export function Approvals({ onChange }: { onChange: () => void }) {
           isDestructive
           isBusy={isBusy}
           onSubmit={() =>
-            run(() => visitsApi.decideDiscount(refusal.discount.id, false), { done: tDiscount('refused'), then: finish })
+            run(() => visitsApi.decideDiscount(refusal.discount.id, false), {
+              done: tDiscount('refused'),
+              then: finish,
+            })
           }
         />
       )}
@@ -152,10 +190,19 @@ export function Approvals({ onChange }: { onChange: () => void }) {
           isBusy={isBusy}
           blocked={reason.trim().length < REASON_MIN && tCare('tooShort', { min: REASON_MIN })}
           onSubmit={() =>
-            run(() => leavesApi.refuse(refusal.leave.id, reason.trim()), { done: tRota('refused'), then: finish })
+            run(() => leavesApi.refuse(refusal.leave.id, reason.trim()), {
+              done: tRota('refused'),
+              then: finish,
+            })
           }
         >
-          <TextField label={tRota('refuseReason')} value={reason} onValueChange={setReason} maxLength={500} autoFocus />
+          <TextField
+            label={tRota('refuseReason')}
+            value={reason}
+            onValueChange={setReason}
+            maxLength={500}
+            autoFocus
+          />
         </FormDialog>
       )}
     </Panel>

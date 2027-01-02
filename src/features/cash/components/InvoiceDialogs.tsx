@@ -1,9 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
 import { useFormat } from '@/hooks/useFormat';
@@ -22,7 +22,13 @@ interface BuyerDialogProps {
 }
 
 /** An invoice for one patient, or the correct one in place of a wrong one. */
-export function BuyerDialog({ patientName, receiptIds = [], replaces, onClose, onDone }: BuyerDialogProps) {
+export function BuyerDialog({
+  patientName,
+  receiptIds = [],
+  replaces,
+  onClose,
+  onDone,
+}: BuyerDialogProps) {
   const t = useTranslations('cashier.invoice');
   const tCare = useTranslations('care');
   const { run, isBusy } = useAction();
@@ -59,24 +65,36 @@ export function BuyerDialog({ patientName, receiptIds = [], replaces, onClose, o
     <FormDialog
       isOpen
       onOpenChange={(isOpen) => !isOpen && onClose()}
-      title={replaces ? t('replaceTitle', { number: replaces.number }) : t('singleTitle', { name: patientName })}
+      title={
+        replaces
+          ? t('replaceTitle', { number: replaces.number })
+          : t('singleTitle', { name: patientName })
+      }
       description={`${t('noDisease')} ${t('legal')}`}
       submitLabel={t(replaces ? 'replace' : 'make')}
       isBusy={isBusy}
       blocked={blocked()}
       onSubmit={() =>
-        run(async () => {
-          const invoice = await save();
-          return invoice;
-        }, {
-          then: () => {
-            onClose();
-            onDone();
+        run(
+          async () => {
+            const invoice = await save();
+            return invoice;
           },
-        })
+          {
+            then: () => {
+              onClose();
+              onDone();
+            },
+          },
+        )
       }
     >
-      <TextField label={t('buyer')} value={form.name} onValueChange={(name) => set({ name })} maxLength={200} />
+      <TextField
+        label={t('buyer')}
+        value={form.name}
+        onValueChange={(name) => set({ name })}
+        maxLength={200}
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField
           label={t('taxCode')}
@@ -85,17 +103,42 @@ export function BuyerDialog({ patientName, receiptIds = [], replaces, onClose, o
           onValueChange={(next) => set({ taxCode: next })}
           maxLength={16}
         />
-        <TextField label={t('email')} type="email" value={form.email} onValueChange={(email) => set({ email })} />
+        <TextField
+          label={t('email')}
+          type="email"
+          value={form.email}
+          onValueChange={(email) => set({ email })}
+        />
       </div>
-      <TextField label={t('address')} value={form.address} onValueChange={(address) => set({ address })} maxLength={300} />
+      <TextField
+        label={t('address')}
+        value={form.address}
+        onValueChange={(address) => set({ address })}
+        maxLength={300}
+      />
       {replaces && (
-        <TextField label={t('replaceReason')} value={form.reason} onValueChange={(reason) => set({ reason })} maxLength={500} />
+        <TextField
+          label={t('replaceReason')}
+          value={form.reason}
+          onValueChange={(reason) => set({ reason })}
+          maxLength={500}
+        />
       )}
     </FormDialog>
   );
 }
 
-export function DailyDialog({ day, amount, onClose, onDone }: { day: string; amount: number; onClose: () => void; onDone: () => void }) {
+export function DailyDialog({
+  day,
+  amount,
+  onClose,
+  onDone,
+}: {
+  day: string;
+  amount: number;
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const t = useTranslations('cashier.invoice');
   const format = useFormat();
   const { run, isBusy } = useAction();
@@ -147,15 +190,24 @@ export function AdjustDialog({
       isBusy={isBusy}
       blocked={form.reason.trim().length < 5 && tCare('tooShort', { min: 5 })}
       onSubmit={() =>
-        run(() => cashApi.adjustInvoice(invoice.id, { refundId: refund.id, reason: form.reason.trim() }), {
-          then: () => {
-            onClose();
-            onDone();
+        run(
+          () =>
+            cashApi.adjustInvoice(invoice.id, { refundId: refund.id, reason: form.reason.trim() }),
+          {
+            then: () => {
+              onClose();
+              onDone();
+            },
           },
-        })
+        )
       }
     >
-      <TextField label={tCare('reason')} value={form.reason} onValueChange={(reason) => set({ reason })} maxLength={500} />
+      <TextField
+        label={tCare('reason')}
+        value={form.reason}
+        onValueChange={(reason) => set({ reason })}
+        maxLength={500}
+      />
     </FormDialog>
   );
 }

@@ -90,5 +90,19 @@
   "print": {
     "official": "Bản chính thức (tiếng Việt)",
     "translation": "Bản dịch để tham khảo"
+  },
+  "password": {
+    "show": "Hiện mật khẩu",
+    "hide": "Ẩn mật khẩu"
+  },
+  "date": {
+    "open": "Mở lịch",
+    "calendar": "Lịch",
+    "today": "Hôm nay",
+    "placeholder": "nn/tt/nnnn",
+    "invalid": "Nhập đúng ngày, ví dụ 28/12/2026.",
+    "early": "Chọn từ ngày {day} trở đi.",
+    "late": "Chọn đến ngày {day}.",
+    "time": "giờ"
   }
 }

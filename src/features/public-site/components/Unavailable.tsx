@@ -3,8 +3,8 @@
 import { useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { WarningIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/empty-state';
+import { Button } from '@/components/core/Button';
+import { EmptyState } from '@/components/core/EmptyState';
 import { useRouter } from '@/i18n/navigation';
 
 /** In place of what the server could not read. */
@@ -18,7 +18,7 @@ export function Unavailable() {
       tone="error"
       title={t('errorTitle')}
       hint={t('errorHint')}
-      className="rounded-2xl bg-card shadow-card"
+      isCard
       action={
         <Button variant="secondary" disabled={isBusy} onClick={() => start(() => router.refresh())}>
           {t('retry')}

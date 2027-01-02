@@ -2,18 +2,16 @@
 
 import { useTranslations } from 'next-intl';
 import { CalendarBlankIcon, LockIcon, PhoneIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { TextLink } from '@/components/core/TextLink';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { phoneLink } from '@/features/public-site/utils/links';
-import { Link } from '@/i18n/navigation';
 
 const POINTS = [
   { key: 'abroad', icon: LockIcon },
   { key: 'four', icon: CalendarBlankIcon },
   { key: 'danger', icon: PhoneIcon },
 ] as const;
-
-const LINK = 'focus-ring rounded-md text-primary underline-offset-2 hover:underline';
 
 /** Before the first question: what is typed leaves the country. */
 export function ChatNotice({ phone, onAgree }: { phone?: string; onAgree: () => void }) {
@@ -38,21 +36,21 @@ export function ChatNotice({ phone, onAgree }: { phone?: string; onAgree: () => 
         {phone &&
           t.rich('orCall', {
             call: () => (
-              <a href={phoneLink(phone)} className={LINK}>
+              <TextLink href={phoneLink(phone)} tone="inline">
                 {phone}
-              </a>
+              </TextLink>
             ),
           })}{' '}
         {t.rich('orBook', {
           book: (words) => (
-            <Link href="/patient/book" className={LINK}>
+            <TextLink href="/patient/book" tone="inline">
               {words}
-            </Link>
+            </TextLink>
           ),
           privacy: (words) => (
-            <Link href="/privacy" className={LINK}>
+            <TextLink href="/privacy" tone="inline">
               {words}
-            </Link>
+            </TextLink>
           ),
         })}
       </p>

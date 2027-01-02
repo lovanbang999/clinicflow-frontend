@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { ReferenceRange } from '@/components/clinic/ReferenceRange';
-import { Notice } from '@/components/clinic/Notice';
+import { Notice } from '@/components/core/Notice';
 import { wordsBeside } from '@/features/lab/utils/result-summary';
 import { ResultFiles } from '@/features/visits/components/ResultFiles';
 import { useFormat } from '@/hooks/useFormat';
@@ -25,7 +25,9 @@ export function ResultCard({ result, footer }: { result: MyResult; footer?: Reac
       <div>
         <h3 className="font-semibold">{serviceName}</h3>
         {approvedAt && (
-          <p className="text-sm text-muted-foreground">{t('approved', { date: format.date(approvedAt) })}</p>
+          <p className="text-sm text-muted-foreground">
+            {t('approved', { date: format.date(approvedAt) })}
+          </p>
         )}
       </div>
       {isWithheld ? (
@@ -47,7 +49,10 @@ export function ResultCard({ result, footer }: { result: MyResult; footer?: Reac
                   />
                   {value.previous !== null && (
                     <p className="-mt-1 pb-2 text-sm text-muted-foreground">
-                      {t('previous', { value: format.number(Number(value.previous)), unit: value.unit ?? '' })}
+                      {t('previous', {
+                        value: format.number(Number(value.previous)),
+                        unit: value.unit ?? '',
+                      })}
                     </p>
                   )}
                 </div>

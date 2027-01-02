@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { SelectField } from '@/components/clinic/fields';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { FormDialog } from '@/components/core/FormDialog';
+import { SelectField } from '@/components/core/fields';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
 import { useDoctorName } from '@/hooks/useDoctorName';
@@ -31,7 +31,8 @@ export function AppointmentTag({ appointment }: { appointment: MyAppointment }) 
   if (state === 'CANCELLED') return <Badge variant="secondary">{t('cancelled')}</Badge>;
   if (state === 'NO_SHOW') return <Badge variant="secondary">{t('missed')}</Badge>;
   if (isDoctorAway) return <Badge variant="warn">{t('away')}</Badge>;
-  if (!isConfirmed || request?.status === 'WAITING') return <Badge variant="warn">{t('waiting')}</Badge>;
+  if (!isConfirmed || request?.status === 'WAITING')
+    return <Badge variant="warn">{t('waiting')}</Badge>;
   return <Badge variant="done">{t('held')}</Badge>;
 }
 
@@ -46,7 +47,8 @@ export function usePreparation() {
   };
 }
 
-const stillWanted = ({ decision }: AskedService) => decision === 'WAITING' || decision === 'APPROVED';
+const stillWanted = ({ decision }: AskedService) =>
+  decision === 'WAITING' || decision === 'APPROVED';
 
 export function MoveDialog({
   appointment,
@@ -97,7 +99,10 @@ export function MoveDialog({
                 setStartTime('');
                 setDate('');
               }}
-              options={doctors.map(({ id, fullName }) => ({ value: id, label: doctorName(fullName) }))}
+              options={doctors.map(({ id, fullName }) => ({
+                value: id,
+                label: doctorName(fullName),
+              }))}
             />
             <TimePicker
               doctor={doctors.find(({ id }) => id === doctorId)}
@@ -162,21 +167,34 @@ export function CancelDialog({
 }
 
 /** The two buttons of an appointment that can still change, with their dialogs. */
-export function ChangeButtons({ appointment, onChanged }: { appointment: MyAppointment; onChanged: () => void }) {
+export function ChangeButtons({
+  appointment,
+  onChanged,
+}: {
+  appointment: MyAppointment;
+  onChanged: () => void;
+}) {
   const t = useTranslations('portalBooking');
   const [open, setOpen] = useState<'move' | 'cancel' | null>(null);
   if (!appointment.isOpen) return null;
   const close = () => setOpen(null);
   return (
     <>
-      <Button variant={appointment.isDoctorAway ? 'default' : 'secondary'} onClick={() => setOpen('move')}>
+      <Button
+        variant={appointment.isDoctorAway ? 'default' : 'secondary'}
+        onClick={() => setOpen('move')}
+      >
         {t('move.open')}
       </Button>
       <Button variant="destructive" onClick={() => setOpen('cancel')}>
         {t('cancel.open')}
       </Button>
-      {open === 'move' && <MoveDialog appointment={appointment} onClose={close} onMoved={onChanged} />}
-      {open === 'cancel' && <CancelDialog appointment={appointment} onClose={close} onCancelled={onChanged} />}
+      {open === 'move' && (
+        <MoveDialog appointment={appointment} onClose={close} onMoved={onChanged} />
+      )}
+      {open === 'cancel' && (
+        <CancelDialog appointment={appointment} onClose={close} onCancelled={onChanged} />
+      )}
     </>
   );
 }

@@ -54,8 +54,6 @@
     "emailNeeded": "Enter your email.",
     "password": "Password",
     "passwordNeeded": "Enter your password.",
-    "show": "Show password",
-    "hide": "Hide password",
     "signIn": "Sign in",
     "forgot": "Forgot your password?"
   },

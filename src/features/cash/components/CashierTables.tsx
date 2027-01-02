@@ -1,12 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
+import { ListTable, type Column } from '@/components/core/ListTable';
 import { Person } from '@/components/clinic/Person';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/empty-state';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { EmptyState } from '@/components/core/EmptyState';
 import { JobProblem, RetryButton } from '@/features/connections/components/JobState';
 import { visitStep } from '@/features/visits/utils/visit-step';
 import { useFormat } from '@/hooks/useFormat';
@@ -107,7 +107,8 @@ export function CashierTabTable({
         <>
           <span className="font-semibold">{number}</span>
           <span className="block text-sm text-muted-foreground">
-            {t(`receipt.kind.${kind}`)}, {t('receipt.by', { method: tMethod(method), time: format.time(createdAt) })}
+            {t(`receipt.kind.${kind}`)},{' '}
+            {t('receipt.by', { method: tMethod(method), time: format.time(createdAt) })}
           </span>
         </>
       ),
@@ -118,14 +119,17 @@ export function CashierTabTable({
       cell: ({ visit, lines }) => (
         <>
           <span className="font-semibold">{visit.patientProfile.fullName}</span>
-          <span className="block text-sm text-muted-foreground">{lines.map(({ name }) => name).join(', ')}</span>
+          <span className="block text-sm text-muted-foreground">
+            {lines.map(({ name }) => name).join(', ')}
+          </span>
         </>
       ),
     },
     {
       key: 'printed',
       header: tCare('columns.status'),
-      cell: ({ printCount }) => !printCount && <Badge variant="warn">{t('receipt.notPrinted')}</Badge>,
+      cell: ({ printCount }) =>
+        !printCount && <Badge variant="warn">{t('receipt.notPrinted')}</Badge>,
     },
     {
       key: 'amount',
@@ -167,7 +171,9 @@ export function CashierTabTable({
           made.map(({ id, number, kind }) => (
             <span key={id} className="block">
               {number}
-              <span className="ml-1.5 text-sm text-muted-foreground">{t(`invoice.kind.${kind}`)}</span>
+              <span className="ml-1.5 text-sm text-muted-foreground">
+                {t(`invoice.kind.${kind}`)}
+              </span>
             </span>
           ))
         ) : (
@@ -190,7 +196,10 @@ export function CashierTabTable({
       cell: ({ visit, open, toAdjust }) => {
         if (toAdjust.length) {
           return (
-            <Button size="sm" onClick={() => onAdjustInvoice(toAdjust[0].refund, toAdjust[0].invoice)}>
+            <Button
+              size="sm"
+              onClick={() => onAdjustInvoice(toAdjust[0].refund, toAdjust[0].invoice)}
+            >
               {t('invoice.adjust')}
             </Button>
           );
@@ -257,13 +266,29 @@ export function CashierTabTable({
   const none = <EmptyState title={t(`none.${tab}`)} />;
   switch (tab) {
     case 'due':
-      return due.length ? <ListTable label={t('tabs.due')} columns={dueColumns} rows={due} /> : none;
+      return due.length ? (
+        <ListTable label={t('tabs.due')} columns={dueColumns} rows={due} />
+      ) : (
+        none
+      );
     case 'paid':
-      return receipts.length ? <ListTable label={t('tabs.paid')} columns={receiptColumns} rows={receipts} /> : none;
+      return receipts.length ? (
+        <ListTable label={t('tabs.paid')} columns={receiptColumns} rows={receipts} />
+      ) : (
+        none
+      );
     case 'invoices':
-      return bills.length ? <ListTable label={t('tabs.invoices')} columns={billColumns} rows={bills} /> : none;
+      return bills.length ? (
+        <ListTable label={t('tabs.invoices')} columns={billColumns} rows={bills} />
+      ) : (
+        none
+      );
     default:
-      return shifts.length ? <ListTable label={t('tabs.shifts')} columns={shiftColumns} rows={shifts} /> : none;
+      return shifts.length ? (
+        <ListTable label={t('tabs.shifts')} columns={shiftColumns} rows={shifts} />
+      ) : (
+        none
+      );
   }
 }
 
@@ -296,7 +321,11 @@ export function IssuedInvoicesTable({
         <>
           <span className="font-semibold whitespace-nowrap">{number}</span>
           <span className="block text-sm text-muted-foreground">
-            {[t(`invoice.kind.${kind}`), original && t('invoice.of', { number: original.number }), reason]
+            {[
+              t(`invoice.kind.${kind}`),
+              original && t('invoice.of', { number: original.number }),
+              reason,
+            ]
               .filter(Boolean)
               .join('. ')}
           </span>
@@ -315,7 +344,9 @@ export function IssuedInvoicesTable({
           ) : (
             <StatusBadge kind="taxInvoice" status={status} />
           )}
-          {officialNumber && <span className="block text-sm text-muted-foreground">{officialNumber}</span>}
+          {officialNumber && (
+            <span className="block text-sm text-muted-foreground">{officialNumber}</span>
+          )}
           {job && <JobProblem job={job} />}
         </>
       ),
@@ -334,7 +365,9 @@ export function IssuedInvoicesTable({
       isAction: true,
       cell: (invoice) => (
         <div className="flex flex-wrap justify-end gap-2">
-          {invoice.job && <RetryButton job={invoice.job} label={invoice.number} onDone={onReload} />}
+          {invoice.job && (
+            <RetryButton job={invoice.job} label={invoice.number} onDone={onReload} />
+          )}
           <Button
             size="sm"
             variant="secondary"

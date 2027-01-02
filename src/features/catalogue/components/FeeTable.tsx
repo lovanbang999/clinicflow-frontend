@@ -1,16 +1,22 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Avatar } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Avatar } from '@/components/core/Avatar';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
 import { useSpecialtyName } from '@/hooks/useSpecialtyName';
 import type { PricedDoctor } from '../api/price-list';
 
-export function FeeTable({ rows, onPrice }: { rows: PricedDoctor[]; onPrice: (doctor: PricedDoctor) => void }) {
+export function FeeTable({
+  rows,
+  onPrice,
+}: {
+  rows: PricedDoctor[];
+  onPrice: (doctor: PricedDoctor) => void;
+}) {
   const t = useTranslations('catalog');
   const format = useFormat();
   const doctorName = useDoctorName();
@@ -26,15 +32,18 @@ export function FeeTable({ rows, onPrice }: { rows: PricedDoctor[]; onPrice: (do
           <div className="min-w-0">
             <p className="font-semibold">{doctorName(fullName)}</p>
             <p className="text-sm text-muted-foreground">
-              {[...specialties.map(specialtyName), licenseNumber && t('license', { number: licenseNumber })]
+              {[
+                ...specialties.map(specialtyName),
+                licenseNumber && t('license', { number: licenseNumber }),
+              ]
                 .filter(Boolean)
                 .join(', ')}
             </p>
-          {!hasHours && (
-            <Badge variant="warn" className="mt-1">
-              {t('noHours')}
-            </Badge>
-          )}
+            {!hasHours && (
+              <Badge variant="warn" className="mt-1">
+                {t('noHours')}
+              </Badge>
+            )}
           </div>
         </div>
       ),
@@ -44,7 +53,8 @@ export function FeeTable({ rows, onPrice }: { rows: PricedDoctor[]; onPrice: (do
       key: 'fee',
       header: t('columns.fee'),
       align: 'right',
-      cell: ({ price }) => (price ? format.money(price) : <span className="text-muted-foreground">{t('noFee')}</span>),
+      cell: ({ price }) =>
+        price ? format.money(price) : <span className="text-muted-foreground">{t('noFee')}</span>,
     },
     {
       key: 'actions',

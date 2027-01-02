@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Button } from '@/components/ui/button';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Button } from '@/components/core/Button';
 import { accessApi } from '@/features/access/api/access';
 import { useAction } from '@/hooks/useAction';
 import { useDoctorName } from '@/hooks/useDoctorName';
@@ -15,7 +15,15 @@ import { oversightApi, type Finding } from '../api/oversight';
 
 const EMERGENCY = 'EMERGENCY:';
 
-function EmergencyDialog({ finding, onClose, onDone }: { finding: Finding; onClose: () => void; onDone: () => void }) {
+function EmergencyDialog({
+  finding,
+  onClose,
+  onDone,
+}: {
+  finding: Finding;
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const t = useTranslations('staff.emergencyReview');
   const tReview = useTranslations('review');
   const format = useFormat();
@@ -40,7 +48,14 @@ function EmergencyDialog({ finding, onClose, onDone }: { finding: Finding; onClo
         <p className="text-sm text-muted-foreground">{t('reason')}</p>
         <p>{finding.note}</p>
       </div>
-      <TextField label={t('note')} rows={2} value={note} onValueChange={setNote} maxLength={500} autoFocus />
+      <TextField
+        label={t('note')}
+        rows={2}
+        value={note}
+        onValueChange={setNote}
+        maxLength={500}
+        autoFocus
+      />
     </FormDialog>
   );
 }
@@ -77,13 +92,20 @@ export function FindingsTable({ findings, onDone }: { findings: Finding[]; onDon
       className: '@max-2xl:basis-full',
       cell: (finding) => (
         <>
-          <p className={finding.tone === 'BAD' ? 'font-semibold text-destructive' : undefined}>{text(finding)}</p>
+          <p className={finding.tone === 'BAD' ? 'font-semibold text-destructive' : undefined}>
+            {text(finding)}
+          </p>
           {finding.note && <p className="text-sm text-muted-foreground">{finding.note}</p>}
         </>
       ),
     },
     { key: 'who', header: t('columns.who'), cell: ({ who }) => doctorName(who) },
-    { key: 'when', header: t('columns.when'), className: 'whitespace-nowrap', cell: ({ at }) => format.date(at) },
+    {
+      key: 'when',
+      header: t('columns.when'),
+      className: 'whitespace-nowrap',
+      cell: ({ at }) => format.date(at),
+    },
     {
       key: 'actions',
       header: t('seen'),
@@ -96,7 +118,11 @@ export function FindingsTable({ findings, onDone }: { findings: Finding[]; onDon
             <Button asChild size="sm" variant="secondary">
               <Link
                 aria-label={`${t('open')}: ${finding.patient.fullName}`}
-                href={finding.visitId ? `/staff/record/${finding.visitId}` : `/staff/patients?id=${finding.patient.id}`}
+                href={
+                  finding.visitId
+                    ? `/staff/record/${finding.visitId}`
+                    : `/staff/patients?id=${finding.patient.id}`
+                }
               >
                 {t('open')}
               </Link>
@@ -108,7 +134,10 @@ export function FindingsTable({ findings, onDone }: { findings: Finding[]; onDon
               onClick={() =>
                 isEmergency
                   ? setEmergency(finding)
-                  : run(() => oversightApi.reviewed(finding.key), { done: t('seenDone'), then: onDone })
+                  : run(() => oversightApi.reviewed(finding.key), {
+                      done: t('seenDone'),
+                      then: onDone,
+                    })
               }
             >
               {t('seen')}
@@ -121,7 +150,11 @@ export function FindingsTable({ findings, onDone }: { findings: Finding[]; onDon
 
   return (
     <>
-      <ListTable label={t('tabs.findings')} columns={columns} rows={findings.map((one) => ({ ...one, id: one.key }))} />
+      <ListTable
+        label={t('tabs.findings')}
+        columns={columns}
+        rows={findings.map((one) => ({ ...one, id: one.key }))}
+      />
       {emergency && (
         <EmergencyDialog
           finding={emergency}

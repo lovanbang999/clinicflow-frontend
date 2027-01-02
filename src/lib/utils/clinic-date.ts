@@ -15,7 +15,7 @@ export function getClinicDateString(date: Date = new Date()): string {
 export const addClinicDays = (date: string, days: number): string =>
   new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 
-/** A moment as an `<input type="datetime-local">` at the clinic wants it. */
+/** A moment as `yyyy-MM-ddTHH:mm` at the clinic, as `DateTimeField` wants it. */
 export const toClinicInput = (date: Date): string =>
   new Date(date.getTime() + CLINIC_OFFSET_MS).toISOString().slice(0, 16);
 

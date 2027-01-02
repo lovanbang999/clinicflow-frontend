@@ -3,15 +3,15 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { MagnifyingGlassIcon } from '@phosphor-icons/react';
-import { EmptyState } from '@/components/ui/empty-state';
-import { SearchBox } from '@/components/ui/search-box';
+import { Surface } from '@/components/core/Surface';
+import { OptionButton } from '@/components/core/OptionButton';
+import { EmptyState } from '@/components/core/EmptyState';
+import { SearchBox } from '@/components/core/SearchBox';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useSpecialtyName } from '@/hooks/useSpecialtyName';
-import { cn } from '@/lib/utils';
 import { withoutAccents } from '@/lib/utils/helpers';
 import { groupOf, type BookingDoctor, type PublicService, type ServiceGroup } from '../api/site';
 import { usePreparation } from '../hooks/usePreparation';
-import { CARD } from './layout';
 import { PriceRow, type PriceItem } from './PriceRow';
 
 const GROUPS: readonly ServiceGroup[] = ['consultation', 'lab', 'imaging', 'procedure'];
@@ -63,18 +63,17 @@ export function PriceList({ services, doctors }: PriceListProps) {
         className="no-scrollbar flex gap-0.5 max-md:-mx-4 max-md:overflow-x-auto max-md:px-4 max-md:py-1 md:sticky md:top-22 md:grid"
       >
         {[null, ...GROUPS].map((each) => (
-          <button
+          <OptionButton
             key={each ?? 'all'}
-            type="button"
-            aria-pressed={each === group}
+            variant="filter"
+            selected={each === group}
             onClick={() => setGroup(each)}
-            className="focus-ring flex min-h-11 shrink-0 items-center justify-between gap-2.5 rounded-lg px-3.5 py-1 text-left font-medium text-muted-ink transition-colors hover:bg-fill aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-primary aria-pressed:shadow-thumb"
           >
             {each ? t(`group.${each}`) : t('all')}
             <span className="text-sm font-normal">
               {each ? items.filter((item) => item.group === each).length : items.length}
             </span>
-          </button>
+          </OptionButton>
         ))}
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
@@ -82,11 +81,11 @@ export function PriceList({ services, doctors }: PriceListProps) {
         {shown.map(({ key, rows }) => (
           <section key={key}>
             <h2 className="mb-3 text-[20px] font-bold tracking-[-0.025em]">{t(`group.${key}`)}</h2>
-            <ul className={CARD}>
+            <Surface as="ul" padding="none">
               {rows.map((item) => (
                 <PriceRow key={item.id} item={item} />
               ))}
-            </ul>
+            </Surface>
           </section>
         ))}
         {!shown.length && (
@@ -94,7 +93,8 @@ export function PriceList({ services, doctors }: PriceListProps) {
             icon={MagnifyingGlassIcon}
             title={t('noMatch')}
             hint={t('noMatchHint')}
-            className={cn(CARD, 'w-full')}
+            isCard
+            className="w-full"
           />
         )}
       </div>

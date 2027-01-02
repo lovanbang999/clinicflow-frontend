@@ -1,9 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import { TextField } from '@/components/core/fields';
 import { OTHER_LANGUAGES, type CatalogueTexts } from '@/features/catalogue/hooks/useCatalogueTexts';
 import { languageName } from '@/lib/utils/language-name';
 
@@ -25,24 +23,16 @@ export function TranslationFields({ texts, fields }: TranslationFieldsProps) {
         <p className="text-sm font-semibold text-foreground">{languageName(language, locale)}</p>
         <p className="text-xs text-muted-foreground">{t('hint')}</p>
       </div>
-      {fields.map(({ name, label, isLong }) => {
-        const id = `text-${language}-${name}`;
-        const field = {
-          id,
-          lang: language,
-          value: texts.values[language]?.[name] ?? '',
-          onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-            texts.set(language, name, e.target.value),
-        };
-        return (
-          <div key={name} className="space-y-1.5">
-            <Label htmlFor={id} className="text-xs font-medium text-muted-foreground">
-              {label}
-            </Label>
-            {isLong ? <Textarea rows={2} {...field} /> : <Input {...field} />}
-          </div>
-        );
-      })}
+      {fields.map(({ name, label, isLong }) => (
+        <TextField
+          key={name}
+          label={label}
+          lang={language}
+          rows={isLong ? 2 : undefined}
+          value={texts.values[language]?.[name] ?? ''}
+          onValueChange={(text) => texts.set(language, name, text)}
+        />
+      ))}
     </fieldset>
   ));
 }

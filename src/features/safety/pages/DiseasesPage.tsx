@@ -4,21 +4,22 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { DotsThreeIcon } from '@phosphor-icons/react';
 import { askedPage } from '@/components/clinic/askedPage';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
+import { CountTabs } from '@/components/core/CountTabs';
+import { ListTable, type Column } from '@/components/core/ListTable';
 import { Person } from '@/components/clinic/Person';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
 import { useBoard } from '@/hooks/useBoard';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
@@ -54,7 +55,9 @@ function DiseasesPage({ asked }: { asked: string | null }) {
   const list = board.data?.list;
 
   // The address may ask for one case, by its number or the number of the visit
-  const askedReport = reports.find(({ id, visit, step }) => step === 'REPORT' && (id === asked || visit.id === asked));
+  const askedReport = reports.find(
+    ({ id, visit, step }) => step === 'REPORT' && (id === asked || visit.id === asked),
+  );
   const dialog: Dialog | null =
     chosen ?? (askedReport && !isDismissed ? { kind: 'report', report: askedReport } : null);
 
@@ -72,17 +75,25 @@ function DiseasesPage({ asked }: { asked: string | null }) {
       const { isOver, hours, minutes } = timeLeft(report.dueAt, now);
       return (
         <>
-          <p className={report.isUrgent || isOver ? 'font-semibold text-destructive' : 'font-semibold'}>
+          <p
+            className={
+              report.isUrgent || isOver ? 'font-semibold text-destructive' : 'font-semibold'
+            }
+          >
             {t(isOver ? 'over' : 'left', { hours, minutes })}
           </p>
-          <p className="text-sm text-muted-foreground">{t('due', { time: format.dateTime(report.dueAt) })}</p>
+          <p className="text-sm text-muted-foreground">
+            {t('due', { time: format.dateTime(report.dueAt) })}
+          </p>
         </>
       );
     }
     const at = report.withdrawnAt ?? report.correctedAt ?? report.reportedAt;
     return (
       <>
-        <p>{t(`step.${report.correctedAt && report.step === 'DONE' ? 'CORRECTED' : report.step}`)}</p>
+        <p>
+          {t(`step.${report.correctedAt && report.step === 'DONE' ? 'CORRECTED' : report.step}`)}
+        </p>
         {at && <p className="text-sm text-muted-foreground">{format.dateTime(at)}</p>}
         {report.isLate && (
           <Badge variant="warn" className="mt-1">
@@ -144,7 +155,9 @@ function DiseasesPage({ asked }: { asked: string | null }) {
       key: 'patient',
       header: t('columns.patient'),
       className: '@max-2xl:basis-full',
-      cell: ({ visit }) => <Person patient={visit.patientProfile} code={visit.code} withBirth={false} />,
+      cell: ({ visit }) => (
+        <Person patient={visit.patientProfile} code={visit.code} withBirth={false} />
+      ),
     },
     {
       key: 'disease',
@@ -152,7 +165,9 @@ function DiseasesPage({ asked }: { asked: string | null }) {
       cell: ({ name, code, visit }) => (
         <>
           <p className="font-medium">{name}</p>
-          <p className="text-sm text-muted-foreground">{[code, doctorName(visit.doctor.fullName)].join(', ')}</p>
+          <p className="text-sm text-muted-foreground">
+            {[code, doctorName(visit.doctor.fullName)].join(', ')}
+          </p>
         </>
       ),
     },
@@ -186,7 +201,13 @@ function DiseasesPage({ asked }: { asked: string | null }) {
               onRetry={board.reload}
               empty={<EmptyState title={t(tab === 'open' ? 'noneOpen' : 'noneDone')} />}
             >
-              {(rows) => <ListTable label={t(tab === 'open' ? 'tabs.open' : 'tabs.done')} columns={columns} rows={rows} />}
+              {(rows) => (
+                <ListTable
+                  label={t(tab === 'open' ? 'tabs.open' : 'tabs.done')}
+                  columns={columns}
+                  rows={rows}
+                />
+              )}
             </DataState>
           </Panel>
         )}

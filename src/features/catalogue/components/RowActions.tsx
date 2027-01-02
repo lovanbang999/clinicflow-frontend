@@ -2,14 +2,14 @@
 
 import { useTranslations } from 'next-intl';
 import { DotsThreeIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/components/core/Icon';
 
 interface RowActionsProps {
   name: string;
@@ -25,11 +25,21 @@ export function RowActions({ name, isActive, onPrice, onEdit, onStop, onResume }
   return (
     <div className="inline-flex items-center gap-2">
       {isActive ? (
-        <Button size="sm" variant="secondary" aria-label={`${t('price')}: ${name}`} onClick={onPrice}>
+        <Button
+          size="sm"
+          variant="secondary"
+          aria-label={`${t('price')}: ${name}`}
+          onClick={onPrice}
+        >
           {t('price')}
         </Button>
       ) : (
-        <Button size="sm" variant="secondary" aria-label={`${t('resume')}: ${name}`} onClick={onResume}>
+        <Button
+          size="sm"
+          variant="secondary"
+          aria-label={`${t('resume')}: ${name}`}
+          onClick={onResume}
+        >
           {t('resume')}
         </Button>
       )}

@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { SignOutIcon, type Icon as Glyph } from '@phosphor-icons/react';
 import { ThemeSwitch } from '@/components/shared/ThemeSwitch';
-import { Avatar } from '@/components/ui/avatar';
+import { Avatar } from '@/components/core/Avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/components/core/Icon';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { Link } from '@/i18n/navigation';
 
@@ -32,7 +32,7 @@ export function AccountMenu({ name, detail, links }: AccountMenuProps) {
         aria-label={`${t('ui.menu.account')}: ${name}`}
         className="focus-ring grid size-11 shrink-0 place-items-center rounded-full"
       >
-        <Avatar name={name} className="size-9" />
+        <Avatar name={name} size="sm" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
         <div className="px-3 pt-2 pb-1">

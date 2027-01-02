@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ChoiceField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { ChoiceField, DateField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
@@ -15,12 +15,17 @@ interface DialogProps {
   onDone: () => void;
 }
 
-export function ReceiveDialog({ medicine, onClose, onDone }: DialogProps & { medicine: StockedMedicine }) {
+export function ReceiveDialog({
+  medicine,
+  onClose,
+  onDone,
+}: DialogProps & { medicine: StockedMedicine }) {
   const t = useTranslations('dispensary.stock');
   const tColumn = useTranslations('dispensary.columns');
   const { run, isBusy } = useAction();
   const [form, set] = useForm({ quantity: '', lot: '', expiry: '', bill: '' });
-  const isComplete = Number(form.quantity) > 0 && form.lot.trim() && form.expiry && form.bill.trim();
+  const isComplete =
+    Number(form.quantity) > 0 && form.lot.trim() && form.expiry && form.bill.trim();
 
   return (
     <FormDialog
@@ -52,15 +57,24 @@ export function ReceiveDialog({ medicine, onClose, onDone }: DialogProps & { med
           value={form.quantity}
           onValueChange={(text) => set({ quantity: digits(text) })}
         />
-        <TextField label={tColumn('lot')} value={form.lot} onValueChange={(lot) => set({ lot })} maxLength={50} />
         <TextField
+          label={tColumn('lot')}
+          value={form.lot}
+          onValueChange={(lot) => set({ lot })}
+          maxLength={50}
+        />
+        <DateField
           label={tColumn('expiry')}
-          type="date"
           min={getClinicDateString()}
           value={form.expiry}
           onValueChange={(expiry) => set({ expiry })}
         />
-        <TextField label={t('bill')} value={form.bill} onValueChange={(bill) => set({ bill })} maxLength={50} />
+        <TextField
+          label={t('bill')}
+          value={form.bill}
+          onValueChange={(bill) => set({ bill })}
+          maxLength={50}
+        />
       </div>
     </FormDialog>
   );
@@ -84,12 +98,17 @@ export function CountDialog({ batch, onClose, onDone }: DialogProps & { batch: B
       blocked={
         form.counted === ''
           ? t('enterCount')
-          : differs && form.reason.trim().length < 3 && `${t('reason')}: ${tCare('tooShort', { min: 3 })}`
+          : differs &&
+            form.reason.trim().length < 3 &&
+            `${t('reason')}: ${tCare('tooShort', { min: 3 })}`
       }
       onSubmit={() =>
         run(
           () =>
-            stockApi.count(batch.id, { counted: Number(form.counted), reason: form.reason.trim() || undefined }),
+            stockApi.count(batch.id, {
+              counted: Number(form.counted),
+              reason: form.reason.trim() || undefined,
+            }),
           { done: t('countDone'), then: onDone },
         )
       }
@@ -102,7 +121,12 @@ export function CountDialog({ batch, onClose, onDone }: DialogProps & { batch: B
         autoFocus
       />
       {differs && (
-        <TextField label={t('reason')} value={form.reason} onValueChange={(reason) => set({ reason })} maxLength={500} />
+        <TextField
+          label={t('reason')}
+          value={form.reason}
+          onValueChange={(reason) => set({ reason })}
+          maxLength={500}
+        />
       )}
     </FormDialog>
   );
@@ -131,13 +155,22 @@ export function HoldDialog({ detail, onClose, onDone }: DialogProps & { detail: 
           : !form.document.trim() && `${t('holdDocument')}: ${tCare('required')}`
       }
       onSubmit={() =>
-        run(() => stockApi.hold(batch.id, { reason: form.reason.trim(), document: form.document.trim() }), {
-          done: t('held'),
-          then: onDone,
-        })
+        run(
+          () =>
+            stockApi.hold(batch.id, { reason: form.reason.trim(), document: form.document.trim() }),
+          {
+            done: t('held'),
+            then: onDone,
+          },
+        )
       }
     >
-      <TextField label={t('holdReason')} value={form.reason} onValueChange={(reason) => set({ reason })} maxLength={500} />
+      <TextField
+        label={t('holdReason')}
+        value={form.reason}
+        onValueChange={(reason) => set({ reason })}
+        maxLength={500}
+      />
       <TextField
         label={t('holdDocument')}
         value={form.document}
@@ -190,7 +223,13 @@ export function RecallCallDialog({
         onValueChange={(reached) => set({ reached })}
         options={(['yes', 'no'] as const).map((value) => ({ value, label: t(value) }))}
       />
-      <TextField label={t('callNote')} rows={2} value={form.note} onValueChange={(note) => set({ note })} maxLength={500} />
+      <TextField
+        label={t('callNote')}
+        rows={2}
+        value={form.note}
+        onValueChange={(note) => set({ note })}
+        maxLength={500}
+      />
     </FormDialog>
   );
 }

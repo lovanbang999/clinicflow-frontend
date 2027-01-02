@@ -3,8 +3,8 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { QRCodeSVG } from 'qrcode.react';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
 import {
   Dialog,
   DialogContent,
@@ -68,7 +68,9 @@ export function QrDialog({ first, patientName, onPaid, onBack, onClose }: QrDial
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t('title', { amount: format.money(payment.amount) })}</DialogTitle>
-          <DialogDescription>{t('for', { name: patientName, code: payment.code })}</DialogDescription>
+          <DialogDescription>
+            {t('for', { name: patientName, code: payment.code })}
+          </DialogDescription>
         </DialogHeader>
         <div className="grid justify-items-center gap-4">
           {payment.isSimulated && (
@@ -86,12 +88,18 @@ export function QrDialog({ first, patientName, onPaid, onBack, onClose }: QrDial
           />
           <div role="status" className="w-full text-center">
             {payment.status === 'NEEDS_CHECK' ? (
-              <Notice tone="danger" title={t(`problems.${payment.problem ?? 'NOTHING_DUE'}`)} className="text-left">
+              <Notice
+                tone="danger"
+                title={t(`problems.${payment.problem ?? 'NOTHING_DUE'}`)}
+                className="text-left"
+              >
                 {t('check', { amount: format.money(payment.receivedAmount ?? 0) })}
               </Notice>
             ) : (
               <p className="text-muted-foreground">
-                {payment.isExpired ? t('expired') : t('waiting', { time: format.time(payment.expiresAt) })}
+                {payment.isExpired
+                  ? t('expired')
+                  : t('waiting', { time: format.time(payment.expiresAt) })}
               </p>
             )}
           </div>

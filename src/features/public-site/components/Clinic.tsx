@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { WarningCircleIcon } from '@phosphor-icons/react/ssr';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/components/core/Icon';
 import type { PublicClinic } from '@/lib/api/public-data';
 import { weekdayName } from '@/lib/weekdays';
 import type { WorkingDay } from '../api/site';
@@ -16,7 +16,12 @@ export function Hours({ days }: { days: readonly WorkingDay[] }) {
     <span key={first + from} className="block">
       {first === last
         ? t('day', { day: weekdayName(locale, first), from, to })
-        : t('days', { first: weekdayName(locale, first), last: weekdayName(locale, last), from, to })}
+        : t('days', {
+            first: weekdayName(locale, first),
+            last: weekdayName(locale, last),
+            from,
+            to,
+          })}
     </span>
   ));
 }
@@ -24,7 +29,11 @@ export function Hours({ days }: { days: readonly WorkingDay[] }) {
 export function ClinicHours({ clinic }: { clinic: PublicClinic }) {
   const { openDays = [], openTime, closeTime } = clinic;
   const days = openTime && closeTime ? openDays : [];
-  return <Hours days={days.map((dayOfWeek) => ({ dayOfWeek, startTime: openTime!, endTime: closeTime! }))} />;
+  return (
+    <Hours
+      days={days.map((dayOfWeek) => ({ dayOfWeek, startTime: openTime!, endTime: closeTime! }))}
+    />
+  );
 }
 
 export function EmergencyNotice() {

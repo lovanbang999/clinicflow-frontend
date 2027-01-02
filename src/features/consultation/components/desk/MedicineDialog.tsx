@@ -2,17 +2,17 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import {
-  FREQUENCIES,
   officialFrequency,
   ROUTES,
-  TIMINGS,
   type FrequencyCode,
   type RouteCode,
   type TimingCode,
+  FREQUENCIES,
+  TIMINGS,
 } from '@/features/medical-records/utils/prescription';
 import type { MedicineInput } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
@@ -45,7 +45,13 @@ interface MedicineDialogProps {
 }
 
 /** How one medicine is taken. Everything a prescription has to say by law. */
-export function MedicineDialog({ start, problem: known = null, onClose, onSave, onDone }: MedicineDialogProps) {
+export function MedicineDialog({
+  start,
+  problem: known = null,
+  onClose,
+  onSave,
+  onDone,
+}: MedicineDialogProps) {
   const t = useTranslations('consult.medicine');
   const tUse = useTranslations('domain.prescription');
   const tCare = useTranslations('care');
@@ -56,7 +62,8 @@ export function MedicineDialog({ start, problem: known = null, onClose, onSave, 
   const [form, set] = useForm(() => ({
     dosage: start.dosage,
     route: (start.routeCode ?? '') as RouteCode | '',
-    frequency: (start.frequencyCode ?? (start.frequency ? TYPED : '')) as FrequencyCode | typeof TYPED | '',
+    frequency: (start.frequencyCode ?? (start.frequency ? TYPED : '')) as
+      FrequencyCode | typeof TYPED | '',
     typed: start.frequencyCode ? '' : start.frequency,
     timing: (start.timingCode ?? ANY_TIME) as TimingCode | typeof ANY_TIME,
     days: start.durationDays ? String(start.durationDays) : '',
@@ -76,9 +83,15 @@ export function MedicineDialog({ start, problem: known = null, onClose, onSave, 
   };
 
   const frequency =
-    form.frequency && form.frequency !== TYPED ? officialFrequency(form.frequency) : form.typed.trim();
+    form.frequency && form.frequency !== TYPED
+      ? officialFrequency(form.frequency)
+      : form.typed.trim();
   const isComplete =
-    form.dosage.trim() && form.route && frequency && Number(form.days) > 0 && Number(form.quantity) > 0;
+    form.dosage.trim() &&
+    form.route &&
+    frequency &&
+    Number(form.days) > 0 &&
+    Number(form.quantity) > 0;
   const reason = problem?.kind === 'ALLERGY' ? form.allergyReason : form.interactionReason;
   const digits = (text: string) => text.replace(/\D/g, '').slice(0, 4);
 
@@ -91,7 +104,9 @@ export function MedicineDialog({ start, problem: known = null, onClose, onSave, 
       submitLabel={tCare('save')}
       isBusy={isBusy}
       blocked={
-        !isComplete ? t('fill') : !!problem && reason.trim().length < 5 && tCare('tooShort', { min: 5 })
+        !isComplete
+          ? t('fill')
+          : !!problem && reason.trim().length < 5 && tCare('tooShort', { min: 5 })
       }
       onSubmit={() =>
         run(
@@ -102,7 +117,8 @@ export function MedicineDialog({ start, problem: known = null, onClose, onSave, 
               dosage: form.dosage.trim(),
               frequency,
               routeCode: form.route || undefined,
-              frequencyCode: form.frequency && form.frequency !== TYPED ? form.frequency : undefined,
+              frequencyCode:
+                form.frequency && form.frequency !== TYPED ? form.frequency : undefined,
               timingCode: form.timing === ANY_TIME ? undefined : form.timing,
               durationDays: Number(form.days),
               quantity: Number(form.quantity),

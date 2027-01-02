@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { TextField } from '@/components/clinic/fields';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { FormDialog } from '@/components/core/FormDialog';
+import { TextField } from '@/components/core/fields';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
 import { useFormat } from '@/hooks/useFormat';
@@ -61,7 +61,9 @@ export function ScreensDialog({ onClose }: { onClose: () => void }) {
                 <div className="min-w-0 flex-1 basis-40">
                   <p className="font-semibold">{screen}</p>
                   <p className="text-sm text-muted-foreground">
-                    {lastSeenAt ? t('seen', { time: format.dateTime(lastSeenAt) }) : t('neverOpened')}
+                    {lastSeenAt
+                      ? t('seen', { time: format.dateTime(lastSeenAt) })
+                      : t('neverOpened')}
                   </p>
                 </div>
                 <Button
@@ -80,7 +82,9 @@ export function ScreensDialog({ onClose }: { onClose: () => void }) {
                   variant="destructive"
                   disabled={isBusy}
                   aria-label={t('removeName', { name: screen })}
-                  onClick={() => void run(() => displaysApi.remove(id), { done: t('removed'), then: setRemoved })}
+                  onClick={() =>
+                    void run(() => displaysApi.remove(id), { done: t('removed'), then: setRemoved })
+                  }
                 >
                   {t('remove')}
                 </Button>
@@ -89,7 +93,13 @@ export function ScreensDialog({ onClose }: { onClose: () => void }) {
           </ul>
         )}
       </DataState>
-      <TextField label={t('name')} hint={t('nameHint')} value={name} onValueChange={setName} maxLength={60} />
+      <TextField
+        label={t('name')}
+        hint={t('nameHint')}
+        value={name}
+        onValueChange={setName}
+        maxLength={60}
+      />
     </FormDialog>
   );
 }

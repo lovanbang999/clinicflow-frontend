@@ -2,12 +2,12 @@
 
 import { useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { MoneyField, SelectField, TextField } from '@/components/clinic/fields';
-import { Facts } from '@/components/clinic/Facts';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
-import { Input } from '@/components/ui/input';
-import { MoneyInput } from '@/components/ui/money-input';
+import { MoneyField, SelectField, TextField } from '@/components/core/fields';
+import { Facts } from '@/components/core/Facts';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
+import { Input } from '@/components/core/Input';
+import { MoneyInput } from '@/components/core/MoneyInput';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
 import { useForm } from '@/hooks/useForm';
@@ -46,18 +46,31 @@ export function OpenShiftDialog({
           : differs && form.note.trim().length < 3 && tCare('tooShort', { min: 3 })
       }
       onSubmit={() =>
-        run(() => cashApi.open({ openingCash: form.opening ?? 0, note: form.note.trim() || undefined }), {
-          done: t('opened'),
-          then: () => {
-            onClose();
-            onDone();
+        run(
+          () =>
+            cashApi.open({ openingCash: form.opening ?? 0, note: form.note.trim() || undefined }),
+          {
+            done: t('opened'),
+            then: () => {
+              onClose();
+              onDone();
+            },
           },
-        })
+        )
       }
     >
-      <MoneyField label={t('opening')} value={form.opening} onValueChange={(opening) => set({ opening })} />
+      <MoneyField
+        label={t('opening')}
+        value={form.opening}
+        onValueChange={(opening) => set({ opening })}
+      />
       {differs && (
-        <TextField label={t('openingNote')} value={form.note} onValueChange={(note) => set({ note })} maxLength={500} />
+        <TextField
+          label={t('openingNote')}
+          value={form.note}
+          onValueChange={(note) => set({ note })}
+          maxLength={500}
+        />
       )}
     </FormDialog>
   );
@@ -100,7 +113,9 @@ function CompareTable({ rows }: { rows: readonly CompareRow[] }) {
         >
           <p className="font-semibold max-sm:col-span-2">
             {tMethod(method)}
-            <span className="block text-sm font-normal text-muted-foreground">{t(HINTS[method])}</span>
+            <span className="block text-sm font-normal text-muted-foreground">
+              {t(HINTS[method])}
+            </span>
           </p>
           <p>
             <span className="block text-sm text-muted-foreground">{t('expected')}</span>
@@ -145,7 +160,8 @@ export function CloseShiftDialog({ current, waiting, onClose, onDone }: CloseShi
   const hasCounted = Object.values(counts).some((count) => count !== '');
   const cash = NOTES.reduce((sum, note) => sum + note * Number(counts[note] || 0), 0);
   const { totals, expectedCash } = current;
-  const differs = cash !== expectedCash || form.transfer !== totals.transfer || form.card !== totals.card;
+  const differs =
+    cash !== expectedCash || form.transfer !== totals.transfer || form.card !== totals.card;
   const left = form.left ?? 0;
 
   const blocked = () => {
@@ -170,7 +186,9 @@ export function CloseShiftDialog({ current, waiting, onClose, onDone }: CloseShi
         run(
           () =>
             cashApi.close({
-              denominations: Object.fromEntries(NOTES.map((note) => [note, Number(counts[note] || 0)])),
+              denominations: Object.fromEntries(
+                NOTES.map((note) => [note, Number(counts[note] || 0)]),
+              ),
               countedTransfer: form.transfer ?? 0,
               countedCard: form.card ?? 0,
               differenceReason: form.reason.trim() || undefined,
@@ -190,7 +208,9 @@ export function CloseShiftDialog({ current, waiting, onClose, onDone }: CloseShi
               autoComplete="off"
               aria-label={t('notes', { value: format.number(note) })}
               value={counts[note] ?? ''}
-              onChange={(event) => setCounts({ [note]: event.target.value.replace(/\D/g, '').slice(0, 5) })}
+              onChange={(event) =>
+                setCounts({ [note]: event.target.value.replace(/\D/g, '').slice(0, 5) })
+              }
             />
           </label>
         ))}
@@ -214,12 +234,22 @@ export function CloseShiftDialog({ current, waiting, onClose, onDone }: CloseShi
             method: 'CARD',
             expected: totals.card,
             counted: form.card,
-            input: <MoneyInput aria-label={t('counted')} value={form.card} onValueChange={(card) => set({ card })} />,
+            input: (
+              <MoneyInput
+                aria-label={t('counted')}
+                value={form.card}
+                onValueChange={(card) => set({ card })}
+              />
+            ),
           },
         ]}
       />
       <div className="grid gap-4 sm:grid-cols-2">
-        <MoneyField label={t('leave')} value={form.left} onValueChange={(next) => set({ left: next })} />
+        <MoneyField
+          label={t('leave')}
+          value={form.left}
+          onValueChange={(next) => set({ left: next })}
+        />
         <SelectField
           label={t('receiver')}
           value={form.receiverId}
@@ -228,7 +258,12 @@ export function CloseShiftDialog({ current, waiting, onClose, onDone }: CloseShi
         />
       </div>
       {hasCounted && differs && (
-        <TextField label={t('difReason')} value={form.reason} onValueChange={(reason) => set({ reason })} maxLength={500} />
+        <TextField
+          label={t('difReason')}
+          value={form.reason}
+          onValueChange={(reason) => set({ reason })}
+          maxLength={500}
+        />
       )}
       {waiting > 0 && <Notice tone="warn" title={t('stillWaiting', { count: waiting })} />}
     </FormDialog>
@@ -279,7 +314,10 @@ export function ShiftSlip({ shift, mayReceive, onClose, onDone }: ShiftSlipProps
             [
               t('time'),
               shift.closedAt &&
-                t('range', { from: format.time(shift.openedAt), to: format.dateTime(shift.closedAt) }),
+                t('range', {
+                  from: format.time(shift.openedAt),
+                  to: format.dateTime(shift.closedAt),
+                }),
             ],
             [t('opening'), format.money(shift.openingCash)],
             [t('openingNote'), shift.openingNote],
@@ -288,7 +326,11 @@ export function ShiftSlip({ shift, mayReceive, onClose, onDone }: ShiftSlipProps
         <CompareTable
           rows={[
             { method: 'CASH', expected: shift.expectedCash ?? 0, counted: shift.countedCash },
-            { method: 'BANK_TRANSFER', expected: shift.expectedTransfer ?? 0, counted: shift.countedTransfer },
+            {
+              method: 'BANK_TRANSFER',
+              expected: shift.expectedTransfer ?? 0,
+              counted: shift.countedTransfer,
+            },
             { method: 'CARD', expected: shift.expectedCard ?? 0, counted: shift.countedCard },
           ]}
         />

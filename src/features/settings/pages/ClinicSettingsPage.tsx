@@ -4,12 +4,12 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlusIcon, TelevisionIcon } from '@phosphor-icons/react';
 import { askedPage } from '@/components/clinic/askedPage';
-import { CountTabs } from '@/components/clinic/CountTabs';
+import { CountTabs } from '@/components/core/CountTabs';
 import { ScreensDialog } from '@/features/display/components/ScreensDialog';
 import { StaffPage } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
 import { ConnectionsOverview } from '@/features/connections/components/ConnectionsOverview';
 import { adminRoomsApi } from '@/features/rooms/api/admin-rooms';
 import { RoomList } from '@/features/rooms/components/RoomList';
@@ -82,7 +82,11 @@ function ClinicSettingsPage({ asked }: { asked: string | null }) {
                   }
                 />
               ) : (
-                <ProfileForm key={JSON.stringify(clinic)} profile={clinic} onDone={() => void settings.refetch()} />
+                <ProfileForm
+                  key={JSON.stringify(clinic)}
+                  profile={clinic}
+                  onDone={() => void settings.refetch()}
+                />
               )
             }
           </DataState>

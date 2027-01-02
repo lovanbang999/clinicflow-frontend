@@ -1,8 +1,8 @@
 'use client';
 
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { LockSimpleIcon } from '@phosphor-icons/react';
+import { Panel } from '@/components/core/Panel';
+import { PasswordField } from '@/components/core/fields';
+import { Button } from '@/components/core/Button';
 import { useTranslations } from 'next-intl';
 
 interface SecurityTabProps {
@@ -29,47 +29,35 @@ export function SecurityTab({
   const t = useTranslations('doctorSettings.security');
 
   return (
-    <div className="bg-card rounded-2xl border border-border shadow-sm p-6 space-y-4">
-      <h2 className="text-sm font-bold text-muted-ink uppercase tracking-wider">{t('title')}</h2>
-      <div className="space-y-3">
-        <div>
-          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('currentPassword')}</label>
-          <Input
-            type="password"
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            className="h-10 rounded-xl"
-          />
-        </div>
-        <div>
-          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('newPassword')}</label>
-          <Input
-            type="password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            className="h-10 rounded-xl"
-          />
-        </div>
-        <div>
-          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('confirmPassword')}</label>
-          <Input
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            className="h-10 rounded-xl"
-          />
-        </div>
+    <Panel title={t('title')}>
+      <div className="grid max-w-md gap-4">
+        <PasswordField
+          label={t('currentPassword')}
+          autoComplete="current-password"
+          value={currentPassword}
+          onValueChange={setCurrentPassword}
+        />
+        <PasswordField
+          label={t('newPassword')}
+          autoComplete="new-password"
+          value={newPassword}
+          onValueChange={setNewPassword}
+        />
+        <PasswordField
+          label={t('confirmPassword')}
+          autoComplete="new-password"
+          value={confirmPassword}
+          onValueChange={setConfirmPassword}
+        />
       </div>
-      <div className="flex justify-end pt-2">
-        <Button
-          onClick={onSave}
-          disabled={savingPassword || !currentPassword || !newPassword || !confirmPassword}
-          className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer gap-2 rounded-xl"
-        >
-          <LockSimpleIcon size={16} />
-          {savingPassword ? t('saving') : t('saveBtn')}
-        </Button>
-      </div>
-    </div>
+      <Button
+        className="mt-5"
+        isBusy={savingPassword}
+        disabled={!currentPassword || !newPassword || !confirmPassword}
+        onClick={onSave}
+      >
+        {t(savingPassword ? 'saving' : 'saveBtn')}
+      </Button>
+    </Panel>
   );
 }

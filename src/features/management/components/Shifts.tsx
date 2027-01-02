@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Panel } from '@/components/clinic/StaffPage';
+import { Panel } from '@/components/core/Panel';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import { cashApi, type CashShift } from '@/features/cash/api/cash';
 import { ShiftSlip } from '@/features/cash/components/ShiftDialogs';
 import { useBoard } from '@/hooks/useBoard';
@@ -39,19 +39,29 @@ export function Shifts() {
     return `${t('range', { from: format.time(shift.openedAt), to: format.time(shift.closedAt) })}, ${format.dayMonth(shift.closedAt)}`;
   };
   const difference = (shift: CashShift) =>
-    (shift.countedCash ?? 0) - (shift.expectedCash ?? 0) +
-    (shift.countedTransfer ?? 0) - (shift.expectedTransfer ?? 0) +
-    (shift.countedCard ?? 0) - (shift.expectedCard ?? 0);
+    (shift.countedCash ?? 0) -
+    (shift.expectedCash ?? 0) +
+    (shift.countedTransfer ?? 0) -
+    (shift.expectedTransfer ?? 0) +
+    (shift.countedCard ?? 0) -
+    (shift.expectedCard ?? 0);
 
   return (
     <Panel title={t('title')}>
-      <DataState {...board} onRetry={board.reload} empty={<p className="text-muted-foreground">{t('none')}</p>}>
+      <DataState
+        {...board}
+        onRetry={board.reload}
+        empty={<p className="text-muted-foreground">{t('none')}</p>}
+      >
         {(shifts) => (
           <ul className="divide-y divide-border">
             {shown(shifts).map((shift) => {
               const gap = difference(shift);
               return (
-                <li key={shift.id} className="flex flex-wrap items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0">
+                <li
+                  key={shift.id}
+                  className="flex flex-wrap items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0"
+                >
                   <div className="min-w-0 flex-1 basis-44">
                     <p className="font-semibold">{shift.cashier}</p>
                     <p className="text-sm text-muted-foreground">{line(shift)}</p>
@@ -59,7 +69,9 @@ export function Shifts() {
                       <p className={gap ? 'text-sm text-destructive' : 'text-sm text-done'}>
                         {gap
                           ? [
-                              tShift(gap > 0 ? 'over' : 'under', { amount: format.money(Math.abs(gap)) }),
+                              tShift(gap > 0 ? 'over' : 'under', {
+                                amount: format.money(Math.abs(gap)),
+                              }),
                               shift.differenceReason,
                             ]
                               .filter(Boolean)

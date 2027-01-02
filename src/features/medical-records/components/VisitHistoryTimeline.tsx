@@ -15,14 +15,22 @@ import {
   UserCircleIcon,
   XCircleIcon,
 } from '@phosphor-icons/react';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/core/Badge';
 import { resultSummary } from '@/features/lab/utils/result-summary';
 import type { VisitHistoryItem } from '@/features/medical-records/api/medical-records';
 import { useMedicineUse } from '@/features/medical-records/hooks/useMedicineUse';
 import { useFormat } from '@/hooks/useFormat';
 import { useTestName } from '@/hooks/useTestName';
 
-function StepIndicator({ done, current, isRed }: { done: boolean; current?: boolean; isRed?: boolean }) {
+function StepIndicator({
+  done,
+  current,
+  isRed,
+}: {
+  done: boolean;
+  current?: boolean;
+  isRed?: boolean;
+}) {
   return (
     <div
       className={`absolute top-1.5 -left-[32.5px] z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-card transition-all duration-300 ${
@@ -35,7 +43,9 @@ function StepIndicator({ done, current, isRed }: { done: boolean; current?: bool
               : 'border-input'
       }`}
     >
-      {done && !isRed && <div className="h-1.5 w-1.5 rounded-full bg-card animate-in zoom-in duration-300" />}
+      {done && !isRed && (
+        <div className="h-1.5 w-1.5 rounded-full bg-card animate-in zoom-in duration-300" />
+      )}
     </div>
   );
 }
@@ -48,7 +58,8 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
   const medicineUse = useMedicineUse();
 
   const formatDate = (dateString?: string) => (dateString ? formats.date(dateString) : '--');
-  const formatDateTime = (dateString?: string) => (dateString ? formats.dateTime(dateString) : '--');
+  const formatDateTime = (dateString?: string) =>
+    dateString ? formats.dateTime(dateString) : '--';
   const isCancelled = visit.booking?.status === 'CANCELLED';
   const hasOrders =
     (visit.visitServiceOrders && visit.visitServiceOrders.length > 0) ||
@@ -66,7 +77,9 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
               {tEmr('history.timeline.booking')}
             </div>
             <div className="rounded-sm bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-              {visit.booking ? formatDate(visit.booking.bookingDate) : tEmr('history.timeline.walkIn')}
+              {visit.booking
+                ? formatDate(visit.booking.bookingDate)
+                : tEmr('history.timeline.walkIn')}
             </div>
           </div>
         </div>
@@ -93,7 +106,9 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
                   {formatDateTime(visit.visit?.arrivedAt ?? visit.createdAt)}
                 </div>
               </div>
-              <div className="text-xs font-medium text-muted-foreground">{tEmr('history.timeline.checkInDesc')}</div>
+              <div className="text-xs font-medium text-muted-foreground">
+                {tEmr('history.timeline.checkInDesc')}
+              </div>
             </div>
 
             {/* Step 3: Symptoms & Vitals */}
@@ -115,7 +130,9 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
                       <div className="mb-1 text-xs font-medium text-muted-foreground opacity-80">
                         {tEmr('history.timeline.reasonForVisit')}
                       </div>
-                      <div className="text-xs leading-relaxed font-bold text-foreground">{visit.chiefComplaint}</div>
+                      <div className="text-xs leading-relaxed font-bold text-foreground">
+                        {visit.chiefComplaint}
+                      </div>
                     </div>
                   )}
                   {(visit.heartRate || visit.bloodPressure || visit.temperature || visit.spO2) && (
@@ -124,7 +141,8 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
                         <div className="flex items-center gap-1.5">
                           <PulseIcon className="h-3 w-3 text-destructive" />
                           <div className="text-xs font-bold text-muted-ink">
-                            {tTerm('heartRate')}: <span className="text-foreground">{visit.heartRate} bpm</span>
+                            {tTerm('heartRate')}:{' '}
+                            <span className="text-foreground">{visit.heartRate} bpm</span>
                           </div>
                         </div>
                       )}
@@ -132,7 +150,8 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
                         <div className="flex items-center gap-1.5">
                           <HeartIcon className="h-3 w-3 text-destructive" />
                           <div className="text-xs font-bold text-muted-ink">
-                            {tTerm('bloodPressure')}: <span className="text-foreground">{visit.bloodPressure}</span>
+                            {tTerm('bloodPressure')}:{' '}
+                            <span className="text-foreground">{visit.bloodPressure}</span>
                           </div>
                         </div>
                       )}
@@ -140,7 +159,8 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
                         <div className="flex items-center gap-1.5">
                           <ThermometerIcon className="h-3 w-3 text-warn" />
                           <div className="text-xs font-bold text-muted-ink">
-                            {tTerm('temperature')}: <span className="text-foreground">{visit.temperature}°C</span>
+                            {tTerm('temperature')}:{' '}
+                            <span className="text-foreground">{visit.temperature}°C</span>
                           </div>
                         </div>
                       )}
@@ -179,29 +199,22 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
                       className="group flex items-center justify-between rounded-lg border border-border bg-surface/50 p-2"
                     >
                       <div className="flex flex-1 items-center gap-2 overflow-hidden">
-                        <span className="truncate text-xs font-bold text-foreground">{order.service?.name}</span>
+                        <span className="truncate text-xs font-bold text-foreground">
+                          {order.service?.name}
+                        </span>
                         {order.status === 'COMPLETED' ? (
-                          <Badge
-                            variant="outline"
-                            className="h-4 border-done/25 bg-done-soft px-1.5 py-0 text-xs leading-3 font-bold text-done"
-                          >
-                            {tEmr('history.timeline.serviceDone')}
-                          </Badge>
+                          <Badge variant="done">{tEmr('history.timeline.serviceDone')}</Badge>
                         ) : (
-                          <Badge
-                            variant="outline"
-                            className="h-4 border-warn/25 bg-warn-soft px-1.5 py-0 text-xs leading-3 font-bold text-warn"
-                          >
-                            {tEmr('history.timeline.servicePending')}
-                          </Badge>
+                          <Badge variant="warn">{tEmr('history.timeline.servicePending')}</Badge>
                         )}
                       </div>
-                      {order.status === 'COMPLETED' && (order.resultText || order.resultFileUrl) && (
-                        <div className="ml-3 flex max-w-[40%] items-center gap-1.5 truncate text-xs font-medium text-muted-foreground">
-                          <span className="truncate">{resultSummary(order.resultText)}</span>
-                          {order.resultFileUrl && <ImageIcon className="h-3 w-3 text-primary" />}
-                        </div>
-                      )}
+                      {order.status === 'COMPLETED' &&
+                        (order.resultText || order.resultFileUrl) && (
+                          <div className="ml-3 flex max-w-[40%] items-center gap-1.5 truncate text-xs font-medium text-muted-foreground">
+                            <span className="truncate">{resultSummary(order.resultText)}</span>
+                            {order.resultFileUrl && <ImageIcon className="h-3 w-3 text-primary" />}
+                          </div>
+                        )}
                     </div>
                   ))}
 
@@ -211,29 +224,26 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
                       className="group flex items-center justify-between rounded-lg border border-border bg-surface/50 p-2"
                     >
                       <div className="flex flex-1 items-center gap-2 overflow-hidden">
-                        <span className="truncate text-xs font-bold text-foreground">{testName(order)}</span>
+                        <span className="truncate text-xs font-bold text-foreground">
+                          {testName(order)}
+                        </span>
                         {order.status === 'COMPLETED' ? (
-                          <Badge
-                            variant="outline"
-                            className="h-4 border-done/25 bg-done-soft px-1.5 py-0 text-xs leading-3 font-bold text-done"
-                          >
-                            {tEmr('history.timeline.serviceDone')}
-                          </Badge>
+                          <Badge variant="done">{tEmr('history.timeline.serviceDone')}</Badge>
                         ) : (
-                          <Badge
-                            variant="outline"
-                            className="h-4 border-warn/25 bg-warn-soft px-1.5 py-0 text-xs leading-3 font-bold text-warn"
-                          >
-                            {tEmr('history.timeline.servicePending')}
-                          </Badge>
+                          <Badge variant="warn">{tEmr('history.timeline.servicePending')}</Badge>
                         )}
                       </div>
-                      {order.status === 'COMPLETED' && (order.result?.resultText || order.result?.resultFileUrl) && (
-                        <div className="ml-3 flex max-w-[40%] items-center gap-1.5 truncate text-xs font-medium text-muted-foreground">
-                          <span className="truncate">{resultSummary(order.result?.resultText)}</span>
-                          {order.result?.resultFileUrl && <ImageIcon className="h-3 w-3 text-primary" />}
-                        </div>
-                      )}
+                      {order.status === 'COMPLETED' &&
+                        (order.result?.resultText || order.result?.resultFileUrl) && (
+                          <div className="ml-3 flex max-w-[40%] items-center gap-1.5 truncate text-xs font-medium text-muted-foreground">
+                            <span className="truncate">
+                              {resultSummary(order.result?.resultText)}
+                            </span>
+                            {order.result?.resultFileUrl && (
+                              <ImageIcon className="h-3 w-3 text-primary" />
+                            )}
+                          </div>
+                        )}
                     </div>
                   ))}
                 </div>
@@ -255,15 +265,10 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
                     <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                       ICD-10
                     </span>
-                    {visit.diagnosisCode && (
-                      <Badge
-                        variant="secondary"
-                        className="h-5 rounded-md border-none bg-soft px-2 text-xs leading-5 font-bold text-primary"
-                      >
-                        {visit.diagnosisCode}
-                      </Badge>
-                    )}
-                    <span className="text-xs font-medium text-foreground">{visit.diagnosisName}</span>
+                    {visit.diagnosisCode && <Badge>{visit.diagnosisCode}</Badge>}
+                    <span className="text-xs font-medium text-foreground">
+                      {visit.diagnosisName}
+                    </span>
                   </div>
                   {visit.treatmentPlan && (
                     <div className="mt-2 border-t border-border pt-2 text-xs leading-relaxed font-bold text-muted-ink italic">
@@ -283,7 +288,9 @@ export function VisitHistoryTimeline({ visit }: { visit: VisitHistoryItem }) {
 
             {/* Step 7: Prescription */}
             <div className="relative">
-              <StepIndicator done={!!(visit.prescription?.items && visit.prescription.items.length > 0)} />
+              <StepIndicator
+                done={!!(visit.prescription?.items && visit.prescription.items.length > 0)}
+              />
               <div className="mb-2 flex items-start justify-between">
                 <div className="flex items-center gap-2 text-xs font-bold text-foreground">
                   <PillIcon className="h-3.5 w-3.5 text-muted-foreground" />

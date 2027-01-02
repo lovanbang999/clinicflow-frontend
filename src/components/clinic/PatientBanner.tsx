@@ -2,9 +2,10 @@
 
 import { useTranslations } from 'next-intl';
 import { QuestionIcon, WarningIcon } from '@phosphor-icons/react';
-import { Avatar } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Icon } from '@/components/ui/icon';
+import { Surface } from '@/components/core/Surface';
+import { Avatar } from '@/components/core/Avatar';
+import { Badge } from '@/components/core/Badge';
+import { Icon } from '@/components/core/Icon';
 import { useFormat } from '@/hooks/useFormat';
 import { ageOf } from '@/lib/utils/patient.utils';
 import { cn } from '@/lib/utils';
@@ -45,18 +46,20 @@ export function PatientBanner({
   ].filter(Boolean);
 
   return (
-    <section
+    <Surface
+      as="section"
+      padding="none"
       aria-label={name}
-      className={cn('flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-card px-5 py-4 shadow-card', className)}
+      className={cn('flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4', className)}
     >
-      <Avatar name={name} className="size-12 text-base" />
+      <Avatar name={name} size="xl" />
       <div className="min-w-0 flex-1 basis-56">
         <p className="text-[18px] font-semibold leading-snug tracking-[-0.018em]">{name}</p>
         <p className="text-sm text-muted-foreground">{facts.join(', ')}</p>
       </div>
       <AllergyBadge allergies={allergies} />
       {children}
-    </section>
+    </Surface>
   );
 }
 

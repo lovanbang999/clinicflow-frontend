@@ -10,7 +10,8 @@ import {
   WalletIcon,
   type Icon as Glyph,
 } from '@phosphor-icons/react';
-import { Icon } from '@/components/ui/icon';
+import { Surface } from '@/components/core/Surface';
+import { Icon } from '@/components/core/Icon';
 import type { AppMessages } from '@/i18n/messages';
 import { cn } from '@/lib/utils';
 
@@ -35,14 +36,22 @@ interface StationTileProps extends React.ComponentProps<'div'> {
 }
 
 /** One stop of the visit and how busy it is. Station colours exist only in this icon. */
-export function StationTile({ station, count, hint, isLate, className, ...props }: StationTileProps) {
+export function StationTile({
+  station,
+  count,
+  hint,
+  isLate,
+  className,
+  ...props
+}: StationTileProps) {
   const t = useTranslations('domain.station');
   const { icon, colour } = STATIONS[station];
 
   return (
-    <div
+    <Surface
+      padding="none"
       className={cn(
-        'grid min-w-44 grid-cols-[auto_1fr] content-start items-center rounded-2xl bg-card px-[18px] py-4 shadow-card',
+        'grid min-w-44 grid-cols-[auto_1fr] content-start items-center px-[18px] py-4',
         className,
       )}
       {...props}
@@ -61,11 +70,14 @@ export function StationTile({ station, count, hint, isLate, className, ...props 
       <span className="col-span-2 mt-2.5 font-semibold">{t(station)}</span>
       {hint && (
         <span
-          className={cn('col-span-2 text-xs', isLate ? 'font-semibold text-destructive' : 'text-muted-foreground')}
+          className={cn(
+            'col-span-2 text-xs',
+            isLate ? 'font-semibold text-destructive' : 'text-muted-foreground',
+          )}
         >
           {hint}
         </span>
       )}
-    </div>
+    </Surface>
   );
 }

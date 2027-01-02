@@ -1,5 +1,6 @@
 import { ArrowLeftIcon } from '@phosphor-icons/react';
-import { Icon } from '@/components/ui/icon';
+import { TextLink } from '@/components/core/TextLink';
+import { Icon } from '@/components/core/Icon';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
@@ -30,7 +31,9 @@ export function PatientPage({ title, subtitle, back, actions, children }: Patien
             <h1 className="text-[28px] font-bold leading-tight tracking-[-0.03em]">{title}</h1>
             {subtitle && <p className="mt-1 text-muted-foreground">{subtitle}</p>}
           </div>
-          {actions && <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:flex-1">{actions}</div>}
+          {actions && (
+            <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:flex-1">{actions}</div>
+          )}
         </div>
       </div>
       {children}
@@ -55,9 +58,9 @@ export function Section({
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="text-[18px] font-semibold tracking-[-0.018em]">{title}</h2>
         {link && (
-          <Link href={link.href} className="focus-ring rounded-md py-1 font-medium text-primary hover:underline">
+          <TextLink href={link.href} className="py-1">
             {link.label}
-          </Link>
+          </TextLink>
         )}
       </div>
       {children}

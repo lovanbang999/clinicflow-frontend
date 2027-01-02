@@ -1,6 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { surfaceVariants } from '@/components/core/styles';
+import { cn } from '@/lib/utils';
 import { Link } from '@/i18n/navigation';
 import { menuFor } from '@/lib/auth/staff-pages';
 import { useAuthStore } from '@/lib/store/authStore';
@@ -17,13 +19,18 @@ export default function StaffHomePage() {
       <h1 className="text-2xl font-bold tracking-tight text-foreground">
         {t('home.greeting', { name: user.fullName })}
       </h1>
-      <p className="mt-1.5 text-sm text-muted-ink">{t(pages.length > 1 ? 'home.intro' : 'home.limited')}</p>
+      <p className="mt-1.5 text-sm text-muted-ink">
+        {t(pages.length > 1 ? 'home.intro' : 'home.limited')}
+      </p>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {pages.map(({ key, href, icon: PageIcon }) => (
           <li key={href}>
             <Link
               href={href}
-              className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              className={cn(
+                surfaceVariants({ look: 'outlined', padding: 'none' }),
+                'focus-ring flex items-center gap-3 p-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary',
+              )}
             >
               <PageIcon size={24} className="shrink-0 text-primary" />
               {t(`nav.${key}`)}

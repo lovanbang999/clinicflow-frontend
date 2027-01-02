@@ -3,21 +3,22 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PhoneIcon } from '@phosphor-icons/react';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { Facts } from '@/components/clinic/Facts';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Notice } from '@/components/clinic/Notice';
+import { CountTabs } from '@/components/core/CountTabs';
+import { Facts } from '@/components/core/Facts';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Notice } from '@/components/core/Notice';
 import { Person } from '@/components/clinic/Person';
-import { SidePanel } from '@/components/clinic/SidePanel';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
+import { SidePanel } from '@/components/core/SidePanel';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
 import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
 import { useDoctorName } from '@/hooks/useDoctorName';
@@ -46,7 +47,15 @@ const TONE: Record<RequestDecision, 'secondary' | 'done' | 'lab' | 'warn'> = {
 const LEAST_NOTE = 5;
 
 /** Confirms the time, after a call where one is needed. */
-function ConfirmDialog({ request, onClose, onDone }: { request: ServiceRequest; onClose: () => void; onDone: () => void }) {
+function ConfirmDialog({
+  request,
+  onClose,
+  onDone,
+}: {
+  request: ServiceRequest;
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const t = useTranslations('appointments.requests');
   const tCare = useTranslations('care');
   const format = useFormat();
@@ -63,7 +72,9 @@ function ConfirmDialog({ request, onClose, onDone }: { request: ServiceRequest; 
       description={`${booking.patientProfile.fullName}, ${booking.startTime}, ${format.date(booking.bookingDate)}`}
       submitLabel={t('confirm')}
       isBusy={isBusy}
-      blocked={needsCall && note.trim().length < LEAST_NOTE && tCare('tooShort', { min: LEAST_NOTE })}
+      blocked={
+        needsCall && note.trim().length < LEAST_NOTE && tCare('tooShort', { min: LEAST_NOTE })
+      }
       onSubmit={() =>
         run(() => requestsApi.confirm(request.id, note.trim() || undefined), {
           done: t('confirmed', { code: booking.bookingCode }),
@@ -90,7 +101,15 @@ function ConfirmDialog({ request, onClose, onDone }: { request: ServiceRequest; 
   );
 }
 
-function DeclineDialog({ request, onClose, onDone }: { request: ServiceRequest; onClose: () => void; onDone: () => void }) {
+function DeclineDialog({
+  request,
+  onClose,
+  onDone,
+}: {
+  request: ServiceRequest;
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const t = useTranslations('appointments.requests');
   const tCare = useTranslations('care');
   const [reason, setReason] = useState('');
@@ -116,7 +135,13 @@ function DeclineDialog({ request, onClose, onDone }: { request: ServiceRequest; 
         })
       }
     >
-      <TextField label={tCare('reason')} value={reason} onValueChange={setReason} rows={2} maxLength={500} />
+      <TextField
+        label={tCare('reason')}
+        value={reason}
+        onValueChange={setReason}
+        rows={2}
+        maxLength={500}
+      />
     </FormDialog>
   );
 }
@@ -129,7 +154,10 @@ export default function RequestsPage() {
   const testName = useTestName();
   const [tab, setTab] = useState<Tab>('waiting');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [dialog, setDialog] = useState<{ kind: 'confirm' | 'decline' | 'move'; request: ServiceRequest } | null>(null);
+  const [dialog, setDialog] = useState<{
+    kind: 'confirm' | 'decline' | 'move';
+    request: ServiceRequest;
+  } | null>(null);
   const board = useBoard(() => requestsApi.list());
   const all = board.data ?? [];
   const shown = all.filter((request) => tabOf(request) === tab);
@@ -156,7 +184,9 @@ export default function RequestsPage() {
       cell: ({ booking }) => (
         <>
           <span className="font-semibold">{booking.startTime}</span>
-          <span className="text-sm text-muted-foreground md:block max-md:ml-2">{format.dayMonth(booking.bookingDate)}</span>
+          <span className="text-sm text-muted-foreground md:block max-md:ml-2">
+            {format.dayMonth(booking.bookingDate)}
+          </span>
         </>
       ),
     },
@@ -232,14 +262,20 @@ export default function RequestsPage() {
                   withBirth={false}
                   withAvatar
                 />
-                <StatusBadge kind="request" status={selected.status} className="justify-self-start" />
-                {selected.callReasons.length > 0 && !selected.callNote && selected.status === 'WAITING' && (
-                  <Notice tone="warn" title={t('callTitle')}>
-                    {selected.callReasons.map((reason) => (
-                      <p key={reason}>{t(`callReasons.${reason}`)}</p>
-                    ))}
-                  </Notice>
-                )}
+                <StatusBadge
+                  kind="request"
+                  status={selected.status}
+                  className="justify-self-start"
+                />
+                {selected.callReasons.length > 0 &&
+                  !selected.callNote &&
+                  selected.status === 'WAITING' && (
+                    <Notice tone="warn" title={t('callTitle')}>
+                      {selected.callReasons.map((reason) => (
+                        <p key={reason}>{t(`callReasons.${reason}`)}</p>
+                      ))}
+                    </Notice>
+                  )}
                 <Facts
                   facts={[
                     [
@@ -270,7 +306,9 @@ export default function RequestsPage() {
                               .join(', ')}
                           </span>
                         </span>
-                        <Badge variant={TONE[item.decision]}>{t(`decision.${item.decision}`)}</Badge>
+                        <Badge variant={TONE[item.decision]}>
+                          {t(`decision.${item.decision}`)}
+                        </Badge>
                       </li>
                     ))}
                   </ul>
@@ -278,14 +316,18 @@ export default function RequestsPage() {
                 {['waiting', 'confirmed'].includes(tabOf(selected)) && (
                   <div className="flex flex-wrap gap-2 border-t border-border pt-4 *:flex-1">
                     {tabOf(selected) === 'waiting' && (
-                      <Button onClick={() => setDialog({ kind: 'confirm', request: selected })}>{t('confirm')}</Button>
+                      <Button onClick={() => setDialog({ kind: 'confirm', request: selected })}>
+                        {t('confirm')}
+                      </Button>
                     )}
-                    <Button variant="secondary" onClick={() => setDialog({ kind: 'move', request: selected })}>
+                    <Button
+                      variant="secondary"
+                      onClick={() => setDialog({ kind: 'move', request: selected })}
+                    >
                       {t('move')}
                     </Button>
                     <Button
-                      variant="secondary"
-                      className="text-destructive"
+                      variant="secondary-danger"
                       onClick={() => setDialog({ kind: 'decline', request: selected })}
                     >
                       {t(tabOf(selected) === 'waiting' ? 'decline' : 'cancel')}
@@ -306,7 +348,10 @@ export default function RequestsPage() {
       )}
       {dialog?.kind === 'move' && (
         <MoveDialog
-          appointment={{ ...dialog.request.booking, patientName: dialog.request.booking.patientProfile.fullName }}
+          appointment={{
+            ...dialog.request.booking,
+            patientName: dialog.request.booking.patientProfile.fullName,
+          }}
           onClose={closeDialog}
           onDone={board.reload}
         />

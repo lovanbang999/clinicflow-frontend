@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { CheckField, SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { visitsApi, type MedicineInput } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import { useErrorText } from '@/hooks/useErrorText';
@@ -39,7 +39,11 @@ export function AddendumDialog({ visit, onClose, onDone }: RecordDialogProps) {
       blocked={form.content.trim().length < MIN_TEXT && tCare('tooShort', { min: MIN_TEXT })}
       onSubmit={() =>
         run(
-          () => visitsApi.addAddendum(visit.id, { reason: t(`kinds.${form.kind}`), content: form.content.trim() }),
+          () =>
+            visitsApi.addAddendum(visit.id, {
+              reason: t(`kinds.${form.kind}`),
+              content: form.content.trim(),
+            }),
           { done: t('done'), then: onDone },
         )
       }
@@ -50,7 +54,12 @@ export function AddendumDialog({ visit, onClose, onDone }: RecordDialogProps) {
         onValueChange={(kind) => set({ kind })}
         options={KINDS.map((value) => ({ value, label: t(`kinds.${value}`) }))}
       />
-      <TextField label={t('content')} rows={4} value={form.content} onValueChange={(content) => set({ content })} />
+      <TextField
+        label={t('content')}
+        rows={4}
+        value={form.content}
+        onValueChange={(content) => set({ content })}
+      />
     </FormDialog>
   );
 }
@@ -72,18 +81,23 @@ export function ReplaceDialog({ visit, prescription, onClose, onDone }: ReplaceD
   const [start] = useState(() => prescription.items.map(toMedicineInput));
   const [items, setItems] = useState(start);
   const [form, set] = useForm({ reason: question?.question ?? '', hasTold: false });
-  const [editing, setEditing] = useState<{ index: number; problem: MedicineProblem | null } | null>(null);
+  const [editing, setEditing] = useState<{ index: number; problem: MedicineProblem | null } | null>(
+    null,
+  );
   const [picked, setPicked] = useState<MedicineInput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const wasGiven = prescription.dispenseStatus === 'DISPENSED';
-  const wasPaid = visit.charges.some(({ kind, status }) => kind === 'MEDICINE' && status === 'PAID');
+  const wasPaid = visit.charges.some(
+    ({ kind, status }) => kind === 'MEDICINE' && status === 'PAID',
+  );
   const incomplete = items.find((item) => !isComplete(item));
 
   const blocked = () => {
     if (!items.length) return t('needOne');
     if (incomplete) return t('incomplete', { name: incomplete.medicineName });
     if (JSON.stringify(items) === JSON.stringify(start)) return t('same');
-    if (form.reason.trim().length < MIN_TEXT) return `${t('reason')}: ${tCare('tooShort', { min: MIN_TEXT })}`;
+    if (form.reason.trim().length < MIN_TEXT)
+      return `${t('reason')}: ${tCare('tooShort', { min: MIN_TEXT })}`;
     return wasGiven && !form.hasTold && t('tellFirst');
   };
 
@@ -122,7 +136,11 @@ export function ReplaceDialog({ visit, prescription, onClose, onDone }: ReplaceD
           setPicked(null);
         }}
         onSave={async (item) => {
-          setItems(index < items.length ? items.map((old, i) => (i === index ? item : old)) : [...items, item]);
+          setItems(
+            index < items.length
+              ? items.map((old, i) => (i === index ? item : old))
+              : [...items, item],
+          );
           setError(null);
         }}
         onDone={() => {
@@ -154,7 +172,9 @@ export function ReplaceDialog({ visit, prescription, onClose, onDone }: ReplaceD
       />
       <MedicinePicker
         onPick={(medicine) => {
-          const index = items.findIndex(({ medicineName }) => medicineName === medicine.medicineName);
+          const index = items.findIndex(
+            ({ medicineName }) => medicineName === medicine.medicineName,
+          );
           if (index < 0) setPicked(medicine);
           else setEditing({ index, problem: null });
         }}
@@ -168,7 +188,11 @@ export function ReplaceDialog({ visit, prescription, onClose, onDone }: ReplaceD
       {wasGiven ? (
         <>
           <Notice tone="warn" title={t('given')} />
-          <CheckField label={t('told')} checked={form.hasTold} onCheckedChange={(hasTold) => set({ hasTold })} />
+          <CheckField
+            label={t('told')}
+            checked={form.hasTold}
+            onCheckedChange={(hasTold) => set({ hasTold })}
+          />
         </>
       ) : (
         wasPaid && <Notice tone="warn" title={t('paid')} />

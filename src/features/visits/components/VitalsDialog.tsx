@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { CheckField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { usePatientLine } from '@/components/clinic/Person';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
@@ -12,7 +12,13 @@ import { useErrorText } from '@/hooks/useErrorText';
 import { useForm } from '@/hooks/useForm';
 import { ApiError } from '@/lib/api/client';
 import type { VisitPatient, Vitals } from '@/types';
-import { AllergyFields, allergyFormOf, isAnswered, saveAllergies, type AllergyForm } from './AllergyDialog';
+import {
+  AllergyFields,
+  allergyFormOf,
+  isAnswered,
+  saveAllergies,
+  type AllergyForm,
+} from './AllergyDialog';
 
 /** What the backend accepts. Further out is a typing error, not a patient. */
 const LIMITS = {
@@ -59,7 +65,11 @@ export function VitalsDialog({ visit, onClose, onSaved }: VitalsDialogProps) {
   const rangeError = (name: VitalName) => {
     const value = numberOf(form[name]);
     const [min, max] = LIMITS[name];
-    return value !== undefined && !(value >= min && value <= max) && t('range', { name: tVital(name), min, max });
+    return (
+      value !== undefined &&
+      !(value >= min && value <= max) &&
+      t('range', { name: tVital(name), min, max })
+    );
   };
 
   const blocked = () => {
@@ -67,7 +77,10 @@ export function VitalsDialog({ visit, onClose, onSaved }: VitalsDialogProps) {
     if (!form.heartRate.trim() && !form.temperature.trim()) return t('atLeastOne');
     if (!form.systolic.trim() !== !form.diastolic.trim()) return t('bothPressures');
     if (form.systolic && Number(form.systolic) <= Number(form.diastolic)) return t('pressureOrder');
-    return NAMES.map(rangeError).find(Boolean) || (!isAnswered(allergies) && tCare('allergy.chooseFirst'));
+    return (
+      NAMES.map(rangeError).find(Boolean) ||
+      (!isAnswered(allergies) && tCare('allergy.chooseFirst'))
+    );
   };
 
   const save = async () => {
@@ -101,7 +114,11 @@ export function VitalsDialog({ visit, onClose, onSaved }: VitalsDialogProps) {
         })
       }
     >
-      <CheckField label={tCare('identity')} checked={isIdentified} onCheckedChange={setIsIdentified} />
+      <CheckField
+        label={tCare('identity')}
+        checked={isIdentified}
+        onCheckedChange={setIsIdentified}
+      />
       <div className="grid grid-cols-2 gap-3">
         {NAMES.map((name) => (
           <TextField
@@ -124,7 +141,9 @@ export function VitalsDialog({ visit, onClose, onSaved }: VitalsDialogProps) {
         <Notice
           tone="warn"
           isAlert
-          title={t('unusual', { list: unusual.map((name) => tVital(name).toLowerCase()).join(', ') })}
+          title={t('unusual', {
+            list: unusual.map((name) => tVital(name).toLowerCase()).join(', '),
+          })}
         >
           {t('unusualText')}
         </Notice>

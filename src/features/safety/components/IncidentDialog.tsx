@@ -1,12 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { CheckField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { CheckField, DateTimeField, SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
-import { toClinicInstant, toClinicInput } from '@/lib/utils/clinic-date';
+import { getClinicDateString, toClinicInstant, toClinicInput } from '@/lib/utils/clinic-date';
 import {
   INCIDENT_KINDS,
   INCIDENT_LEVELS,
@@ -21,7 +21,12 @@ export const SEVERE_LEVELS: readonly IncidentLevel[] = ['G', 'H', 'I'];
 
 interface IncidentDialogProps {
   /** What is known already, for example after a reaction. */
-  start?: Partial<Pick<IncidentInput, 'kind' | 'visitId' | 'orderId' | 'patientProfileId' | 'place' | 'medicine' | 'what'>>;
+  start?: Partial<
+    Pick<
+      IncidentInput,
+      'kind' | 'visitId' | 'orderId' | 'patientProfileId' | 'place' | 'medicine' | 'what'
+    >
+  >;
   patientName?: string;
   onClose: () => void;
   onDone: (incident: Incident) => void;
@@ -50,7 +55,8 @@ export function IncidentDialog({ start = {}, patientName, onClose, onDone }: Inc
   const blocked = () => {
     if (!form.kind || !form.level) return t('form.chooseBoth');
     if (form.place.trim().length < 2 || !form.when) return tCare('required');
-    if (needsMedicine && form.medicine.trim().length < 3) return `${t('form.medicine')}: ${tCare('required')}`;
+    if (needsMedicine && form.medicine.trim().length < 3)
+      return `${t('form.medicine')}: ${tCare('required')}`;
     if (form.what.trim().length < 10) return `${t('form.what')}: ${tCare('tooShort', { min: 10 })}`;
     return form.action.trim().length < 3 && `${t('form.action')}: ${tCare('tooShort', { min: 3 })}`;
   };
@@ -99,16 +105,22 @@ export function IncidentDialog({ start = {}, patientName, onClose, onDone }: Inc
           onValueChange={(level) => set({ level })}
           options={INCIDENT_LEVELS.map((value) => ({ value, label: t(`levels.${value}`) }))}
         />
-        <TextField label={t('form.place')} value={form.place} onValueChange={(place) => set({ place })} maxLength={200} />
         <TextField
+          label={t('form.place')}
+          value={form.place}
+          onValueChange={(place) => set({ place })}
+          maxLength={200}
+        />
+        <DateTimeField
           label={t('form.when')}
-          type="datetime-local"
-          max={toClinicInput(new Date())}
+          max={getClinicDateString()}
           value={form.when}
           onValueChange={(when) => set({ when })}
         />
       </div>
-      {form.level && SEVERE_LEVELS.includes(form.level) && <Notice tone="danger" isAlert title={t('form.severe')} />}
+      {form.level && SEVERE_LEVELS.includes(form.level) && (
+        <Notice tone="danger" isAlert title={t('form.severe')} />
+      )}
       {needsMedicine && (
         <TextField
           label={t('form.medicine')}
@@ -117,8 +129,18 @@ export function IncidentDialog({ start = {}, patientName, onClose, onDone }: Inc
           maxLength={200}
         />
       )}
-      <TextField label={t('form.what')} rows={3} value={form.what} onValueChange={(what) => set({ what })} />
-      <TextField label={t('form.action')} rows={2} value={form.action} onValueChange={(action) => set({ action })} />
+      <TextField
+        label={t('form.what')}
+        rows={3}
+        value={form.what}
+        onValueChange={(what) => set({ what })}
+      />
+      <TextField
+        label={t('form.action')}
+        rows={2}
+        value={form.action}
+        onValueChange={(action) => set({ action })}
+      />
       <TextField
         label={t('form.idea')}
         value={form.suggestion}
@@ -138,7 +160,12 @@ export function IncidentDialog({ start = {}, patientName, onClose, onDone }: Inc
           ))}
         </div>
       </fieldset>
-      <TextField label={t('form.witness')} value={form.witness} onValueChange={(witness) => set({ witness })} maxLength={200} />
+      <TextField
+        label={t('form.witness')}
+        value={form.witness}
+        onValueChange={(witness) => set({ witness })}
+        maxLength={200}
+      />
     </FormDialog>
   );
 }

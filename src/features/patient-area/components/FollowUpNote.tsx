@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import { useFormat } from '@/hooks/useFormat';
 import { Link } from '@/i18n/navigation';
 import type { FollowUp } from '../api/types';
@@ -28,7 +28,10 @@ export function FollowUpNote({
           followUp.priceUntil && (
             <p className="text-sm">
               {followUp.price
-                ? t('price', { price: format.money(followUp.price), date: format.date(followUp.priceUntil) })
+                ? t('price', {
+                    price: format.money(followUp.price),
+                    date: format.date(followUp.priceUntil),
+                  })
                 : t('free', { date: format.date(followUp.priceUntil) })}
             </p>
           )

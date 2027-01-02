@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ListIcon, SidebarSimpleIcon, UserCircleIcon, WarningIcon } from '@phosphor-icons/react';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 import { usePathname } from '@/i18n/navigation';
@@ -48,7 +48,13 @@ export function StaffHeader({ user }: { user: User }) {
           <QuickSearch user={user} onDone={() => setIsMenuOpen(false)} className="mt-4" />
         </SheetContent>
       </Sheet>
-      <Button variant="ghost" size="icon" className="max-md:hidden" onClick={toggleSidebar} aria-label={t('toggleMenu')}>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="max-md:hidden"
+        onClick={toggleSidebar}
+        aria-label={t('toggleMenu')}
+      >
         <Icon icon={SidebarSimpleIcon} size={22} />
       </Button>
       <p className="min-w-0 flex-1 truncate font-semibold">{page && t(`nav.${page.key}`)}</p>
@@ -60,7 +66,9 @@ export function StaffHeader({ user }: { user: User }) {
         name={user.fullName}
         detail={user.roles.map((role) => tRole(role)).join(', ')}
         links={[
-          ...(account ? [{ href: account.href, label: t('nav.account'), icon: UserCircleIcon }] : []),
+          ...(account
+            ? [{ href: account.href, label: t('nav.account'), icon: UserCircleIcon }]
+            : []),
           { href: '/staff/incidents', label: t('reportIncident'), icon: WarningIcon },
         ]}
       />

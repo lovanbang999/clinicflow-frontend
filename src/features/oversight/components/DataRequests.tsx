@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ChoiceField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { ChoiceField, DateField, SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
 import { PatientPicker } from '@/features/patients/components/desk/PatientPicker';
 import type { PatientRow } from '@/features/patients/api/patients-desk';
 import { useAction } from '@/hooks/useAction';
@@ -68,9 +68,8 @@ export function NewRequestDialog({ onClose, onDone }: DialogProps) {
           value={form.kind}
           onValueChange={(kind) => set({ kind })}
         />
-        <TextField
+        <DateField
           label={t('form.receivedOn')}
-          type="date"
           max={today}
           value={form.receivedOn}
           onValueChange={(receivedOn) => set({ receivedOn })}
@@ -102,10 +101,17 @@ function AnswerDialog({ request, onClose, onDone }: DialogProps & { request: Dat
       isBusy={isBusy}
       blocked={form.result.trim().length < SHORTEST && tCare('tooShort', { min: SHORTEST })}
       onSubmit={() =>
-        run(() => oversightApi.finishRequest(request.id, { status: form.status, result: form.result.trim() }), {
-          done: t('answer.saved'),
-          then: onDone,
-        })
+        run(
+          () =>
+            oversightApi.finishRequest(request.id, {
+              status: form.status,
+              result: form.result.trim(),
+            }),
+          {
+            done: t('answer.saved'),
+            then: onDone,
+          },
+        )
       }
     >
       <ChoiceField
@@ -132,7 +138,13 @@ function AnswerDialog({ request, onClose, onDone }: DialogProps & { request: Dat
 const TONES = { OPEN: 'waiting', DONE: 'done', REFUSED: 'secondary' } as const;
 
 /** What patients asked about their own data. The law gives each kind a deadline. */
-export function DataRequests({ requests, onDone }: { requests: DataRequest[]; onDone: () => void }) {
+export function DataRequests({
+  requests,
+  onDone,
+}: {
+  requests: DataRequest[];
+  onDone: () => void;
+}) {
   const t = useTranslations('compliance.requests');
   const format = useFormat();
   const [answered, setAnswered] = useState<DataRequest | null>(null);
@@ -149,15 +161,23 @@ export function DataRequests({ requests, onDone }: { requests: DataRequest[]; on
         </>
       ),
     },
-    { key: 'from', header: t('columns.from'), cell: ({ patientProfile }) => patientProfile.fullName },
+    {
+      key: 'from',
+      header: t('columns.from'),
+      cell: ({ patientProfile }) => patientProfile.fullName,
+    },
     {
       key: 'due',
       header: t('columns.due'),
       className: 'whitespace-nowrap',
       cell: ({ dueOn, receivedAt, isLate }) => (
         <>
-          <p className={isLate ? 'font-semibold text-destructive' : undefined}>{format.date(dueOn)}</p>
-          <p className="text-sm text-muted-foreground">{t('received', { date: format.date(receivedAt) })}</p>
+          <p className={isLate ? 'font-semibold text-destructive' : undefined}>
+            {format.date(dueOn)}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            {t('received', { date: format.date(receivedAt) })}
+          </p>
         </>
       ),
     },
@@ -166,7 +186,9 @@ export function DataRequests({ requests, onDone }: { requests: DataRequest[]; on
       header: t('columns.state'),
       cell: ({ status, isLate, resolvedBy }) => (
         <>
-          <Badge variant={isLate ? 'destructive' : TONES[status]}>{isLate ? t('late') : t(`status.${status}`)}</Badge>
+          <Badge variant={isLate ? 'destructive' : TONES[status]}>
+            {isLate ? t('late') : t(`status.${status}`)}
+          </Badge>
           {resolvedBy && <p className="mt-1 text-sm text-muted-foreground">{resolvedBy}</p>}
         </>
       ),
@@ -178,7 +200,11 @@ export function DataRequests({ requests, onDone }: { requests: DataRequest[]; on
       isAction: true,
       cell: (request) =>
         request.status === 'OPEN' && (
-          <Button size="sm" aria-label={`${t('finish')}: ${request.number}`} onClick={() => setAnswered(request)}>
+          <Button
+            size="sm"
+            aria-label={`${t('finish')}: ${request.number}`}
+            onClick={() => setAnswered(request)}
+          >
             {t('finish')}
           </Button>
         ),

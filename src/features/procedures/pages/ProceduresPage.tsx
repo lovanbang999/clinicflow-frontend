@@ -2,18 +2,19 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { Facts } from '@/components/clinic/Facts';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Notice } from '@/components/clinic/Notice';
+import { CountTabs } from '@/components/core/CountTabs';
+import { Facts } from '@/components/core/Facts';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Notice } from '@/components/core/Notice';
 import { AllergyBadge } from '@/components/clinic/PatientBanner';
 import { allergiesOf, Person, PriorityBadge } from '@/components/clinic/Person';
-import { SidePanel } from '@/components/clinic/SidePanel';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { SidePanel } from '@/components/core/SidePanel';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import type { IncidentInput } from '@/features/safety/api/safety';
 import { IncidentDialog } from '@/features/safety/components/IncidentDialog';
 import { boardsApi } from '@/features/visits/api/boards';
@@ -44,7 +45,9 @@ export default function ProceduresPage() {
   const now = useNow();
   const [tab, setTab] = useState<Tab>('todo');
   const [dialog, setDialog] = useState<{ kind: 'do' | 'end'; order: WorkOrder } | null>(null);
-  const [incident, setIncident] = useState<{ start: Partial<IncidentInput>; name: string } | null>(null);
+  const [incident, setIncident] = useState<{ start: Partial<IncidentInput>; name: string } | null>(
+    null,
+  );
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const board = useBoard(async () => {
     const [orders, config] = await Promise.all([boardsApi.procedures(), visitsApi.flowConfig()]);
@@ -53,12 +56,13 @@ export default function ProceduresPage() {
   const reload = () => void board.reload();
 
   const orders = board.data?.orders ?? [];
-  const lists = Object.fromEntries(TABS.map((name) => [name, orders.filter((order) => tabOf(order) === name)])) as Record<
-    Tab,
-    WorkOrder[]
-  >;
+  const lists = Object.fromEntries(
+    TABS.map((name) => [name, orders.filter((order) => tabOf(order) === name)]),
+  ) as Record<Tab, WorkOrder[]>;
   const minutesLeft = ({ procedure }: WorkOrder) =>
-    procedure?.observeUntil ? Math.ceil((new Date(procedure.observeUntil).getTime() - now) / 60_000) : 0;
+    procedure?.observeUntil
+      ? Math.ceil((new Date(procedure.observeUntil).getTime() - now) / 60_000)
+      : 0;
   const selected = orders.find(({ id }) => id === selectedId);
 
   const actionOf = (order: WorkOrder) => {
@@ -121,13 +125,24 @@ export default function ProceduresPage() {
       className: '@max-2xl:hidden',
       cell: ({ orderedByName, visit }) => doctorName(orderedByName ?? visit.doctor.fullName),
     },
-    { key: 'actions', header: tCare('columns.actions'), align: 'right', isAction: true, cell: actionOf },
+    {
+      key: 'actions',
+      header: tCare('columns.actions'),
+      align: 'right',
+      isAction: true,
+      cell: actionOf,
+    },
   ];
 
-  const consentRelation = CONSENT_BY.find((value) => value === selected?.procedure?.consentRelation);
+  const consentRelation = CONSENT_BY.find(
+    (value) => value === selected?.procedure?.consentRelation,
+  );
 
   return (
-    <StaffPage title={t('title')} subtitle={t(board.data?.config.procedures === false ? 'off' : 'subtitle')}>
+    <StaffPage
+      title={t('title')}
+      subtitle={t(board.data?.config.procedures === false ? 'off' : 'subtitle')}
+    >
       {lists.watching
         .filter((order) => minutesLeft(order) <= 0)
         .map((order) => (
@@ -137,7 +152,11 @@ export default function ProceduresPage() {
             isAlert
             title={t('over', { name: order.visit.patientProfile.fullName })}
             action={
-              <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'end', order })}>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => setDialog({ kind: 'end', order })}
+              >
                 {t('end')}
               </Button>
             }
@@ -154,7 +173,11 @@ export default function ProceduresPage() {
               setTab(next);
               setSelectedId(null);
             }}
-            tabs={TABS.map((value) => ({ value, label: t(`tabs.${value}`), count: lists[value].length }))}
+            tabs={TABS.map((value) => ({
+              value,
+              label: t(`tabs.${value}`),
+              count: lists[value].length,
+            }))}
           >
             <Panel isFlush>
               <DataState {...board} onRetry={board.reload}>
@@ -174,14 +197,22 @@ export default function ProceduresPage() {
             </Panel>
           </CountTabs>
         </div>
-        <SidePanel title={selected?.serviceName ?? ''} isOpen={!!selected} onClose={() => setSelectedId(null)}>
+        <SidePanel
+          title={selected?.serviceName ?? ''}
+          isOpen={!!selected}
+          onClose={() => setSelectedId(null)}
+        >
           {selected && (
             <div className="grid gap-4">
               <div>
-                <h2 className="text-[18px] font-semibold tracking-[-0.018em]">{selected.serviceName}</h2>
+                <h2 className="text-[18px] font-semibold tracking-[-0.018em]">
+                  {selected.serviceName}
+                </h2>
                 <p className="text-muted-foreground">{selected.visit.patientProfile.fullName}</p>
               </div>
-              <p className="whitespace-pre-line">{selected.procedure?.note ?? selected.resultText}</p>
+              <p className="whitespace-pre-line">
+                {selected.procedure?.note ?? selected.resultText}
+              </p>
               <Facts
                 facts={[
                   [t('facts.by'), selected.resultBy],
@@ -189,7 +220,10 @@ export default function ProceduresPage() {
                   [
                     t('facts.consent'),
                     selected.procedure?.consentBy &&
-                      [selected.procedure.consentBy, consentRelation && t(`consent.${consentRelation}`)]
+                      [
+                        selected.procedure.consentBy,
+                        consentRelation && t(`consent.${consentRelation}`),
+                      ]
                         .filter(Boolean)
                         .join(', '),
                   ],

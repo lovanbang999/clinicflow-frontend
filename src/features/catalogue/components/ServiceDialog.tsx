@@ -3,10 +3,16 @@
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlusIcon, TrashIcon } from '@phosphor-icons/react';
-import { CheckField, ChoiceField, MoneyField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import {
+  CheckField,
+  ChoiceField,
+  MoneyField,
+  SelectField,
+  TextField,
+} from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { categoriesApi } from '@/features/services/api/categories';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
@@ -28,7 +34,14 @@ interface ServiceDialogProps {
 
 const MAX_PARAMETERS = 20;
 const NO_CATEGORY = 'NONE';
-const EMPTY_PARAMETER = { code: undefined as string | undefined, name: '', nameEn: '', unit: '', low: '', high: '' };
+const EMPTY_PARAMETER = {
+  code: undefined as string | undefined,
+  name: '',
+  nameEn: '',
+  unit: '',
+  low: '',
+  high: '',
+};
 
 /** What a service or a procedure is, how its result is written and what has to happen before. The price has its own dialog. */
 export function ServiceDialog({ service, isProcedure, onClose, onDone }: ServiceDialogProps) {
@@ -36,7 +49,11 @@ export function ServiceDialog({ service, isProcedure, onClose, onDone }: Service
   const { run, isBusy } = useAction();
   const texts = useCatalogueTexts('service');
   const { load } = texts;
-  const { data: categories } = useApiData(async () => (await categoriesApi.getAll({ limit: 100 })).items, [], []);
+  const { data: categories } = useApiData(
+    async () => (await categoriesApi.getAll({ limit: 100 })).items,
+    [],
+    [],
+  );
   const [form, set] = useForm(() => ({
     name: service ? officialText(service, 'name') : '',
     price: null as number | null,
@@ -67,9 +84,13 @@ export function ServiceDialog({ service, isProcedure, onClose, onDone }: Service
   useEffect(() => load(service), [load, service]);
 
   const hasNumbers = !isProcedure && form.resultAs === 'numbers';
-  const written = form.parameters.filter(({ name, unit, low, high }) => name || unit || low || high);
+  const written = form.parameters.filter(
+    ({ name, unit, low, high }) => name || unit || low || high,
+  );
   const setParameter = (index: number, change: Partial<typeof EMPTY_PARAMETER>) =>
-    set({ parameters: form.parameters.map((one, at) => (at === index ? { ...one, ...change } : one)) });
+    set({
+      parameters: form.parameters.map((one, at) => (at === index ? { ...one, ...change } : one)),
+    });
 
   const wrongParameter = () => {
     const at = form.parameters.findIndex((parameter) => {
@@ -131,7 +152,9 @@ export function ServiceDialog({ service, isProcedure, onClose, onDone }: Service
   });
 
   const save = async () => {
-    const saved = await (service ? priceListApi.changeService(service.id, input()) : priceListApi.addService(input()));
+    const saved = await (service
+      ? priceListApi.changeService(service.id, input())
+      : priceListApi.addService(input()));
     await texts.save(saved.id);
   };
 
@@ -160,7 +183,13 @@ export function ServiceDialog({ service, isProcedure, onClose, onDone }: Service
           autoFocus={!service}
           className={service ? 'sm:col-span-2' : undefined}
         />
-        {!service && <MoneyField label={t('price')} value={form.price} onValueChange={(price) => set({ price })} />}
+        {!service && (
+          <MoneyField
+            label={t('price')}
+            value={form.price}
+            onValueChange={(price) => set({ price })}
+          />
+        )}
         <SelectField
           label={t('category')}
           value={form.categoryId}
@@ -226,7 +255,10 @@ export function ServiceDialog({ service, isProcedure, onClose, onDone }: Service
       {hasNumbers && (
         <div className="grid gap-3">
           {form.parameters.map((parameter, index) => (
-            <fieldset key={index} className="grid gap-3 rounded-2xl bg-muted p-4 [--field:var(--card)]">
+            <fieldset
+              key={index}
+              className="grid gap-3 rounded-2xl bg-muted p-4 [--field:var(--card)]"
+            >
               <legend className="sr-only">{t('parameter', { number: index + 1 })}</legend>
               <div className="flex items-center justify-between">
                 <p aria-hidden className="font-semibold">
@@ -238,7 +270,9 @@ export function ServiceDialog({ service, isProcedure, onClose, onDone }: Service
                     size="icon-sm"
                     variant="ghost"
                     aria-label={t('dropParameter', { number: index + 1 })}
-                    onClick={() => set({ parameters: form.parameters.filter((_, at) => at !== index) })}
+                    onClick={() =>
+                      set({ parameters: form.parameters.filter((_, at) => at !== index) })
+                    }
                   >
                     <Icon icon={TrashIcon} size={18} />
                   </Button>
@@ -289,7 +323,11 @@ export function ServiceDialog({ service, isProcedure, onClose, onDone }: Service
         />
         {isProcedure ? (
           <>
-            <CheckField label={t('invasive')} checked={form.invasive} onCheckedChange={(invasive) => set({ invasive })} />
+            <CheckField
+              label={t('invasive')}
+              checked={form.invasive}
+              onCheckedChange={(invasive) => set({ invasive })}
+            />
             <CheckField
               label={t('medicine')}
               checked={form.usesMedicine}
@@ -298,8 +336,16 @@ export function ServiceDialog({ service, isProcedure, onClose, onDone }: Service
           </>
         ) : (
           <>
-            <CheckField label={t('radiation')} checked={form.radiation} onCheckedChange={(radiation) => set({ radiation })} />
-            <CheckField label={t('sample')} checked={form.needsSample} onCheckedChange={(needsSample) => set({ needsSample })} />
+            <CheckField
+              label={t('radiation')}
+              checked={form.radiation}
+              onCheckedChange={(radiation) => set({ radiation })}
+            />
+            <CheckField
+              label={t('sample')}
+              checked={form.needsSample}
+              onCheckedChange={(needsSample) => set({ needsSample })}
+            />
           </>
         )}
       </div>

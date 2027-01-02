@@ -2,14 +2,15 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
+import { ListTable, type Column } from '@/components/core/ListTable';
 import { Person } from '@/components/clinic/Person';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { TablePagination } from '@/components/shared/TablePagination';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { SearchBox } from '@/components/ui/search-box';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Pagination } from '@/components/core/Pagination';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { SearchBox } from '@/components/core/SearchBox';
 import { myPatientsApi } from '@/features/doctors/api/my-patients';
 import { DoctorPatientDrawer } from '@/features/medical-records/components/DoctorPatientDrawer';
 import { useApiData } from '@/hooks/useApiData';
@@ -63,7 +64,9 @@ export default function DoctorPatientsPage() {
       cell: ({ lastVisitDate, lastDiagnosis }) => (
         <>
           {format.date(lastVisitDate)}
-          <span className="block text-sm text-muted-foreground">{lastDiagnosis ?? t('noDiagnosis')}</span>
+          <span className="block text-sm text-muted-foreground">
+            {lastDiagnosis ?? t('noDiagnosis')}
+          </span>
         </>
       ),
     },
@@ -88,9 +91,16 @@ export default function DoctorPatientsPage() {
   return (
     <StaffPage
       title={t('title')}
-      subtitle={!search && list.data ? t('description', { count: list.data.pagination.total }) : undefined}
+      subtitle={
+        !search && list.data ? t('description', { count: list.data.pagination.total }) : undefined
+      }
     >
-      <SearchBox label={t('search')} value={query} onValueChange={setQuery} className="sm:max-w-md" />
+      <SearchBox
+        label={t('search')}
+        value={query}
+        onValueChange={setQuery}
+        className="sm:max-w-md"
+      />
       <Panel isFlush>
         <DataState
           {...list}
@@ -107,24 +117,37 @@ export default function DoctorPatientsPage() {
           {(data) =>
             data && (
               <>
-                <ListTable label={t('title')} columns={columns} rows={data.patients} onSelect={setOpened} />
+                <ListTable
+                  label={t('title')}
+                  columns={columns}
+                  rows={data.patients}
+                  onSelect={setOpened}
+                />
                 {data.pagination.totalPages > 1 && (
-                  <TablePagination
+                  <Pagination
                     page={page}
                     totalPages={data.pagination.totalPages}
                     onPageChange={(next) => setPlace({ search, page: next })}
                     previousLabel={tCommon('previous')}
                     nextLabel={tCommon('next')}
                   >
-                    {t('page', { page, totalPages: data.pagination.totalPages, total: data.pagination.total })}
-                  </TablePagination>
+                    {t('page', {
+                      page,
+                      totalPages: data.pagination.totalPages,
+                      total: data.pagination.total,
+                    })}
+                  </Pagination>
                 )}
               </>
             )
           }
         </DataState>
       </Panel>
-      <DoctorPatientDrawer patient={opened} open={!!opened} onOpenChange={(isOpen) => !isOpen && setOpened(null)} />
+      <DoctorPatientDrawer
+        patient={opened}
+        open={!!opened}
+        onOpenChange={(isOpen) => !isOpen && setOpened(null)}
+      />
     </StaffPage>
   );
 }

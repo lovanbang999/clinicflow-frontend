@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { ArrowDownIcon, ArrowUpIcon } from '@phosphor-icons/react';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/components/core/Icon';
 import { useFormat } from '@/hooks/useFormat';
 import { cn } from '@/lib/utils';
 
