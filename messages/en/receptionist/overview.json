@@ -37,7 +37,6 @@
     "empty": "Queue is empty",
     "preBooked": "Pre-booked",
     "waitMin": "{min}m wait",
-    "inProgress": "In Progress",
-    "awaitingResults": "Waiting for results"
+    "inProgress": "In Progress"
   }
 }

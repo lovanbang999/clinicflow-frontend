@@ -156,8 +156,7 @@
       "title": "Current Conditions"
     },
     "allergies": {
-      "title": "Allergies & Risks",
-      "empty": "Allergies not asked yet."
+      "title": "Allergies & Risks"
     },
     "activity": {
       "title": "Recent Activity",
@@ -180,20 +179,5 @@
       "title": "Coming Soon",
       "desc": "This content is coming soon."
     }
-  },
-  "tempPassword": {
-    "copied": "Temporary password copied",
-    "copyFailed": "Could not copy. Select the text and copy it by hand.",
-    "copiedAll": "Account details copied",
-    "title": "Account created",
-    "subtitle": "Give these details to the patient",
-    "fullName": "Full name",
-    "email": "Sign-in email",
-    "password": "Temporary password",
-    "copiedShort": "Copied",
-    "copy": "Copy",
-    "warning": "Sign-in instructions were emailed. This password works for the first sign-in only, then the patient must change it.",
-    "copyAll": "Copy all",
-    "done": "Done"
   }
 }

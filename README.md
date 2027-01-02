@@ -1,6 +1,6 @@
-# Đồ án: Hệ thống Quản lý Đặt lịch khám và Xếp hàng thông minh (Seedwell Clinic) - Frontend Portal
+# Đồ án: Hệ thống Quản lý Đặt lịch khám và Xếp hàng thông minh (SmartClinic) - Frontend Portal
 
-Dự án này là phân hệ **Frontend Portal** của hệ thống **Seedwell Clinic** (Hệ thống Quản lý Đặt lịch khám và Xếp hàng thông minh). Ứng dụng được xây dựng trên nền tảng **Next.js 16** và **React 19**, mang lại giao diện hiện đại, tối ưu hiệu năng và cung cấp trải nghiệm sử dụng mượt mà cho 4 nhóm đối tượng người dùng: Bệnh nhân, Bác sĩ, Tiếp tân và Quản trị viên.
+Dự án này là phân hệ **Frontend Portal** của hệ thống **SmartClinic** (Hệ thống Quản lý Đặt lịch khám và Xếp hàng thông minh). Ứng dụng được xây dựng trên nền tảng **Next.js 16** và **React 19**, mang lại giao diện hiện đại, tối ưu hiệu năng và cung cấp trải nghiệm sử dụng mượt mà cho 4 nhóm đối tượng người dùng: Bệnh nhân, Bác sĩ, Tiếp tân và Quản trị viên.
 
 ---
 
@@ -18,7 +18,7 @@ Dự án này là phân hệ **Frontend Portal** của hệ thống **Seedwell C
 
 ## 1. Giới thiệu phân hệ Frontend
 
-Phân hệ Frontend đóng vai trò là cổng giao tiếp trực tiếp của người dùng với hệ thống Seedwell Clinic. Ứng dụng tập trung tối ưu hóa trải nghiệm người dùng (UX) thông qua các tiêu chí:
+Phân hệ Frontend đóng vai trò là cổng giao tiếp trực tiếp của người dùng với hệ thống SmartClinic. Ứng dụng tập trung tối ưu hóa trải nghiệm người dùng (UX) thông qua các tiêu chí:
 - **Tối ưu hóa thiết bị di động (Mobile-First Design):** Hỗ trợ hiển thị responsive mượt mà trên điện thoại, máy tính bảng và máy tính để bàn.
 - **Hỗ trợ đa ngôn ngữ (Bilingual English/Vietnamese):** Bản địa hóa hoàn chỉnh nội dung giao diện.
 - **Thời gian thực (Real-time updates):** Cập nhật liên tục trạng thái hàng đợi và lịch khám không cần tải lại trang.
@@ -90,37 +90,37 @@ frontend/
 │   ├── en/                    # Bản dịch tiếng Anh (auth, booking, common,...)
 │   └── vi/                    # Bản dịch tiếng Việt (đồng bộ cấu trúc file)
 ├── src/
-│   ├── app/                   # CHỈ định tuyến: mỗi page.tsx trỏ tới một trang trong features/
-│   │   └── [locale]/          # Nhóm Route đa ngôn ngữ: (auth), (dashboard), (public)
-│   ├── layouts/               # Khung giao diện (Sidebar, Header, Footer) theo từng vai trò
-│   ├── features/              # Mã nguồn chia theo nghiệp vụ, mỗi thư mục là một tính năng
-│   │   ├── analytics/         # Dashboard thống kê, báo cáo doanh thu
-│   │   ├── auth/              # Đăng nhập, đăng ký, OTP, RouteGuard
-│   │   ├── billing/           # Hóa đơn, thanh toán
-│   │   ├── booking/           # Bệnh nhân đặt lịch, lịch hẹn của tôi
-│   │   ├── chat/              # Trợ lý AI
-│   │   ├── check-in/          # Tiếp đón, check-in
-│   │   ├── consultation/      # Màn hình khám bệnh của bác sĩ
-│   │   ├── doctors/           # Danh bạ và quản lý bác sĩ
-│   │   ├── lab/               # Xét nghiệm, kỹ thuật viên
-│   │   ├── landing/           # Trang chủ, giới thiệu
-│   │   ├── medical-records/   # Bệnh án, lịch sử khám
-│   │   ├── medicines/         # Danh mục thuốc
-│   │   ├── notifications/     # Thông báo
-│   │   ├── patient-portal/    # Trang tổng quan của bệnh nhân
-│   │   ├── patients/          # Hồ sơ bệnh nhân
-│   │   ├── queue/             # Hàng đợi
-│   │   ├── rooms/             # Phòng khám
-│   │   ├── schedules/         # Lịch làm việc, nghỉ phép
-│   │   ├── services/          # Dịch vụ, danh mục dịch vụ
-│   │   ├── settings/          # Cấu hình hệ thống, cài đặt tài khoản
-│   │   ├── users/             # Tài khoản người dùng
-│   │   └── walkin-booking/    # Đặt lịch tại quầy
-│   ├── components/            # UI dùng chung: ui/ (shadcn), shared/, seo/
-│   ├── hooks/                 # Hook dùng chung (usePaginatedList, useSearchPagination,...)
-│   ├── lib/                   # API client, store toàn cục, seo, các hàm tiện ích
-│   ├── types/                 # Kiểu dữ liệu dùng chung giữa nhiều tính năng
-│   └── i18n/                  # Cấu hình next-intl
+│   ├── app/                   # Định nghĩa các Route của Next.js App Router
+│   │   ├── [locale]/          # Nhóm Route đa ngôn ngữ (ví dụ: /vi/login, /en/login)
+│   │   │   ├── (auth)/        # Nhóm trang Xác thực (Đăng nhập, Đăng ký, OTP)
+│   │   │   ├── (dashboard)/   # Nhóm trang Dashboard bảo vệ bởi Auth Guard
+│   │   │   │   ├── patient/   # Dashboard cho Bệnh nhân
+│   │   │   │   ├── doctor/    # Dashboard cho Bác sĩ
+│   │   │   │   ├── receptionist/  # Dashboard cho Tiếp tân
+│   │   │   │   └── admin/     # Dashboard cho Quản trị viên
+│   │   │   ├── doctors/       # Trang danh mục bác sĩ công cộng
+│   │   │   ├── services/      # Trang danh mục dịch vụ công cộng
+│   │   │   ├── layout.tsx     # Layout gốc
+│   │   │   └── page.tsx       # Trang chủ hệ thống
+│   │   ├── api/               # Next.js Route Handlers (giao tiếp proxy API)
+│   │   └── globals.css        # Khai báo biến CSS toàn cục và Tailwind v4
+│   ├── components/            # Các React Components tái sử dụng
+│   │   ├── booking/          # Các Component phục vụ luồng đặt lịch khám
+│   │   ├── common/           # Các Component dùng chung (Loading, Avatar,...)
+│   │   ├── dashboard/        # Widget phục vụ các Dashboard
+│   │   ├── layout/           # Bố cục giao diện (Navbar, Sidebar, Footer)
+│   │   ├── queue/            # Các giao diện liên quan đến hàng đợi y tế
+│   │   └── ui/               # Danh sách UI primitives (Nút, Form, Hộp thoại từ shadcn/ui)
+│   ├── i18n/                 # Thiết lập cấu hình đa ngôn ngữ next-intl
+│   ├── lib/                  # Chứa logic và tích hợp các thư viện ngoài
+│   │   ├── api/              # Định nghĩa Client gọi API Backend (Axios)
+│   │   ├── store/            # Chứa các Kho lưu trữ trạng thái Zustand
+│   │   │   ├── authStore.ts  # Trạng thái đăng nhập của người dùng & Token
+│   │   │   ├── bookingStore.ts# Lưu trữ dữ liệu tạm thời khi đặt lịch khám
+│   │   │   └── uiStore.ts    # Cấu hình UI như theme sáng/tối
+│   │   └── utils/            # Các hàm tiện ích dùng chung
+│   ├── styles/               # Chứa các cấu hình theme màu sắc
+│   └── types/                # Định nghĩa kiểu dữ liệu TypeScript (DTO, Models)
 ├── .env.local                # File cấu hình môi trường của Frontend (Cần tạo)
 ├── .env.example              # File cấu hình môi trường mẫu
 ├── components.json           # File cấu hình của thư viện shadcn/ui
@@ -129,24 +129,6 @@ frontend/
 ├── postcss.config.mjs        # Cấu hình biên dịch CSS PostCSS
 └── tsconfig.json             # Cấu hình TypeScript
 ```
-
-### Quy ước tổ chức theo tính năng (Feature-based)
-
-Mỗi tính năng chỉ tạo những thư mục con mà nó cần:
-
-| Thư mục | Nội dung |
-|---------|----------|
-| `api/` | Hàm gọi Backend và kiểu dữ liệu request/response |
-| `hooks/` | State và logic của tính năng |
-| `components/` | Giao diện của tính năng |
-| `pages/` | Trang hoàn chỉnh, được `src/app` export lại |
-| `store/`, `utils/`, `types/` | Zustand store, hàm thuần, kiểu dữ liệu riêng |
-
-Chiều phụ thuộc là một chiều và được ESLint kiểm tra: `app → layouts → features → components, hooks, lib, types`.
-
-- Mã dùng chung không được import từ `features/`.
-- Tính năng này có thể dùng `api`, `hooks`, `components` của tính năng khác, nhưng không dùng `pages`.
-- Thêm trang mới: tạo `features/<tên>/pages/XxxPage.tsx`, sau đó `export { default }` từ `page.tsx` tương ứng trong `src/app`.
 
 ---
 
@@ -178,7 +160,7 @@ export default function WelcomeHeader() {
 
 #### 1. Di chuyển vào thư mục Frontend
 ```bash
-cd sclinic-frontend
+cd SmartClinic/frontend
 ```
 
 #### 2. Cài đặt thư viện phụ thuộc
@@ -199,6 +181,9 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api
 
 # Địa chỉ chạy Frontend
 NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+# Tên ứng dụng hiển thị trên trình duyệt
+NEXT_PUBLIC_APP_NAME="SmartClinic"
 
 # Ngôn ngữ mặc định của trang web (vi: Tiếng Việt, en: Tiếng Anh)
 NEXT_PUBLIC_DEFAULT_LOCALE=vi

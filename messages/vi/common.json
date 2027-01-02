@@ -91,7 +91,8 @@
     "noUnread": "Không có thông báo mới",
     "new": "mới",
     "emptyDesc": "Tất cả đã ổn! Bạn không có thông báo nào mới.",
-    "back": "Quay lại"
+    "back": "Quay lại",
+    "underDevelopment": "Tính năng đang được phát triển"
   },
   "api": {
     "fetchDashboardStatsError": "Không thể tải thống kê tổng quan",
@@ -166,9 +167,6 @@
     "createUserSuccess": "Tạo người dùng thành công",
     "updateUserSuccess": "Cập nhật người dùng thành công",
     "deleteUserSuccess": "Xóa người dùng thành công",
-    "suspendUserSuccess": "Đã khóa tài khoản",
-    "reinstateUserSuccess": "Đã mở khóa tài khoản",
-    "resetPasswordError": "Chưa cấp được mật khẩu mới",
     "fetchUsersError": "Không thể tải danh sách người dùng",
     "fetchUserStatsError": "Không thể tải thống kê người dùng",
     "createUserError": "Tạo người dùng thất bại",
@@ -221,16 +219,7 @@
     "savePrescriptionError": "Không thể lưu đơn thuốc. Vui lòng thử lại."
   },
   "metadata": {
-    "title": "{brand} - Đặt lịch khám nhanh chóng, tiện lợi",
+    "title": "Phòng Khám SmartClinic - Đặt lịch khám nhanh chóng, tiện lợi",
     "description": "Hệ thống quản lý đặt lịch và hàng đợi thông minh cho phòng khám"
-  },
-  "doctorPrefix": "BS.",
-  "noChange": "Không đổi",
-  "imageViewer": {
-    "zoomIn": "Phóng to",
-    "zoomOut": "Thu nhỏ",
-    "download": "Tải ảnh gốc"
-  },
-  "searching": "Đang tìm...",
-  "select": "Chọn..."
+  }
 }

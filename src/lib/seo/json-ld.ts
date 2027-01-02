@@ -1,4 +1,4 @@
-import { BRAND_NAME, getAbsoluteUrl } from '@/lib/seo/site';
+import { getAbsoluteUrl, SITE_NAME } from '@/lib/seo/site';
 
 export type JsonLdObject = Record<string, unknown>;
 
@@ -9,7 +9,7 @@ export function createWebSiteJsonLd(locale: string): JsonLdObject | undefined {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: BRAND_NAME,
+    name: SITE_NAME,
     url,
     inLanguage: locale,
   };

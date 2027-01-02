@@ -102,29 +102,8 @@
     "min": "min"
   },
   "datePicker": {
-    "months": [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December"
-    ],
-    "weekdays": [
-      "Sun",
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat"
-    ],
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     "selected": "Selected",
     "today": "Today",
     "past": "Past"
@@ -217,14 +196,5 @@
     "title": "Not sure what you need?",
     "desc": "Consult our AI Assistant for personalized guidance",
     "cta": "Consult now"
-  },
-  "cost": {
-    "title": "Estimated cost",
-    "consultation": "Consultation fee",
-    "service": "Service fee",
-    "total": "Estimated total",
-    "payAtDesk": "Pay at the front desk",
-    "note": "Note:",
-    "noteText": "The total can change if the doctor orders tests or medicine."
   }
 }

@@ -48,10 +48,7 @@
     "empty": "No recent activity found.",
     "bookingConfirmed": "Appointment Confirmed",
     "bookingWait": "Appointment Pending",
-    "bookingCompleted": "Visit Completed",
-    "bookingCancelled": "Appointment Cancelled",
-    "bookingMissed": "Appointment Missed",
-    "bookingDesc": "{service} with {doctor}",
+    "bookingDesc": "{service} with Dr. {doctor}",
     "invoicePaid": "Invoice Paid",
     "invoiceIssued": "New Invoice Issued",
     "invoiceDesc": "Invoice #{invoiceNumber} for {amount}"
@@ -88,7 +85,7 @@
   },
   "receipt": {
     "title": "MEDICAL SERVICE INVOICE",
-    "clinicName": "{brand}",
+    "clinicName": "SmartClinic General Clinic System",
     "clinicAddress": "123 Health Street, Central District, Hanoi",
     "clinicPhone": "Hotline: 1900 6868",
     "patientName": "Customer / Patient",
@@ -111,8 +108,7 @@
     "bank_transfer": "Bank Transfer",
     "insurance": "Insurance Guarantee",
     "signaturePatient": "Patient / Payer\n(Signature & full name)",
-    "signatureStaff": "Staff Issuer\n(Signature & full name)",
-    "createdAt": "Created"
+    "signatureStaff": "Staff Issuer\n(Signature & full name)"
   },
   "billingHistory": "Billing History",
   "settingsSubtitle": "Configure your account and customize your application interface",
@@ -130,20 +126,13 @@
   },
   "medicalHistory": {
     "title": "Medical History",
-    "subtitle": "{count, plural, one {You have # visit} other {You have # visits}} with us",
+    "subtitle": "You have {count} visits in our system",
     "noHistory": "No medical history yet",
     "emptyTitle": "No data yet",
     "emptyDesc": "Your visit information will appear here once completed",
     "generalVisit": "General Consultation",
     "completed": "Completed",
-    "doctorLabel": "Assigned Doctor:",
-    "filters": {
-      "all": "All",
-      "completed": "Completed",
-      "pending": "Waiting",
-      "cancelled": "Cancelled"
-    },
-    "searchPlaceholder": "Search doctor, specialty or diagnosis..."
+    "doctorLabel": "Assigned Doctor:"
   },
   "visitTrend": "Visit History",
   "visitTrendDesc": "Number of visits per month over the last 12 months",

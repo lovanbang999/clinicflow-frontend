@@ -5,11 +5,7 @@
     "pending": "Pending Approval",
     "confirmed": "Confirmed",
     "completed": "Completed",
-    "cancelled": "Cancelled",
-    "checkedIn": "Checked in",
-    "inProgress": "In consultation",
-    "awaitingResults": "Waiting for results",
-    "noShow": "No-show"
+    "cancelled": "Cancelled"
   },
   "filters": {
     "today": "Today",

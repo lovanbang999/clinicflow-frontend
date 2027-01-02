@@ -33,11 +33,10 @@
   "liveQueue": {
     "title": "Hàng đợi Live ({count})",
     "promoteBtn": "Ưu tiên",
-    "liveLabel": "Trực tuyến",
+    "liveLabel": "Live",
     "empty": "Hàng đợi đang trống",
     "preBooked": "Hẹn trước",
     "waitMin": "{min}m chờ",
-    "inProgress": "Đang khám",
-    "awaitingResults": "Chờ kết quả"
+    "inProgress": "Đang khám"
   }
 }

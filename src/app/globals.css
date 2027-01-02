@@ -183,7 +183,30 @@
 
 
 .shimmer-badge {
-  background: rgba(19,146,236,0.12);
+  background: linear-gradient(90deg, rgba(19,146,236,0.1) 0%, rgba(19,146,236,0.2) 50%, rgba(19,146,236,0.1) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+.text-gradient-landing {
+  background: linear-gradient(135deg, #1392ec 0%, #0066FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #1392ec 0%, #0066FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mesh-gradient {
+  background-color: #0c151c;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(204,100%,15%,1) 0, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(204,100%,10%,1) 0, transparent 50%);
 }
 
 .glass-card {

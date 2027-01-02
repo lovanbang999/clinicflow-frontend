@@ -1,8 +1,4 @@
-import type { Permission, StaffRole } from '@/lib/auth/permissions';
-
-export type { StaffRole };
-
-export type AccountType = 'PATIENT' | 'STAFF';
+export type UserRole = 'PATIENT' | 'DOCTOR' | 'RECEPTIONIST' | 'ADMIN' | 'TECHNICIAN';
 
 export type Gender = 'MALE' | 'FEMALE' | 'OTHER';
 
@@ -12,14 +8,7 @@ export interface User {
   fullName: string;
   phone?: string;
   avatar?: string;
-  accountType: AccountType;
-  /** Empty for patients. */
-  roles: StaffRole[];
-  /** Only for the person who is signed in. */
-  permissions?: Permission[];
-  username?: string | null;
-  licenseNumber?: string | null;
-  licenseIssuedAt?: string | null;
+  role: UserRole;
   isActive: boolean;
   isPasswordTemp?: boolean;
   dateOfBirth?: string;
@@ -54,6 +43,7 @@ export interface User {
 
 export interface UpdateProfileDto {
   fullName?: string;
+  email?: string;
   phone?: string;
   dateOfBirth?: string;
   gender?: Gender;
@@ -71,7 +61,7 @@ export interface ChangePasswordDto {
 }
 
 export interface UserFilters {
-  role?: StaffRole;
+  role?: UserRole;
   isActive?: boolean;
   search?: string;
   page?: number;

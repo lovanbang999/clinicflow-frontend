@@ -5,11 +5,7 @@
     "pending": "Chờ xác nhận",
     "confirmed": "Đã xác nhận",
     "completed": "Hoàn thành",
-    "cancelled": "Đã hủy",
-    "checkedIn": "Đã tiếp nhận",
-    "inProgress": "Đang khám",
-    "awaitingResults": "Đang chờ kết quả",
-    "noShow": "Không đến"
+    "cancelled": "Đã hủy"
   },
   "filters": {
     "today": "Hôm nay",

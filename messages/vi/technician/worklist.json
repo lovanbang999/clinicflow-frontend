@@ -8,6 +8,7 @@
   "title": "Kỹ thuật viên",
   "doctorPrefix": "BS.",
   "sidebar": {
+    "smartClinic": "Smart Clinic",
     "healthcare": "Hệ thống quản lý khám bệnh"
   },
   "worklist": {
@@ -140,7 +141,7 @@
       "otherOrders": "Dịch vụ khác",
       "allergy": "Dị ứng",
       "ageUnit": "tuổi",
-      "noAllergy": "Chưa hỏi",
+      "noAllergy": "Không",
       "diagAndOrder": "Chẩn đoán & Chỉ định",
       "complaint": "Lý do khám",
       "prelimDiag": "Chẩn đoán sơ bộ",
@@ -166,7 +167,7 @@
     "status": {
       "completed": "Hoàn tất",
       "processing": "Đang thực hiện",
-      "readOnly": "Chỉ xem"
+      "readOnly": "Read-only"
     },
     "types": {
       "BLOOD_LAB": "Huyết học / Sinh hóa",
@@ -187,7 +188,7 @@
     "notes": "Ghi chú của bác sĩ",
     "form": {
       "fullNameLabel": "Họ và Tên",
-      "bookingCodeLabel": "Mã lịch hẹn",
+      "patientCodeLabel": "Mã Bệnh Nhân",
       "genderLabel": "Giới Tính",
       "birthYearLabel": "Năm Sinh",
       "resultText": "Nội dung kết quả / Chẩn đoán",
@@ -315,8 +316,6 @@
       "tableLabUploadLabel": "Tệp đính kèm (Kết quả máy)",
       "tableLabSystemAbnormal": "Hệ thống: Kết quả bất thường",
       "tableLabSystemNormal": "Hệ thống: Kết quả bình thường",
-      "tableLabSystemPending": "Hệ thống: Chưa có chỉ số",
-      "tableLabSystemPendingHint": "Nhập chỉ số để xem đánh giá",
       "tableLabSystemAbnormalHint": "Bác sĩ sẽ nhận được cảnh báo",
       "tableLabSystemNormalHint": "Mọi chỉ số trong ngưỡng an toàn",
       "echoDEFAULT_organs_0": "Gan — kích thước (cm)",

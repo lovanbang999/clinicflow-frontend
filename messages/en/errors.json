@@ -8,8 +8,7 @@
       "invalidCredentials": "Invalid email or password",
       "notVerified": "Please verify your email before logging in",
       "failed": "Login failed. Please try again",
-      "accountInactive": "The account has been blocked",
-      "locked": "Five wrong passwords. The account is locked for 15 minutes"
+      "accountInactive": "The account has been blocked"
     },
     "verify": {
       "invalidOtp": "Invalid OTP code",
@@ -26,11 +25,7 @@
     "refresh": {
       "invalidToken": "Invalid refresh token",
       "expired": "Session expired. Please login again"
-    },
-    "password": {
-      "changeRequired": "Change your temporary password first"
-    },
-    "permissionDenied": "You do not have permission to do this"
+    }
   },
   "user": {
     "notFound": "User not found",
@@ -38,15 +33,6 @@
     "phoneExists": "Phone number already exists",
     "password": {
       "sameAsOld": "New password cannot be the same as old password"
-    },
-    "username": {
-      "exists": "This username is already taken"
-    },
-    "license": {
-      "required": "This role needs a practising certificate number and its issue date"
-    },
-    "roles": {
-      "lastOwner": "The clinic needs at least one active owner"
     }
   },
   "category": {
@@ -89,42 +75,5 @@
       "failed": "Payment failed. Please try again"
     }
   },
-  "generic": "An error occurred. Please try again",
-  "access": {
-    "record": {
-      "notInCare": "This is not your patient. If you need the record now, use Emergency access"
-    },
-    "emergency": {
-      "notFound": "This emergency access was not found",
-      "notNeeded": "You can already open this record",
-      "alreadyReviewed": "This emergency access was already reviewed",
-      "ownReview": "Somebody else has to review your own emergency access"
-    }
-  },
-  "patient": {
-    "notFound": "Patient not found"
-  },
-  "http": {
-    "400": {
-      "failed": "The request is not valid. Please check it again."
-    },
-    "401": {
-      "failed": "Your session is over. Please sign in again."
-    },
-    "403": {
-      "failed": "You are not allowed to do this."
-    },
-    "404": {
-      "failed": "The data was not found."
-    },
-    "409": {
-      "failed": "The data has just changed. Please reload the page."
-    },
-    "429": {
-      "failed": "Too many requests. Please try again in a few minutes."
-    },
-    "500": {
-      "failed": "Something went wrong on our side. Please try again."
-    }
-  }
+  "generic": "An error occurred. Please try again"
 }

@@ -166,9 +166,6 @@
     "createUserSuccess": "User created successfully",
     "updateUserSuccess": "User updated successfully",
     "deleteUserSuccess": "User deleted successfully",
-    "suspendUserSuccess": "Account locked",
-    "reinstateUserSuccess": "Account unlocked",
-    "resetPasswordError": "Could not issue a new password",
     "fetchUsersError": "Failed to fetch users",
     "fetchUserStatsError": "Failed to fetch user statistics",
     "createUserError": "Failed to create user",
@@ -217,20 +214,10 @@
     "fetchPatientsListError": "Failed to get patients list",
     "updateFailedError": "Update failed",
     "registrationFailedError": "Registration failed",
-    "createProfileFailedError": "Failed to create profile",
-    "savePrescriptionError": "The prescription could not be saved. Please try again."
+    "createProfileFailedError": "Failed to create profile"
   },
   "metadata": {
-    "title": "{brand} - Fast & Professional Medical Booking",
+    "title": "SmartClinic - Fast & Professional Medical Booking",
     "description": "Smart management system for medical appointments and queues."
-  },
-  "doctorPrefix": "Dr.",
-  "noChange": "No change",
-  "imageViewer": {
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "download": "Download original"
-  },
-  "searching": "Searching...",
-  "select": "Select..."
+  }
 }

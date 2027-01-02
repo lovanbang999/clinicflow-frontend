@@ -1,5 +1,22 @@
 import { test, expect } from '@playwright/test';
-import { signInAs } from '../fixtures/signed-in';
+
+// Common auth state injection
+const mockAuthState = () => {
+  return {
+    state: {
+      user: {
+        id: 'rec-1',
+        email: 'receptionist@smartclinic.com',
+        fullName: 'Receptionist Test',
+        role: 'RECEPTIONIST'
+      },
+      accessToken: 'fake-token',
+      refreshToken: 'fake-refresh',
+      isAuthenticated: true
+    },
+    version: 0
+  };
+};
 
 test.describe('Receptionist Check-in', () => {
   test.beforeEach(async ({ page }) => {
@@ -18,9 +35,19 @@ test.describe('Receptionist Check-in', () => {
       route.continue();
     });
 
-    await signInAs(page, 'RECEPTIONIST');
+    // Inject auth state
+    await page.addInitScript((state) => {
+      window.localStorage.setItem('auth-storage', JSON.stringify(state));
+    }, mockAuthState());
 
     // Mock API requests
+    await page.route('**/api/users/me', async route => {
+      await route.fulfill({
+        status: 200,
+        json: { data: { id: 'rec-1', role: 'RECEPTIONIST', fullName: 'Receptionist Test' } }
+      });
+    });
+
     await page.route('**/api/bookings/dashboard/receptionist-stats', async route => {
       await route.fulfill({
         status: 200,
