@@ -1,27 +1,27 @@
-'use client';
+"use client";
 
-import { useState, type ComponentProps } from 'react';
-import { CalendarBlankIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react';
-import { useTranslations } from 'next-intl';
-import { toast } from 'sonner';
-import { MoneyRow } from '@/components/clinic/MoneyRow';
-import { PatientBanner } from '@/components/clinic/PatientBanner';
-import { PrintButton } from '@/components/clinic/PrintButton';
-import { PrintSheet } from '@/components/clinic/PrintSheet';
-import { QueueBoard } from '@/components/clinic/QueueBoard';
-import { ReferenceRange } from '@/components/clinic/ReferenceRange';
-import { StationTile, type Station } from '@/components/clinic/StationTile';
-import { STATUS, type StatusKind } from '@/components/clinic/status';
-import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { VisitTrack } from '@/components/clinic/VisitTrack';
-import { WaitTime } from '@/components/clinic/WaitTime';
-import { Avatar } from '@/components/ui/avatar';
-import { Badge, type BadgeVariant } from '@/components/ui/badge';
-import { BirthDateInput } from '@/components/ui/birth-date-input';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { ConnectionNotice } from '@/components/ui/connection-notice';
-import { DataState } from '@/components/ui/data-state';
+import { useState, type ComponentProps } from "react";
+import { CalendarBlankIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { MoneyRow } from "@/components/clinic/MoneyRow";
+import { PatientBanner } from "@/components/clinic/PatientBanner";
+import { PrintButton } from "@/components/clinic/PrintButton";
+import { PrintSheet } from "@/components/clinic/PrintSheet";
+import { QueueBoard } from "@/components/clinic/QueueBoard";
+import { ReferenceRange } from "@/components/clinic/ReferenceRange";
+import { StationTile, type Station } from "@/components/clinic/StationTile";
+import { STATUS, type StatusKind } from "@/components/clinic/status";
+import { StatusBadge } from "@/components/clinic/StatusBadge";
+import { VisitTrack } from "@/components/clinic/VisitTrack";
+import { WaitTime } from "@/components/clinic/WaitTime";
+import { Avatar } from "@/components/ui/avatar";
+import { Badge, type BadgeVariant } from "@/components/ui/badge";
+import { BirthDateInput } from "@/components/ui/birth-date-input";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { ConnectionNotice } from "@/components/ui/connection-notice";
+import { DataState } from "@/components/ui/data-state";
 import {
   Dialog,
   DialogContent,
@@ -30,57 +30,86 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
-import { Icon } from '@/components/ui/icon';
-import { InlineError } from '@/components/ui/inline-error';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { MoneyInput } from '@/components/ui/money-input';
-import { SearchBox } from '@/components/ui/search-box';
-import { SegmentedControl } from '@/components/ui/segmented-control';
+} from "@/components/ui/dialog";
+import { Icon } from "@/components/ui/icon";
+import { InlineError } from "@/components/ui/inline-error";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { MoneyInput } from "@/components/ui/money-input";
+import { SearchBox } from "@/components/ui/search-box";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Switch } from '@/components/ui/switch';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Textarea } from '@/components/ui/textarea';
+} from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 
-const BUTTONS = ['default', 'secondary', 'destructive', 'ghost', 'link'] as const;
-const SIZES = ['sm', 'default', 'lg'] as const;
+const BUTTONS = [
+  "default",
+  "secondary",
+  "destructive",
+  "ghost",
+  "link",
+] as const;
+const SIZES = ["sm", "default", "lg"] as const;
 const BADGES: BadgeVariant[] = [
-  'default',
-  'secondary',
-  'waiting',
-  'live',
-  'lab',
-  'warn',
-  'done',
-  'destructive',
-  'prio',
+  "default",
+  "secondary",
+  "waiting",
+  "live",
+  "lab",
+  "warn",
+  "done",
+  "destructive",
+  "prio",
 ];
-const STATIONS: Station[] = ['RECEPTION', 'CASHIER', 'VITALS', 'DOCTOR', 'LAB', 'PHARMACY'];
+const STATIONS: Station[] = [
+  "RECEPTION",
+  "CASHIER",
+  "VITALS",
+  "DOCTOR",
+  "LAB",
+  "PHARMACY",
+];
 const PATIENTS = [
-  { id: '1', label: 'Tran Thi Mai', detail: 'BN-000124' },
-  { id: '2', label: 'Le Van Binh', detail: 'BN-000388' },
+  { id: "1", label: "Tran Thi Mai", detail: "BN-000124" },
+  { id: "2", label: "Le Van Binh", detail: "BN-000388" },
 ];
 const noop = () => {};
 
 interface ComponentGalleryProps {
   colours: string[];
-  queueWords: ComponentProps<typeof QueueBoard>['words'];
+  queueWords: ComponentProps<typeof QueueBoard>["words"];
 }
 
-export function ComponentGallery({ colours, queueWords }: ComponentGalleryProps) {
+export function ComponentGallery({
+  colours,
+  queueWords,
+}: ComponentGalleryProps) {
   return (
     <main className="grid min-h-dvh grid-cols-1 xl:grid-cols-2">
-      {(['paper', 'dark'] as const).map((theme) => (
-        <div key={theme} data-theme={theme} className="min-w-0 bg-canvas p-6 text-foreground">
-          <h1 className="mb-6 text-2xl font-bold">{theme === 'paper' ? 'Light' : 'Dark'}</h1>
+      {(["paper", "dark"] as const).map((theme) => (
+        <div
+          key={theme}
+          data-theme={theme}
+          className="min-w-0 bg-canvas p-6 text-foreground"
+        >
+          <h1 className="mb-6 text-2xl font-bold">
+            {theme === "paper" ? "Light" : "Dark"}
+          </h1>
           <div className="grid grid-cols-1 gap-8">
             <Colours names={colours} />
             <Buttons />
@@ -94,8 +123,18 @@ export function ComponentGallery({ colours, queueWords }: ComponentGalleryProps)
                 className="rounded-2xl"
                 words={queueWords}
                 rooms={[
-                  { id: '1', name: ['Phong kham 1', 'Room 1'], current: 'A012', next: ['A013', 'A014'] },
-                  { id: '2', name: ['Phong kham 2', 'Room 2'], current: null, next: [] },
+                  {
+                    id: "1",
+                    name: ["Phong kham 1", "Room 1"],
+                    current: "A012",
+                    next: ["A013", "A014"],
+                  },
+                  {
+                    id: "2",
+                    name: ["Phong kham 2", "Room 2"],
+                    current: null,
+                    next: [],
+                  },
                 ]}
               />
             </Section>
@@ -106,11 +145,19 @@ export function ComponentGallery({ colours, queueWords }: ComponentGalleryProps)
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <section>
       <h2 className="mb-3 text-lg font-semibold">{title}</h2>
-      <div className="grid grid-cols-1 gap-4 rounded-2xl bg-card p-5 shadow-card">{children}</div>
+      <div className="grid grid-cols-1 gap-4 rounded-2xl bg-card p-5 shadow-card">
+        {children}
+      </div>
     </section>
   );
 }
@@ -159,10 +206,10 @@ function Buttons() {
         <Button size="icon" variant="secondary" aria-label="Delete">
           <TrashIcon aria-hidden />
         </Button>
-        <Button variant="secondary" onClick={() => toast.success('Saved')}>
+        <Button variant="secondary" onClick={() => toast.success("Saved")}>
           Success toast
         </Button>
-        <Button variant="secondary" onClick={() => toast.error('Not saved')}>
+        <Button variant="secondary" onClick={() => toast.error("Not saved")}>
           Error toast
         </Button>
         <PrintButton label="Print" onPrint={noop} />
@@ -200,9 +247,9 @@ function Labels() {
 
 function Fields() {
   const [money, setMoney] = useState<number | null>(1250000);
-  const [born, setBorn] = useState('1948-03-12');
-  const [query, setQuery] = useState('');
-  const [view, setView] = useState<'day' | 'week'>('day');
+  const [born, setBorn] = useState("1948-03-12");
+  const [query, setQuery] = useState("");
+  const [view, setView] = useState<"day" | "week">("day");
 
   return (
     <Section title="Fields">
@@ -226,7 +273,11 @@ function Fields() {
           Money
           <MoneyInput value={money} onValueChange={setMoney} />
         </Label>
-        <BirthDateInput label="Date of birth" value={born} onValueChange={setBorn} />
+        <BirthDateInput
+          label="Date of birth"
+          value={born}
+          onValueChange={setBorn}
+        />
         <Select>
           <SelectTrigger className="w-full" aria-label="Select">
             <SelectValue placeholder="Select" />
@@ -242,7 +293,9 @@ function Fields() {
         label="Search patients"
         value={query}
         onValueChange={setQuery}
-        suggestions={PATIENTS.filter(({ label }) => label.toLowerCase().includes(query.toLowerCase()))}
+        suggestions={PATIENTS.filter(({ label }) =>
+          label.toLowerCase().includes(query.toLowerCase()),
+        )}
         onSelect={({ label }) => setQuery(label)}
       />
       <Row>
@@ -251,8 +304,8 @@ function Fields() {
           value={view}
           onValueChange={setView}
           options={[
-            { value: 'day', label: 'Day' },
-            { value: 'week', label: 'Week' },
+            { value: "day", label: "Day" },
+            { value: "week", label: "Week" },
           ]}
         />
         <Switch aria-label="Off" />
@@ -302,7 +355,9 @@ function Containers() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Dialog</DialogTitle>
-            <DialogDescription>On a phone it comes up from the bottom.</DialogDescription>
+            <DialogDescription>
+              On a phone it comes up from the bottom.
+            </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button>Save</Button>
@@ -315,10 +370,15 @@ function Containers() {
 
 function States() {
   const states = [
-    { name: 'Loading', data: null, isLoading: true, error: null },
-    { name: 'Empty', data: [], isLoading: false, error: null },
-    { name: 'Failed', data: null, isLoading: false, error: new Error('failed') },
-    { name: 'Data', data: ['One', 'Two'], isLoading: false, error: null },
+    { name: "Loading", data: null, isLoading: true, error: null },
+    { name: "Empty", data: [], isLoading: false, error: null },
+    {
+      name: "Failed",
+      data: null,
+      isLoading: false,
+      error: new Error("failed"),
+    },
+    { name: "Data", data: ["One", "Two"], isLoading: false, error: null },
   ];
   return (
     <Section title="States">
@@ -326,7 +386,7 @@ function States() {
         <div key={name} className="border-b border-border pb-4 last:border-0">
           <p className="text-xs text-muted-foreground">{name}</p>
           <DataState<string[]> {...state} onRetry={noop}>
-            {(items) => <p>{items.join(', ')}</p>}
+            {(items) => <p>{items.join(", ")}</p>}
           </DataState>
         </div>
       ))}
@@ -336,10 +396,10 @@ function States() {
 }
 
 function Clinic() {
-  const t = useTranslations('domain.print');
+  const t = useTranslations("domain.print");
   return (
     <Section title="Clinic">
-      {[['Penicillin'], [], null].map((allergies, index) => (
+      {[["Penicillin"], [], null].map((allergies, index) => (
         <PatientBanner
           key={index}
           name="Tran Thi Mai"
@@ -351,11 +411,24 @@ function Clinic() {
       ))}
       <div className="grid gap-3 sm:grid-cols-3">
         {STATIONS.map((station, index) => (
-          <StationTile key={station} station={station} count={index} isLate={index === 3} hint="12" />
+          <StationTile
+            key={station}
+            station={station}
+            count={index}
+            isLate={index === 3}
+            hint="12"
+          />
         ))}
       </div>
       <VisitTrack
-        steps={['CHECK_IN', 'PAYMENT', 'VITALS', 'CONSULTATION', 'CONCLUSION', 'PHARMACY']}
+        steps={[
+          "CHECK_IN",
+          "PAYMENT",
+          "VITALS",
+          "CONSULTATION",
+          "CONCLUSION",
+          "PHARMACY",
+        ]}
         current="VITALS"
       />
       <Row>
@@ -364,15 +437,30 @@ function Clinic() {
         <WaitTime minutes={34} />
       </Row>
       <div>
-        <ReferenceRange name="Glucose" value={7.8} unit="mmol/L" low={3.9} high={6.4} />
-        <ReferenceRange name="Hemoglobin" value={135} unit="g/L" low={120} high={160} />
+        <ReferenceRange
+          name="Glucose"
+          value={7.8}
+          unit="mmol/L"
+          low={3.9}
+          high={6.4}
+        />
+        <ReferenceRange
+          name="Hemoglobin"
+          value={135}
+          unit="g/L"
+          low={120}
+          high={160}
+        />
       </div>
       <div>
         <MoneyRow label="Consultation" amount={250000} />
         <MoneyRow label="Total" amount={250000} isTotal />
       </div>
-      <PrintSheet header={<b>Seedwell Clinic</b>} signature={<p className="text-right">Signature</p>}>
-        {t('page')}
+      <PrintSheet
+        header={<b>Seedwell Clinic</b>}
+        signature={<p className="text-right">Signature</p>}
+      >
+        {t("page")}
       </PrintSheet>
     </Section>
   );
