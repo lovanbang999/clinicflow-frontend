@@ -1,4 +1,8 @@
-export type UserRole = 'PATIENT' | 'DOCTOR' | 'RECEPTIONIST' | 'ADMIN' | 'TECHNICIAN';
+import type { Permission, StaffRole } from '@/lib/auth/permissions';
+
+export type { StaffRole };
+
+export type AccountType = 'PATIENT' | 'STAFF';
 
 export type Gender = 'MALE' | 'FEMALE' | 'OTHER';
 
@@ -8,9 +12,20 @@ export interface User {
   fullName: string;
   phone?: string;
   avatar?: string;
-  role: UserRole;
+  accountType: AccountType;
+  /** Empty for patients. */
+  roles: StaffRole[];
+  /** Only for the person who is signed in. */
+  permissions?: Permission[];
+  username?: string | null;
+  /** The language of emails, and of the app after signing in. */
+  locale?: string;
+  licenseNumber?: string | null;
+  licenseIssuedAt?: string | null;
   isActive: boolean;
   isPasswordTemp?: boolean;
+  /** Patients: they can sign in with a code sent to their phone. */
+  phoneConfirmed?: boolean;
   dateOfBirth?: string;
   gender?: Gender;
   address?: string;
@@ -43,7 +58,6 @@ export interface User {
 
 export interface UpdateProfileDto {
   fullName?: string;
-  email?: string;
   phone?: string;
   dateOfBirth?: string;
   gender?: Gender;
@@ -58,22 +72,4 @@ export interface UpdateProfileDto {
 export interface ChangePasswordDto {
   currentPassword: string;
   newPassword: string;
-}
-
-export interface UserFilters {
-  role?: UserRole;
-  isActive?: boolean;
-  search?: string;
-  page?: number;
-  limit?: number;
-}
-
-export interface UsersListResponse {
-  users: User[];
-  pagination: {
-    total: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-  };
 }

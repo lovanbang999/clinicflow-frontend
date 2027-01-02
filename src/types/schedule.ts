@@ -19,23 +19,6 @@ export interface WorkingHours {
   breakEndTime?: string | null;
 }
 
-export interface BreakTime {
-  id: string;
-  doctorId: string;
-  date: string;
-  startTime: string;
-  endTime: string;
-  reason?: string;
-}
-
-export interface OffDay {
-  id: string;
-  doctorId: string;
-  date: string;
-  reason?: string;
-  status?: 'PENDING' | 'APPROVED' | 'REJECTED';
-}
-
 export interface TimeSlot {
   time: string;
   available: boolean;
@@ -48,25 +31,4 @@ export interface AvailableSlotsQuery {
   patientId?: string;
   date: string;
   serviceId?: string; // Optional — Mô hình A: BS xác định dịch vụ sau, slots vẫn có thể query trước
-}
-
-export interface SmartSuggestion {
-  date: string;
-  dayOfWeek: DayOfWeek;
-  time: string;
-  availableSlots: number;
-  score: number;
-  reasons: string[];
-}
-
-export interface SmartSuggestionsQuery {
-  doctorId: string;
-  serviceId: string;
-  startDate: string;
-  endDate: string;
-  limit?: number;
-  preferMorning?: boolean;
-  preferAfternoon?: boolean;
-  earliestTime?: string;
-  latestTime?: string;
 }

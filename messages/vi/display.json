@@ -1,0 +1,16 @@
+{
+  "title": "Số đang khám",
+  "openTitle": "Màn hình phòng chờ",
+  "openText": "Lấy mã 8 số ở quầy tiếp đón. Màn hình chỉ hiện số thứ tự.",
+  "code": "Mã 8 số",
+  "needCode": "Nhập đủ 8 số.",
+  "open": "Mở màn hình",
+  "lost": "Mất kết nối. Số có thể chưa đúng, hãy nghe gọi tên.",
+  "noRooms": "Hiện chưa có phòng nào khám.",
+  "note": "Đến số mà vắng, hãy báo quầy tiếp đón.",
+  "now": "Đang khám",
+  "free": "Chờ gọi",
+  "next": "Tiếp theo",
+  "more": "và {count} người nữa",
+  "missed": "Đã gọi, chưa vào:"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Vital signs",
+  "subtitle": "Measure, ask about allergies, then on to the doctor",
+  "off": "This station is switched off. The doctor measures during the consultation.",
+  "tabs": {
+    "todo": "To measure",
+    "done": "Measured"
+  },
+  "none": {
+    "todo": "Nobody is waiting.",
+    "done": "Nobody measured today."
+  },
+  "measure": "Measure",
+  "signed": "Record signed",
+  "unpaid": "Fee not paid",
+  "save": "Save",
+  "saveAnyway": "Measured again, save",
+  "saved": "Saved for {name}",
+  "unusual": "Unusual: {list}",
+  "unusualText": "Check what you typed or measure again. Save if it is right.",
+  "atLeastOne": "Enter at least the pulse or the temperature.",
+  "bothPressures": "Blood pressure needs both numbers.",
+  "pressureOrder": "The first number has to be higher.",
+  "range": "{name} has to be from {min} to {max}."
+}

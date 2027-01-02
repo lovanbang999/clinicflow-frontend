@@ -3,7 +3,6 @@
   "subtitle": "Quản lý thông tin hồ sơ của bạn",
   "tabs": {
     "personalInfo": "Thông Tin Cá Nhân",
-    "professionalProfile": "Hồ Sơ Chuyên Môn",
     "security": "Bảo Mật"
   },
   "personal": {
@@ -15,21 +14,6 @@
     "saving": "Đang lưu...",
     "saveBtn": "Lưu Thay Đổi"
   },
-  "professional": {
-    "title": "Hồ Sơ Chuyên Môn",
-    "specialties": "Chuyên Khoa",
-    "experience": "Số Năm Kinh Nghiệm",
-    "experiencePlaceholder": "Ví dụ: 5",
-    "qualifications": "Bằng Cấp / Chứng Chỉ",
-    "qualificationsPlaceholder": "Ví dụ: Thạc sĩ Y khoa, Chuyên khoa II...",
-    "addQualification": "Thêm",
-    "bio": "Giới Thiệu Bản Thân",
-    "bioPlaceholder": "Mô tả kinh nghiệm, phong cách khám, thế mạnh của bạn...",
-    "saving": "Đang lưu...",
-    "saveBtn": "Lưu Hồ Sơ",
-    "successToast": "Hồ sơ chuyên môn đã được cập nhật",
-    "errorToast": "Cập nhật thất bại"
-  },
   "security": {
     "title": "Đổi Mật Khẩu",
     "currentPassword": "Mật khẩu hiện tại *",
@@ -39,61 +23,5 @@
     "saveBtn": "Đổi Mật Khẩu",
     "passwordMismatch": "Mật khẩu mới không khớp",
     "passwordLength": "Mật khẩu mới phải có ít nhất 8 ký tự"
-  },
-  "workingHours": {
-    "title": "Lịch làm việc theo tuần",
-    "subtitle": "Cấu hình giờ làm việc từng ngày. Mỗi thay đổi cần lưu riêng hoặc lưu tất cả cùng lúc.",
-    "unsavedDays": "ngày chưa lưu",
-    "saveAll": "Lưu tất cả",
-    "invalidTimeError": "Giờ bắt đầu phải trước giờ kết thúc",
-    "breakTimeOrderError": "Giờ nghỉ bắt đầu phải trước giờ nghỉ kết thúc",
-    "breakTimeRangeError": "Giờ nghỉ phải nằm trong khoảng giờ làm việc",
-    "invalidWorkingHoursFor": "Thời gian làm việc không hợp lệ cho {day}",
-    "invalidBreakTimeFor": "Thời gian nghỉ không hợp lệ cho {day}",
-    "breakTimeRangeErrorFor": "Thời gian nghỉ phải nằm trong khoảng giờ làm việc của {day}",
-    "noChangesError": "Không có thay đổi nào cần lưu",
-    "from": "Từ",
-    "to": "đến",
-    "invalidHours": "Giờ không hợp lệ",
-    "saveThisDay": "Lưu ngày này",
-    "deleteThisDay": "Xóa ca làm việc ngày này",
-    "turnOffDay": "Tắt ngày này",
-    "turnOnDay": "Bật ngày này",
-    "daysPerWeek": "ngày làm việc/tuần",
-    "total": "Tổng",
-    "perWeek": "/tuần",
-    "rememberToSave": "Nhớ lưu trước khi rời trang!",
-    "hourShort": "h",
-    "minuteShort": "ph",
-    "headers": {
-      "day": "Thứ",
-      "status": "Bật/Tắt",
-      "workingHours": "Giờ làm việc",
-      "breakTime": "Giờ nghỉ",
-      "duration": "Thời lượng",
-      "actions": "Thao tác"
-    },
-    "breakTypes": {
-      "none": "Không nghỉ",
-      "lunch_90": "Nghỉ trưa 1h30 (12:00 - 13:30)",
-      "lunch_30": "Nghỉ trưa 30p (12:00 - 12:30)",
-      "custom": "Tùy chỉnh..."
-    },
-    "days": {
-      "MONDAY": "Thứ Hai",
-      "TUESDAY": "Thứ Ba",
-      "WEDNESDAY": "Thứ Tư",
-      "THURSDAY": "Thứ Năm",
-      "FRIDAY": "Thứ Sáu",
-      "SATURDAY": "Thứ Bảy",
-      "SUNDAY": "Chủ Nhật",
-      "mon": "T2",
-      "tue": "T3",
-      "wed": "T4",
-      "thu": "T5",
-      "fri": "T6",
-      "sat": "T7",
-      "sun": "CN"
-    }
   }
 }

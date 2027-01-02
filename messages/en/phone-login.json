@@ -1,0 +1,67 @@
+{
+  "title": {
+    "phone": "Sign in",
+    "code": "Enter the code",
+    "account": "Create your account",
+    "email": "Sign in with email"
+  },
+  "subtitle": {
+    "phone": "Enter your phone number and we will send you a code.",
+    "account": "This number has no account yet. Tell us who you are.",
+    "email": "For accounts that were created with an email address."
+  },
+  "phone": "Phone number",
+  "phoneHint": "Use this for a new account too.",
+  "send": "Send code",
+  "needPhone": "Enter your phone number.",
+  "needCode": "Enter all 6 digits.",
+  "code": "6-digit code",
+  "codeHint": "The code works for {minutes} minutes.",
+  "sentTo": "We sent a code to {phone}.",
+  "resend": "Send a new code",
+  "resendIn": "New code in {seconds} s",
+  "neverShare": "Never give the code to anyone, not even clinic staff.",
+  "simulated": "Simulated message",
+  "simulatedText": "No real message was sent. The code is in the developer inbox.",
+  "demo": "Demo number",
+  "demoText": "Anybody may try this number. The code is {code}.",
+  "signIn": "Sign in",
+  "otherPhone": "Use another number",
+  "usePhone": "Use a phone number",
+  "useEmail": "Sign in with email",
+  "staff": "I work here",
+  "confirm": "Confirm",
+  "confirmed": "Phone number confirmed",
+  "dialogTitle": "Sign-in phone number",
+  "dialogText": "We send a code to this number. From then on you sign in with it.",
+  "account": {
+    "save": "Create account",
+    "fullName": "Full name",
+    "nameNeeded": "Enter your full name.",
+    "dateOfBirth": "Date of birth",
+    "birthNeeded": "Enter your date of birth.",
+    "ageHint": "Under 16? Use the account of a parent.",
+    "gender": "Sex",
+    "choose": "Choose",
+    "genderNeeded": "Choose your sex.",
+    "agrees": "I agree that the clinic uses my data for my care",
+    "agreeNeeded": "You need to agree to create an account.",
+    "reminders": "Send me appointment reminders",
+    "knownHint": "Been here before? Show your ID at the desk once to connect your old record."
+  },
+  "email": {
+    "email": "Email",
+    "emailNeeded": "Enter your email.",
+    "password": "Password",
+    "passwordNeeded": "Enter your password.",
+    "show": "Show password",
+    "hide": "Hide password",
+    "signIn": "Sign in",
+    "forgot": "Forgot your password?"
+  },
+  "inbox": {
+    "title": "Developer inbox",
+    "text": "Simulated text messages that went nowhere. This page only exists while developing.",
+    "none": "No messages yet"
+  }
+}

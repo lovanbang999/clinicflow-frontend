@@ -1,0 +1,70 @@
+{
+  "list": {
+    "title": "Medical records",
+    "visits": "Visits",
+    "results": "Results",
+    "search": "Search illness, doctor or test",
+    "noMatch": "No visits match.",
+    "noVisits": "No records yet",
+    "noVisitsHint": "Records appear here once the doctor has signed them.",
+    "resultCount": "{count, plural, one {# result} other {# results}}",
+    "prescription": "Prescription",
+    "noResults": "No results yet",
+    "noResultsHint": "Results appear here once they are approved.",
+    "openVisit": "See the visit"
+  },
+  "result": {
+    "approved": "Approved on {date}",
+    "withheld": "The doctor will explain this result",
+    "withheldText": "A doctor needs to explain this result first. The clinic will contact you. If you feel unwell, call 115.",
+    "previous": "Last time {value} {unit}",
+    "explanation": "What the doctor says",
+    "outOfRange": "Out of range does not always mean illness. Ask the doctor if you are worried."
+  },
+  "visit": {
+    "ended": "Visit ended early",
+    "today": "Visit today",
+    "toRecords": "Medical records",
+    "toHome": "Home",
+    "openRecord": "View or download",
+    "noRecord": "There is no record of this visit",
+    "advice": "Advice from the doctor",
+    "noAdvice": "No further advice.",
+    "prescription": "Prescription",
+    "replaces": "This replaces prescription {code}",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "results": "Results",
+    "outOfRange": "Out of range does not always mean illness. See what the doctor says.",
+    "toCome": "More results to come",
+    "toComeSigned": "The clinic will tell you when they are ready.",
+    "toComeText": "Results appear here once they are approved.",
+    "summary": "Summary",
+    "reason": "Reason",
+    "history": "History",
+    "diagnosis": "Diagnosis",
+    "otherDiagnoses": "Other diagnoses",
+    "outcome": "Conclusion",
+    "addendum": "Added on {date}: {reason}",
+    "otherDoctors": "Other specialists",
+    "steps": "Steps today",
+    "sentOut": "Sample sent to another lab",
+    "sentOutUntil": "Sample sent to another lab, result around {date}",
+    "papers": "Documents",
+    "paper": {
+      "RECORD": "Medical record",
+      "PRESCRIPTION": "Prescription",
+      "SUMMARY": "Summary",
+      "TRANSFER": "Transfer letter"
+    },
+    "signed": "Signed by {name}, {time}",
+    "vitals": "Vital signs",
+    "costs": "Costs",
+    "due": "{amount} still to pay.",
+    "toInvoices": "See invoices"
+  },
+  "document": {
+    "back": "The visit",
+    "print": "Print or save PDF",
+    "pdfHint": "To download it, choose \"Save as PDF\" in the print window."
+  }
+}

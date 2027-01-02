@@ -1,0 +1,157 @@
+{
+  "calendar": {
+    "title": "Appointments",
+    "subtitle": "{count, plural, one {# appointment} other {# appointments}} this day",
+    "day": "Day",
+    "previous": "Previous day",
+    "next": "Next day",
+    "today": "Today",
+    "book": "Book for a patient",
+    "none": "No appointments on this day.",
+    "rest": "Not working",
+    "lunch": "Lunch",
+    "off": "Doctor away",
+    "late": "{count} min late",
+    "mustMove": "Doctor away, must move",
+    "unconfirmed": "To confirm",
+    "requested": "Services requested",
+    "grid": "Appointments by doctor",
+    "now": "Now"
+  },
+  "details": "Appointment {code}",
+  "move": {
+    "title": "Change the time",
+    "now": "Booked for {time}, {date}.",
+    "submit": "Change",
+    "done": "Time changed",
+    "pick": "Choose a new time."
+  },
+  "cancel": {
+    "title": "Cancel this appointment?",
+    "reason": "Reason",
+    "reasonHint": "The patient can read this.",
+    "submit": "Cancel appointment",
+    "done": "Appointment cancelled"
+  },
+  "book": {
+    "title": "Book for a patient",
+    "submit": "Book",
+    "done": "Booked for {time}, {date}",
+    "emergency": "Trouble breathing, severe chest pain, seizures or heavy bleeding: tell them to call 115. Do not book.",
+    "reason": "Reason",
+    "fee": "Consultation {amount}",
+    "pick": "Choose a time."
+  },
+  "slots": {
+    "doctor": "Doctor",
+    "day": "Day",
+    "time": "Time",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "none": "No free time on this day.",
+    "loading": "Looking for free times"
+  },
+  "requests": {
+    "title": "Online requests",
+    "subtitle": "Confirm the time. A doctor decides on the services when the patient comes",
+    "tabs": {
+      "waiting": "To confirm",
+      "confirmed": "Confirmed",
+      "arrived": "Arrived",
+      "cancelled": "Cancelled"
+    },
+    "columns": {
+      "time": "Time",
+      "services": "Services",
+      "attention": "Attention"
+    },
+    "none": "No requests here.",
+    "services": "{count, plural, one {# service} other {# services}}",
+    "needsCall": "Call first",
+    "called": "Called",
+    "nothing": "Nothing",
+    "confirm": "Confirm",
+    "confirmTitle": "Confirm the appointment",
+    "confirmed": "Appointment {code} confirmed",
+    "holdOnly": "This only keeps the time. The doctor decides on the services.",
+    "callTitle": "Call before you confirm",
+    "callReasons": {
+      "SYMPTOMS": "The patient has symptoms now. Ask about danger signs.",
+      "PREGNANT": "May be pregnant. Tell them to say so to the doctor.",
+      "DIABETES": "Has diabetes. Explain how to fast safely."
+    },
+    "callNote": "What was said on the phone?",
+    "decline": "Decline",
+    "declineTitle": "Decline this request?",
+    "declineText": "The patient sees the reason.",
+    "declined": "Request declined",
+    "cancel": "Cancel",
+    "move": "Change time",
+    "wanted": "Services the patient chose",
+    "patientNote": "The patient wrote",
+    "reason": "Why it was cancelled",
+    "decision": {
+      "WAITING": "Doctor decides",
+      "APPROVED": "Approved",
+      "CHANGED": "Changed",
+      "POSTPONED": "Later",
+      "DECLINED": "Declined"
+    },
+    "details": "Details of the request"
+  },
+  "calls": {
+    "title": "Calls to make",
+    "subtitle": "Next working day, follow-ups that are due, appointments that must move",
+    "tabs": {
+      "todo": "To call",
+      "done": "Done"
+    },
+    "columns": {
+      "task": "Task",
+      "last": "Last contact"
+    },
+    "kind": {
+      "DOCTOR_AWAY": "Doctor away, must move",
+      "REMINDER": "Reminder",
+      "FOLLOW_UP": "Follow-up due",
+      "NO_SHOW": "Did not come"
+    },
+    "say": {
+      "DOCTOR_AWAY": "The doctor is away at the booked time. Say sorry and offer another time.",
+      "REMINDER": "Remind of the time. Bring old prescriptions and results. If there is a blood test, remind to fast.",
+      "FOLLOW_UP": "The doctor asked for a follow-up. Ask which time suits.",
+      "NO_SHOW": "Ask why they did not come and offer another time."
+    },
+    "result": {
+      "WILL_COME": "Will come",
+      "RESCHEDULED": "Changed the time",
+      "CANCELLED": "Cancelled",
+      "BOOKED": "Booked now",
+      "WILL_CALL": "Will call back",
+      "NO_THANKS": "Does not want to come",
+      "STOP_CALLING": "Asked not to be called",
+      "NO_ANSWER": "No answer",
+      "TEXT_SENT": "Message sent"
+    },
+    "due": "Around {date}",
+    "never": "Not contacted",
+    "times": "{count} times",
+    "record": "Record call",
+    "again": "Call again",
+    "text": "Message",
+    "textTitle": "Send a message?",
+    "textDone": "Mark as sent",
+    "textNote": "No message service is connected yet. This only records that the desk sent it by phone.",
+    "sms": {
+      "REMINDER": "{clinic}: you have an appointment at {time} on {date}. To change it, call {phone}.",
+      "FOLLOW_UP": "{clinic}: your follow-up is due around {date}. To book, call {phone}."
+    },
+    "saved": "Call saved",
+    "outcome": "Result",
+    "chooseResult": "Choose the result.",
+    "guardian": "Call {name}, {relation}",
+    "consentNote": "Only patients who agreed get messages. Call the others.",
+    "noneTodo": "Nobody left to call.",
+    "noneDone": "Nobody contacted yet."
+  }
+}

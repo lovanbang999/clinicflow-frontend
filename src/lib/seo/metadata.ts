@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { routing } from '@/i18n/routing';
 import {
+  alternateUrls,
+  BRAND_NAME,
+  canBeIndexed,
   getAbsoluteUrl,
   getLocalizedPath,
   getSiteUrl,
-  SITE_BRAND_NAME,
-  SITE_NAME,
 } from '@/lib/seo/site';
 
 type PageMetadataInput = {
@@ -22,12 +23,7 @@ function createAlternates(locale: string, path: string): Metadata['alternates'] 
 
   return {
     canonical: getLocalizedPath(locale, path),
-    languages: Object.fromEntries(
-      routing.locales.map((supportedLocale) => [
-        supportedLocale,
-        getLocalizedPath(supportedLocale, path),
-      ]),
-    ),
+    languages: alternateUrls(path),
   };
 }
 
@@ -36,19 +32,20 @@ export function createPageMetadata({
   path,
   title,
   description,
-  noIndex = false,
+  noIndex = !canBeIndexed(),
 }: PageMetadataInput): Metadata {
   const siteUrl = getSiteUrl();
   const absoluteUrl = getAbsoluteUrl(locale, path);
 
   return {
     metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-    applicationName: SITE_NAME,
-    title,
+    applicationName: BRAND_NAME,
+    // The layout adds the brand to every title, so skip that when it is already there.
+    title: title.includes(BRAND_NAME) ? { absolute: title } : title,
     description,
-    authors: [{ name: SITE_NAME }],
-    creator: SITE_NAME,
-    publisher: SITE_NAME,
+    authors: [{ name: BRAND_NAME }],
+    creator: BRAND_NAME,
+    publisher: BRAND_NAME,
     referrer: 'origin-when-cross-origin',
     alternates: createAlternates(locale, path),
     robots: noIndex
@@ -63,7 +60,7 @@ export function createPageMetadata({
         },
     openGraph: {
       type: 'website',
-      siteName: SITE_NAME,
+      siteName: BRAND_NAME,
       title,
       description,
       url: absoluteUrl,
@@ -83,7 +80,7 @@ export function createRootMetadata(locale: string, title: string, description: s
     ...createPageMetadata({ locale, path: '/', title, description }),
     title: {
       default: title,
-      template: `%s | ${SITE_BRAND_NAME}`,
+      template: `%s | ${BRAND_NAME}`,
     },
   };
 }

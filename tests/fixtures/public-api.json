@@ -1,0 +1,3100 @@
+{
+ "vi": {
+  "/public/clinic": {
+   "name": "Phòng khám đa khoa Seedwell",
+   "address": "Số 1 đường Mẫu, phường Mẫu, TP. Hồ Chí Minh",
+   "phone": "028 0000 0000",
+   "email": "lienhe@example.com",
+   "licenseNumber": "00000/HCM-GPHĐ",
+   "openDays": [
+    "MONDAY",
+    "TUESDAY",
+    "WEDNESDAY",
+    "THURSDAY",
+    "FRIDAY",
+    "SATURDAY",
+    "SUNDAY"
+   ],
+   "openTime": "07:30",
+   "closeTime": "17:00",
+   "hasAssistant": true,
+   "medicalLead": {
+    "fullName": "BS. Lê Thị Bình",
+    "licenseNumber": "000002/MAU-GPHN"
+   }
+  },
+  "/public/booking-options": {
+   "doctors": [
+    {
+     "id": "9098136d-a77c-4d0b-91e1-71cd6d6db404",
+     "fullName": "BS. Bùi Tiến Dũng",
+     "avatar": "/images/avatar-seed/bs-bui-tien-dung.webp",
+     "specialties": [
+      "Phục hồi chức năng"
+     ],
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ],
+     "nextFree": {
+      "date": "2026-12-31",
+      "startTime": "12:30"
+     }
+    },
+    {
+     "id": "40cd65b2-b075-415c-a367-803b0903ace5",
+     "fullName": "BS. Đặng Minh Thư",
+     "avatar": "/images/avatar-seed/bs-dang-minh-thu.webp",
+     "specialties": [
+      "Nhi khoa"
+     ],
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ],
+     "nextFree": {
+      "date": "2026-12-31",
+      "startTime": "12:30"
+     }
+    },
+    {
+     "id": "26b0f918-1d42-4058-a387-2a91c8da970e",
+     "fullName": "BS. Đỗ Lan Anh",
+     "avatar": "/images/avatar-seed/bs-do-lan-anh.webp",
+     "specialties": [
+      "Dị ứng",
+      "Miễn dịch lâm sàng"
+     ],
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ],
+     "nextFree": {
+      "date": "2026-12-31",
+      "startTime": "12:30"
+     }
+    },
+    {
+     "id": "8b76160c-9475-4c3a-ba05-d6b1b5cea27d",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "specialties": [
+      "Chấn thương chỉnh hình",
+      "Cơ xương khớp"
+     ],
+     "fee": 400000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": false
+      }
+     ],
+     "nextFree": null
+    }
+   ],
+   "serviceIds": [
+    "9b8e564d-34c8-44fb-82ae-d751eeb55ef8",
+    "4142688c-8b93-4283-8fb7-694750ac23d3",
+    "111307eb-d692-4433-b28f-5b18414b0f13",
+    "e7a4633f-67a9-4e16-9c24-b0a185771a0d",
+    "039e2ce1-3dd0-407e-aa74-f37b639e946c",
+    "3854eb48-2b8f-4478-a67d-2b4b5af5047e",
+    "59b25e18-4cb9-47f1-a754-e05247113bfc",
+    "e3f39562-58cb-48e5-a2fd-c17ea5a15396",
+    "3e3a3988-683e-42fa-a10f-96b6b2d66f0c",
+    "dbf5c852-888e-48fb-8eff-095dfc240172"
+   ]
+  },
+  "/users/public/doctors": {
+   "users": [
+    {
+     "id": "9098136d-a77c-4d0b-91e1-71cd6d6db404",
+     "fullName": "BS. Bùi Tiến Dũng",
+     "avatar": "/images/avatar-seed/bs-bui-tien-dung.webp",
+     "licenseNumber": "000013/MAU-GPHN",
+     "doctorProfile": {
+      "specialties": [
+       "Phục hồi chức năng"
+      ],
+      "qualifications": [
+       "Thạc sĩ Phục hồi chức năng"
+      ],
+      "yearsOfExperience": 11,
+      "bio": "Hỗ trợ bệnh nhân hồi phục sau phẫu thuật hoặc sau tai biến mạch máu não.",
+      "consultationFee": "250000",
+      "rating": "4.54",
+      "reviewCount": 180,
+      "services": []
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ]
+    },
+    {
+     "id": "26b0f918-1d42-4058-a387-2a91c8da970e",
+     "fullName": "BS. Đỗ Lan Anh",
+     "avatar": "/images/avatar-seed/bs-do-lan-anh.webp",
+     "licenseNumber": "000010/MAU-GPHN",
+     "doctorProfile": {
+      "specialties": [
+       "Dị ứng",
+       "Miễn dịch lâm sàng"
+      ],
+      "qualifications": [
+       "Thạc sĩ Y khoa"
+      ],
+      "yearsOfExperience": 7,
+      "bio": "Chuyên điều trị các bệnh dị ứng, hen suyễn và các vấn đề miễn dịch hệ thống.",
+      "consultationFee": "250000",
+      "rating": "4.79",
+      "reviewCount": 99,
+      "services": []
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ]
+    },
+    {
+     "id": "40cd65b2-b075-415c-a367-803b0903ace5",
+     "fullName": "BS. Đặng Minh Thư",
+     "avatar": "/images/avatar-seed/bs-dang-minh-thu.webp",
+     "licenseNumber": "000004/MAU-GPHN",
+     "doctorProfile": {
+      "specialties": [
+       "Nhi khoa"
+      ],
+      "qualifications": [
+       "Thạc sĩ Nhi khoa"
+      ],
+      "yearsOfExperience": 8,
+      "bio": "Bác sĩ Nhi khoa tận tâm, yêu trẻ, có kinh nghiệm xử lý các bệnh lý nhi khoa phổ biến.",
+      "consultationFee": "250000",
+      "rating": "4.62",
+      "reviewCount": 112,
+      "services": [
+       {
+        "service": {
+         "id": "0bf14535-ccc0-409a-a252-16e2f05063ce",
+         "name": "Khám nhi khoa",
+         "categoryId": "8e9f9923-94a2-4c3e-8c09-3a8b59ee52f9",
+         "durationMinutes": 30,
+         "price": "250000"
+        }
+       }
+      ]
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ]
+    },
+    {
+     "id": "8b76160c-9475-4c3a-ba05-d6b1b5cea27d",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "licenseNumber": "000003/MAU-GPHN",
+     "doctorProfile": {
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "qualifications": [
+       "Bác sĩ CK2"
+      ],
+      "yearsOfExperience": 20,
+      "bio": "Chuyên gia đầu ngành về chấn thương chỉnh hình với hơn 20 năm kinh nghiệm phẫu thuật.",
+      "consultationFee": "400000",
+      "rating": "4.76",
+      "reviewCount": 124,
+      "services": [
+       {
+        "service": {
+         "id": "c5a6c0ef-c125-43ed-8347-bf266aa10ca2",
+         "name": "Khám xương khớp",
+         "categoryId": "dfa0d712-6e95-4790-98d3-078e158f3d60",
+         "durationMinutes": 30,
+         "price": "400000"
+        }
+       }
+      ]
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ]
+    }
+   ]
+  },
+  "/services": [
+   {
+    "id": "e719c26f-e34c-4eee-8b99-990c1719ade2",
+    "name": "Cắt chỉ",
+    "description": null,
+    "iconUrl": null,
+    "serviceCode": null,
+    "durationMinutes": 15,
+    "price": "80000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "53a104e9-1722-4480-be79-e76ca38fa9f5",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "DOCTOR",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "GENERAL",
+    "isProcedure": true,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "53a104e9-1722-4480-be79-e76ca38fa9f5",
+     "code": "PROCEDURE",
+     "name": "Thủ thuật",
+     "description": null,
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:59.286Z",
+     "updatedAt": "2026-12-31T04:35:59.286Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "11026e6b-41da-4704-9a6d-6e7c57871803",
+    "name": "Chụp CT-Scanner đầu",
+    "description": "Tầm soát chấn thương hoặc bệnh lý não",
+    "iconUrl": "/images/image-service/chup-ct-scanner-dau.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "1200000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "IMAGING",
+    "isProcedure": false,
+    "radiation": true,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Chẩn đoán hình ảnh",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "9b8e564d-34c8-44fb-82ae-d751eeb55ef8",
+    "name": "Chức năng gan (AST, ALT, GGT)",
+    "description": "Đánh giá tình trạng viêm gan, tổn thương gan",
+    "iconUrl": "/images/image-service/chuc-nang-gan-ast-alt-ggt.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "240000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Xét nghiệm (Lab)",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "4142688c-8b93-4283-8fb7-694750ac23d3",
+    "name": "Chức năng thận (Ure, Creatinin)",
+    "description": "Đánh giá khả năng lọc của thận",
+    "iconUrl": "/images/image-service/chuc-nang-than-ure-creatinin.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "160000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Xét nghiệm (Lab)",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "111307eb-d692-4433-b28f-5b18414b0f13",
+    "name": "Điện tâm đồ (ECG)",
+    "description": "Ghi lại hoạt động điện của tim",
+    "iconUrl": "/images/image-service/dien-tam-do-ecg.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "120000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "ECG",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Chẩn đoán hình ảnh",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "e7a4633f-67a9-4e16-9c24-b0a185771a0d",
+    "name": "Đo chức năng hô hấp",
+    "description": "Tầm soát bệnh lý phổi tắc nghẽn",
+    "iconUrl": "/images/image-service/do-chuc-nang-ho-hap.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "200000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "SPIROMETRY",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Chẩn đoán hình ảnh",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": [
+     {
+      "id": "3f690c56-48c8-4310-804d-1b391fb0dfcd",
+      "doctorProfileId": "7e709e8b-212f-4808-b5bc-f8b747e2f9d1",
+      "serviceId": "e7a4633f-67a9-4e16-9c24-b0a185771a0d",
+      "createdAt": "2026-12-31T04:35:57.643Z",
+      "doctorProfile": {
+       "id": "7e709e8b-212f-4808-b5bc-f8b747e2f9d1",
+       "userId": "6daec0b3-50f3-4e3b-b22b-58aaee622533",
+       "specialties": [
+        "Hô hấp"
+       ],
+       "qualifications": [
+        "Bác sĩ CK1"
+       ],
+       "yearsOfExperience": 13,
+       "bio": "Chuyên điều trị các bệnh lý phổi, viêm phế quản và tắc nghẽn phổi mãn tính COPD.",
+       "consultationFee": "300000",
+       "rating": "4.62",
+       "reviewCount": 176,
+       "createdAt": "2026-12-31T04:35:57.637Z",
+       "updatedAt": "2026-12-31T04:35:57.637Z",
+       "roomId": "56a49b97-0f9a-4d41-b75a-47f5734dbef2",
+       "user": {
+        "id": "6daec0b3-50f3-4e3b-b22b-58aaee622533",
+        "fullName": "BS. Lê Thảo Nguyên"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "039e2ce1-3dd0-407e-aa74-f37b639e946c",
+    "name": "Đường huyết đói (FBS)",
+    "description": "Kiểm tra nồng độ đường trong máu",
+    "iconUrl": "/images/image-service/duong-huyet-doi-fbs.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "80000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 8,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Xét nghiệm (Lab)",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "85ac82ed-20ea-41fb-9849-7aa37b1c523f",
+    "name": "Khám da liễu",
+    "description": "Điều trị bệnh ngoài da và thẩm mỹ da",
+    "iconUrl": "/images/image-service/kham-da-lieu.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "350000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "796b5433-510f-42e0-9716-c4fb573eab61",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "DOCTOR",
+    "examFormType": "DERMATOLOGY",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "GENERAL",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "796b5433-510f-42e0-9716-c4fb573eab61",
+     "code": "CAT_DALIEU",
+     "name": "Da liễu",
+     "description": "Khám và điều trị bệnh ngoài da",
+     "type": "SPECIALIST",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.510Z",
+     "updatedAt": "2026-12-31T04:35:56.510Z"
+    },
+    "doctorServices": [
+     {
+      "id": "618436bd-9600-42e8-951b-30cd9357f5a1",
+      "doctorProfileId": "b969bb87-9dba-4f47-b2ad-bdd7e89d7501",
+      "serviceId": "85ac82ed-20ea-41fb-9849-7aa37b1c523f",
+      "createdAt": "2026-12-31T04:35:57.709Z",
+      "doctorProfile": {
+       "id": "b969bb87-9dba-4f47-b2ad-bdd7e89d7501",
+       "userId": "f4ec9ebb-b1c3-4005-a3ca-060cead5906d",
+       "specialties": [
+        "Da liễu",
+        "Thẩm mỹ"
+       ],
+       "qualifications": [
+        "Bác sĩ CK1"
+       ],
+       "yearsOfExperience": 9,
+       "bio": "Chuyên da liễu và thẩm mỹ nội khoa, điều trị mụn, nám và trẻ hóa làn da.",
+       "consultationFee": "350000",
+       "rating": "4.82",
+       "reviewCount": 187,
+       "createdAt": "2026-12-31T04:35:57.703Z",
+       "updatedAt": "2026-12-31T04:35:57.703Z",
+       "roomId": "3d9c0e95-0130-4d9b-ac4e-b0a322e35ed8",
+       "user": {
+        "id": "f4ec9ebb-b1c3-4005-a3ca-060cead5906d",
+        "fullName": "BS. Phan Ngọc Mai"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "1b6c6260-c0a7-46d9-8757-078e74c5c6dc",
+    "name": "Khám nội tiết",
+    "description": "Điều trị tiểu đường, bệnh lý tuyến giáp",
+    "iconUrl": "/images/image-service/kham-noi-tiet.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "350000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "707624ec-6d2d-42d5-a009-1f0a213bda91",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "DOCTOR",
+    "examFormType": "ENDOCRINE",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "GENERAL",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "707624ec-6d2d-42d5-a009-1f0a213bda91",
+     "code": "CAT_NOIKHOA",
+     "name": "Nội khoa",
+     "description": "Khám nội khoa chung",
+     "type": "EXAMINATION",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.497Z",
+     "updatedAt": "2026-12-31T04:35:56.497Z"
+    },
+    "doctorServices": [
+     {
+      "id": "4ce7cb65-211f-4915-9de2-331aef78504e",
+      "doctorProfileId": "ecdd34f5-b859-45b7-b1b7-3610d760579c",
+      "serviceId": "1b6c6260-c0a7-46d9-8757-078e74c5c6dc",
+      "createdAt": "2026-12-31T04:35:56.789Z",
+      "doctorProfile": {
+       "id": "ecdd34f5-b859-45b7-b1b7-3610d760579c",
+       "userId": "7de3e5ae-1f16-408a-be27-6dcea0894eda",
+       "specialties": [
+        "Nội khoa",
+        "Khám sức khỏe tổng quát"
+       ],
+       "qualifications": [
+        "Bác sĩ CK1",
+        "Thạc sĩ Y khoa"
+       ],
+       "yearsOfExperience": 15,
+       "bio": "Bác sĩ có 15 năm kinh nghiệm trong lĩnh vực nội tổng quát, tận tâm với bệnh nhân.",
+       "consultationFee": "300000",
+       "rating": "4.77",
+       "reviewCount": 171,
+       "createdAt": "2026-12-31T04:35:56.776Z",
+       "updatedAt": "2026-12-31T04:35:56.776Z",
+       "roomId": "7e877bc7-b738-4a22-bb9d-d6bd941f400c",
+       "user": {
+        "id": "7de3e5ae-1f16-408a-be27-6dcea0894eda",
+        "fullName": "BS. Nguyễn Văn An"
+       }
+      }
+     },
+     {
+      "id": "cbafdefb-e6c8-4fa6-89ab-ae6539d39d1b",
+      "doctorProfileId": "50a2afe8-7771-4baa-95d9-711f728a53f1",
+      "serviceId": "1b6c6260-c0a7-46d9-8757-078e74c5c6dc",
+      "createdAt": "2026-12-31T04:35:56.863Z",
+      "doctorProfile": {
+       "id": "50a2afe8-7771-4baa-95d9-711f728a53f1",
+       "userId": "be989329-b6c4-4649-826c-7df04da5a6ef",
+       "specialties": [
+        "Nội khoa",
+        "Tim mạch"
+       ],
+       "qualifications": [
+        "Bác sĩ CK2",
+        "Tiến sĩ Y khoa"
+       ],
+       "yearsOfExperience": 12,
+       "bio": "Chuyên gia tim mạch với 12 năm kinh nghiệm, từng tu nghiệp tại Nhật Bản.",
+       "consultationFee": "300000",
+       "rating": "4.64",
+       "reviewCount": 58,
+       "createdAt": "2026-12-31T04:35:56.850Z",
+       "updatedAt": "2026-12-31T04:35:56.850Z",
+       "roomId": "56a49b97-0f9a-4d41-b75a-47f5734dbef2",
+       "user": {
+        "id": "be989329-b6c4-4649-826c-7df04da5a6ef",
+        "fullName": "BS. Lê Thị Bình"
+       }
+      }
+     },
+     {
+      "id": "86cec8a1-734a-42b2-bd89-9b5972a58824",
+      "doctorProfileId": "9331d074-e58f-4ad8-8a9b-0729786c7ea3",
+      "serviceId": "1b6c6260-c0a7-46d9-8757-078e74c5c6dc",
+      "createdAt": "2026-12-31T04:35:57.248Z",
+      "doctorProfile": {
+       "id": "9331d074-e58f-4ad8-8a9b-0729786c7ea3",
+       "userId": "ec9532eb-6926-43bf-abfb-5cc3f2b5b8be",
+       "specialties": [
+        "Nội tiết",
+        "Tiểu đường"
+       ],
+       "qualifications": [
+        "Bác sĩ CK2"
+       ],
+       "yearsOfExperience": 18,
+       "bio": "Chuyên điều trị tiểu đường, cường giáp và các rối loạn nội tiết phức tạp.",
+       "consultationFee": "350000",
+       "rating": "4.85",
+       "reviewCount": 195,
+       "createdAt": "2026-12-31T04:35:57.242Z",
+       "updatedAt": "2026-12-31T04:35:57.242Z",
+       "roomId": "56a49b97-0f9a-4d41-b75a-47f5734dbef2",
+       "user": {
+        "id": "ec9532eb-6926-43bf-abfb-5cc3f2b5b8be",
+        "fullName": "BS. Nguyễn Thanh Hà"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "3854eb48-2b8f-4478-a67d-2b4b5af5047e",
+    "name": "Nội soi dạ dày (không gây mê)",
+    "description": "Quan sát trực tiếp thực quản và dạ dày",
+    "iconUrl": "/images/image-service/noi-soi-da-day-khong-gay-me.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "600000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "ENDOSCOPY",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 8,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Chẩn đoán hình ảnh",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "59b25e18-4cb9-47f1-a754-e05247113bfc",
+    "name": "Siêu âm ổ bụng tổng quát",
+    "description": "Quan sát các cơ quan nội tạng trong bụng",
+    "iconUrl": "/images/image-service/sieu-am-o-bung-tong-quat.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "250000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "IMAGING",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 6,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Chẩn đoán hình ảnh",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "e3f39562-58cb-48e5-a2fd-c17ea5a15396",
+    "name": "Siêu âm tim Doppler",
+    "description": "Kiểm tra cấu trúc và chức năng tim",
+    "iconUrl": "/images/image-service/sieu-am-tim-doppler.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "500000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "IMAGING",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Chẩn đoán hình ảnh",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "3e3a3988-683e-42fa-a10f-96b6b2d66f0c",
+    "name": "Tổng phân tích nước tiểu (10 chỉ số)",
+    "description": "Kiểm tra các bệnh lý về tiết niệu, thận",
+    "iconUrl": "/images/image-service/tong-phan-tich-nuoc-tieu-10-chi-so.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "100000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "URINE_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Xét nghiệm (Lab)",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "dbf5c852-888e-48fb-8eff-095dfc240172",
+    "name": "Tổng phân tích tế bào máu (CBC)",
+    "description": "Kiểm tra các thành phần tế bào máu",
+    "iconUrl": "/images/image-service/tong-phan-tich-te-bao-mau-cbc.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "150000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Xét nghiệm (Lab)",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   }
+  ],
+  "/public/practitioners": [
+   {
+    "id": "9098136d-a77c-4d0b-91e1-71cd6d6db404",
+    "fullName": "BS. Bùi Tiến Dũng",
+    "licenseNumber": "000013/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "DOCTOR"
+    ],
+    "specialties": [
+     "Phục hồi chức năng"
+    ]
+   },
+   {
+    "id": "40cd65b2-b075-415c-a367-803b0903ace5",
+    "fullName": "BS. Đặng Minh Thư",
+    "licenseNumber": "000004/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "DOCTOR"
+    ],
+    "specialties": [
+     "Nhi khoa"
+    ]
+   },
+   {
+    "id": "26b0f918-1d42-4058-a387-2a91c8da970e",
+    "fullName": "BS. Đỗ Lan Anh",
+    "licenseNumber": "000010/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "DOCTOR"
+    ],
+    "specialties": [
+     "Dị ứng",
+     "Miễn dịch lâm sàng"
+    ]
+   },
+   {
+    "id": "8b76160c-9475-4c3a-ba05-d6b1b5cea27d",
+    "fullName": "BS. Hoàng Quý",
+    "licenseNumber": "000003/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "DOCTOR"
+    ],
+    "specialties": [
+     "Chấn thương chỉnh hình",
+     "Cơ xương khớp"
+    ]
+   },
+   {
+    "id": "0d1920aa-9993-46a3-aa93-a164451e5971",
+    "fullName": "ĐD. Võ Thị Ngân",
+    "licenseNumber": "000020/MAU-GPHN",
+    "workingHours": [],
+    "roles": [
+     "NURSE"
+    ],
+    "specialties": []
+   },
+   {
+    "id": "e6bc6045-90ab-47f1-8c26-866600c06c37",
+    "fullName": "KTV. Lê Anh Tuấn",
+    "licenseNumber": "000019/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "TECHNICIAN"
+    ],
+    "specialties": [
+     "Chẩn đoán hình ảnh"
+    ]
+   },
+   {
+    "id": "eb5c115c-d9d9-4376-9d06-f3e57bd208ff",
+    "fullName": "KTV. Trần Thị Phương",
+    "licenseNumber": "000018/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "TECHNICIAN"
+    ],
+    "specialties": [
+     "Xét nghiệm"
+    ]
+   }
+  ]
+ },
+ "en": {
+  "/public/clinic": {
+   "name": "Phòng khám đa khoa Seedwell",
+   "address": "Số 1 đường Mẫu, phường Mẫu, TP. Hồ Chí Minh",
+   "phone": "028 0000 0000",
+   "email": "lienhe@example.com",
+   "licenseNumber": "00000/HCM-GPHĐ",
+   "openDays": [
+    "MONDAY",
+    "TUESDAY",
+    "WEDNESDAY",
+    "THURSDAY",
+    "FRIDAY",
+    "SATURDAY",
+    "SUNDAY"
+   ],
+   "openTime": "07:30",
+   "closeTime": "17:00",
+   "hasAssistant": true,
+   "medicalLead": {
+    "fullName": "BS. Lê Thị Bình",
+    "licenseNumber": "000002/MAU-GPHN"
+   }
+  },
+  "/public/booking-options": {
+   "doctors": [
+    {
+     "id": "9098136d-a77c-4d0b-91e1-71cd6d6db404",
+     "fullName": "BS. Bùi Tiến Dũng",
+     "avatar": "/images/avatar-seed/bs-bui-tien-dung.webp",
+     "specialties": [
+      "Phục hồi chức năng"
+     ],
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ],
+     "nextFree": {
+      "date": "2026-12-31",
+      "startTime": "12:30"
+     }
+    },
+    {
+     "id": "40cd65b2-b075-415c-a367-803b0903ace5",
+     "fullName": "BS. Đặng Minh Thư",
+     "avatar": "/images/avatar-seed/bs-dang-minh-thu.webp",
+     "specialties": [
+      "Nhi khoa"
+     ],
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ],
+     "nextFree": {
+      "date": "2026-12-31",
+      "startTime": "12:30"
+     }
+    },
+    {
+     "id": "26b0f918-1d42-4058-a387-2a91c8da970e",
+     "fullName": "BS. Đỗ Lan Anh",
+     "avatar": "/images/avatar-seed/bs-do-lan-anh.webp",
+     "specialties": [
+      "Dị ứng",
+      "Miễn dịch lâm sàng"
+     ],
+     "fee": 250000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": true
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": true
+      }
+     ],
+     "nextFree": {
+      "date": "2026-12-31",
+      "startTime": "12:30"
+     }
+    },
+    {
+     "id": "8b76160c-9475-4c3a-ba05-d6b1b5cea27d",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "specialties": [
+      "Chấn thương chỉnh hình",
+      "Cơ xương khớp"
+     ],
+     "fee": 400000,
+     "days": [
+      {
+       "date": "2026-12-31",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-01",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-02",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-03",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-04",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-05",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-06",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-07",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-08",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-09",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-10",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-11",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-12",
+       "isOpen": false
+      },
+      {
+       "date": "2027-01-13",
+       "isOpen": false
+      }
+     ],
+     "nextFree": null
+    }
+   ],
+   "serviceIds": [
+    "9b8e564d-34c8-44fb-82ae-d751eeb55ef8",
+    "4142688c-8b93-4283-8fb7-694750ac23d3",
+    "111307eb-d692-4433-b28f-5b18414b0f13",
+    "e7a4633f-67a9-4e16-9c24-b0a185771a0d",
+    "039e2ce1-3dd0-407e-aa74-f37b639e946c",
+    "3854eb48-2b8f-4478-a67d-2b4b5af5047e",
+    "59b25e18-4cb9-47f1-a754-e05247113bfc",
+    "e3f39562-58cb-48e5-a2fd-c17ea5a15396",
+    "3e3a3988-683e-42fa-a10f-96b6b2d66f0c",
+    "dbf5c852-888e-48fb-8eff-095dfc240172"
+   ]
+  },
+  "/users/public/doctors": {
+   "users": [
+    {
+     "id": "9098136d-a77c-4d0b-91e1-71cd6d6db404",
+     "fullName": "BS. Bùi Tiến Dũng",
+     "avatar": "/images/avatar-seed/bs-bui-tien-dung.webp",
+     "licenseNumber": "000013/MAU-GPHN",
+     "doctorProfile": {
+      "specialties": [
+       "Phục hồi chức năng"
+      ],
+      "qualifications": [
+       "Thạc sĩ Phục hồi chức năng"
+      ],
+      "yearsOfExperience": 11,
+      "bio": "Hỗ trợ bệnh nhân hồi phục sau phẫu thuật hoặc sau tai biến mạch máu não.",
+      "consultationFee": "250000",
+      "rating": "4.54",
+      "reviewCount": 180,
+      "services": []
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ]
+    },
+    {
+     "id": "26b0f918-1d42-4058-a387-2a91c8da970e",
+     "fullName": "BS. Đỗ Lan Anh",
+     "avatar": "/images/avatar-seed/bs-do-lan-anh.webp",
+     "licenseNumber": "000010/MAU-GPHN",
+     "doctorProfile": {
+      "specialties": [
+       "Dị ứng",
+       "Miễn dịch lâm sàng"
+      ],
+      "qualifications": [
+       "Thạc sĩ Y khoa"
+      ],
+      "yearsOfExperience": 7,
+      "bio": "Chuyên điều trị các bệnh dị ứng, hen suyễn và các vấn đề miễn dịch hệ thống.",
+      "consultationFee": "250000",
+      "rating": "4.79",
+      "reviewCount": 99,
+      "services": []
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ]
+    },
+    {
+     "id": "40cd65b2-b075-415c-a367-803b0903ace5",
+     "fullName": "BS. Đặng Minh Thư",
+     "avatar": "/images/avatar-seed/bs-dang-minh-thu.webp",
+     "licenseNumber": "000004/MAU-GPHN",
+     "doctorProfile": {
+      "specialties": [
+       "Nhi khoa"
+      ],
+      "qualifications": [
+       "Thạc sĩ Nhi khoa"
+      ],
+      "yearsOfExperience": 8,
+      "bio": "Bác sĩ Nhi khoa tận tâm, yêu trẻ, có kinh nghiệm xử lý các bệnh lý nhi khoa phổ biến.",
+      "consultationFee": "250000",
+      "rating": "4.62",
+      "reviewCount": 112,
+      "services": [
+       {
+        "service": {
+         "id": "0bf14535-ccc0-409a-a252-16e2f05063ce",
+         "name": "Paediatrics",
+         "categoryId": "8e9f9923-94a2-4c3e-8c09-3a8b59ee52f9",
+         "durationMinutes": 30,
+         "price": "250000"
+        }
+       }
+      ]
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ]
+    },
+    {
+     "id": "8b76160c-9475-4c3a-ba05-d6b1b5cea27d",
+     "fullName": "BS. Hoàng Quý",
+     "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+     "licenseNumber": "000003/MAU-GPHN",
+     "doctorProfile": {
+      "specialties": [
+       "Chấn thương chỉnh hình",
+       "Cơ xương khớp"
+      ],
+      "qualifications": [
+       "Bác sĩ CK2"
+      ],
+      "yearsOfExperience": 20,
+      "bio": "Chuyên gia đầu ngành về chấn thương chỉnh hình với hơn 20 năm kinh nghiệm phẫu thuật.",
+      "consultationFee": "400000",
+      "rating": "4.76",
+      "reviewCount": 124,
+      "services": [
+       {
+        "service": {
+         "id": "c5a6c0ef-c125-43ed-8347-bf266aa10ca2",
+         "name": "Bones and joints",
+         "categoryId": "dfa0d712-6e95-4790-98d3-078e158f3d60",
+         "durationMinutes": 30,
+         "price": "400000"
+        }
+       }
+      ]
+     },
+     "workingHours": [
+      {
+       "dayOfWeek": "MONDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "TUESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "WEDNESDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "THURSDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "FRIDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SATURDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      },
+      {
+       "dayOfWeek": "SUNDAY",
+       "startTime": "08:00",
+       "endTime": "17:00"
+      }
+     ]
+    }
+   ]
+  },
+  "/services": [
+   {
+    "id": "e719c26f-e34c-4eee-8b99-990c1719ade2",
+    "name": "Removing stitches",
+    "description": null,
+    "iconUrl": null,
+    "serviceCode": null,
+    "durationMinutes": 15,
+    "price": "80000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "53a104e9-1722-4480-be79-e76ca38fa9f5",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "DOCTOR",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "GENERAL",
+    "isProcedure": true,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "53a104e9-1722-4480-be79-e76ca38fa9f5",
+     "code": "PROCEDURE",
+     "name": "Procedures",
+     "description": null,
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:59.286Z",
+     "updatedAt": "2026-12-31T04:35:59.286Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "11026e6b-41da-4704-9a6d-6e7c57871803",
+    "name": "Head CT scan",
+    "description": "Looks for injuries or diseases of the brain",
+    "iconUrl": "/images/image-service/chup-ct-scanner-dau.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "1200000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "IMAGING",
+    "isProcedure": false,
+    "radiation": true,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Medical imaging",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "9b8e564d-34c8-44fb-82ae-d751eeb55ef8",
+    "name": "Liver function (AST, ALT, GGT)",
+    "description": "Shows liver inflammation or damage",
+    "iconUrl": "/images/image-service/chuc-nang-gan-ast-alt-ggt.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "240000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Laboratory",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "4142688c-8b93-4283-8fb7-694750ac23d3",
+    "name": "Kidney function (urea, creatinine)",
+    "description": "Shows how well the kidneys filter the blood",
+    "iconUrl": "/images/image-service/chuc-nang-than-ure-creatinin.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "160000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Laboratory",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "111307eb-d692-4433-b28f-5b18414b0f13",
+    "name": "Electrocardiogram (ECG)",
+    "description": "Records the electrical activity of the heart",
+    "iconUrl": "/images/image-service/dien-tam-do-ecg.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "120000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "ECG",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Medical imaging",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "e7a4633f-67a9-4e16-9c24-b0a185771a0d",
+    "name": "Spirometry",
+    "description": "Screens for obstructive lung disease",
+    "iconUrl": "/images/image-service/do-chuc-nang-ho-hap.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "200000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "SPIROMETRY",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Medical imaging",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": [
+     {
+      "id": "3f690c56-48c8-4310-804d-1b391fb0dfcd",
+      "doctorProfileId": "7e709e8b-212f-4808-b5bc-f8b747e2f9d1",
+      "serviceId": "e7a4633f-67a9-4e16-9c24-b0a185771a0d",
+      "createdAt": "2026-12-31T04:35:57.643Z",
+      "doctorProfile": {
+       "id": "7e709e8b-212f-4808-b5bc-f8b747e2f9d1",
+       "userId": "6daec0b3-50f3-4e3b-b22b-58aaee622533",
+       "specialties": [
+        "Hô hấp"
+       ],
+       "qualifications": [
+        "Bác sĩ CK1"
+       ],
+       "yearsOfExperience": 13,
+       "bio": "Treats lung diseases, bronchitis and chronic obstructive pulmonary disease (COPD).",
+       "consultationFee": "300000",
+       "rating": "4.62",
+       "reviewCount": 176,
+       "createdAt": "2026-12-31T04:35:57.637Z",
+       "updatedAt": "2026-12-31T04:35:57.637Z",
+       "roomId": "56a49b97-0f9a-4d41-b75a-47f5734dbef2",
+       "user": {
+        "id": "6daec0b3-50f3-4e3b-b22b-58aaee622533",
+        "fullName": "BS. Lê Thảo Nguyên"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "039e2ce1-3dd0-407e-aa74-f37b639e946c",
+    "name": "Fasting blood sugar (FBS)",
+    "description": "Measures the sugar level in the blood",
+    "iconUrl": "/images/image-service/duong-huyet-doi-fbs.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "80000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 8,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Laboratory",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "85ac82ed-20ea-41fb-9849-7aa37b1c523f",
+    "name": "Dermatology",
+    "description": "Skin diseases and cosmetic dermatology",
+    "iconUrl": "/images/image-service/kham-da-lieu.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "350000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "796b5433-510f-42e0-9716-c4fb573eab61",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "DOCTOR",
+    "examFormType": "DERMATOLOGY",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "GENERAL",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "796b5433-510f-42e0-9716-c4fb573eab61",
+     "code": "CAT_DALIEU",
+     "name": "Dermatology",
+     "description": "Khám và điều trị bệnh ngoài da",
+     "type": "SPECIALIST",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.510Z",
+     "updatedAt": "2026-12-31T04:35:56.510Z"
+    },
+    "doctorServices": [
+     {
+      "id": "618436bd-9600-42e8-951b-30cd9357f5a1",
+      "doctorProfileId": "b969bb87-9dba-4f47-b2ad-bdd7e89d7501",
+      "serviceId": "85ac82ed-20ea-41fb-9849-7aa37b1c523f",
+      "createdAt": "2026-12-31T04:35:57.709Z",
+      "doctorProfile": {
+       "id": "b969bb87-9dba-4f47-b2ad-bdd7e89d7501",
+       "userId": "f4ec9ebb-b1c3-4005-a3ca-060cead5906d",
+       "specialties": [
+        "Da liễu",
+        "Thẩm mỹ"
+       ],
+       "qualifications": [
+        "Bác sĩ CK1"
+       ],
+       "yearsOfExperience": 9,
+       "bio": "Dermatology and cosmetic care: acne, melasma and skin rejuvenation.",
+       "consultationFee": "350000",
+       "rating": "4.82",
+       "reviewCount": 187,
+       "createdAt": "2026-12-31T04:35:57.703Z",
+       "updatedAt": "2026-12-31T04:35:57.703Z",
+       "roomId": "3d9c0e95-0130-4d9b-ac4e-b0a322e35ed8",
+       "user": {
+        "id": "f4ec9ebb-b1c3-4005-a3ca-060cead5906d",
+        "fullName": "BS. Phan Ngọc Mai"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "1b6c6260-c0a7-46d9-8757-078e74c5c6dc",
+    "name": "Endocrinology",
+    "description": "Diabetes and thyroid diseases",
+    "iconUrl": "/images/image-service/kham-noi-tiet.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "350000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "707624ec-6d2d-42d5-a009-1f0a213bda91",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "DOCTOR",
+    "examFormType": "ENDOCRINE",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "GENERAL",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "707624ec-6d2d-42d5-a009-1f0a213bda91",
+     "code": "CAT_NOIKHOA",
+     "name": "Internal medicine",
+     "description": "Khám nội khoa chung",
+     "type": "EXAMINATION",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.497Z",
+     "updatedAt": "2026-12-31T04:35:56.497Z"
+    },
+    "doctorServices": [
+     {
+      "id": "4ce7cb65-211f-4915-9de2-331aef78504e",
+      "doctorProfileId": "ecdd34f5-b859-45b7-b1b7-3610d760579c",
+      "serviceId": "1b6c6260-c0a7-46d9-8757-078e74c5c6dc",
+      "createdAt": "2026-12-31T04:35:56.789Z",
+      "doctorProfile": {
+       "id": "ecdd34f5-b859-45b7-b1b7-3610d760579c",
+       "userId": "7de3e5ae-1f16-408a-be27-6dcea0894eda",
+       "specialties": [
+        "Nội khoa",
+        "Khám sức khỏe tổng quát"
+       ],
+       "qualifications": [
+        "Bác sĩ CK1",
+        "Thạc sĩ Y khoa"
+       ],
+       "yearsOfExperience": 15,
+       "bio": "A dedicated doctor with 15 years of experience in general internal medicine.",
+       "consultationFee": "300000",
+       "rating": "4.77",
+       "reviewCount": 171,
+       "createdAt": "2026-12-31T04:35:56.776Z",
+       "updatedAt": "2026-12-31T04:35:56.776Z",
+       "roomId": "7e877bc7-b738-4a22-bb9d-d6bd941f400c",
+       "user": {
+        "id": "7de3e5ae-1f16-408a-be27-6dcea0894eda",
+        "fullName": "BS. Nguyễn Văn An"
+       }
+      }
+     },
+     {
+      "id": "cbafdefb-e6c8-4fa6-89ab-ae6539d39d1b",
+      "doctorProfileId": "50a2afe8-7771-4baa-95d9-711f728a53f1",
+      "serviceId": "1b6c6260-c0a7-46d9-8757-078e74c5c6dc",
+      "createdAt": "2026-12-31T04:35:56.863Z",
+      "doctorProfile": {
+       "id": "50a2afe8-7771-4baa-95d9-711f728a53f1",
+       "userId": "be989329-b6c4-4649-826c-7df04da5a6ef",
+       "specialties": [
+        "Nội khoa",
+        "Tim mạch"
+       ],
+       "qualifications": [
+        "Bác sĩ CK2",
+        "Tiến sĩ Y khoa"
+       ],
+       "yearsOfExperience": 12,
+       "bio": "A cardiologist with 12 years of experience who trained in Japan.",
+       "consultationFee": "300000",
+       "rating": "4.64",
+       "reviewCount": 58,
+       "createdAt": "2026-12-31T04:35:56.850Z",
+       "updatedAt": "2026-12-31T04:35:56.850Z",
+       "roomId": "56a49b97-0f9a-4d41-b75a-47f5734dbef2",
+       "user": {
+        "id": "be989329-b6c4-4649-826c-7df04da5a6ef",
+        "fullName": "BS. Lê Thị Bình"
+       }
+      }
+     },
+     {
+      "id": "86cec8a1-734a-42b2-bd89-9b5972a58824",
+      "doctorProfileId": "9331d074-e58f-4ad8-8a9b-0729786c7ea3",
+      "serviceId": "1b6c6260-c0a7-46d9-8757-078e74c5c6dc",
+      "createdAt": "2026-12-31T04:35:57.248Z",
+      "doctorProfile": {
+       "id": "9331d074-e58f-4ad8-8a9b-0729786c7ea3",
+       "userId": "ec9532eb-6926-43bf-abfb-5cc3f2b5b8be",
+       "specialties": [
+        "Nội tiết",
+        "Tiểu đường"
+       ],
+       "qualifications": [
+        "Bác sĩ CK2"
+       ],
+       "yearsOfExperience": 18,
+       "bio": "Treats diabetes, hyperthyroidism and complex hormonal disorders.",
+       "consultationFee": "350000",
+       "rating": "4.85",
+       "reviewCount": 195,
+       "createdAt": "2026-12-31T04:35:57.242Z",
+       "updatedAt": "2026-12-31T04:35:57.242Z",
+       "roomId": "56a49b97-0f9a-4d41-b75a-47f5734dbef2",
+       "user": {
+        "id": "ec9532eb-6926-43bf-abfb-5cc3f2b5b8be",
+        "fullName": "BS. Nguyễn Thanh Hà"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "3854eb48-2b8f-4478-a67d-2b4b5af5047e",
+    "name": "Gastroscopy (without anaesthesia)",
+    "description": "A direct look at the oesophagus and stomach",
+    "iconUrl": "/images/image-service/noi-soi-da-day-khong-gay-me.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "600000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "ENDOSCOPY",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 8,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Medical imaging",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "59b25e18-4cb9-47f1-a754-e05247113bfc",
+    "name": "Abdominal ultrasound",
+    "description": "Looks at the organs inside the abdomen",
+    "iconUrl": "/images/image-service/sieu-am-o-bung-tong-quat.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "250000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "IMAGING",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 6,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Medical imaging",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "e3f39562-58cb-48e5-a2fd-c17ea5a15396",
+    "name": "Doppler echocardiogram",
+    "description": "Checks the structure and function of the heart",
+    "iconUrl": "/images/image-service/sieu-am-tim-doppler.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "500000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "b8ff7260-6bda-4542-a748-6490c94484c7",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "IMAGING",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b8ff7260-6bda-4542-a748-6490c94484c7",
+     "code": "CAT_CDHA",
+     "name": "Medical imaging",
+     "description": "Siêu âm, X-Quang",
+     "type": "IMAGING",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.501Z",
+     "updatedAt": "2026-12-31T04:35:56.501Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "3e3a3988-683e-42fa-a10f-96b6b2d66f0c",
+    "name": "Urinalysis (10 parameters)",
+    "description": "Checks for urinary tract and kidney diseases",
+    "iconUrl": "/images/image-service/tong-phan-tich-nuoc-tieu-10-chi-so.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "100000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "URINE_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Laboratory",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   },
+   {
+    "id": "dbf5c852-888e-48fb-8eff-095dfc240172",
+    "name": "Complete blood count (CBC)",
+    "description": "Counts the different cells in the blood",
+    "iconUrl": "/images/image-service/tong-phan-tich-te-bao-mau-cbc.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": "150000",
+    "maxSlotsPerHour": 2,
+    "categoryId": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "f0f9532f-6fbc-4820-a328-95d5c063f572",
+     "code": "CAT_XETNGHIEM",
+     "name": "Laboratory",
+     "description": "Xét nghiệm cận lâm sàng",
+     "type": "LAB",
+     "isActive": true,
+     "createdAt": "2026-12-31T04:35:56.499Z",
+     "updatedAt": "2026-12-31T04:35:56.499Z"
+    },
+    "doctorServices": []
+   }
+  ],
+  "/public/practitioners": [
+   {
+    "id": "9098136d-a77c-4d0b-91e1-71cd6d6db404",
+    "fullName": "BS. Bùi Tiến Dũng",
+    "licenseNumber": "000013/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "DOCTOR"
+    ],
+    "specialties": [
+     "Phục hồi chức năng"
+    ]
+   },
+   {
+    "id": "40cd65b2-b075-415c-a367-803b0903ace5",
+    "fullName": "BS. Đặng Minh Thư",
+    "licenseNumber": "000004/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "DOCTOR"
+    ],
+    "specialties": [
+     "Nhi khoa"
+    ]
+   },
+   {
+    "id": "26b0f918-1d42-4058-a387-2a91c8da970e",
+    "fullName": "BS. Đỗ Lan Anh",
+    "licenseNumber": "000010/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "DOCTOR"
+    ],
+    "specialties": [
+     "Dị ứng",
+     "Miễn dịch lâm sàng"
+    ]
+   },
+   {
+    "id": "8b76160c-9475-4c3a-ba05-d6b1b5cea27d",
+    "fullName": "BS. Hoàng Quý",
+    "licenseNumber": "000003/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "DOCTOR"
+    ],
+    "specialties": [
+     "Chấn thương chỉnh hình",
+     "Cơ xương khớp"
+    ]
+   },
+   {
+    "id": "0d1920aa-9993-46a3-aa93-a164451e5971",
+    "fullName": "ĐD. Võ Thị Ngân",
+    "licenseNumber": "000020/MAU-GPHN",
+    "workingHours": [],
+    "roles": [
+     "NURSE"
+    ],
+    "specialties": []
+   },
+   {
+    "id": "e6bc6045-90ab-47f1-8c26-866600c06c37",
+    "fullName": "KTV. Lê Anh Tuấn",
+    "licenseNumber": "000019/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "TECHNICIAN"
+    ],
+    "specialties": [
+     "Chẩn đoán hình ảnh"
+    ]
+   },
+   {
+    "id": "eb5c115c-d9d9-4376-9d06-f3e57bd208ff",
+    "fullName": "KTV. Trần Thị Phương",
+    "licenseNumber": "000018/MAU-GPHN",
+    "workingHours": [
+     {
+      "dayOfWeek": "MONDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "TUESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "WEDNESDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "THURSDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "FRIDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SATURDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     },
+     {
+      "dayOfWeek": "SUNDAY",
+      "startTime": "08:00",
+      "endTime": "17:00"
+     }
+    ],
+    "roles": [
+     "TECHNICIAN"
+    ],
+    "specialties": [
+     "Xét nghiệm"
+    ]
+   }
+  ]
+ }
+}

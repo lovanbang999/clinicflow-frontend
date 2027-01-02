@@ -1,0 +1,142 @@
+{
+  "title": "Thiết lập phòng khám",
+  "subtitle": "Đổi ở đây, mọi trạm đổi theo ngay",
+  "views": "Thiết lập",
+  "tabs": {
+    "flow": "Luồng khám",
+    "profile": "Phòng khám",
+    "rooms": "Phòng",
+    "connections": "Kết nối"
+  },
+  "saved": "Đã lưu",
+  "route": {
+    "title": "Người bệnh sẽ đi như sau",
+    "loop": "Khi có chỉ định cận lâm sàng hoặc thủ thuật, đi thêm vòng này:",
+    "checkIn": "Tiếp đón",
+    "payBefore": "Thu phí khám",
+    "vitals": "Đo sinh hiệu",
+    "doctor": "Bác sĩ khám",
+    "payRest": "Thu tiền còn lại",
+    "pharmacy": "Nhà thuốc",
+    "leave": "Ra về",
+    "pay": "Thu tiền",
+    "tests": "Làm cận lâm sàng",
+    "approve": "Duyệt kết quả",
+    "back": "Quay lại bác sĩ"
+  },
+  "flow": {
+    "payBefore": {
+      "label": "Thu phí khám trước khi khám",
+      "hint": "Tắt: gộp vào cuối lượt"
+    },
+    "vitals": {
+      "label": "Có trạm đo sinh hiệu",
+      "hint": "Tắt: bác sĩ tự đo trong màn khám"
+    },
+    "approveResults": {
+      "label": "Kết quả phải được duyệt",
+      "hint": "Tắt: nhập xong là tới bác sĩ"
+    },
+    "pharmacy": {
+      "label": "Có nhà thuốc tại chỗ",
+      "hint": "Tắt: người bệnh mang đơn ra ngoài mua"
+    },
+    "procedures": {
+      "label": "Có làm thủ thuật, tiêm",
+      "hint": "Tắt: bác sĩ không chỉ định được, việc đang làm vẫn làm nốt"
+    },
+    "outsideLab": {
+      "label": "Có gửi mẫu xét nghiệm ra ngoài",
+      "hint": "Tắt: mọi mẫu làm tại phòng khám"
+    },
+    "assistant": {
+      "label": "Trợ lý trả lời người bệnh",
+      "hint": "Tắt: không ai trò chuyện được. Bật: tin nhắn được gửi tới Google, Groq hoặc Cloudflare ở nước ngoài"
+    }
+  },
+  "fees": {
+    "title": "Phí khám và miễn giảm",
+    "second": "Khám thêm chuyên khoa trong cùng lần đến",
+    "followUp": "Tái khám đúng hẹn, cùng bác sĩ",
+    "grace": "Trễ hẹn tối đa",
+    "discount": "Thu ngân được tự giảm",
+    "percent": {
+      "100": "Thu đủ phí khám",
+      "50": "Thu một nửa",
+      "0": "Không thu phí khám"
+    },
+    "other": "Thu {percent}% phí khám",
+    "noGrace": "Không cho trễ",
+    "days": "{count} ngày",
+    "noDiscount": "Không được tự giảm",
+    "upTo": "Tới {percent}%",
+    "note": "Giảm nhiều hơn mức này thì chủ phòng khám duyệt ở màn Tổng quan."
+  },
+  "profile": {
+    "title": "Thông tin trên giấy tờ",
+    "text": "In trên phiếu thu, đơn thuốc, bệnh án và hiện ở trang đặt lịch.",
+    "name": "Tên phòng khám",
+    "address": "Địa chỉ",
+    "phone": "Điện thoại",
+    "email": "Email",
+    "taxId": "Mã số thuế",
+    "license": "Giấy phép hoạt động",
+    "licenseNumber": "Số giấy phép hoạt động",
+    "facilityCode": "Mã cơ sở khám bệnh",
+    "facilityHint": "Sở Y tế cấp, dùng khi gửi đơn thuốc quốc gia",
+    "station": "Nơi nhận báo bệnh truyền nhiễm",
+    "healthStationName": "Trạm y tế",
+    "healthStationPhone": "Điện thoại trạm y tế",
+    "nameNeeded": "Nhập tên phòng khám.",
+    "emailWrong": "Email chưa đúng dạng.",
+    "unchanged": "Chưa có gì thay đổi.",
+    "save": "Lưu thông tin",
+    "hours": "Giờ mở cửa",
+    "hoursText": "Hiện ở trang công khai và trợ lý dùng để trả lời. Giờ đặt được lịch theo giờ làm của từng bác sĩ.",
+    "openDays": "Ngày mở cửa",
+    "openTime": "Mở cửa lúc",
+    "closeTime": "Đóng cửa lúc",
+    "hoursWrong": "Chọn ngày mở cửa, và giờ đóng cửa sau giờ mở cửa."
+  },
+  "rooms": {
+    "add": "Thêm phòng",
+    "edit": "Sửa {name}",
+    "none": "Chưa có phòng nào.",
+    "added": "Đã thêm phòng",
+    "columns": {
+      "room": "Phòng",
+      "type": "Dùng cho",
+      "users": "Đang xếp",
+      "state": "Trạng thái"
+    },
+    "type": {
+      "CONSULTATION": "Khám bệnh",
+      "ULTRASOUND": "Siêu âm, chẩn đoán hình ảnh",
+      "PROCEDURE": "Thủ thuật",
+      "LAB": "Xét nghiệm",
+      "WAITING": "Chờ"
+    },
+    "floor": "Tầng",
+    "floorOf": "Tầng {floor}",
+    "capacity": "Sức chứa",
+    "people": "người",
+    "holds": "{count} người",
+    "doctors": "{count} bác sĩ",
+    "nobody": "Chưa xếp ai",
+    "inUse": "Đang dùng",
+    "closed": "Đã đóng",
+    "close": "Đóng phòng",
+    "reopen": "Mở lại",
+    "closeTitle": "Đóng {name}?",
+    "closeText": "Phòng không còn trong danh sách khi xếp lịch. Mở lại lúc nào cũng được.",
+    "closedDone": "Đã đóng phòng",
+    "reopened": "Đã mở lại phòng",
+    "name": "Tên phòng",
+    "nameNeeded": "Nhập tên phòng.",
+    "capacityWrong": "Sức chứa ít nhất là 1.",
+    "notes": "Ghi chú",
+    "save": "Lưu",
+    "change": "Sửa",
+    "screens": "Màn hình chờ"
+  }
+}

@@ -1,0 +1,2166 @@
+{
+ "overview": {
+  "/management/overview": {
+   "at": "2026-12-30T11:16:11.531Z",
+   "collected": 3782000,
+   "due": 800000,
+   "here": 10,
+   "finished": 0,
+   "stations": [
+    {
+     "station": "WAITING_VITALS",
+     "count": 4,
+     "minutes": 0
+    },
+    {
+     "station": "WAITING_DOCTOR",
+     "count": 2,
+     "minutes": 0
+    },
+    {
+     "station": "DIAGNOSTICS",
+     "count": 2,
+     "minutes": 0
+    },
+    {
+     "station": "AWAITING_CONCLUSION",
+     "count": 0,
+     "minutes": 0
+    },
+    {
+     "station": "CHECKOUT",
+     "count": 1,
+     "minutes": 0
+    }
+   ],
+   "doctors": [
+    {
+     "id": "aadfb517-f841-4a99-973a-6f8428f85507",
+     "fullName": "BS. Bùi Tiến Dũng",
+     "specialties": [
+      "Phục hồi chức năng"
+     ],
+     "worksToday": true,
+     "collected": 0,
+     "waiting": 0,
+     "seen": 0,
+     "translations": {
+      "vi": {
+       "bio": null
+      },
+      "en": {
+       "bio": "Helps patients recover after surgery or a stroke."
+      }
+     }
+    },
+    {
+     "id": "e3230635-77b8-4f1b-ae54-f30b4f1220fc",
+     "fullName": "BS. Đặng Minh Thư",
+     "specialties": [
+      "Nhi khoa"
+     ],
+     "worksToday": true,
+     "collected": 0,
+     "waiting": 0,
+     "seen": 0,
+     "translations": {
+      "vi": {
+       "bio": null
+      },
+      "en": {
+       "bio": "A caring paediatrician, experienced with common childhood diseases."
+      }
+     }
+    },
+    {
+     "id": "9aba456c-43d1-449a-82c8-9fcbe9d16811",
+     "fullName": "BS. Đỗ Lan Anh",
+     "specialties": [
+      "Dị ứng",
+      "Miễn dịch lâm sàng"
+     ],
+     "worksToday": true,
+     "collected": 0,
+     "waiting": 0,
+     "seen": 0,
+     "translations": {
+      "vi": {
+       "bio": null
+      },
+      "en": {
+       "bio": "Treats allergies, asthma and disorders of the immune system."
+      }
+     }
+    }
+   ],
+   "discounts": [],
+   "lowStock": []
+  },
+  "/leaves": [
+   {
+    "id": "5ac734f9-4843-43d9-a3c7-5181c2183a95",
+    "doctorId": "4983b398-c748-4c02-8523-1ea11156c777",
+    "fromDate": "2026-12-31T00:00:00.000Z",
+    "toDate": "2026-12-31T00:00:00.000Z",
+    "part": "MORNING",
+    "reason": "Việc gia đình",
+    "status": "APPROVED",
+    "requestedById": "4983b398-c748-4c02-8523-1ea11156c777",
+    "decidedById": "2a0e4171-e9db-4841-9fb0-f1db89b14c33",
+    "decidedAt": "2026-12-30T11:16:09.700Z",
+    "refuseReason": null,
+    "createdAt": "2026-12-30T11:16:09.676Z",
+    "doctorName": "BS. Hoàng Quý",
+    "decidedBy": "Quản Trị Viên Hệ Thống",
+    "isOwn": false,
+    "affected": null
+   },
+   {
+    "id": "ac00c235-4d35-47ca-9491-fc8266cf3630",
+    "doctorId": "038d97a5-df35-46b3-8817-d7581124bbe4",
+    "fromDate": "2027-01-04T00:00:00.000Z",
+    "toDate": "2027-01-05T00:00:00.000Z",
+    "part": null,
+    "reason": "Hội thảo",
+    "status": "PENDING",
+    "requestedById": "038d97a5-df35-46b3-8817-d7581124bbe4",
+    "decidedById": null,
+    "decidedAt": null,
+    "refuseReason": null,
+    "createdAt": "2026-12-30T11:16:09.717Z",
+    "doctorName": "BS. Lê Thị Bình",
+    "decidedBy": null,
+    "isOwn": false,
+    "affected": 0
+   }
+  ],
+  "/cash-shifts": [
+   {
+    "id": "ab76cb81-1c70-47d9-aeff-6ee40d26c5d4",
+    "number": "CA261230-0001",
+    "cashierId": "862803a0-bf81-43fd-afbc-c69a70be5995",
+    "status": "OPEN",
+    "openedAt": "2026-12-30T11:16:07.155Z",
+    "openingCash": 0,
+    "expectedOpening": 0,
+    "openingNote": "Đầu ca",
+    "closedAt": null,
+    "denominations": null,
+    "countedCash": null,
+    "expectedCash": null,
+    "countedTransfer": null,
+    "expectedTransfer": null,
+    "countedCard": null,
+    "expectedCard": null,
+    "differenceReason": null,
+    "leftInDrawer": null,
+    "receiverId": null,
+    "receivedAt": null,
+    "cashier": "Phạm Thu Hà",
+    "receiver": null
+   }
+  ],
+  "/visits/discount-requests/waiting": [
+   {
+    "id": "e0373d48-68a8-4c63-b42e-f2bb3c5d45fe",
+    "visitId": "5257d821-1922-466e-bafa-6f090499cfe8",
+    "percent": 50,
+    "reason": "HARDSHIP",
+    "note": "Người bệnh khó khăn",
+    "status": "PENDING",
+    "requestedById": "862803a0-bf81-43fd-afbc-c69a70be5995",
+    "createdAt": "2026-12-30T11:16:09.393Z",
+    "decidedById": null,
+    "decidedAt": null,
+    "requestedBy": "Phạm Thu Hà",
+    "visitCode": "V-20261230-0010",
+    "patientName": "Mai Tiến Dũng",
+    "patientCode": "BN-2026-0014",
+    "total": 400000
+   }
+  ]
+ },
+ "reports": {
+  "/management/reports": {
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "total": {
+    "visits": 8,
+    "consultation": 3100000,
+    "services": 670000,
+    "medicine": 12000,
+    "other": 0,
+    "discount": 0,
+    "refunded": 0,
+    "net": 3782000,
+    "lines": 15
+   },
+   "chart": {
+    "by": "day",
+    "points": [
+     {
+      "key": "2026-12-01",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-02",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-03",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-04",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-05",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-06",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-07",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-08",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-09",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-10",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-11",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-12",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-13",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-14",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-15",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-16",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-17",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-18",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-19",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-20",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-21",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-22",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-23",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-24",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-25",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-26",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-27",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-28",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-29",
+      "net": 0,
+      "visits": 0
+     },
+     {
+      "key": "2026-12-30",
+      "net": 3782000,
+      "visits": 8
+     }
+    ]
+   },
+   "days": [
+    {
+     "key": "2026-12-30",
+     "visits": 8,
+     "consultation": 3100000,
+     "services": 670000,
+     "medicine": 12000,
+     "other": 0,
+     "discount": 0,
+     "refunded": 0,
+     "net": 3782000
+    }
+   ],
+   "months": [
+    {
+     "key": "2026-12",
+     "visits": 8,
+     "consultation": 3100000,
+     "services": 670000,
+     "medicine": 12000,
+     "other": 0,
+     "discount": 0,
+     "refunded": 0,
+     "net": 3782000
+    }
+   ],
+   "doctors": [
+    {
+     "doctorId": "4983b398-c748-4c02-8523-1ea11156c777",
+     "doctorName": "BS. Hoàng Quý",
+     "without": null,
+     "visits": 7,
+     "consultation": 2800000,
+     "services": 670000,
+     "net": 3470000
+    },
+    {
+     "doctorId": "038d97a5-df35-46b3-8817-d7581124bbe4",
+     "doctorName": "BS. Lê Thị Bình",
+     "without": null,
+     "visits": 1,
+     "consultation": 300000,
+     "services": 0,
+     "net": 300000
+    },
+    {
+     "doctorId": null,
+     "doctorName": null,
+     "without": "MEDICINE",
+     "visits": 1,
+     "consultation": 0,
+     "services": 0,
+     "net": 12000
+    }
+   ],
+   "services": [
+    {
+     "kind": "CONSULTATION",
+     "serviceId": null,
+     "serviceName": null,
+     "count": 8,
+     "discount": 0,
+     "net": 3100000
+    },
+    {
+     "kind": "SERVICE",
+     "serviceId": "c20e4e79-482d-4109-9490-306941f5f514",
+     "serviceName": "Đường huyết đói (FBS)",
+     "count": 2,
+     "discount": 0,
+     "net": 160000
+    },
+    {
+     "kind": "SERVICE",
+     "serviceId": "7fc4445c-6328-465b-baf7-e47b894336ad",
+     "serviceName": "Chức năng thận (Ure, Creatinin)",
+     "count": 1,
+     "discount": 0,
+     "net": 160000
+    },
+    {
+     "kind": "SERVICE",
+     "serviceId": "490f0f46-6fea-4631-98cb-7a24b9c8714f",
+     "serviceName": "Tổng phân tích tế bào máu (CBC)",
+     "count": 1,
+     "discount": 0,
+     "net": 150000
+    },
+    {
+     "kind": "SERVICE",
+     "serviceId": "7497ab10-01cd-4a9e-acee-00663467d55e",
+     "serviceName": "X-quang ngực thẳng",
+     "count": 1,
+     "discount": 0,
+     "net": 150000
+    },
+    {
+     "kind": "PROCEDURE",
+     "serviceId": "f9ba5d8b-f926-4fcb-adf2-6e494a3d70e2",
+     "serviceName": "Tiêm bắp",
+     "count": 1,
+     "discount": 0,
+     "net": 50000
+    },
+    {
+     "kind": "MEDICINE",
+     "serviceId": null,
+     "serviceName": null,
+     "count": 1,
+     "discount": 0,
+     "net": 12000
+    }
+   ],
+   "methods": [
+    {
+     "method": "CASH",
+     "count": 11,
+     "net": 3782000
+    }
+   ],
+   "before": null
+  }
+ },
+ "team": {
+  "/catalogue/translations/missing": {
+   "count": 0,
+   "items": []
+  },
+  "/admin/team": [
+   {
+    "id": "4983b398-c748-4c02-8523-1ea11156c777",
+    "fullName": "BS. Hoàng Quý",
+    "username": "bs.hoangquy",
+    "email": "bs.hoangquy@clinic.com",
+    "phone": "0903333444",
+    "avatar": "/images/avatar-seed/bs-hoang-quy.webp",
+    "roles": [
+     "DOCTOR"
+    ],
+    "licenseNumber": "000003/MAU-GPHN",
+    "licenseIssuedAt": "2024-01-15T00:00:00.000Z",
+    "isActive": true,
+    "lockReason": null,
+    "state": "IN_USE",
+    "patientsWaiting": 8,
+    "doctor": {
+     "specialties": [
+      "Chấn thương chỉnh hình",
+      "Cơ xương khớp"
+     ],
+     "qualifications": [
+      "Bác sĩ CK2"
+     ],
+     "yearsOfExperience": 20,
+     "bio": "Chuyên gia đầu ngành về chấn thương chỉnh hình với hơn 20 năm kinh nghiệm phẫu thuật.",
+     "room": {
+      "id": "765a2298-d173-4d19-845c-2bb688228e00",
+      "name": "Phòng khám 103",
+      "translations": {
+       "vi": {
+        "name": "Phòng khám 103",
+        "notes": null
+       },
+       "en": {
+        "name": "Consultation room 103",
+        "notes": null
+       }
+      }
+     },
+     "fee": 400000,
+     "serviceIds": [
+      "69d05cd7-8dab-4c69-ae0c-7e2653dd0195"
+     ],
+     "hasHours": true
+    },
+    "translations": {
+     "vi": {
+      "bio": null
+     },
+     "en": {
+      "bio": "A leading orthopaedic specialist with more than 20 years of surgical experience."
+     }
+    }
+   },
+   {
+    "id": "038d97a5-df35-46b3-8817-d7581124bbe4",
+    "fullName": "BS. Lê Thị Bình",
+    "username": "bs.lethib",
+    "email": "bs.lethib@clinic.com",
+    "phone": "0902222222",
+    "avatar": "/images/avatar-seed/bs-le-thi-binh.webp",
+    "roles": [
+     "DOCTOR",
+     "CLINICAL_LEAD"
+    ],
+    "licenseNumber": "000002/MAU-GPHN",
+    "licenseIssuedAt": "2024-01-15T00:00:00.000Z",
+    "isActive": true,
+    "lockReason": null,
+    "state": "IN_USE",
+    "patientsWaiting": 1,
+    "doctor": {
+     "specialties": [
+      "Nội khoa",
+      "Tim mạch"
+     ],
+     "qualifications": [
+      "Bác sĩ CK2",
+      "Tiến sĩ Y khoa"
+     ],
+     "yearsOfExperience": 12,
+     "bio": "Chuyên gia tim mạch với 12 năm kinh nghiệm, từng tu nghiệp tại Nhật Bản.",
+     "room": {
+      "id": "a2ca5a53-8db8-4831-a50e-8ab951a6927e",
+      "name": "Phòng khám 102",
+      "translations": {
+       "vi": {
+        "name": "Phòng khám 102",
+        "notes": null
+       },
+       "en": {
+        "name": "Consultation room 102",
+        "notes": null
+       }
+      }
+     },
+     "fee": 300000,
+     "serviceIds": [
+      "4c93ef0f-c5c5-4fc2-88b1-39c00975009e",
+      "2d964a96-4d6d-4811-931f-6e0ee5051f35",
+      "52c5e907-9342-4fc5-a918-6d9fd3a26d78",
+      "af060127-8732-44e6-8a33-c3da0ee0ca92"
+     ],
+     "hasHours": true
+    },
+    "translations": {
+     "vi": {
+      "bio": null
+     },
+     "en": {
+      "bio": "A cardiologist with 12 years of experience who trained in Japan."
+     }
+    }
+   },
+   {
+    "id": "2a0e4171-e9db-4841-9fb0-f1db89b14c33",
+    "fullName": "Quản Trị Viên Hệ Thống",
+    "username": "admin",
+    "email": "admin@clinic.com",
+    "phone": null,
+    "avatar": "/images/avatar-seed/admin-quan-tri-vien-he-thong.webp",
+    "roles": [
+     "OWNER"
+    ],
+    "licenseNumber": null,
+    "licenseIssuedAt": null,
+    "isActive": true,
+    "lockReason": null,
+    "state": "IN_USE",
+    "patientsWaiting": 0,
+    "doctor": null
+   },
+   {
+    "id": "e8a38ae9-4fe9-4e78-ba6d-4ee8b69324cc",
+    "fullName": "Trần Thị Lan",
+    "username": "letan.lan",
+    "email": "letan.lan@clinic.com",
+    "phone": "0907777777",
+    "avatar": "/images/avatar-seed/letan-tran-thi-lan.webp",
+    "roles": [
+     "RECEPTIONIST"
+    ],
+    "licenseNumber": null,
+    "licenseIssuedAt": null,
+    "isActive": true,
+    "lockReason": null,
+    "state": "IN_USE",
+    "patientsWaiting": 0,
+    "doctor": null
+   }
+  ],
+  "/admin/rooms": {
+   "rooms": [
+    {
+     "id": "62df503a-974a-46a7-9a1e-d0d636fd89f8",
+     "name": "Phòng chờ tầng 1",
+     "type": "WAITING",
+     "floor": "1",
+     "capacity": 20,
+     "isActive": true,
+     "notes": null,
+     "createdAt": "2026-12-30T13:45:46.375Z",
+     "updatedAt": "2026-12-30T13:45:46.375Z",
+     "_count": {
+      "scheduleSlots": 0,
+      "doctorProfiles": 0
+     },
+     "translations": {
+      "vi": {
+       "name": "Phòng chờ tầng 1",
+       "notes": null
+      },
+      "en": {
+       "name": "Waiting room, floor 1",
+       "notes": null
+      }
+     }
+    },
+    {
+     "id": "669f4a13-c037-42d3-9d97-b525440fa944",
+     "name": "Phòng chờ tầng 2",
+     "type": "WAITING",
+     "floor": "2",
+     "capacity": 20,
+     "isActive": true,
+     "notes": null,
+     "createdAt": "2026-12-30T13:45:46.377Z",
+     "updatedAt": "2026-12-30T13:45:46.377Z",
+     "_count": {
+      "scheduleSlots": 0,
+      "doctorProfiles": 0
+     },
+     "translations": {
+      "vi": {
+       "name": "Phòng chờ tầng 2",
+       "notes": null
+      },
+      "en": {
+       "name": "Waiting room, floor 2",
+       "notes": null
+      }
+     }
+    },
+    {
+     "id": "edccb0f6-00bc-4943-b583-bc965771d236",
+     "name": "Phòng khám 101",
+     "type": "CONSULTATION",
+     "floor": "1",
+     "capacity": 1,
+     "isActive": true,
+     "notes": null,
+     "createdAt": "2026-12-30T13:45:46.353Z",
+     "updatedAt": "2026-12-30T13:45:46.353Z",
+     "_count": {
+      "scheduleSlots": 540,
+      "doctorProfiles": 3
+     },
+     "translations": {
+      "vi": {
+       "name": "Phòng khám 101",
+       "notes": null
+      },
+      "en": {
+       "name": "Consultation room 101",
+       "notes": null
+      }
+     }
+    },
+    {
+     "id": "a2ca5a53-8db8-4831-a50e-8ab951a6927e",
+     "name": "Phòng khám 102",
+     "type": "CONSULTATION",
+     "floor": "1",
+     "capacity": 1,
+     "isActive": true,
+     "notes": null,
+     "createdAt": "2026-12-30T13:45:46.357Z",
+     "updatedAt": "2026-12-30T13:45:46.357Z",
+     "_count": {
+      "scheduleSlots": 540,
+      "doctorProfiles": 3
+     },
+     "translations": {
+      "vi": {
+       "name": "Phòng khám 102",
+       "notes": null
+      },
+      "en": {
+       "name": "Consultation room 102",
+       "notes": null
+      }
+     }
+    }
+   ],
+   "pagination": {
+    "total": 12,
+    "page": 1,
+    "limit": 100,
+    "totalPages": 1
+   }
+  },
+  "/price-list/services": [
+   {
+    "id": "3ecf5823-cf36-4523-9cea-c70d6cd8fd2f",
+    "name": "Chụp CT-Scanner đầu",
+    "description": "Tầm soát chấn thương hoặc bệnh lý não",
+    "iconUrl": "/images/image-service/chup-ct-scanner-dau.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": 1200000,
+    "maxSlotsPerHour": 2,
+    "categoryId": "e4e6c34b-8341-4702-8753-eae3981177d2",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "createdAt": "2026-12-30T13:45:46.537Z",
+    "updatedAt": "2026-12-30T13:45:49.558Z",
+    "labFormType": "IMAGING",
+    "isProcedure": false,
+    "radiation": true,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "e4e6c34b-8341-4702-8753-eae3981177d2",
+     "name": "Chẩn đoán hình ảnh",
+     "translations": {
+      "vi": {
+       "name": "Chẩn đoán hình ảnh",
+       "description": null
+      },
+      "en": {
+       "name": "Medical imaging",
+       "description": null
+      }
+     }
+    },
+    "parameters": [],
+    "translations": {
+     "vi": {
+      "name": "Chụp CT-Scanner đầu",
+      "description": "Tầm soát chấn thương hoặc bệnh lý não",
+      "preparationNotes": null
+     },
+     "en": {
+      "name": "Head CT scan",
+      "description": "Looks for injuries or diseases of the brain",
+      "preparationNotes": null
+     }
+    }
+   },
+   {
+    "id": "c20e4e79-482d-4109-9490-306941f5f514",
+    "name": "Đường huyết đói (FBS)",
+    "description": "Kiểm tra nồng độ đường trong máu",
+    "iconUrl": "/images/image-service/duong-huyet-doi-fbs.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": 80000,
+    "maxSlotsPerHour": 2,
+    "categoryId": "b18c6494-3d32-4e0e-91e9-c80cbad7944f",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "createdAt": "2026-12-30T13:45:46.493Z",
+    "updatedAt": "2026-12-30T13:45:49.526Z",
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 8,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b18c6494-3d32-4e0e-91e9-c80cbad7944f",
+     "name": "Xét nghiệm (Lab)",
+     "translations": {
+      "vi": {
+       "name": "Xét nghiệm (Lab)",
+       "description": null
+      },
+      "en": {
+       "name": "Laboratory",
+       "description": null
+      }
+     }
+    },
+    "parameters": [
+     {
+      "id": "025e3828-b30b-4cd5-b482-716418b3ff1d",
+      "serviceId": "c20e4e79-482d-4109-9490-306941f5f514",
+      "code": "GLU",
+      "name": "Glucose",
+      "nameEn": "Glucose",
+      "unit": "mmol/L",
+      "low": "3.9",
+      "high": "6.4",
+      "criticalLow": "2.8",
+      "criticalHigh": "25",
+      "criticalSignedAt": "2026-12-30T13:45:49.627Z",
+      "criticalSignedById": "038d97a5-df35-46b3-8817-d7581124bbe4",
+      "sortOrder": 0
+     }
+    ],
+    "translations": {
+     "vi": {
+      "name": "Đường huyết đói (FBS)",
+      "description": "Kiểm tra nồng độ đường trong máu",
+      "preparationNotes": null
+     },
+     "en": {
+      "name": "Fasting blood sugar (FBS)",
+      "description": "Measures the sugar level in the blood",
+      "preparationNotes": null
+     }
+    }
+   },
+   {
+    "id": "f9ba5d8b-f926-4fcb-adf2-6e494a3d70e2",
+    "name": "Tiêm bắp",
+    "description": null,
+    "iconUrl": null,
+    "serviceCode": null,
+    "durationMinutes": 15,
+    "price": 50000,
+    "maxSlotsPerHour": 2,
+    "categoryId": "f42dafc0-b813-4424-ad5d-92627e492317",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "DOCTOR",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "createdAt": "2026-12-30T13:45:49.584Z",
+    "updatedAt": "2026-12-30T13:45:49.584Z",
+    "labFormType": "GENERAL",
+    "isProcedure": true,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": true,
+    "usesMedicine": true,
+    "observeMinutes": 30,
+    "bookableOnline": false,
+    "category": {
+     "id": "f42dafc0-b813-4424-ad5d-92627e492317",
+     "name": "Thủ thuật",
+     "translations": {
+      "vi": {
+       "name": "Thủ thuật",
+       "description": null
+      },
+      "en": {
+       "name": "Procedures",
+       "description": null
+      }
+     }
+    },
+    "parameters": [],
+    "translations": {
+     "vi": {
+      "name": "Tiêm bắp",
+      "description": null,
+      "preparationNotes": null
+     },
+     "en": {
+      "name": "Injection into a muscle",
+      "description": "",
+      "preparationNotes": null
+     }
+    }
+   }
+  ],
+  "POST /admin/users": {
+   "id": "staff-new",
+   "temporaryPassword": "Tam-mau-2026"
+  }
+ },
+ "catalog": {
+  "/catalogue/translations/missing": {
+   "count": 0,
+   "items": []
+  },
+  "/visits/flow-config": {
+   "payBefore": true,
+   "vitals": true,
+   "approveResults": true,
+   "pharmacy": true,
+   "procedures": true,
+   "outsideLab": true,
+   "followUpFeePercent": 50,
+   "followUpGraceDays": 3,
+   "secondDoctorFeePercent": 100,
+   "cashierMaxDiscount": 20,
+   "assistant": true
+  },
+  "/price-list/services": [
+   {
+    "id": "3ecf5823-cf36-4523-9cea-c70d6cd8fd2f",
+    "name": "Chụp CT-Scanner đầu",
+    "description": "Tầm soát chấn thương hoặc bệnh lý não",
+    "iconUrl": "/images/image-service/chup-ct-scanner-dau.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": 1200000,
+    "maxSlotsPerHour": 2,
+    "categoryId": "e4e6c34b-8341-4702-8753-eae3981177d2",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "createdAt": "2026-12-30T13:45:46.537Z",
+    "updatedAt": "2026-12-30T13:45:49.558Z",
+    "labFormType": "IMAGING",
+    "isProcedure": false,
+    "radiation": true,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": false,
+    "category": {
+     "id": "e4e6c34b-8341-4702-8753-eae3981177d2",
+     "name": "Chẩn đoán hình ảnh",
+     "translations": {
+      "vi": {
+       "name": "Chẩn đoán hình ảnh",
+       "description": null
+      },
+      "en": {
+       "name": "Medical imaging",
+       "description": null
+      }
+     }
+    },
+    "parameters": [],
+    "translations": {
+     "vi": {
+      "name": "Chụp CT-Scanner đầu",
+      "description": "Tầm soát chấn thương hoặc bệnh lý não",
+      "preparationNotes": null
+     },
+     "en": {
+      "name": "Head CT scan",
+      "description": "Looks for injuries or diseases of the brain",
+      "preparationNotes": null
+     }
+    }
+   },
+   {
+    "id": "c20e4e79-482d-4109-9490-306941f5f514",
+    "name": "Đường huyết đói (FBS)",
+    "description": "Kiểm tra nồng độ đường trong máu",
+    "iconUrl": "/images/image-service/duong-huyet-doi-fbs.webp",
+    "serviceCode": null,
+    "durationMinutes": 30,
+    "price": 80000,
+    "maxSlotsPerHour": 2,
+    "categoryId": "b18c6494-3d32-4e0e-91e9-c80cbad7944f",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "TECHNICIAN",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "createdAt": "2026-12-30T13:45:46.493Z",
+    "updatedAt": "2026-12-30T13:45:49.526Z",
+    "labFormType": "BLOOD_LAB",
+    "isProcedure": false,
+    "radiation": false,
+    "needsSample": true,
+    "fastingHours": 8,
+    "invasive": false,
+    "usesMedicine": false,
+    "observeMinutes": 0,
+    "bookableOnline": true,
+    "category": {
+     "id": "b18c6494-3d32-4e0e-91e9-c80cbad7944f",
+     "name": "Xét nghiệm (Lab)",
+     "translations": {
+      "vi": {
+       "name": "Xét nghiệm (Lab)",
+       "description": null
+      },
+      "en": {
+       "name": "Laboratory",
+       "description": null
+      }
+     }
+    },
+    "parameters": [
+     {
+      "id": "025e3828-b30b-4cd5-b482-716418b3ff1d",
+      "serviceId": "c20e4e79-482d-4109-9490-306941f5f514",
+      "code": "GLU",
+      "name": "Glucose",
+      "nameEn": "Glucose",
+      "unit": "mmol/L",
+      "low": "3.9",
+      "high": "6.4",
+      "criticalLow": "2.8",
+      "criticalHigh": "25",
+      "criticalSignedAt": "2026-12-30T13:45:49.627Z",
+      "criticalSignedById": "038d97a5-df35-46b3-8817-d7581124bbe4",
+      "sortOrder": 0
+     }
+    ],
+    "translations": {
+     "vi": {
+      "name": "Đường huyết đói (FBS)",
+      "description": "Kiểm tra nồng độ đường trong máu",
+      "preparationNotes": null
+     },
+     "en": {
+      "name": "Fasting blood sugar (FBS)",
+      "description": "Measures the sugar level in the blood",
+      "preparationNotes": null
+     }
+    }
+   },
+   {
+    "id": "f9ba5d8b-f926-4fcb-adf2-6e494a3d70e2",
+    "name": "Tiêm bắp",
+    "description": null,
+    "iconUrl": null,
+    "serviceCode": null,
+    "durationMinutes": 15,
+    "price": 50000,
+    "maxSlotsPerHour": 2,
+    "categoryId": "f42dafc0-b813-4424-ad5d-92627e492317",
+    "preparationNotes": null,
+    "tags": [],
+    "performerType": "DOCTOR",
+    "examFormType": "GENERAL",
+    "isActive": true,
+    "deletedAt": null,
+    "createdAt": "2026-12-30T13:45:49.584Z",
+    "updatedAt": "2026-12-30T13:45:49.584Z",
+    "labFormType": "GENERAL",
+    "isProcedure": true,
+    "radiation": false,
+    "needsSample": false,
+    "fastingHours": 0,
+    "invasive": true,
+    "usesMedicine": true,
+    "observeMinutes": 30,
+    "bookableOnline": false,
+    "category": {
+     "id": "f42dafc0-b813-4424-ad5d-92627e492317",
+     "name": "Thủ thuật",
+     "translations": {
+      "vi": {
+       "name": "Thủ thuật",
+       "description": null
+      },
+      "en": {
+       "name": "Procedures",
+       "description": null
+      }
+     }
+    },
+    "parameters": [],
+    "translations": {
+     "vi": {
+      "name": "Tiêm bắp",
+      "description": null,
+      "preparationNotes": null
+     },
+     "en": {
+      "name": "Injection into a muscle",
+      "description": "",
+      "preparationNotes": null
+     }
+    }
+   }
+  ],
+  "/price-list/doctors": [
+   {
+    "id": "aadfb517-f841-4a99-973a-6f8428f85507",
+    "fullName": "BS. Bùi Tiến Dũng",
+    "licenseNumber": "000013/MAU-GPHN",
+    "specialties": [
+     "Phục hồi chức năng"
+    ],
+    "room": {
+     "id": "edccb0f6-00bc-4943-b583-bc965771d236",
+     "name": "Phòng khám 101",
+     "translations": {
+      "vi": {
+       "name": "Phòng khám 101",
+       "notes": null
+      },
+      "en": {
+       "name": "Consultation room 101",
+       "notes": null
+      }
+     }
+    },
+    "price": 250000,
+    "hasHours": true,
+    "translations": {
+     "vi": {
+      "bio": null
+     },
+     "en": {
+      "bio": "Helps patients recover after surgery or a stroke."
+     }
+    }
+   },
+   {
+    "id": "e3230635-77b8-4f1b-ae54-f30b4f1220fc",
+    "fullName": "BS. Đặng Minh Thư",
+    "licenseNumber": "000004/MAU-GPHN",
+    "specialties": [
+     "Nhi khoa"
+    ],
+    "room": {
+     "id": "e81582cc-d54e-49d0-8510-4c47687d8fcb",
+     "name": "Phòng khám 201",
+     "translations": {
+      "vi": {
+       "name": "Phòng khám 201",
+       "notes": null
+      },
+      "en": {
+       "name": "Consultation room 201",
+       "notes": null
+      }
+     }
+    },
+    "price": 0,
+    "hasHours": true,
+    "translations": {
+     "vi": {
+      "bio": null
+     },
+     "en": {
+      "bio": "A caring paediatrician, experienced with common childhood diseases."
+     }
+    }
+   }
+  ],
+  "/price-list/medicines": {
+   "medicines": [
+    {
+     "id": "04a931e0-a8c3-4582-8592-2baf0344f932",
+     "code": "MED-AML-5",
+     "genericName": "Amlodipine",
+     "brandName": "Amlor",
+     "concentration": "5mg",
+     "dosageForm": "Viên nén",
+     "defaultUnit": "viên",
+     "isActive": true,
+     "stockQuantity": 440,
+     "kind": "DRUG",
+     "notes": null,
+     "registrationNumber": null,
+     "ingredients": null,
+     "sideEffects": null,
+     "warnings": null,
+     "manufacturerBrand": null,
+     "country": null,
+     "imagePath": null,
+     "imageUrl": null,
+     "sourceUrl": null,
+     "sourceSite": null,
+     "usage": null,
+     "uses": null,
+     "createdAt": "2026-12-30T13:45:49.482Z",
+     "updatedAt": "2026-12-30T13:45:49.482Z",
+     "price": 12000,
+     "hasInteractionData": false
+    },
+    {
+     "id": "85883c65-46de-4fab-96a1-5d1a005230bf",
+     "code": "MED-AMOX-500",
+     "genericName": "Amoxicillin",
+     "brandName": "Amoxicillin 500mg",
+     "concentration": "500mg",
+     "dosageForm": "Viên nang",
+     "defaultUnit": "viên",
+     "isActive": true,
+     "stockQuantity": 500,
+     "kind": "DRUG",
+     "notes": null,
+     "registrationNumber": null,
+     "ingredients": null,
+     "sideEffects": null,
+     "warnings": null,
+     "manufacturerBrand": null,
+     "country": null,
+     "imagePath": null,
+     "imageUrl": null,
+     "sourceUrl": null,
+     "sourceSite": null,
+     "usage": null,
+     "uses": null,
+     "createdAt": "2026-12-30T13:45:49.482Z",
+     "updatedAt": "2026-12-30T13:45:49.482Z",
+     "price": 3500,
+     "hasInteractionData": false
+    },
+    {
+     "id": "8fc8caa5-2e06-4728-9ae3-88005e077037",
+     "code": "MED-IBU-400",
+     "genericName": "Ibuprofen",
+     "brandName": "Gofen 400",
+     "concentration": "400mg",
+     "dosageForm": "Viên nang mềm",
+     "defaultUnit": "viên",
+     "isActive": true,
+     "stockQuantity": 300,
+     "kind": "DRUG",
+     "notes": null,
+     "registrationNumber": null,
+     "ingredients": null,
+     "sideEffects": null,
+     "warnings": null,
+     "manufacturerBrand": null,
+     "country": null,
+     "imagePath": null,
+     "imageUrl": null,
+     "sourceUrl": null,
+     "sourceSite": null,
+     "usage": null,
+     "uses": null,
+     "createdAt": "2026-12-30T13:45:49.482Z",
+     "updatedAt": "2026-12-30T13:45:49.482Z",
+     "price": 5000,
+     "hasInteractionData": true
+    },
+    {
+     "id": "eb6344aa-68c1-4249-ba32-02a1f3d9908b",
+     "code": "MED-MET-500",
+     "genericName": "Metformin",
+     "brandName": "Glucophage",
+     "concentration": "500mg",
+     "dosageForm": "Viên nén",
+     "defaultUnit": "viên",
+     "isActive": true,
+     "stockQuantity": 640,
+     "kind": "DRUG",
+     "notes": null,
+     "registrationNumber": null,
+     "ingredients": null,
+     "sideEffects": null,
+     "warnings": null,
+     "manufacturerBrand": null,
+     "country": null,
+     "imagePath": null,
+     "imageUrl": null,
+     "sourceUrl": null,
+     "sourceSite": null,
+     "usage": null,
+     "uses": null,
+     "createdAt": "2026-12-30T13:45:49.482Z",
+     "updatedAt": "2026-12-30T13:45:49.482Z",
+     "price": 4500,
+     "hasInteractionData": false
+    },
+    {
+     "id": "b776910d-5816-42fe-bd65-0d59f0b0348e",
+     "code": "MED-OME-20",
+     "genericName": "Omeprazole",
+     "brandName": "Losec",
+     "concentration": "20mg",
+     "dosageForm": "Viên nang",
+     "defaultUnit": "viên",
+     "isActive": true,
+     "stockQuantity": 200,
+     "kind": "DRUG",
+     "notes": null,
+     "registrationNumber": null,
+     "ingredients": null,
+     "sideEffects": null,
+     "warnings": null,
+     "manufacturerBrand": null,
+     "country": null,
+     "imagePath": null,
+     "imageUrl": null,
+     "sourceUrl": null,
+     "sourceSite": null,
+     "usage": null,
+     "uses": null,
+     "createdAt": "2026-12-30T13:45:49.482Z",
+     "updatedAt": "2026-12-30T13:45:49.482Z",
+     "price": 8000,
+     "hasInteractionData": true
+    },
+    {
+     "id": "a39166bd-99f0-4ab8-b8c7-80b6eee97030",
+     "code": "MED-PARA-500",
+     "genericName": "Paracetamol",
+     "brandName": "Hapacol 500mg",
+     "concentration": "500mg",
+     "dosageForm": "Viên nén",
+     "defaultUnit": "viên",
+     "isActive": true,
+     "stockQuantity": 1000,
+     "kind": "DRUG",
+     "notes": null,
+     "registrationNumber": null,
+     "ingredients": null,
+     "sideEffects": null,
+     "warnings": null,
+     "manufacturerBrand": null,
+     "country": null,
+     "imagePath": null,
+     "imageUrl": null,
+     "sourceUrl": null,
+     "sourceSite": null,
+     "usage": null,
+     "uses": null,
+     "createdAt": "2026-12-30T13:45:49.482Z",
+     "updatedAt": "2026-12-30T13:45:49.482Z",
+     "price": 2000,
+     "hasInteractionData": false
+    },
+    {
+     "id": "d70eb6c7-bae9-4d25-a21c-26311e42370b",
+     "code": "MED-SAL-2",
+     "genericName": "Salbutamol",
+     "brandName": "Ventolin",
+     "concentration": "2mg",
+     "dosageForm": "Viên nén",
+     "defaultUnit": "viên",
+     "isActive": true,
+     "stockQuantity": 290,
+     "kind": "DRUG",
+     "notes": null,
+     "registrationNumber": null,
+     "ingredients": null,
+     "sideEffects": null,
+     "warnings": null,
+     "manufacturerBrand": null,
+     "country": null,
+     "imagePath": null,
+     "imageUrl": null,
+     "sourceUrl": null,
+     "sourceSite": null,
+     "usage": null,
+     "uses": null,
+     "createdAt": "2026-12-30T13:45:49.482Z",
+     "updatedAt": "2026-12-30T13:45:49.482Z",
+     "price": 3000,
+     "hasInteractionData": false
+    }
+   ],
+   "pagination": {
+    "total": 7,
+    "page": 1,
+    "limit": 20,
+    "totalPages": 1
+   }
+  },
+  "/price-list/prices/SERVICE/3ecf5823-cf36-4523-9cea-c70d6cd8fd2f": {
+   "price": 1200000,
+   "changes": []
+  },
+  "/price-list/prices/SERVICE/c20e4e79-482d-4109-9490-306941f5f514": {
+   "price": 80000,
+   "changes": []
+  },
+  "/price-list/prices/SERVICE/f9ba5d8b-f926-4fcb-adf2-6e494a3d70e2": {
+   "price": 50000,
+   "changes": []
+  }
+ },
+ "settings": {
+  "/admin/rooms": {
+   "rooms": [
+    {
+     "id": "62df503a-974a-46a7-9a1e-d0d636fd89f8",
+     "name": "Phòng chờ tầng 1",
+     "type": "WAITING",
+     "floor": "1",
+     "capacity": 20,
+     "isActive": true,
+     "notes": null,
+     "createdAt": "2026-12-30T13:45:46.375Z",
+     "updatedAt": "2026-12-30T13:45:46.375Z",
+     "_count": {
+      "scheduleSlots": 0,
+      "doctorProfiles": 0
+     },
+     "translations": {
+      "vi": {
+       "name": "Phòng chờ tầng 1",
+       "notes": null
+      },
+      "en": {
+       "name": "Waiting room, floor 1",
+       "notes": null
+      }
+     }
+    },
+    {
+     "id": "669f4a13-c037-42d3-9d97-b525440fa944",
+     "name": "Phòng chờ tầng 2",
+     "type": "WAITING",
+     "floor": "2",
+     "capacity": 20,
+     "isActive": true,
+     "notes": null,
+     "createdAt": "2026-12-30T13:45:46.377Z",
+     "updatedAt": "2026-12-30T13:45:46.377Z",
+     "_count": {
+      "scheduleSlots": 0,
+      "doctorProfiles": 0
+     },
+     "translations": {
+      "vi": {
+       "name": "Phòng chờ tầng 2",
+       "notes": null
+      },
+      "en": {
+       "name": "Waiting room, floor 2",
+       "notes": null
+      }
+     }
+    },
+    {
+     "id": "edccb0f6-00bc-4943-b583-bc965771d236",
+     "name": "Phòng khám 101",
+     "type": "CONSULTATION",
+     "floor": "1",
+     "capacity": 1,
+     "isActive": true,
+     "notes": null,
+     "createdAt": "2026-12-30T13:45:46.353Z",
+     "updatedAt": "2026-12-30T13:45:46.353Z",
+     "_count": {
+      "scheduleSlots": 540,
+      "doctorProfiles": 3
+     },
+     "translations": {
+      "vi": {
+       "name": "Phòng khám 101",
+       "notes": null
+      },
+      "en": {
+       "name": "Consultation room 101",
+       "notes": null
+      }
+     }
+    },
+    {
+     "id": "a2ca5a53-8db8-4831-a50e-8ab951a6927e",
+     "name": "Phòng khám 102",
+     "type": "CONSULTATION",
+     "floor": "1",
+     "capacity": 1,
+     "isActive": true,
+     "notes": null,
+     "createdAt": "2026-12-30T13:45:46.357Z",
+     "updatedAt": "2026-12-30T13:45:46.357Z",
+     "_count": {
+      "scheduleSlots": 540,
+      "doctorProfiles": 3
+     },
+     "translations": {
+      "vi": {
+       "name": "Phòng khám 102",
+       "notes": null
+      },
+      "en": {
+       "name": "Consultation room 102",
+       "notes": null
+      }
+     }
+    }
+   ],
+   "pagination": {
+    "total": 12,
+    "page": 1,
+    "limit": 100,
+    "totalPages": 1
+   }
+  },
+  "/admin/settings": {
+   "clinic": {},
+   "booking": {},
+   "notification": {},
+   "security": {},
+   "flow": {
+    "payBefore": true,
+    "vitals": true,
+    "approveResults": true,
+    "pharmacy": true,
+    "procedures": true,
+    "outsideLab": true,
+    "followUpFeePercent": 50,
+    "followUpGraceDays": 3,
+    "secondDoctorFeePercent": 100,
+    "cashierMaxDiscount": 20,
+    "assistant": true
+   }
+  },
+  "/catalogue/translations/missing": {
+   "count": 0,
+   "items": []
+  }
+ },
+ "compliance": {
+  "/compliance": {
+   "duties": [
+    {
+     "key": "EMR_RULES",
+     "doneAt": null,
+     "doneBy": null
+    },
+    {
+     "key": "SIGNATURES",
+     "doneAt": null,
+     "doneBy": null
+    },
+    {
+     "key": "NATIONAL_PRESCRIPTIONS",
+     "doneAt": null,
+     "doneBy": null
+    },
+    {
+     "key": "HEALTH_BOOK",
+     "doneAt": null,
+     "doneBy": null
+    },
+    {
+     "key": "IMPACT_ASSESSMENT",
+     "doneAt": null,
+     "doneBy": null
+    },
+    {
+     "key": "BREACH_PLAN",
+     "doneAt": null,
+     "doneBy": null
+    },
+    {
+     "key": "SECURITY_LEVEL",
+     "doneAt": null,
+     "doneBy": null
+    },
+    {
+     "key": "BACKUPS",
+     "doneAt": null,
+     "doneBy": null
+    },
+    {
+     "key": "PUBLIC_NOTICES",
+     "doneAt": null,
+     "doneBy": null
+    }
+   ],
+   "deadline": "2026-12-31",
+   "daysLeft": 1,
+   "incomplete": {
+    "count": 10,
+    "patients": [
+     {
+      "id": "23d4385d-929c-48ad-9d60-23c132133b6e",
+      "fullName": "Đặng Hải Yến",
+      "patientCode": "BN-2026-0013",
+      "missing": [
+       "nationalId",
+       "address",
+       "occupation",
+       "ethnicity",
+       "dataNoticeAt"
+      ]
+     },
+     {
+      "id": "c207c3aa-edff-4013-aaf6-25f6561ccacb",
+      "fullName": "Ngô Thanh Vân",
+      "patientCode": "BN-2026-0012",
+      "missing": [
+       "nationalId",
+       "address",
+       "occupation",
+       "ethnicity",
+       "dataNoticeAt"
+      ]
+     },
+     {
+      "id": "2717581d-596d-4542-b1cc-e8cfae36f165",
+      "fullName": "Bùi Đức Thắng",
+      "patientCode": "BN-2026-0011",
+      "missing": [
+       "nationalId",
+       "address",
+       "occupation",
+       "ethnicity",
+       "dataNoticeAt"
+      ]
+     },
+     {
+      "id": "2038e99f-7759-4816-a052-32b0df443221",
+      "fullName": "Hoàng Kim Oanh",
+      "patientCode": "BN-2026-0010",
+      "missing": [
+       "nationalId",
+       "address",
+       "occupation",
+       "ethnicity",
+       "dataNoticeAt"
+      ]
+     },
+     {
+      "id": "d8bbe727-db81-4935-8023-86bd9ec7e0b2",
+      "fullName": "Vũ Quốc Anh",
+      "patientCode": "BN-2026-0009",
+      "missing": [
+       "nationalId",
+       "address",
+       "occupation",
+       "ethnicity",
+       "dataNoticeAt"
+      ]
+     }
+    ]
+   },
+   "clinic": {
+    "name": null,
+    "licenseNumber": null,
+    "facilityCode": null,
+    "lead": {
+     "fullName": "BS. Lê Thị Bình",
+     "licenseNumber": "000002/MAU-GPHN"
+    }
+   },
+   "openRequests": 0
+  },
+  "/compliance/requests": [],
+  "/access/logs": {
+   "items": [
+    {
+     "id": "71210ea9-86bc-43dd-aec5-7d1f3cc910c2",
+     "actorId": "4983b398-c748-4c02-8523-1ea11156c777",
+     "actorRoles": "DOCTOR",
+     "action": "RECORD_VIEW",
+     "entityType": "Visit",
+     "entityId": "54aad16d-05e0-4c9c-9464-3fa3dc6a7cf3",
+     "patientProfileId": "c207c3aa-edff-4013-aaf6-25f6561ccacb",
+     "oldValue": null,
+     "newValue": null,
+     "ipAddress": "127.0.0.1",
+     "userAgent": "node",
+     "createdAt": "2026-12-30T11:16:09.996Z",
+     "actor": {
+      "id": "4983b398-c748-4c02-8523-1ea11156c777",
+      "fullName": "BS. Hoàng Quý",
+      "username": "bs.hoangquy"
+     },
+     "patient": {
+      "fullName": "Ngô Thanh Vân",
+      "patientCode": "BN-2026-0012"
+     }
+    },
+    {
+     "id": "8909ea8f-972c-47b8-8ecb-b5d353856245",
+     "actorId": "4983b398-c748-4c02-8523-1ea11156c777",
+     "actorRoles": "DOCTOR",
+     "action": "RECORD_VIEW",
+     "entityType": "Visit",
+     "entityId": "54aad16d-05e0-4c9c-9464-3fa3dc6a7cf3",
+     "patientProfileId": "c207c3aa-edff-4013-aaf6-25f6561ccacb",
+     "oldValue": null,
+     "newValue": null,
+     "ipAddress": "127.0.0.1",
+     "userAgent": "node",
+     "createdAt": "2026-12-30T11:16:09.923Z",
+     "actor": {
+      "id": "4983b398-c748-4c02-8523-1ea11156c777",
+      "fullName": "BS. Hoàng Quý",
+      "username": "bs.hoangquy"
+     },
+     "patient": {
+      "fullName": "Ngô Thanh Vân",
+      "patientCode": "BN-2026-0012"
+     }
+    },
+    {
+     "id": "acb661e9-c6dc-4d58-9c42-6f7e8b770d97",
+     "actorId": "4983b398-c748-4c02-8523-1ea11156c777",
+     "actorRoles": "DOCTOR",
+     "action": "RECORD_VIEW",
+     "entityType": "Visit",
+     "entityId": "8c45c2da-8444-4141-bced-8f3051f1317b",
+     "patientProfileId": "2038e99f-7759-4816-a052-32b0df443221",
+     "oldValue": null,
+     "newValue": null,
+     "ipAddress": "127.0.0.1",
+     "userAgent": "node",
+     "createdAt": "2026-12-30T11:16:09.922Z",
+     "actor": {
+      "id": "4983b398-c748-4c02-8523-1ea11156c777",
+      "fullName": "BS. Hoàng Quý",
+      "username": "bs.hoangquy"
+     },
+     "patient": {
+      "fullName": "Hoàng Kim Oanh",
+      "patientCode": "BN-2026-0010"
+     }
+    }
+   ],
+   "pagination": {
+    "total": 45,
+    "page": 1,
+    "limit": 20,
+    "totalPages": 3
+   }
+  }
+ },
+ "review": {
+  "/review/findings": [
+   {
+    "key": "PATIENT_DETAILS:54aad16d-05e0-4c9c-9464-3fa3dc6a7cf3",
+    "finding": "PATIENT_DETAILS",
+    "tone": "WARN",
+    "fields": [
+     "nationalId",
+     "address",
+     "occupation",
+     "ethnicity",
+     "dataNoticeAt"
+    ],
+    "visitId": "54aad16d-05e0-4c9c-9464-3fa3dc6a7cf3",
+    "visitCode": "V-20261230-0008",
+    "patient": {
+     "id": "c207c3aa-edff-4013-aaf6-25f6561ccacb",
+     "fullName": "Ngô Thanh Vân",
+     "patientCode": "BN-2026-0012"
+    },
+    "who": "BS. Hoàng Quý",
+    "at": "2026-12-30T00:00:00.000Z",
+    "note": null
+   },
+   {
+    "key": "SECTIONS:54aad16d-05e0-4c9c-9464-3fa3dc6a7cf3",
+    "finding": "SECTIONS",
+    "tone": "INFO",
+    "fields": [
+     "medicalHistory"
+    ],
+    "visitId": "54aad16d-05e0-4c9c-9464-3fa3dc6a7cf3",
+    "visitCode": "V-20261230-0008",
+    "patient": {
+     "id": "c207c3aa-edff-4013-aaf6-25f6561ccacb",
+     "fullName": "Ngô Thanh Vân",
+     "patientCode": "BN-2026-0012"
+    },
+    "who": "BS. Hoàng Quý",
+    "at": "2026-12-30T00:00:00.000Z",
+    "note": null
+   }
+  ],
+  "/review/signed": {
+   "visits": [
+    {
+     "id": "54aad16d-05e0-4c9c-9464-3fa3dc6a7cf3",
+     "code": "V-20261230-0008",
+     "visitDate": "2026-12-30T00:00:00.000Z",
+     "signedAt": "2026-12-30T11:16:08.853Z",
+     "doctor": {
+      "id": "4983b398-c748-4c02-8523-1ea11156c777",
+      "fullName": "BS. Hoàng Quý"
+     },
+     "patientProfile": {
+      "id": "c207c3aa-edff-4013-aaf6-25f6561ccacb",
+      "fullName": "Ngô Thanh Vân",
+      "patientCode": "BN-2026-0012"
+     },
+     "medicalRecord": {
+      "diagnosisCode": "A97.9",
+      "diagnosisName": "Sốt xuất huyết Dengue"
+     }
+    }
+   ],
+   "pagination": {
+    "total": 1,
+    "page": 1,
+    "limit": 20,
+    "totalPages": 1
+   }
+  },
+  "/review/limits": {
+   "signedAt": "2026-12-30T13:45:49.627Z",
+   "signedBy": "BS. Lê Thị Bình",
+   "waiting": 0,
+   "limits": [
+    {
+     "id": "f53b5a7f-f669-4c48-87bc-147c990eddda",
+     "code": "AST",
+     "name": "AST",
+     "nameEn": "AST",
+     "unit": "U/L",
+     "low": 0,
+     "high": 40,
+     "criticalLow": null,
+     "criticalHigh": 1000,
+     "isSigned": true,
+     "service": {
+      "id": "9d0ee232-663b-4fc6-ab41-ca43bd045630",
+      "name": "Chức năng gan (AST, ALT, GGT)"
+     }
+    },
+    {
+     "id": "90e993c8-e9df-4d70-a6f5-7117be0299a0",
+     "code": "ALT",
+     "name": "ALT",
+     "nameEn": "ALT",
+     "unit": "U/L",
+     "low": 0,
+     "high": 41,
+     "criticalLow": null,
+     "criticalHigh": 1000,
+     "isSigned": true,
+     "service": {
+      "id": "9d0ee232-663b-4fc6-ab41-ca43bd045630",
+      "name": "Chức năng gan (AST, ALT, GGT)"
+     }
+    },
+    {
+     "id": "339dcfca-2c02-458f-a479-2a7c35a8d955",
+     "code": "GGT",
+     "name": "GGT",
+     "nameEn": "GGT",
+     "unit": "U/L",
+     "low": 0,
+     "high": 60,
+     "criticalLow": null,
+     "criticalHigh": null,
+     "isSigned": true,
+     "service": {
+      "id": "9d0ee232-663b-4fc6-ab41-ca43bd045630",
+      "name": "Chức năng gan (AST, ALT, GGT)"
+     }
+    },
+    {
+     "id": "81589c9b-130a-438a-bdc1-2cf5f113c63d",
+     "code": "URE",
+     "name": "Ure",
+     "nameEn": "Urea",
+     "unit": "mmol/L",
+     "low": 2.5,
+     "high": 7.5,
+     "criticalLow": null,
+     "criticalHigh": 35,
+     "isSigned": true,
+     "service": {
+      "id": "7fc4445c-6328-465b-baf7-e47b894336ad",
+      "name": "Chức năng thận (Ure, Creatinin)"
+     }
+    },
+    {
+     "id": "e6bdc475-6d4c-47b3-b250-44ae876c9e1b",
+     "code": "CRE",
+     "name": "Creatinin",
+     "nameEn": "Creatinine",
+     "unit": "µmol/L",
+     "low": 53,
+     "high": 106,
+     "criticalLow": null,
+     "criticalHigh": 650,
+     "isSigned": true,
+     "service": {
+      "id": "7fc4445c-6328-465b-baf7-e47b894336ad",
+      "name": "Chức năng thận (Ure, Creatinin)"
+     }
+    },
+    {
+     "id": "025e3828-b30b-4cd5-b482-716418b3ff1d",
+     "code": "GLU",
+     "name": "Glucose",
+     "nameEn": "Glucose",
+     "unit": "mmol/L",
+     "low": 3.9,
+     "high": 6.4,
+     "criticalLow": 2.8,
+     "criticalHigh": 25,
+     "isSigned": true,
+     "service": {
+      "id": "c20e4e79-482d-4109-9490-306941f5f514",
+      "name": "Đường huyết đói (FBS)"
+     }
+    },
+    {
+     "id": "f78caa3c-5fa7-482c-95a0-a5dad40deef1",
+     "code": "WBC",
+     "name": "Bạch cầu",
+     "nameEn": "White blood cells",
+     "unit": "G/L",
+     "low": 4,
+     "high": 10,
+     "criticalLow": 2,
+     "criticalHigh": 30,
+     "isSigned": true,
+     "service": {
+      "id": "490f0f46-6fea-4631-98cb-7a24b9c8714f",
+      "name": "Tổng phân tích tế bào máu (CBC)"
+     }
+    },
+    {
+     "id": "e8c8943f-8189-44ce-872f-e57aedaabec3",
+     "code": "HGB",
+     "name": "Huyết sắc tố",
+     "nameEn": "Haemoglobin",
+     "unit": "g/L",
+     "low": 120,
+     "high": 170,
+     "criticalLow": 70,
+     "criticalHigh": 200,
+     "isSigned": true,
+     "service": {
+      "id": "490f0f46-6fea-4631-98cb-7a24b9c8714f",
+      "name": "Tổng phân tích tế bào máu (CBC)"
+     }
+    },
+    {
+     "id": "fcb7442d-3761-4608-a83f-1defa65f1df5",
+     "code": "PLT",
+     "name": "Tiểu cầu",
+     "nameEn": "Platelets",
+     "unit": "G/L",
+     "low": 150,
+     "high": 400,
+     "criticalLow": 50,
+     "criticalHigh": 1000,
+     "isSigned": true,
+     "service": {
+      "id": "490f0f46-6fea-4631-98cb-7a24b9c8714f",
+      "name": "Tổng phân tích tế bào máu (CBC)"
+     }
+    }
+   ]
+  }
+ },
+ "incidents": {
+  "/safety/incidents": [
+   {
+    "id": "1a401eea-e2db-475f-9b23-117000fb8e15",
+    "number": "SC26-0001",
+    "kind": "FALL",
+    "level": "D",
+    "visitId": null,
+    "orderId": null,
+    "patientProfileId": null,
+    "what": "Người bệnh trượt chân ở cửa phòng chờ",
+    "place": "Phòng chờ",
+    "medicine": null,
+    "suggestion": null,
+    "toldDoctor": true,
+    "toldPatient": false,
+    "toldFamily": false,
+    "witness": null,
+    "action": "Đỡ dậy, kiểm tra",
+    "happenedAt": "2026-12-30T11:16:10.342Z",
+    "reportedById": "0cfef3d6-ff5f-4f12-a3be-5b1d5a7c6f93",
+    "status": "OPEN",
+    "createdAt": "2026-12-30T11:16:10.361Z",
+    "seenAt": null,
+    "reportedLevel": null,
+    "calledAt": null,
+    "calledTo": null,
+    "calledById": null,
+    "cause": null,
+    "prevention": null,
+    "responsibleId": null,
+    "dueOn": null,
+    "sentOn": null,
+    "sentTo": null,
+    "closedAt": null,
+    "closedById": null,
+    "isSevere": false,
+    "callDueAt": "2026-12-30T15:31:10.361Z",
+    "patient": null,
+    "reportedBy": "ĐD. Võ Thị Ngân",
+    "calledBy": null,
+    "responsible": null,
+    "closedBy": null
+   }
+  ],
+  "/safety/incidents/staff": [
+   {
+    "id": "4983b398-c748-4c02-8523-1ea11156c777",
+    "fullName": "BS. Hoàng Quý"
+   },
+   {
+    "id": "038d97a5-df35-46b3-8817-d7581124bbe4",
+    "fullName": "BS. Lê Thị Bình"
+   },
+   {
+    "id": "2a0e4171-e9db-4841-9fb0-f1db89b14c33",
+    "fullName": "Quản Trị Viên Hệ Thống"
+   },
+   {
+    "id": "e8a38ae9-4fe9-4e78-ba6d-4ee8b69324cc",
+    "fullName": "Trần Thị Lan"
+   }
+  ]
+ },
+ "report": {
+  "/safety/diseases": {
+   "reports": [
+    {
+     "id": "9f0bfe07-0536-4c19-9063-7ce7793cafa1",
+     "visitId": "54aad16d-05e0-4c9c-9464-3fa3dc6a7cf3",
+     "code": "A97.9",
+     "name": "Sốt xuất huyết Dengue",
+     "detectedAt": "2026-12-30T11:16:08.885Z",
+     "detectedById": "4983b398-c748-4c02-8523-1ea11156c777",
+     "reportedAt": null,
+     "reportedById": null,
+     "reportedHow": null,
+     "onsetOn": null,
+     "certainty": null,
+     "exposure": null,
+     "receivedBy": null,
+     "caseCode": null,
+     "caseCodeAt": null,
+     "caseCodeById": null,
+     "withdrawnAt": null,
+     "withdrawnReason": null,
+     "withdrawnById": null,
+     "correctedAt": null,
+     "correction": null,
+     "correctedById": null,
+     "remindedAt": null,
+     "visit": {
+      "id": "54aad16d-05e0-4c9c-9464-3fa3dc6a7cf3",
+      "code": "V-20261230-0008",
+      "visitDate": "2026-12-30T00:00:00.000Z",
+      "doctorId": "4983b398-c748-4c02-8523-1ea11156c777",
+      "doctor": {
+       "fullName": "BS. Hoàng Quý"
+      },
+      "orders": [],
+      "patientProfile": {
+       "id": "c207c3aa-edff-4013-aaf6-25f6561ccacb",
+       "fullName": "Ngô Thanh Vân",
+       "patientCode": "BN-2026-0012",
+       "dateOfBirth": "2001-12-24T00:00:00.000Z",
+       "gender": "FEMALE",
+       "phone": "0903111208",
+       "address": null,
+       "occupation": null,
+       "workplace": null
+      }
+     },
+     "dueAt": "2026-12-31T14:31:08.885Z",
+     "isUrgent": false,
+     "isLate": false,
+     "step": "REPORT",
+     "reportedBy": null,
+     "caseCodeBy": null,
+     "correctedBy": null,
+     "withdrawnBy": null
+    }
+   ],
+   "list": {
+    "diseases": [
+     {
+      "code": "A16.2",
+      "name": "Lao phổi",
+      "isActive": true
+     },
+     {
+      "code": "A37.9",
+      "name": "Ho gà",
+      "isActive": true
+     },
+     {
+      "code": "A97.9",
+      "name": "Sốt xuất huyết Dengue",
+      "isActive": true
+     },
+     {
+      "code": "B01.9",
+      "name": "Thủy đậu",
+      "isActive": true
+     },
+     {
+      "code": "B05.9",
+      "name": "Sởi",
+      "isActive": true
+     },
+     {
+      "code": "B08.4",
+      "name": "Tay chân miệng",
+      "isActive": true
+     },
+     {
+      "code": "B26.9",
+      "name": "Quai bị",
+      "isActive": true
+     },
+     {
+      "code": "J10.1",
+      "name": "Cúm",
+      "isActive": true
+     }
+    ],
+    "signedAt": null,
+    "signedBy": null
+   },
+   "station": {
+    "name": null,
+    "phone": null
+   }
+  }
+ }
+}

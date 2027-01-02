@@ -1,0 +1,243 @@
+{
+  "nav": {
+    "services": "Dịch vụ và giá",
+    "doctors": "Bác sĩ",
+    "about": "Giới thiệu",
+    "contact": "Liên hệ",
+    "signIn": "Đăng nhập",
+    "mine": "Trang của tôi",
+    "skip": "Tới nội dung chính",
+    "theme": "Đổi nền sáng, tối"
+  },
+  "footer": {
+    "patients": "Người bệnh",
+    "book": "Đặt lịch khám",
+    "tests": "Đặt xét nghiệm",
+    "assistant": "Hỏi trợ lý",
+    "questions": "Câu hỏi thường gặp",
+    "clinic": "Phòng khám",
+    "privacy": "Dữ liệu cá nhân",
+    "rules": "Quy định đặt và hủy lịch",
+    "terms": "Điều khoản sử dụng",
+    "staff": "Dành cho nhân viên",
+    "license": "Giấy phép hoạt động {number}.",
+    "sample": "Mọi tên người, giá và số giấy phép trên trang này là dữ liệu mẫu. Đừng nhập thông tin sức khỏe thật."
+  },
+  "meta": {
+    "home": "Đặt lịch khám, xem giá và giờ trống của từng bác sĩ trước khi đến phòng khám.",
+    "services": "Giá khám, xét nghiệm, chẩn đoán hình ảnh và thủ thuật, kèm cách chuẩn bị.",
+    "doctors": "Chuyên khoa, giờ làm việc, phí khám và số giấy phép hành nghề của từng người.",
+    "about": "Cách phòng khám làm việc, người chịu trách nhiệm chuyên môn, địa chỉ và giờ mở cửa.",
+    "doctor": "{name}, {specialties}. Phí khám, giờ làm việc và giờ còn trống.",
+    "service": "{name}: giá {price}, cách chuẩn bị và cách đặt."
+  },
+  "bar": {
+    "label": "Đặt lịch khám",
+    "doctor": "Bác sĩ",
+    "day": "Ngày",
+    "time": "Giờ",
+    "book": "Đặt lịch khám",
+    "full": "Hết giờ trống",
+    "none": "Ngày này đã kín. Hãy chọn ngày khác.",
+    "failed": "Chưa tải được giờ trống. Hãy thử lại."
+  },
+  "home": {
+    "title": "Đi khám <calm>nhẹ nhàng hơn</calm>",
+    "subtitle": "Chọn bác sĩ, chọn giờ và biết rõ chi phí trước khi bạn bước qua cửa phòng khám.",
+    "openToday": "Mở cửa hôm nay · {from} đến {to}",
+    "closedToday": "Hôm nay phòng khám nghỉ",
+    "pillTitle": "Phòng khám đa khoa",
+    "pillSubtitle": "Khám {count} chuyên khoa",
+    "photo": "Bác sĩ đang lắng nghe người bệnh mô tả triệu chứng",
+    "visit": {
+      "title": "Một lần khám, sáu bước rõ ràng",
+      "text": "Điện thoại luôn báo bước tiếp theo và phòng cần đến, để bạn không phải hỏi thăm nhiều lần.",
+      "steps": {
+        "RECEPTION": {
+          "title": "Tới quầy",
+          "text": "Đưa mã lịch hẹn, nhận số thứ tự ngay."
+        },
+        "CASHIER": {
+          "title": "Trả phí khám",
+          "text": "Tiền mặt, chuyển khoản QR hoặc thẻ."
+        },
+        "VITALS": {
+          "title": "Đo sinh hiệu",
+          "text": "Mạch, huyết áp, nhiệt độ và xác nhận dị ứng."
+        },
+        "DOCTOR": {
+          "title": "Gặp bác sĩ",
+          "text": "Khám kỹ, giải thích dễ hiểu và trả lời mọi câu hỏi."
+        },
+        "LAB": {
+          "title": "Xét nghiệm",
+          "text": "Chỉ khi thật cần. Bạn thấy giá và đồng ý mới làm."
+        },
+        "PHARMACY": {
+          "title": "Nhận thuốc",
+          "text": "Mua tại nhà thuốc hoặc mang đơn ra ngoài."
+        }
+      }
+    },
+    "tests": {
+      "title": "Dịch vụ đặt trước được",
+      "all": "Xem bảng giá đầy đủ",
+      "badge": "Gói gợi ý",
+      "several": "Chọn nhiều dịch vụ cùng lúc",
+      "severalText": "Bác sĩ xem lại từng dịch vụ trước khi làm.",
+      "text": "Chọn gói cơ bản hoặc từng xét nghiệm riêng, biết trước lưu ý nhịn ăn.",
+      "checkup": "Kiểm tra sức khỏe cơ bản"
+    },
+    "doctors": {
+      "title": "Bác sĩ trực tiếp thăm khám",
+      "all": "Xem tất cả bác sĩ",
+      "free": "Trống {time}, {day}"
+    },
+    "after": {
+      "title": "Về nhà vẫn xem lại được",
+      "text": "Mỗi lần khám được lưu gọn trong hồ sơ của bạn, mở xem bất cứ lúc nào trên điện thoại.",
+      "results": "Kết quả có lời giải thích",
+      "resultsText": "Bác sĩ ghi rõ kết quả có ý nghĩa gì với sức khỏe của bạn.",
+      "medicines": "Đơn thuốc và giờ uống",
+      "medicinesText": "Uống thuốc gì, lúc nào và còn đủ cho mấy ngày.",
+      "family": "Hồ sơ của cả gia đình",
+      "familyText": "Theo dõi lịch hẹn và kết quả giúp con nhỏ hoặc cha mẹ.",
+      "open": "Mở hồ sơ của tôi",
+      "phoneVisit": "Trang xem lại một lần khám trên điện thoại",
+      "phoneMedicines": "Trang thuốc đang dùng trên điện thoại"
+    },
+    "clinicSubtitle": "Đặt lịch online hoặc đến trực tiếp trong giờ làm việc.",
+    "questions": {
+      "title": "Câu hỏi thường gặp",
+      "subtitle": "Những điều người bệnh hay hỏi trước lần khám đầu tiên tại phòng khám.",
+      "list": {
+        "insurance": {
+          "question": "Phòng khám có nhận bảo hiểm y tế không?",
+          "answer": "Không. Đây là phòng khám tư, bạn tự trả chi phí. Bạn nhận được phiếu thu cho từng khoản và hóa đơn khi cần."
+        },
+        "change": {
+          "question": "Tôi có thể đổi hoặc hủy lịch không?",
+          "answer": "Có. Mở mục Lịch hẹn, chọn lịch cần đổi rồi chọn giờ khác hoặc hủy. Không mất phí trước giờ hẹn."
+        },
+        "tests": {
+          "question": "Tôi chỉ muốn làm xét nghiệm thì sao?",
+          "answer": "Bạn đặt trước xét nghiệm trên trang web và chọn một bác sĩ. Khi đến, bác sĩ khám rồi duyệt từng mục. Bạn trả phí khám của bác sĩ đó và những mục được làm."
+        },
+        "family": {
+          "question": "Tôi đặt lịch cho con hoặc cha mẹ được không?",
+          "answer": "Được. Khi đặt lịch, chọn người thân trong danh sách hoặc nhập thông tin của người đó."
+        },
+        "bring": {
+          "question": "Cần mang gì khi đi khám?",
+          "answer": "Căn cước, đơn thuốc đang dùng và kết quả cũ nếu có. Nên đến trước giờ hẹn 10 phút."
+        }
+      }
+    }
+  },
+  "clinic": {
+    "photo": "Hai nhân viên tại quầy tiếp đón",
+    "address": "Địa chỉ",
+    "hours": "Giờ mở cửa",
+    "phone": "Điện thoại",
+    "license": "Giấy phép hoạt động",
+    "sampleNumber": "{number} (số mẫu)",
+    "emergency": "Trường hợp khẩn cấp",
+    "emergencyText": "Khó thở, đau ngực dữ dội, co giật hoặc chảy máu nhiều: gọi 115 ngay, đừng đặt lịch."
+  },
+  "hours": {
+    "day": "{day}, {from} đến {to}",
+    "days": "{first} đến {last}, {from} đến {to}",
+    "closed": "Nghỉ",
+    "range": "{from} đến {to}",
+    "unknown": "Hỏi quầy tiếp đón"
+  },
+  "services": {
+    "title": "Dịch vụ và giá",
+    "subtitle": "Đây là toàn bộ giá của phòng khám. Bạn luôn biết giá và đồng ý trước khi làm.",
+    "groups": "Nhóm dịch vụ",
+    "all": "Tất cả",
+    "search": "Tìm dịch vụ",
+    "group": {
+      "consultation": "Khám bệnh",
+      "lab": "Xét nghiệm",
+      "imaging": "Hình ảnh và đo chức năng",
+      "procedure": "Thủ thuật"
+    },
+    "consultation": "Khám {specialty}",
+    "with": "Với {name}",
+    "fast": "Nhịn ăn {hours} giờ",
+    "noFast": "Không cần nhịn ăn",
+    "doctorFirst": "Cần bác sĩ khám trước",
+    "ordered": "Bác sĩ chỉ định khi khám",
+    "noMatch": "Không có dịch vụ nào khớp",
+    "noMatchHint": "Thử một từ ngắn hơn, hoặc gọi phòng khám."
+  },
+  "service": {
+    "procedureText": "Làm tại phòng khám, sau khi bác sĩ khám và chỉ định.",
+    "expect": "Bạn cần biết",
+    "before": "Trước khi làm",
+    "beforeFast": "Nhịn ăn {hours} giờ. Vẫn uống nước lọc được.",
+    "beforeRadiation": "Báo cho nhân viên nếu bạn có thể đang mang thai.",
+    "beforeNothing": "Ăn uống bình thường, không cần chuẩn bị gì.",
+    "during": "Khi làm",
+    "duringSample": "Nhân viên hướng dẫn bạn lấy mẫu, chẳng hạn máu hoặc nước tiểu.",
+    "duringProcedure": "Nhân viên y tế nói rõ từng việc trước khi làm.",
+    "duringOther": "Kỹ thuật viên hướng dẫn từng bước. Mất khoảng {minutes} phút.",
+    "results": "Nhận kết quả",
+    "resultsText": "Bác sĩ xem rồi giải thích. Bạn đọc lại được trong Hồ sơ.",
+    "resultsProcedure": "Ghi vào hồ sơ của bạn sau khi làm.",
+    "who": "Ai làm",
+    "whoText": "Nhân viên có giấy phép hành nghề của phòng khám.",
+    "others": "Dịch vụ khác",
+    "price": "Giá",
+    "payment": "Trả tiền",
+    "paymentText": "Tại quầy, khi bạn đến",
+    "book": "Đặt dịch vụ này",
+    "bookText": "Bác sĩ khám và duyệt trước khi làm.",
+    "visit": "Đặt lịch khám",
+    "visitText": "Không đặt riêng được. Bác sĩ khám rồi mới chỉ định."
+  },
+  "doctors": {
+    "title": "Bác sĩ và người hành nghề",
+    "subtitle": "Chọn bác sĩ để xem chuyên khoa, giờ làm việc và giờ còn trống.",
+    "search": "Tìm bác sĩ hoặc chuyên khoa",
+    "noMatch": "Không có bác sĩ nào khớp",
+    "noMatchHint": "Thử tên hoặc chuyên khoa khác.",
+    "free": "Trống {time}, {day}",
+    "full": "Kín 14 ngày tới",
+    "everyone": "Người hành nghề tại phòng khám",
+    "everyoneText": "Tên, số giấy phép và giờ làm việc của từng người. Số giấy phép là số mẫu.",
+    "name": "Họ tên",
+    "profession": "Chức danh",
+    "license": "Số giấy phép",
+    "hours": "Giờ làm việc"
+  },
+  "doctor": {
+    "treats": "Chuyên môn",
+    "services": "Bác sĩ cũng thực hiện",
+    "hours": "Giờ làm việc",
+    "license": "Giấy phép hành nghề",
+    "fee": "Phí khám",
+    "freeTimes": "Giờ còn trống",
+    "day": "Ngày",
+    "book": "Đặt lịch khám",
+    "moreTimes": "Thêm {count} giờ khác khi đặt lịch",
+    "free": "Đổi hoặc hủy miễn phí trước giờ hẹn."
+  },
+  "about": {
+    "title": "Một phòng khám nhỏ, làm việc rõ ràng",
+    "subtitle": "Khám ngoại trú cho người lớn, phụ nữ và trẻ em. Bạn đến, khám, hiểu kết quả rồi về trong ngày.",
+    "how": "Cách phòng khám làm việc",
+    "prices": "Biết giá trước",
+    "pricesText": "Mọi giá đều công khai. Khi bác sĩ muốn làm thêm xét nghiệm, bạn thấy giá và đồng ý rồi mới làm.",
+    "results": "Hiểu kết quả",
+    "resultsText": "Bác sĩ ghi lời giải thích cạnh từng kết quả. Bạn đọc lại được ở nhà.",
+    "private": "Giữ kín thông tin",
+    "privateText": "Chỉ người đang khám cho bạn mở được bệnh án. Mỗi lần mở đều được ghi lại.",
+    "lead": "Người chịu trách nhiệm chuyên môn",
+    "leadText": "Xem lại bệnh án, xử lý sự cố y khoa và trả lời phản ánh về chuyên môn.",
+    "leadLicense": "Giấy phép hành nghề {number} (số mẫu)",
+    "contact": "Liên hệ và đường đi",
+    "map": "Mở bản đồ"
+  }
+}

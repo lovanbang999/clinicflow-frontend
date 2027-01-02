@@ -1,0 +1,77 @@
+{
+  "subtitle": "Lượt khám {code}, {date}",
+  "back": "Quay lại",
+  "print": "In",
+  "export": "Xuất JSON",
+  "exported": "Đã xuất tệp JSON",
+  "open": "Mở phần khám",
+  "tabs": {
+    "record": "Bệnh án",
+    "prescription": "Đơn thuốc",
+    "summary": "Tóm tắt",
+    "transfer": "Giấy chuyển",
+    "log": "Nhật ký xem"
+  },
+  "paper": "Bản in: {name}",
+  "noPrescription": "Lượt khám này không kê đơn.",
+  "status": {
+    "title": "Tình trạng hồ sơ",
+    "writing": "Đang ghi, chưa ký",
+    "incomplete": "Đã ký, thiếu hành chính",
+    "complete": "Đã ký, đủ thông tin",
+    "signer": "Người ký",
+    "signedAt": "Lúc ký",
+    "hash": "Mã kiểm tra",
+    "keep": "Lưu đến",
+    "notSigned": "Chưa ký"
+  },
+  "versions": {
+    "title": "Các bản đơn thuốc",
+    "current": "Đang dùng",
+    "replaced": "Đã thay",
+    "why": "Thay vì: {reason}",
+    "view": "Xem",
+    "viewLabel": "Xem đơn {code}",
+    "shown": "Đang xem"
+  },
+  "missing": {
+    "title": "Còn thiếu",
+    "fill": "Bổ sung hồ sơ",
+    "desk": "Lễ tân bổ sung phần này."
+  },
+  "addendum": {
+    "button": "Bổ sung",
+    "title": "Bổ sung hoặc đính chính",
+    "text": "Phần đã ký giữ nguyên. Nội dung mới nằm bên dưới, có tên và giờ.",
+    "kind": "Vì sao?",
+    "kinds": {
+      "more": "Bổ sung thông tin",
+      "correction": "Đính chính sai sót",
+      "late": "Kết quả về sau"
+    },
+    "content": "Nội dung",
+    "sign": "Ký phần bổ sung",
+    "done": "Đã ký phần bổ sung"
+  },
+  "replace": {
+    "button": "Đơn thay thế",
+    "title": "Kê đơn thay thế",
+    "text": "Đơn {code} hết hiệu lực nhưng vẫn lưu trong hồ sơ.",
+    "asked": "Nhà thuốc hỏi: {question}",
+    "reason": "Lý do thay đơn",
+    "given": "Thuốc theo đơn cũ đã giao cho người bệnh.",
+    "told": "Đã báo người bệnh ngừng thuốc cũ",
+    "tellFirst": "Báo người bệnh ngừng thuốc cũ trước.",
+    "needOne": "Đơn phải có ít nhất một thuốc.",
+    "incomplete": "{name}: ghi đủ cách dùng.",
+    "same": "Đơn mới giống hệt đơn cũ.",
+    "sign": "Ký đơn thay thế",
+    "done": "Đã ký đơn thay thế",
+    "paid": "Đơn cũ đã thu tiền. Thu ngân hoàn lại rồi thu theo đơn mới."
+  },
+  "log": {
+    "time": "Lúc",
+    "who": "Người làm",
+    "what": "Việc"
+  }
+}

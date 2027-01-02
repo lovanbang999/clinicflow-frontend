@@ -1,0 +1,142 @@
+{
+  "title": "Clinic settings",
+  "subtitle": "Changes reach every station at once",
+  "views": "Settings",
+  "tabs": {
+    "flow": "Visit flow",
+    "profile": "Clinic",
+    "rooms": "Rooms",
+    "connections": "Connections"
+  },
+  "saved": "Saved",
+  "route": {
+    "title": "What patients go through",
+    "loop": "With tests or a procedure, this loop is added:",
+    "checkIn": "Check-in",
+    "payBefore": "Pay the fee",
+    "vitals": "Vital signs",
+    "doctor": "Consultation",
+    "payRest": "Pay the rest",
+    "pharmacy": "Pharmacy",
+    "leave": "Go home",
+    "pay": "Pay",
+    "tests": "Tests",
+    "approve": "Approve results",
+    "back": "Back to the doctor"
+  },
+  "flow": {
+    "payBefore": {
+      "label": "Pay the fee before the consultation",
+      "hint": "Off: paid at the end of the visit"
+    },
+    "vitals": {
+      "label": "A station for vital signs",
+      "hint": "Off: the doctor measures during the consultation"
+    },
+    "approveResults": {
+      "label": "Results need approval",
+      "hint": "Off: they go straight to the doctor"
+    },
+    "pharmacy": {
+      "label": "A pharmacy in the clinic",
+      "hint": "Off: patients buy their medicine elsewhere"
+    },
+    "procedures": {
+      "label": "Procedures and injections",
+      "hint": "Off: doctors cannot order them, work in progress is finished"
+    },
+    "outsideLab": {
+      "label": "Samples can go to an outside lab",
+      "hint": "Off: every sample stays in the clinic"
+    },
+    "assistant": {
+      "label": "An assistant answers patients",
+      "hint": "Off: nobody can chat with it. On: messages are sent to Google, Groq or Cloudflare abroad"
+    }
+  },
+  "fees": {
+    "title": "Fees and discounts",
+    "second": "A second specialty in the same visit",
+    "followUp": "Follow-up on time, same doctor",
+    "grace": "Days late allowed",
+    "discount": "Discount a cashier may give",
+    "percent": {
+      "100": "The full fee",
+      "50": "Half the fee",
+      "0": "No fee"
+    },
+    "other": "{percent}% of the fee",
+    "noGrace": "None",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "noDiscount": "None",
+    "upTo": "Up to {percent}%",
+    "note": "The owner answers larger discounts on the overview."
+  },
+  "profile": {
+    "title": "What papers show",
+    "text": "Printed on receipts, prescriptions and records, and shown on the booking page.",
+    "name": "Name of the clinic",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "taxId": "Tax number",
+    "license": "Operating licence",
+    "licenseNumber": "Licence number",
+    "facilityCode": "Facility code",
+    "facilityHint": "From the health department, needed to send prescriptions",
+    "station": "Where infectious diseases are reported",
+    "healthStationName": "Health station",
+    "healthStationPhone": "Phone of the health station",
+    "nameNeeded": "Enter the name of the clinic.",
+    "emailWrong": "This is not an email address.",
+    "unchanged": "Nothing has changed.",
+    "save": "Save details",
+    "hours": "Opening hours",
+    "hoursText": "Shown on the public pages and given by the assistant. Doctors' own hours decide which times can be booked.",
+    "openDays": "Open on",
+    "openTime": "Opens at",
+    "closeTime": "Closes at",
+    "hoursWrong": "Choose the days and a closing time after the opening time."
+  },
+  "rooms": {
+    "add": "Add room",
+    "edit": "Edit {name}",
+    "none": "There are no rooms yet.",
+    "added": "Room added",
+    "columns": {
+      "room": "Room",
+      "type": "Used for",
+      "users": "Assigned",
+      "state": "Status"
+    },
+    "type": {
+      "CONSULTATION": "Consultations",
+      "ULTRASOUND": "Ultrasound and imaging",
+      "PROCEDURE": "Procedures",
+      "LAB": "Laboratory",
+      "WAITING": "Waiting"
+    },
+    "floor": "Floor",
+    "floorOf": "Floor {floor}",
+    "capacity": "Holds",
+    "people": "people",
+    "holds": "{count, plural, one {# person} other {# people}}",
+    "doctors": "{count, plural, one {# doctor} other {# doctors}}",
+    "nobody": "Nobody yet",
+    "inUse": "In use",
+    "closed": "Closed",
+    "close": "Close room",
+    "reopen": "Reopen",
+    "closeTitle": "Close {name}?",
+    "closeText": "It leaves the list when schedules are made. You can reopen it any time.",
+    "closedDone": "Room closed",
+    "reopened": "Room reopened",
+    "name": "Name of the room",
+    "nameNeeded": "Enter the name of the room.",
+    "capacityWrong": "It has to hold at least 1 person.",
+    "notes": "Notes",
+    "save": "Save",
+    "change": "Edit",
+    "screens": "Waiting screens"
+  }
+}

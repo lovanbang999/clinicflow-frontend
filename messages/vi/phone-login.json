@@ -1,0 +1,67 @@
+{
+  "title": {
+    "phone": "Đăng nhập",
+    "code": "Nhập mã",
+    "account": "Tạo tài khoản",
+    "email": "Đăng nhập bằng email"
+  },
+  "subtitle": {
+    "phone": "Nhập số điện thoại, chúng tôi gửi mã đến máy bạn.",
+    "account": "Số này chưa có tài khoản. Cho chúng tôi biết bạn là ai.",
+    "email": "Dành cho tài khoản tạo bằng email trước đây."
+  },
+  "phone": "Số điện thoại",
+  "phoneHint": "Chưa có tài khoản cũng nhập ở đây.",
+  "send": "Gửi mã",
+  "needPhone": "Nhập số điện thoại.",
+  "needCode": "Nhập đủ 6 số.",
+  "code": "Mã 6 số",
+  "codeHint": "Mã dùng được trong {minutes} phút.",
+  "sentTo": "Đã gửi mã đến {phone}.",
+  "resend": "Gửi lại mã",
+  "resendIn": "Gửi lại sau {seconds} giây",
+  "neverShare": "Không đưa mã cho ai, kể cả nhân viên phòng khám.",
+  "simulated": "Tin nhắn mô phỏng",
+  "simulatedText": "Không có tin nhắn thật. Xem mã trong hộp thư thử nghiệm của lập trình viên.",
+  "demo": "Số dùng thử",
+  "demoText": "Ai cũng thử được số này. Mã là {code}.",
+  "signIn": "Đăng nhập",
+  "otherPhone": "Dùng số khác",
+  "usePhone": "Dùng số điện thoại",
+  "useEmail": "Đăng nhập bằng email",
+  "staff": "Tôi là nhân viên",
+  "confirm": "Xác nhận",
+  "confirmed": "Đã xác nhận số điện thoại",
+  "dialogTitle": "Số điện thoại đăng nhập",
+  "dialogText": "Chúng tôi gửi mã đến số này. Từ đó bạn đăng nhập bằng số mới.",
+  "account": {
+    "save": "Tạo tài khoản",
+    "fullName": "Họ và tên",
+    "nameNeeded": "Nhập họ và tên.",
+    "dateOfBirth": "Ngày sinh",
+    "birthNeeded": "Nhập ngày sinh.",
+    "ageHint": "Dưới 16 tuổi thì dùng tài khoản của bố mẹ.",
+    "gender": "Giới tính",
+    "choose": "Chọn",
+    "genderNeeded": "Chọn giới tính.",
+    "agrees": "Tôi đồng ý cho phòng khám dùng dữ liệu của tôi để khám chữa bệnh",
+    "agreeNeeded": "Cần đồng ý để tạo tài khoản.",
+    "reminders": "Nhắn tin nhắc lịch cho tôi",
+    "knownHint": "Đã khám ở đây? Mang giấy tờ đến quầy một lần để nối hồ sơ cũ vào tài khoản."
+  },
+  "email": {
+    "email": "Email",
+    "emailNeeded": "Nhập email.",
+    "password": "Mật khẩu",
+    "passwordNeeded": "Nhập mật khẩu.",
+    "show": "Hiện mật khẩu",
+    "hide": "Ẩn mật khẩu",
+    "signIn": "Đăng nhập",
+    "forgot": "Quên mật khẩu?"
+  },
+  "inbox": {
+    "title": "Hộp thư thử nghiệm",
+    "text": "Tin nhắn mô phỏng, không gửi đi đâu cả. Trang này chỉ có khi phát triển.",
+    "none": "Chưa có tin nhắn"
+  }
+}

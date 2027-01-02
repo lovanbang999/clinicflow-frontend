@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import { resultSummary } from '@/features/lab/utils/result-summary';
+import { formatDoctorName } from '@/lib/utils/helpers';
+import { calcAge } from '@/lib/utils/patient.utils';
+
+describe('calcAge', () => {
+  it('counts completed years only', () => {
+    const now = new Date(2026, 11, 28);
+    expect(calcAge('1990-12-28', now)).toBe(36);
+    expect(calcAge('1990-12-29', now)).toBe(35);
+    expect(calcAge('2026-05-01', now)).toBe(0);
+  });
+
+  it('gives no age when the date of birth is missing or wrong', () => {
+    expect(calcAge(null)).toBeNull();
+    expect(calcAge('not a date')).toBeNull();
+  });
+});
+
+describe('formatDoctorName', () => {
+  it('shows the title once, in the chosen language', () => {
+    expect(formatDoctorName('BS. Lê Thị Bình', 'BS.')).toBe('BS. Lê Thị Bình');
+    expect(formatDoctorName('BS. Lê Thị Bình', 'Dr.')).toBe('Dr. Lê Thị Bình');
+    expect(formatDoctorName('Lê Thị Bình', 'BS.')).toBe('BS. Lê Thị Bình');
+  });
+
+  it('keeps a higher title and accepts an empty name', () => {
+    expect(formatDoctorName('ThS. BS. Lê Thị Bình', 'BS.')).toBe('ThS. BS. Lê Thị Bình');
+    expect(formatDoctorName(undefined, 'BS.')).toBe('');
+  });
+});
+
+describe('resultSummary', () => {
+  it('never shows raw structured data', () => {
+    expect(resultSummary('{"results":[],"conclusion":"Normal"}')).toBe('Normal');
+    expect(resultSummary('{"results":[]}')).toBe('');
+    expect(resultSummary('No fracture')).toBe('No fracture');
+  });
+});

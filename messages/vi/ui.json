@@ -1,0 +1,99 @@
+{
+  "close": "Đóng",
+  "cancel": "Hủy",
+  "loading": "Đang tải",
+  "search": "Tìm kiếm",
+  "clearSearch": "Xóa ô tìm",
+  "noMatch": "Không tìm thấy \"{query}\".",
+  "states": {
+    "emptyTitle": "Chưa có gì ở đây",
+    "errorTitle": "Chưa tải được dữ liệu",
+    "errorHint": "Kiểm tra kết nối rồi thử lại.",
+    "retry": "Thử lại"
+  },
+  "connection": {
+    "lost": "Mất kết nối trực tiếp. Số liệu có thể đã cũ, đang nối lại.",
+    "reload": "Tải lại ngay"
+  },
+  "language": {
+    "label": "Ngôn ngữ"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối"
+  },
+  "money": {
+    "unit": "đồng"
+  },
+  "birthDate": {
+    "day": "Ngày",
+    "month": "Tháng",
+    "year": "Năm",
+    "invalid": "Ngày sinh không đúng."
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Địa chỉ này không có hoặc đã được đổi.",
+    "home": "Về trang đầu"
+  },
+  "crash": {
+    "title": "Trang này gặp lỗi",
+    "description": "Thử lại. Nếu vẫn lỗi, hãy tải lại trang."
+  },
+  "menu": {
+    "title": "Menu",
+    "open": "Mở menu",
+    "main": "Menu chính",
+    "account": "Tài khoản"
+  },
+  "notifications": {
+    "open": "Thông báo",
+    "openUnread": "Thông báo, {count} chưa đọc",
+    "unread": "Chưa đọc",
+    "openTask": "Mở"
+  },
+  "iconButtons": {
+    "close": "Đóng",
+    "previous": "Trước",
+    "next": "Sau",
+    "back": "Quay lại",
+    "changePhoto": "Đổi ảnh",
+    "bookAgain": "Đặt lại",
+    "send": "Gửi",
+    "newChat": "Cuộc trò chuyện mới",
+    "more": "Thêm",
+    "openChat": "Mở trợ lý"
+  },
+  "terms": {
+    "doctorPhoto": "Ảnh bác sĩ",
+    "previousMonth": "Tháng trước",
+    "nextMonth": "Tháng sau",
+    "photo": "Ảnh đại diện",
+    "loading": "Đang tải",
+    "heartRate": "Mạch",
+    "bloodPressure": "Huyết áp",
+    "temperature": "Nhiệt độ",
+    "plan": "Hướng điều trị",
+    "clinicPhoto": "Bên trong phòng khám"
+  },
+  "translations": {
+    "hint": "Để trống thì hiện bản tiếng Việt.",
+    "missing": "{count} mục chưa có bản dịch, người đọc đang thấy tiếng Việt.",
+    "open": "Dịch ngay",
+    "title": "Các mục chưa dịch",
+    "save": "{count, plural, =0 {Lưu} other {Lưu # mục}}",
+    "types": {
+      "service": "Dịch vụ",
+      "category": "Nhóm dịch vụ",
+      "room": "Phòng",
+      "doctor": "Giới thiệu bác sĩ",
+      "medicine": "Thuốc"
+    },
+    "notSaved": "Đã lưu mục này nhưng chưa lưu được bản dịch"
+  },
+  "print": {
+    "official": "Bản chính thức (tiếng Việt)",
+    "translation": "Bản dịch để tham khảo"
+  }
+}

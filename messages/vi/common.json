@@ -1,4 +1,5 @@
 {
+  "learning": "Dự án học tập, không phải cơ sở khám bệnh thật.",
   "backToHome": "Trang chủ",
   "backToLogin": "Quay lại đăng nhập",
   "or": "hoặc",
@@ -91,8 +92,7 @@
     "noUnread": "Không có thông báo mới",
     "new": "mới",
     "emptyDesc": "Tất cả đã ổn! Bạn không có thông báo nào mới.",
-    "back": "Quay lại",
-    "underDevelopment": "Tính năng đang được phát triển"
+    "back": "Quay lại"
   },
   "api": {
     "fetchDashboardStatsError": "Không thể tải thống kê tổng quan",
@@ -130,7 +130,7 @@
     "fetchPatientRecordsError": "Lỗi khi lấy hồ sơ bệnh nhân",
     "createScheduleSuccess": "Tạo lịch thành công",
     "updateScheduleSuccess": "Cập nhật lịch thành công",
-    "deleteScheduleSuccess": "Xóa lịch thành công",
+    "deleteScheduleSuccess": "Đã xóa ca làm việc",
     "restoreScheduleSuccess": "Khôi phục lịch thành công",
     "fetchSchedulesError": "Không thể tải danh sách lịch",
     "fetchScheduleStatsError": "Không thể tải thống kê lịch",
@@ -167,6 +167,9 @@
     "createUserSuccess": "Tạo người dùng thành công",
     "updateUserSuccess": "Cập nhật người dùng thành công",
     "deleteUserSuccess": "Xóa người dùng thành công",
+    "suspendUserSuccess": "Đã khóa tài khoản",
+    "reinstateUserSuccess": "Đã mở khóa tài khoản",
+    "resetPasswordError": "Chưa cấp được mật khẩu mới",
     "fetchUsersError": "Không thể tải danh sách người dùng",
     "fetchUserStatsError": "Không thể tải thống kê người dùng",
     "createUserError": "Tạo người dùng thất bại",
@@ -219,7 +222,17 @@
     "savePrescriptionError": "Không thể lưu đơn thuốc. Vui lòng thử lại."
   },
   "metadata": {
-    "title": "Phòng Khám SmartClinic - Đặt lịch khám nhanh chóng, tiện lợi",
+    "title": "{brand} - Đặt lịch khám nhanh chóng, tiện lợi",
     "description": "Hệ thống quản lý đặt lịch và hàng đợi thông minh cho phòng khám"
-  }
+  },
+  "doctorPrefix": "BS.",
+  "noChange": "Không đổi",
+  "imageViewer": {
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "download": "Tải ảnh gốc"
+  },
+  "searching": "Đang tìm...",
+  "select": "Chọn...",
+  "logout": "Đăng xuất"
 }

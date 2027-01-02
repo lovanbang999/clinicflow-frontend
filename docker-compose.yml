@@ -3,21 +3,21 @@ services:
   # Next.js Frontend
   # ──────────────────────────────────────────────
   frontend:
-    image: ${FRONTEND_IMAGE:-smartclinic-frontend:latest}
+    image: ${FRONTEND_IMAGE:-sclinic-frontend:latest}
     build:
       context: .
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
-    container_name: smartclinic_frontend
+    container_name: sclinic-frontend
     restart: unless-stopped
     environment:
       NODE_ENV: production
     ports:
       - "3001:3000"
     networks:
-      - smartclinic_frontend_net
+      - sclinic-frontend-net
 
 networks:
-  smartclinic_frontend_net:
+  sclinic-frontend-net:
     driver: bridge

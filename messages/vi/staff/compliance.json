@@ -1,0 +1,194 @@
+{
+  "title": "Pháp lý và bảo mật",
+  "subtitle": "Việc phòng khám phải làm theo văn bản đang có hiệu lực",
+  "views": "Pháp lý",
+  "tabs": {
+    "duties": "Việc cần làm",
+    "log": "Nhật ký truy cập",
+    "requests": "Yêu cầu dữ liệu",
+    "roles": "Phân quyền"
+  },
+  "duties": {
+    "title": "Việc phòng khám phải tự làm",
+    "count": "Xong {done} trên {all}",
+    "doneBy": "{name} đánh dấu ngày {date}",
+    "saved": "Đã lưu",
+    "EMR_RULES": {
+      "title": "Ban hành quy chế bệnh án điện tử",
+      "text": "Ai được tạo, sửa, xem, lưu trữ và bảo mật ra sao. Người phụ trách chuyên môn ký.",
+      "law": "Thông tư 13/2025/TT-BYT",
+      "article": "Điều 6"
+    },
+    "SIGNATURES": {
+      "title": "Cấp chữ ký số cho từng bác sĩ",
+      "text": "Hoặc sinh trắc học, xác nhận điện tử hợp pháp. Không dùng chung tài khoản.",
+      "law": "Thông tư 13/2025/TT-BYT",
+      "article": "Điều 3"
+    },
+    "NATIONAL_PRESCRIPTIONS": {
+      "title": "Nối hệ thống đơn thuốc quốc gia",
+      "text": "Gửi đơn ngay sau khi khám, mỗi đơn có mã riêng.",
+      "law": "Thông tư 26/2025/TT-BYT",
+      "article": "Điều 10 và 12"
+    },
+    "HEALTH_BOOK": {
+      "title": "Nối Sổ sức khỏe điện tử",
+      "text": "Dữ liệu theo số định danh cá nhân của người bệnh.",
+      "law": "Nghị định 102/2025/NĐ-CP",
+      "article": "Điều 10"
+    },
+    "IMPACT_ASSESSMENT": {
+      "title": "Lập hồ sơ đánh giá tác động dữ liệu",
+      "text": "Gửi cơ quan chuyên trách trong 60 ngày từ ngày đầu xử lý dữ liệu.",
+      "law": "Luật Bảo vệ dữ liệu cá nhân",
+      "article": "Điều 21"
+    },
+    "BREACH_PLAN": {
+      "title": "Có quy trình báo sự cố dữ liệu",
+      "text": "Báo trong 72 giờ khi lộ, mất dữ liệu.",
+      "law": "Luật Bảo vệ dữ liệu cá nhân",
+      "article": "Điều 23"
+    },
+    "SECURITY_LEVEL": {
+      "title": "Lập hồ sơ cấp độ an toàn thông tin",
+      "text": "Hệ thống bệnh án điện tử từ cấp độ 2.",
+      "law": "Hướng dẫn kỹ thuật bệnh án điện tử",
+      "article": "Phần an toàn thông tin"
+    },
+    "BACKUPS": {
+      "title": "Sao lưu và diễn tập phục hồi",
+      "text": "Một bản tại phòng khám, một bản nơi khác, máy chủ đặt ở Việt Nam.",
+      "law": "Hướng dẫn kỹ thuật bệnh án điện tử",
+      "article": "Phần lưu trữ"
+    },
+    "PUBLIC_NOTICES": {
+      "title": "Niêm yết giá, giờ làm và người hành nghề",
+      "text": "Trang người bệnh đang hiện sẵn, dán thêm ở quầy.",
+      "law": "Luật Khám bệnh, chữa bệnh",
+      "article": "Điều 60"
+    }
+  },
+  "deadline": {
+    "title": "Hạn hoàn thành bệnh án điện tử",
+    "days": "{count, plural, =0 {Hôm nay là ngày cuối} other {Còn # ngày}}",
+    "over": "Đã quá hạn {count} ngày",
+    "text": "Đến hết {date}, áp dụng cho phòng khám có điều trị ngoại trú."
+  },
+  "incomplete": {
+    "title": "Hồ sơ thiếu thông tin",
+    "none": "Không có hồ sơ nào thiếu.",
+    "count": "{count} người bệnh còn thiếu thông tin hành chính. Lễ tân bổ sung.",
+    "missing": "Thiếu {count} mục",
+    "fill": "Bổ sung",
+    "more": "và {count} người khác"
+  },
+  "clinic": {
+    "title": "Cơ sở",
+    "name": "Tên",
+    "license": "Giấy phép",
+    "code": "Mã cơ sở",
+    "lead": "Phụ trách",
+    "missing": "Chưa ghi"
+  },
+  "requests": {
+    "add": "Ghi yêu cầu mới",
+    "none": "Chưa có yêu cầu nào từ người bệnh.",
+    "columns": {
+      "what": "Yêu cầu",
+      "from": "Người gửi",
+      "due": "Hạn xong",
+      "state": "Tình trạng"
+    },
+    "kind": {
+      "ACCESS": "Xem dữ liệu của mình",
+      "COPY": "Xin bản sao",
+      "CORRECT": "Sửa dữ liệu sai",
+      "DELETE": "Xóa dữ liệu",
+      "RESTRICT": "Hạn chế xử lý",
+      "WITHDRAW_CONSENT": "Rút đồng ý"
+    },
+    "received": "Nhận ngày {date}",
+    "late": "Quá hạn",
+    "status": {
+      "OPEN": "Đang làm",
+      "DONE": "Đã xong",
+      "REFUSED": "Đã từ chối"
+    },
+    "finish": "Trả lời",
+    "form": {
+      "title": "Yêu cầu dữ liệu của người bệnh",
+      "needPatient": "Chọn người bệnh.",
+      "kind": "Loại yêu cầu",
+      "needKind": "Chọn loại yêu cầu.",
+      "detail": "Người bệnh yêu cầu gì",
+      "receivedOn": "Ngày nhận",
+      "save": "Ghi yêu cầu",
+      "saved": "Đã ghi, hạn xong được tính tự động"
+    },
+    "answer": {
+      "title": "Trả lời yêu cầu {number}",
+      "status": "Kết quả",
+      "DONE": "Đã làm xong",
+      "REFUSED": "Không làm được",
+      "what": "Đã làm gì, trả lời người bệnh ra sao",
+      "why": "Vì sao, trả lời người bệnh ra sao",
+      "save": "Ghi lại",
+      "saved": "Đã ghi"
+    }
+  },
+  "roles": {
+    "text": "Mỗi người một tài khoản, chỉ thấy phần cần cho việc của mình. Giữ nhiều vai trò thì được gộp quyền. Không vai trò nào sửa được bệnh án đã ký.",
+    "columns": {
+      "role": "Vai trò",
+      "read": "Được xem",
+      "write": "Được ghi",
+      "sign": "Được ký"
+    },
+    "RECEPTIONIST": {
+      "read": "Hành chính, không thấy bệnh án",
+      "write": "Hành chính, lịch hẹn",
+      "sign": "Không"
+    },
+    "CASHIER": {
+      "read": "Khoản thu, không thấy bệnh án",
+      "write": "Khoản thu",
+      "sign": "Không"
+    },
+    "NURSE": {
+      "read": "Sinh hiệu, dị ứng, thủ thuật được chỉ định",
+      "write": "Sinh hiệu, dị ứng, thủ thuật",
+      "sign": "Không"
+    },
+    "DOCTOR": {
+      "read": "Bệnh án của người mình khám",
+      "write": "Bệnh án chưa ký",
+      "sign": "Bệnh án, đơn thuốc, bổ sung"
+    },
+    "TECHNICIAN": {
+      "read": "Chỉ định cần làm",
+      "write": "Kết quả",
+      "sign": "Phiếu kết quả"
+    },
+    "PHARMACIST": {
+      "read": "Đơn thuốc, dị ứng",
+      "write": "Giao thuốc, kho thuốc",
+      "sign": "Không"
+    },
+    "CLINICAL_LEAD": {
+      "read": "Mọi bệnh án, nhật ký, sự cố",
+      "write": "Hành chính còn thiếu, sổ sự cố, gộp hồ sơ",
+      "sign": "Ngưỡng báo ngay, danh sách bệnh phải báo"
+    },
+    "OWNER": {
+      "read": "Số liệu chung, không thấy bệnh án",
+      "write": "Nhân viên, giá, luồng",
+      "sign": "Không"
+    },
+    "PATIENT": {
+      "name": "Người bệnh",
+      "read": "Hồ sơ của mình và người thân",
+      "write": "Thông tin liên hệ",
+      "sign": "Đồng ý và rút đồng ý"
+    }
+  }
+}

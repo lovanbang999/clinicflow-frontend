@@ -1,0 +1,105 @@
+{
+  "priority": {
+    "URGENT": "Khẩn cấp",
+    "AGE_75": "Từ 75 tuổi",
+    "UNDER_6": "Dưới 6 tuổi",
+    "PREGNANT": "Phụ nữ có thai",
+    "OTHER": "Ưu tiên"
+  },
+  "columns": {
+    "number": "Số",
+    "patient": "Người bệnh",
+    "doctor": "Bác sĩ",
+    "status": "Trạng thái",
+    "waited": "Đã chờ",
+    "service": "Dịch vụ",
+    "reason": "Lý do khám",
+    "amount": "Số tiền",
+    "actions": "Thao tác",
+    "phone": "Điện thoại",
+    "time": "Giờ"
+  },
+  "facts": {
+    "code": "Mã",
+    "born": "Ngày sinh",
+    "phone": "Điện thoại",
+    "doctor": "Bác sĩ",
+    "reason": "Lý do",
+    "arrived": "Đến lúc",
+    "appointment": "Hẹn"
+  },
+  "vitals": {
+    "bloodPressure": "Huyết áp",
+    "systolic": "Huyết áp tâm thu",
+    "diastolic": "Huyết áp tâm trương",
+    "heartRate": "Mạch",
+    "respiratoryRate": "Nhịp thở",
+    "temperature": "Nhiệt độ",
+    "spO2": "SpO2",
+    "weightKg": "Cân nặng",
+    "heightCm": "Chiều cao",
+    "perMinute": "lần/phút",
+    "high": "cao",
+    "low": "thấp",
+    "unusual": "bất thường"
+  },
+  "discountReasons": {
+    "HARDSHIP": "Hoàn cảnh khó khăn",
+    "STAFF_FAMILY": "Người nhà nhân viên",
+    "REGULAR_PATIENT": "Người bệnh thân thiết",
+    "CLINIC_MISTAKE": "Lỗi của phòng khám",
+    "OTHER": "Lý do khác"
+  },
+  "today": "Hôm nay",
+  "more": "Thêm thao tác",
+  "all": "Tất cả",
+  "close": "Đóng",
+  "save": "Lưu",
+  "edit": "Sửa",
+  "open": "Mở",
+  "required": "Cần điền mục này.",
+  "tooShort": "Ghi ít nhất {min} ký tự.",
+  "yes": "Có",
+  "no": "Không",
+  "reason": "Lý do",
+  "note": "Ghi chú",
+  "noPhone": "Chưa có số",
+  "identity": "Người bệnh đã tự nói họ tên và ngày sinh, khớp với hồ sơ",
+  "identityFirst": "Cần đối chiếu họ tên và ngày sinh trước.",
+  "allergy": {
+    "title": "Hỏi dị ứng",
+    "question": "Người bệnh có dị ứng thuốc, thức ăn hay thứ gì khác không?",
+    "NONE": "Không dị ứng",
+    "KNOWN": "Có dị ứng",
+    "substance": "Dị ứng với",
+    "reaction": "Phản ứng",
+    "add": "Thêm một thứ",
+    "remove": "Bỏ {name}",
+    "chooseFirst": "Chọn có hoặc không.",
+    "saved": "Đã ghi dị ứng",
+    "edit": "Sửa dị ứng",
+    "reported": "Người bệnh tự báo, hãy hỏi lại."
+  },
+  "pregnancy": {
+    "title": "Hỏi thai trước khi chụp X-quang",
+    "question": "{name} có thai hoặc có thể đang có thai không?",
+    "NO": "Không có thai",
+    "YES": "Có thai hoặc chưa chắc",
+    "reason": "Vì sao vẫn cần chụp?",
+    "reasonHint": "Tia X có hại cho thai. Bác sĩ phải ghi lý do.",
+    "answered": "Đã ghi câu trả lời"
+  },
+  "pickPatient": {
+    "hint": "Tên, số điện thoại, mã hoặc CCCD",
+    "change": "Chọn người khác"
+  },
+  "pickDoctor": "Bác sĩ",
+  "chooseDoctor": "Chọn bác sĩ",
+  "print": "In",
+  "result": {
+    "critical": "Nguy hiểm: {finding}",
+    "abnormal": "Bất thường",
+    "explanation": "Lời giải thích của bác sĩ"
+  },
+  "fillAll": "Điền đủ các mục."
+}

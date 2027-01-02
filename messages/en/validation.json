@@ -3,7 +3,6 @@
   "email": "Invalid email address",
   "phone": "Invalid phone number",
   "minLength": "{field} must be at least {min} characters",
-  "maxLength": "{field} must not exceed {max} characters",
   "passwordMismatch": "Passwords do not match",
   "phoneNumber": "Phone number must be 10 digits",
   "otp": "OTP code must be 6 digits",
@@ -12,7 +11,6 @@
     "password": "Password",
     "confirmPassword": "Confirm Password",
     "fullName": "Full Name",
-    "phoneNumber": "Phone Number",
-    "otp": "OTP Code"
+    "phoneNumber": "Phone Number"
   }
 }

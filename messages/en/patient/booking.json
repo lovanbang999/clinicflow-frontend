@@ -1,0 +1,170 @@
+{
+  "time": {
+    "day": "Day",
+    "time": "Time",
+    "closed": "{day}, not available",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "none": "No free times on this day. Please choose another.",
+    "noneMorning": "No free morning times on this day. Please choose another."
+  },
+  "tag": {
+    "cancelled": "Cancelled",
+    "missed": "Missed",
+    "away": "Doctor away",
+    "waiting": "To be confirmed",
+    "held": "Time held"
+  },
+  "prepare": {
+    "diabetes": "You have diabetes: the clinic will call you about fasting.",
+    "fast": "Last meal before {time}. Water is fine.",
+    "noFast": "No need to fast.",
+    "usual": "Bring your ID and old prescriptions. Come 10 minutes early."
+  },
+  "move": {
+    "open": "Change time",
+    "title": "Change the time",
+    "text": "Your old time is kept until you save the new one.",
+    "save": "Save new time",
+    "pick": "Choose a day and time.",
+    "done": "Time changed",
+    "doctor": "Doctor"
+  },
+  "cancel": {
+    "open": "Cancel",
+    "title": "Cancel this appointment?",
+    "text": "Somebody else can then have this time.",
+    "save": "Cancel appointment",
+    "pick": "Choose a reason.",
+    "done": "Appointment cancelled",
+    "reason": "Reason",
+    "choose": "Choose a reason",
+    "reasons": {
+      "BUSY": "No time",
+      "FEELS_BETTER": "Feeling better",
+      "ELSEWHERE": "Going to another clinic",
+      "OTHER": "Another reason"
+    }
+  },
+  "followUp": {
+    "visit": "Follow-up",
+    "price": "Follow-up fee {price} if you come by {date}",
+    "free": "Free follow-up until {date}",
+    "book": "Book follow-up",
+    "around": "Come back around {date}",
+    "settled": "Already booked or done."
+  },
+  "book": {
+    "title": "Book a doctor",
+    "subtitle": "Choose who it is for, the doctor and the time.",
+    "back": "Bookings",
+    "servicesInstead": "Only need tests? Book them here",
+    "who": "Patient",
+    "someoneElse": "Add a relative",
+    "doctor": "Doctor",
+    "childHint": "Children are best seen by a pediatrician.",
+    "when": "Date and time",
+    "reason": "Reason for the visit",
+    "reasonHint": "For example: cough for 3 days, mild fever at night.",
+    "followUpReason": "Follow-up as advised",
+    "summary": "Your appointment",
+    "fee": "Consultation fee",
+    "followUpFee": "Follow-up fee",
+    "payThere": "Pay at the clinic",
+    "submit": "Book",
+    "pickFirst": "Fill in every part to book.",
+    "emergency": "Chest pain, trouble breathing, weakness on one side: call 115 now, do not book."
+  },
+  "services": {
+    "back": "Back",
+    "title": {
+      "choose": "Choose services",
+      "who": "Who is it for",
+      "time": "Choose a time",
+      "review": "Check and send"
+    },
+    "step": "Step {step} of {count}",
+    "chooseHint": "A doctor checks your request first and may change it.",
+    "search": "Search services",
+    "fast": "Fast for {hours} hours",
+    "noFast": "No fasting",
+    "noMatch": "No services match.",
+    "yes": "Yes",
+    "no": "No",
+    "symptoms": "Do you have any symptoms?",
+    "symptomsHint": "For example: fever, pain, weight loss.",
+    "seeDoctor": "See a doctor first",
+    "seeDoctorText": "The doctor will order the tests you really need. You can still send this request.",
+    "bookDoctor": "Book a doctor",
+    "pregnant": "Pregnant, or could be?",
+    "diabetes": "Diabetes?",
+    "diabetesHint": "The clinic will call you about fasting safely.",
+    "morning": "Choose a time before {time}",
+    "morningText": "You need to fast for {hours} hours, so mornings are best.",
+    "total": "Estimate",
+    "payLater": "Pay at the clinic, after the doctor has checked it.",
+    "note": "Note for the doctor",
+    "noteHint": "Medicines you take, earlier results.",
+    "understands": "I understand the doctor may change or decline a service",
+    "agrees": "I agree that the clinic uses this information to check my request",
+    "count": "{count, plural, one {# service} other {# services}}",
+    "send": "Send request",
+    "next": "Continue"
+  },
+  "list": {
+    "title": "Bookings",
+    "book": "Book a doctor",
+    "upcoming": "Coming up",
+    "none": "No appointments",
+    "noneHint": "Book ahead to wait less.",
+    "followUps": "Follow-ups",
+    "ended": "Past",
+    "awayText": "The doctor is away on this day. Please choose another time or cancel.",
+    "code": "Code {code}",
+    "detail": "Details"
+  },
+  "detail": {
+    "title": {
+      "cancelled": "Appointment cancelled",
+      "missed": "You missed this appointment",
+      "arrived": "You came to this appointment",
+      "away": "The doctor is away on this day",
+      "waiting": "Waiting to be confirmed",
+      "held": "Your time is held"
+    },
+    "back": "Bookings",
+    "askedServices": "Request sent",
+    "booked": "Appointment booked",
+    "bookedText": "The clinic will tell you when it is confirmed.",
+    "clinicReason": "Cancelled by the clinic: {reason}",
+    "overText": "You can book a new time whenever you like.",
+    "awayText": "Please choose another time or doctor, or cancel.",
+    "about": "About this appointment",
+    "code": "Code",
+    "reason": "Reason",
+    "again": "Book again",
+    "visit": "See the visit",
+    "rules": "You can change or cancel until the appointment starts. Show this code at the front desk."
+  },
+  "asked": {
+    "title": "Requested services",
+    "text": "The doctor checks each service first.",
+    "changedTo": "Changed to {name}",
+    "doctorSays": "Doctor: {reason}",
+    "decision": {
+      "WAITING": "To be checked",
+      "APPROVED": "Approved",
+      "CHANGED": "Changed",
+      "POSTPONED": "Decide at the visit",
+      "DECLINED": "Not advised",
+      "CANCELLED": "Removed"
+    },
+    "drop": "Remove",
+    "dropName": "Remove {name}",
+    "dropTitle": "Remove {name}?",
+    "dropLast": "This is the last service, so the appointment is cancelled too.",
+    "dropText": "The other services stay.",
+    "dropAll": "Cancel appointment",
+    "dropped": "Service removed"
+  }
+}

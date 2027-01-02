@@ -1,0 +1,318 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "bookings": "Lịch hẹn",
+    "records": "Hồ sơ",
+    "medicines": "Thuốc",
+    "account": "Tài khoản"
+  },
+  "menu": {
+    "invoices": "Hóa đơn",
+    "chat": "Hỏi trợ lý"
+  },
+  "footer": {
+    "license": "Giấy phép hoạt động số {number}",
+    "contact": "Liên hệ",
+    "emergency": "Cấp cứu: gọi 115",
+    "rights": "Quyền của bạn",
+    "privacy": "Dữ liệu và quyền riêng tư",
+    "records": "Xem và in hồ sơ",
+    "prices": "Bảng giá dịch vụ"
+  },
+  "who": {
+    "label": "Xem của ai",
+    "all": "Cả nhà",
+    "me": "Tôi"
+  },
+  "closed": {
+    "title": "Chưa mở hồ sơ của {names}",
+    "text": "Bạn vẫn đặt lịch được. Để xem hồ sơ, lần tới mang giấy tờ của cả hai đến quầy tiếp đón."
+  },
+  "person": {
+    "title": "Thêm người thân",
+    "text": "Bạn đặt lịch cho họ được ngay. Hồ sơ mở sau khi quầy tiếp đón xem giấy tờ.",
+    "save": "Thêm",
+    "added": "Đã thêm người thân",
+    "fullName": "Họ và tên",
+    "dateOfBirth": "Ngày sinh",
+    "gender": "Giới tính",
+    "relation": "Người này là gì của bạn",
+    "phone": "Số điện thoại",
+    "phoneHint": "Để trống nếu dùng chung số của bạn.",
+    "choose": "Chọn",
+    "nameNeeded": "Nhập họ và tên.",
+    "birthNeeded": "Nhập ngày sinh.",
+    "genderNeeded": "Chọn giới tính.",
+    "relationNeeded": "Chọn quan hệ.",
+    "phoneWrong": "Số điện thoại có 10 chữ số, bắt đầu bằng 0."
+  },
+  "vitals": {
+    "bloodPressure": "Huyết áp",
+    "heartRate": "Nhịp tim",
+    "temperature": "Nhiệt độ",
+    "weight": "Cân nặng",
+    "perMinute": "lần/phút"
+  },
+  "now": {
+    "number": "Số của bạn",
+    "CALLED_ABSENT": {
+      "title": "Vừa gọi mà không thấy bạn",
+      "text": "Hãy báo quầy tiếp đón để được gọi lại."
+    },
+    "PAY_FIRST": {
+      "title": "Mời đến quầy thu ngân",
+      "text": "Cần đóng {amount} trước khi khám."
+    },
+    "VITALS": {
+      "title": "Chờ đo sinh hiệu",
+      "text": "Điều dưỡng sẽ gọi bạn."
+    },
+    "QUEUE": {
+      "title": "{count, plural, =0 {Sắp đến lượt bạn} other {Còn # người trước bạn}}",
+      "text": "Chờ trước {room}."
+    },
+    "WITH_DOCTOR": {
+      "title": "Đang khám",
+      "text": "{room}"
+    },
+    "PAY_TESTS": {
+      "title": "Đóng tiền xét nghiệm",
+      "text": "Cần đóng {amount} ở quầy thu ngân trước khi làm."
+    },
+    "TESTS": {
+      "title": "Đi làm xét nghiệm",
+      "text": "Xem các bước cần làm trong lượt khám."
+    },
+    "RESULTS": {
+      "title": "Chờ kết quả",
+      "text": "Bác sĩ sẽ gọi bạn vào khi có đủ."
+    },
+    "PAY_REST": {
+      "title": "Mời đến quầy thu ngân",
+      "text": "Còn {amount} chưa đóng."
+    },
+    "PHARMACY": {
+      "title": "Nhận thuốc",
+      "text": "Mời đến nhà thuốc của phòng khám."
+    },
+    "FINISHED": {
+      "title": "Đã khám xong",
+      "text": "Xem lời dặn và đơn thuốc trong lượt khám."
+    }
+  },
+  "dayPart": {
+    "MORNING": "Sáng",
+    "NOON": "Trưa",
+    "EVENING": "Tối",
+    "AS_NEEDED": "Khi cần",
+    "OTHER": "Theo đơn",
+    "none": "Hôm nay không có thuốc nào."
+  },
+  "home": {
+    "here": "Đang ở phòng khám",
+    "upcoming": "Lịch sắp tới",
+    "allBookings": "Tất cả lịch hẹn",
+    "noUpcoming": "Chưa có lịch hẹn nào.",
+    "recent": "Khám gần đây",
+    "allRecords": "Tất cả hồ sơ",
+    "noRecent": "Hồ sơ hiện ra ở đây sau lần khám đầu tiên.",
+    "medicines": "Thuốc hôm nay",
+    "detail": "Chi tiết",
+    "family": "Người thân",
+    "manage": "Quản lý",
+    "closed": "Chưa mở",
+    "noFamily": "Thêm bố mẹ hoặc con để đặt lịch giúp họ.",
+    "vitals": "Chỉ số của tôi",
+    "measured": "Đo ngày {date}",
+    "hello": "Chào {name}",
+    "nearest": "Lịch gần nhất: {time}, {date}, {doctor}.",
+    "nothing": "Chưa có lịch hẹn nào sắp tới.",
+    "book": "Đặt lịch khám",
+    "services": "Đặt xét nghiệm",
+    "attention": {
+      "title": "Cần để ý",
+      "away": "Bác sĩ nghỉ, cần đổi giờ",
+      "move": "Đổi giờ",
+      "replaced": "Đơn thuốc đã được thay",
+      "replacedText": "{name}: chỉ dùng theo đơn mới.",
+      "seePrescription": "Xem đơn mới",
+      "news": "Có thông tin mới của lần khám {date}",
+      "see": "Xem",
+      "followUp": "Tái khám khoảng {date}",
+      "followUpLate": "Đã qua ngày tái khám {date}",
+      "book": "Đặt lịch",
+      "phone": "Xác nhận số điện thoại",
+      "phoneText": "Lần sau bạn đăng nhập bằng mã gửi đến số này.",
+      "confirmPhone": "Xác nhận"
+    },
+    "clinic": {
+      "title": "Phòng khám",
+      "address": "Địa chỉ",
+      "phone": "Điện thoại",
+      "emergency": "Cấp cứu",
+      "emergencyText": "Gọi 115. Phòng khám không nhận cấp cứu."
+    }
+  },
+  "medicines": {
+    "title": "Thuốc",
+    "report": "Báo dị ứng",
+    "replaced": "{name}: đơn {code} đã được thay",
+    "newOne": "Xem đơn mới",
+    "stopped": "Ngừng dùng: {list}.",
+    "waiting": "Chưa nhận",
+    "collect": "Đến nhà thuốc nhận",
+    "payFirst": "Đóng tiền trước",
+    "current": "Đang dùng",
+    "none": "Không có thuốc đang dùng",
+    "noneHint": "Thuốc trong đơn của bác sĩ hiện ra ở đây.",
+    "old": "Đã dùng",
+    "oldHint": "Hỏi bác sĩ trước khi dùng lại.",
+    "today": "Hôm nay",
+    "allergies": "Dị ứng",
+    "unconfirmed": "Chờ xác nhận",
+    "noAllergy": "Không dị ứng thuốc.",
+    "allergyUnknown": "Chưa hỏi về dị ứng.",
+    "openVisit": "Xem lần khám",
+    "daysLeft": "{count, plural, =0 {Ngày cuối} other {Còn # ngày}}",
+    "until": "Đến {date}"
+  },
+  "allergy": {
+    "title": "Báo dị ứng",
+    "text": "Bác sĩ thấy ngay khi kê đơn. Nhân viên sẽ hỏi lại bạn ở lần khám tới.",
+    "save": "Gửi",
+    "needSubstance": "Nhập tên thuốc hoặc chất gây dị ứng.",
+    "saved": "Đã ghi dị ứng",
+    "person": "Của ai",
+    "substance": "Dị ứng với",
+    "substanceHint": "Ví dụ: penicillin, tôm, phấn hoa.",
+    "reaction": "Phản ứng",
+    "reactionHint": "Ví dụ: nổi mẩn, khó thở. Không nhớ thì để trống."
+  },
+  "invoices": {
+    "title": "Hóa đơn",
+    "back": "Tài khoản",
+    "paidThisYear": "Đã trả năm {year}",
+    "due": "Còn phải trả",
+    "none": "Chưa có hóa đơn",
+    "noneHint": "Hóa đơn hiện ra ở đây sau lần khám đầu tiên.",
+    "payThere": "Trả tiền tại quầy thu ngân, bằng tiền mặt, thẻ hoặc chuyển khoản.",
+    "owed": "Chưa trả đủ",
+    "settled": "Đã trả đủ",
+    "discount": "Giá {price}, giảm {amount}",
+    "refundedOne": "Đã hoàn tiền",
+    "paid": "Đã trả",
+    "refunded": "Đã hoàn",
+    "receipt": "Phiếu thu {number}",
+    "refundPaper": "Phiếu hoàn tiền {number}",
+    "taxInvoice": "Hóa đơn điện tử {number}",
+    "open": "Xem, tải PDF",
+    "openNumber": "Xem hoặc tải {number}"
+  },
+  "account": {
+    "title": "Tài khoản",
+    "details": "Thông tin của tôi",
+    "changePhone": "Đổi số đăng nhập",
+    "addPhone": "Thêm số đăng nhập",
+    "name": "Họ và tên",
+    "code": "Mã người bệnh",
+    "born": "Ngày sinh",
+    "gender": "Giới tính",
+    "loginPhone": "Số đăng nhập",
+    "phone": "Số liên hệ",
+    "nationalId": "CCCD",
+    "endsIn": "Có đuôi {digits}",
+    "address": "Địa chỉ",
+    "occupation": "Nghề nghiệp",
+    "emergency": "Liên hệ khi cần",
+    "detailsHint": "Thông tin này nằm trong bệnh án nên quầy tiếp đón sửa giúp bạn, sau khi xem giấy tờ.",
+    "invoices": "Hóa đơn",
+    "invoicesText": "Đã trả, còn nợ, phiếu thu"
+  },
+  "family": {
+    "title": "Người thân",
+    "add": "Thêm",
+    "status": {
+      "WAITING": "Chờ xem giấy tờ",
+      "VERIFIED": "Đã mở hồ sơ",
+      "REFUSED": "Không mở hồ sơ"
+    },
+    "remove": "Bỏ",
+    "removeName": "Bỏ {name}",
+    "none": "Chưa có ai.",
+    "hint": "Để xem hồ sơ của người thân, mang giấy tờ của cả hai đến quầy tiếp đón. Người từ 18 tuổi phải có mặt và đồng ý.",
+    "removeTitle": "Bỏ {name} khỏi tài khoản?",
+    "removeText": "Bạn không còn xem hồ sơ và đặt lịch cho người này. Hồ sơ khám vẫn còn ở phòng khám.",
+    "removed": "Đã bỏ khỏi tài khoản"
+  },
+  "privacy": {
+    "title": "Dữ liệu và quyền riêng tư",
+    "allowsReminders": {
+      "title": "Nhắn tin nhắc lịch",
+      "text": "Tin nhắn chỉ ghi ngày giờ, không ghi tên bệnh hay chuyên khoa."
+    },
+    "messageChannel": {
+      "title": "Nhận tin qua",
+      "text": "Nếu không gửi được qua Zalo, tin sẽ đến bằng SMS.",
+      "saved": "Đã lưu"
+    },
+    "allowsStatistics": {
+      "title": "Thống kê ẩn danh",
+      "text": "Dữ liệu đã bỏ tên, dùng để cải thiện phòng khám."
+    },
+    "agreedOn": "Đồng ý từ {date}.",
+    "withdrawnOn": "Đã rút ngày {date}.",
+    "agreed": "Đã ghi đồng ý",
+    "withdrawn": "Đã rút đồng ý",
+    "careData": "Dữ liệu cần cho việc khám chữa bệnh được lưu theo luật, không phụ thuộc các lựa chọn này.",
+    "requests": "Yêu cầu về dữ liệu",
+    "ask": "Gửi yêu cầu",
+    "kind": {
+      "COPY": "Xin bản sao dữ liệu",
+      "CORRECT": "Sửa dữ liệu",
+      "DELETE": "Xóa dữ liệu"
+    },
+    "short": {
+      "COPY": "Bản sao",
+      "CORRECT": "Sửa",
+      "DELETE": "Xóa"
+    },
+    "about": {
+      "COPY": "Phòng khám trả bản sao trong 10 ngày.",
+      "CORRECT": "Phòng khám trả lời trong 10 ngày. Bệnh án đã ký thì bác sĩ ghi thêm phần bổ sung.",
+      "DELETE": "Phòng khám trả lời trong 20 ngày. Bệnh án đã ký phải lưu theo luật nên không xóa được."
+    },
+    "answer": "Trả lời: {text}",
+    "due": "Trả lời trước {date}",
+    "done": "Đã xong",
+    "refused": "Không thực hiện được",
+    "askTitle": "Yêu cầu về dữ liệu",
+    "send": "Gửi",
+    "needDetail": "Ghi rõ bạn cần gì.",
+    "sent": "Đã gửi yêu cầu",
+    "what": "Bạn muốn",
+    "detail": "Nội dung"
+  },
+  "health": {
+    "title": "Sức khỏe",
+    "blood": "Nhóm máu",
+    "allergies": "Dị ứng",
+    "noAllergy": "Không dị ứng thuốc",
+    "conditions": "Bệnh mạn tính",
+    "family": "Tiền sử gia đình",
+    "unknown": "Chưa ghi",
+    "toMedicines": "Thuốc và dị ứng"
+  },
+  "openedBy": {
+    "title": "Ai đã xem hồ sơ của tôi",
+    "somebody": "Nhân viên phòng khám",
+    "action": {
+      "RECORD_VIEW": "xem",
+      "RECORD_EDIT": "ghi vào hồ sơ",
+      "RECORD_PRINT": "in",
+      "RECORD_EXPORT": "xuất bản sao",
+      "EMERGENCY_OPEN": "mở khẩn cấp"
+    },
+    "none": "Chưa có ai mở.",
+    "all": "Xem cả {count} lần"
+  }
+}

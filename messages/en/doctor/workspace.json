@@ -17,131 +17,8 @@
       "inProgress": "Examining",
       "waiting": "Waiting",
       "noShow": "No-show",
-      "completed": "Completed"
-    }
-  },
-  "queueView": {
-    "title": "Today's Queue",
-    "live": "Live",
-    "stats": {
-      "waiting": "Waiting",
-      "inExam": "In Exam",
-      "waitingResults": "Waiting Results",
-      "inProgress": "In Progress",
       "completed": "Completed",
-      "noShow": "No-show"
-    },
-    "avgWaitTime": "Avg Wait Time:",
-    "minutes": "min",
-    "reasonForVisit": "Reason for visit",
-    "tags": {
-      "urgent": "Urgent",
-      "allergy": "Allergy",
-      "firstVisit": "First Visit",
-      "bhyt": "Insurance"
-    },
-    "status": {
-      "inProgress": "In Progress",
-      "waiting": "Waiting",
-      "urgent": "Urgent",
-      "noShow": "No-show",
-      "preBooked": "Pre-booked",
-      "walkIn": "Walk-in",
-      "awaitingConsultation": "Awaiting Consultation",
-      "awaitingExam": "Awaiting Exam",
-      "atLabs": "Processing services",
-      "completed": "Completed"
-    },
-    "actions": {
-      "enterExam": "Enter Consultation",
-      "callPatient": "Call Patient",
-      "callConsultation": "Call for Consultation",
-      "startConsultation": "Start Consultation",
-      "startExamination": "Start Examination",
-      "readResults": "Read Results & Prescribe",
-      "waiting": "Waiting",
-      "printResult": "Print Result",
-      "finishCurrentFirst": "Finish/draft current exam first"
-    },
-    "waitingTooLong": "Waiting too long — {minutes} mins",
-    "infoNote": "You can only <strong>Enter Room</strong> with the currently called patient. Waiting patients are for reference only and cannot be examined yet.",
-    "statusLabel": "Status",
-    "gender": {
-      "male": "Male",
-      "female": "Female",
-      "other": "Other"
-    },
-    "age": "yrs",
-    "generalExam": "General Exam",
-    "emptyQueue": "No patients currently in queue",
-    "emptyTab": "No patients found in this category",
-    "filters": {
-      "all": "All",
-      "consult": "Consultation",
-      "exam": "Examination"
-    },
-    "statsPanel": {
-      "waiting": "Waiting for Exam",
-      "completedToday": "Completed Today",
-      "abnormalResults": "Abnormal Results",
-      "totalPatients": "Total Patients",
-      "avgWaitTime": "Avg Wait Time",
-      "waitingListHeader": "Waiting List"
-    }
-  },
-  "examView": {
-    "back": "Back",
-    "title": "Medical Examination",
-    "startedAt": "Started at:",
-    "mainTabs": {
-      "exam": "Examination",
-      "history": "Visit History"
-    },
-    "endExam": "End Examination",
-    "endExamConfirm": {
-      "title": "End Examination?",
-      "desc": "Unfinished EMR will be saved as draft. You will return to the queue and can call the next patient.",
-      "cancel": "Continue Exam",
-      "confirm": "End Exam"
-    },
-    "vitals": {
-      "bloodPressure": "Blood Pressure",
-      "pulse": "Pulse",
-      "spo2": "SpO2",
-      "temperature": "Temperature",
-      "weight": "Weight",
-      "height": "Height",
-      "bmi": "BMI"
-    },
-    "tabs": {
-      "emr": "Exam & EMR",
-      "history": "Visit History",
-      "rx": "Prescription",
-      "lab": "Lab Orders"
-    },
-    "loading": "Loading medical record...",
-    "printModal": {
-      "title": "Examination completed!",
-      "description": "Patient <name>{fullName}</name>'s record has been saved. Would you like to print the clinical report before continuing?",
-      "skip": "Skip",
-      "printAndContinue": "Print & Continue"
-    },
-    "fetchError": "Error loading patient information",
-    "redirecting": "Redirecting to examination room...",
-    "patientBanner": {
-      "examining": "Examining",
-      "age": "Age",
-      "gender": "Gender:",
-      "allergy": "Allergies:",
-      "male": "Male",
-      "female": "Female",
-      "other": "Other"
-    },
-    "vitalsStatus": {
-      "underweight": "Underweight",
-      "normal": "Normal",
-      "overweight": "Overweight",
-      "obese": "Obese"
+      "awaitingExam": "Waiting"
     }
   },
   "visit": {
@@ -184,7 +61,7 @@
       "yearsOld": "yrs"
     },
     "symptoms": {
-      "header": "S1 — Patient Symptom Inquiry",
+      "header": "S1: Patient Symptom Inquiry",
       "chiefComplaint": "Chief Complaint / Main Reason",
       "chiefComplaintPlaceholder": "e.g. Chest pain for 3 days, shortness of breath...",
       "clinicalFindings": "Clinical Findings",
@@ -197,7 +74,7 @@
       "error": "Error saving symptoms"
     },
     "services": {
-      "header": "S2 — Ordered Services",
+      "header": "S2: Ordered Services",
       "count": "services",
       "empty": "No services ordered yet",
       "catalog": "Service Catalog",
@@ -215,7 +92,7 @@
     "diagnosis": {
       "headerKtv": "Results from Technicians",
       "pendingBadge": "pending",
-      "headerForm": "S4 — Results & Diagnosis",
+      "headerForm": "S4: Results & Diagnosis",
       "pendingAlert": "⏳ Please wait for technicians to complete {count} services before diagnosing.",
       "icdCode": "ICD-10 Code",
       "icdPlaceholder": "e.g. J06.9",
@@ -233,8 +110,8 @@
       "error": "Error saving diagnosis"
     },
     "prescription": {
-      "header": "S5 — Prescription",
-      "pendingAlert": "🔒 Please complete Diagnosis (S4) before prescribing.",
+      "header": "S5: Prescription",
+      "pendingAlert": "Please complete Diagnosis (S4) before prescribing.",
       "medicineName": "Medicine Name",
       "medicineNamePlaceholder": "Ibuprofen",
       "dosage": "Dosage",
@@ -254,7 +131,7 @@
       "saving": "Saving...",
       "save": "Complete & Prescribe",
       "pendingWarning": "Diagnosis (S4) must be completed first",
-      "success": "Prescription saved — visit completed",
+      "success": "Prescription saved: visit completed",
       "error": "Error saving prescription"
     },
     "shared": {
@@ -265,18 +142,10 @@
         "cancelled": "Cancelled"
       },
       "remove": "Remove",
-      "abnormal": "⚠ Abnormal",
+      "abnormal": "Abnormal",
       "emptyResult": "No text content for result",
       "viewFile": "View result file"
     }
-  },
-  "historyTab": {
-    "title": "Visit History ({count})",
-    "loading": "Loading history...",
-    "empty": "No visit history data available",
-    "noRecord": "No diagnosis",
-    "completed": "Completed",
-    "dateColumn": "Visit\nDate"
   },
   "patient": {
     "noneSelected": "No patient selected",
@@ -291,292 +160,96 @@
       "lastVisit": "Last Visit"
     }
   },
-  "labTab": {
-    "createOrder": "New Lab Order",
-    "testName": "Test Name / Service (*)",
-    "testNamePlaceholder": "E.g. Thyroid ultrasound...",
-    "selectService": "-- Select Lab/Clinical Service --",
-    "customService": "Other (Enter custom test name)",
-    "description": "Notes / Description",
-    "descriptionPlaceholder": "e.g. Check left lobe carefully...",
-    "submitBtn": "Order",
-    "listTitle": "Ordered Tests ({count})",
-    "emptyList": "No lab orders created yet.",
-    "printOrderBtn": "Print Lab Order",
-    "printSuccess": "Order Printed Successfully",
-    "paymentReminder": "Please remind the patient to pay at the reception desk before testing.",
-    "printTitle": "LABORATORY ORDER TICKET",
-    "status": {
-      "pending": "Pending",
-      "paid": "Paid (Ready to Perform)",
-      "inProgress": "In Progress",
-      "completed": "Result Available"
-    },
-    "noteLabel": "Note:",
-    "orderedAt": "Ordered at:",
-    "abnormal": "Abnormal",
-    "normal": "Normal",
-    "noDetailDesc": "No detailed description",
-    "viewFile": "View / Download Result",
-    "deleteAction": "Cancel order"
-  },
-  "prescriptionTab": {
-    "title": "Prescription",
-    "addMedicine": "Add Medicine",
-    "emptyList": "No medicines prescribed yet. Click \"Add Medicine\" to start.",
-    "deleteAction": "Remove from prescription",
-    "medicineName": "Medicine Name (*)",
-    "medicinePlaceholder": "e.g. Paracetamol 500mg",
-    "dosage": "Dosage (*)",
-    "dosagePlaceholder": "e.g. 1 pill",
-    "frequency": "Frequency (*)",
-    "frequencyPlaceholder": "e.g. Morning 1, Evening 1",
-    "durationDays": "Duration (Days)",
-    "durationPlaceholder": "Days",
-    "quantity": "Qty (*)",
-    "quantityPlaceholder": "Qty",
-    "unit": "Unit (*)",
-    "unitPlaceholder": "Pill",
-    "instructionsPlaceholder": "Additional notes (e.g. After meal)...",
-    "printBtn": "Print Prescription",
-    "printTitle": "PRESCRIPTION",
-    "confirmBtn": "Confirm Add",
-    "editAction": "Edit"
-  },
-  "printables": {
-    "exam": {
-      "clinicName": "SmartClinic Center",
-      "address": "123 Xa Dan, Dong Da, Hanoi",
-      "contact": "Hotline: 1900 1234 - Website: smartclinic.vn",
-      "title": "Examination Result Form",
-      "printDate": "Date:",
-      "patientCode": "Patient ID:",
-      "fullName": "Full Name:",
-      "age": "Age:",
-      "gender": "Gender:",
-      "addressLabel": "Address:",
-      "weight": "Weight:",
-      "height": "Height:",
-      "phone": "Phone:",
-      "reasonLabel": "1. Chief Complaint & Symptoms",
-      "clinicalLabel": "2. Clinical Findings",
-      "diagnosisLabel": "3. Diagnosis",
-      "treatmentLabel": "4. Treatment Plan & Advice",
-      "followUpLabel": "5. Follow-up Appointment",
-      "followUpNote": "* Please bring this form on your next visit.",
-      "dateFormat": "Date: {month}/{day}/{year}",
-      "doctorTitle": "Attending Doctor",
-      "signatureNote": "(Sign & full name)",
-      "slogan": "SmartClinic - Dedication - Professionalism - Efficiency"
-    },
-    "lab": {
-      "title": "LABORATORY ORDER FORM",
-      "printDate": "Print Date:",
-      "patientInfoTitle": "Patient Information",
-      "doctorLabel": "Ordering Doctor:",
-      "servicesTitle": "Ordered Tests",
-      "colStt": "No.",
-      "colName": "Test Name / Procedure",
-      "colNote": "Notes",
-      "importantNote": "Important Notes:",
-      "instruction1": "Please bring this form to the reception desk for payment",
-      "instruction1Suffix": " before proceeding to the laboratory.",
-      "instruction2": "After receiving the results, please return to the clinic for doctor consultation.",
-      "doctorTitle": "Ordering Doctor"
-    },
-    "prescription": {
-      "printTitle": "PRESCRIPTION",
-      "diagnosisLabelTitle": "Diagnosis:",
-      "noDiagnosis": "No specific diagnosis yet",
-      "adviceLabel": "Advice:",
-      "prescriptionTitle": "Medication List",
-      "colStt": "No.",
-      "colMedicine": "Medicine Name / Dosage",
-      "colQuantity": "Qty",
-      "colUnit": "Unit",
-      "emptyPrescription": "No medicine prescribed",
-      "duration": "For {days} days",
-      "instructions": "Inst: {instructions}",
-      "footerNoteTitle": "Pharmacy Notes:",
-      "footerNote1": "* Please bring this prescription to the Pharmacy to purchase medicine.",
-      "footerNote2": "* Check medicine name, quantity, and expiry date before leaving.",
-      "footerNote3": "* Follow up as scheduled or when abnormal signs appear.",
-      "slogan": "SmartClinic - Bringing smiles and health to the community"
-    },
-    "invoice": {
-      "clinicName": "SMART CLINIC",
-      "clinicSub": "SMART GENERAL POLYCLINIC SYSTEM",
-      "address": "123 Xa Dan, Dong Da, Hanoi",
-      "contact": "1900 1234",
-      "taxId": "0102030405",
-      "title": "SERVICE INVOICE",
-      "printDate": "Print Date:",
-      "patientInfo": "Patient Information",
-      "fullName": "Full Name:",
-      "patientCode": "Patient Code:",
-      "phone": "Phone:",
-      "orderInfo": "Order Information",
-      "doctor": "Doctor:",
-      "status": "Status:",
-      "colService": "Service / Description",
-      "colQuantity": "Qty",
-      "colPrice": "Unit Price",
-      "colTotal": "Total",
-      "emptyData": "No service data",
-      "labBadge": "LAB",
-      "totalCost": "Total Expenses:",
-      "paidAmount": "Amount Paid:",
-      "grandTotal": "GRAND TOTAL:",
-      "inWords": "(In words: ........................................................................................)",
-      "sigPatient": "Patient",
-      "sigCashier": "Cashier",
-      "signed": "(Signed)",
-      "datePlace": "Hanoi, {date}",
-      "clinicConfirm": "Clinic Confirmation",
-      "paidStamp": "SMART CLINIC\nPAID",
-      "footerText": "For any inquiries, please contact Hotline 1900 1234. Thank you for choosing Smart Clinic!"
-    },
-      "ticket": {
-        "clinicName": "SMART CLINIC",
-        "address": "123 Xa Dan, Dong Da, Hanoi",
-        "contact": "Hotline: 1900 1234",
-        "title": "WAITING TICKET",
-        "printTime": "Printed:",
-        "patientInfo": "Patient Info:",
-        "fullName": "Full Name:",
-        "dob": "DOB:",
-        "phone": "Phone:",
-        "bookingCode": "Booking Code",
-        "serviceInfo": "Service Info:",
-        "department": "Department:",
-        "doctor": "Doctor:",
-        "room": "Room:",
-        "roomNumber": "Room {room}",
-        "queueNumber": "Your Queue Number",
-        "queueNumberSuffix": "",
-        "estimatedWait": "Estimated Wait Time:",
-        "waitUnit": "mins",
-        "waitingCount": "Patients waiting before you:",
-        "instructionTitle": "Note:",
-        "instruction1": "Please wait in the clinic waiting area.",
-        "instruction2": "Pay attention to the display screen or audio announcements.",
-        "instruction3": "Thank you!",
-        "greeting": "Wishing you good health!",
-        "titleConsult": "CONSULTATION TICKET",
-        "titleLab": "SERVICE TICKET",
-        "multiTitle": "INTEGRATED SERVICE TICKET",
-        "suggestedOrder": "Sequence of Visit (Optimized)",
-        "importantNote": "IMPORTANT NOTE",
-        "prepHarmAlert": "Please perform services with the warning symbol FIRST.",
-        "estimatedDuration": "Est. Duration",
-        "completedBefore": "Comp. Before",
-        "thanks": "Thank you for visiting"
-      }
-  },
-  "patientsPerMonth": "Patients per Month",
-  "patientsPerMonthDesc": "Visit count over the last 6 months",
-  "bookingStatusBreakdown": "Appointment Status",
-  "bookingStatusDesc": "Completed / Cancelled / No-show",
-  "topDiagnoses": "Top Diagnoses",
+  "topDiagnoses": "Most frequent diagnoses",
   "topDiagnosesDesc": "Your most frequently made diagnoses",
   "patients": "Patients",
-  "statusCompleted": "Completed",
-  "statusCancelled": "Cancelled",
-  "statusNoShow": "No-show",
-  "statusPending": "Pending",
-  "statusInProgress": "In Progress",
-  "analyticsTitle": "Analytics",
-  "analyticsDesc": "Your clinical activity statistics",
+  "analyticsTitle": "My statistics",
+  "analyticsDesc": "Counted from the visits you are in charge of, walk-in patients included",
   "noData": "No data available",
   "analytics": {
-    "exportCsv": "Export Report (CSV)",
+    "exportCsv": "Export CSV",
     "exporting": "Exporting...",
+    "period": "Period",
     "periods": {
-      "7d": "7 Days",
-      "month": "This Month",
-      "6m": "6 Months",
-      "year": "This Year"
+      "7d": "7 days",
+      "month": "This month",
+      "6m": "6 months",
+      "year": "This year"
     },
+    "versus": "{delta} from the period before",
     "summary": {
-      "total": "Total Visits",
-      "completed": "Completed",
-      "absentCancel": "Absent / Cancelled",
-      "revenue": "Consultation Revenue",
-      "avgMinutes": "Avg Min/Visit",
-      "rating": "Rating (/ 5)"
+      "total": "Visits",
+      "completed": "Finished visits",
+      "absentCancel": "Cancelled or did not come",
+      "revenue": "Revenue, without medicine",
+      "avgMinutes": "From first look to signature"
     },
-    "weeklyChart": {
-      "title": "Visits per Day",
-      "sub": "In current week",
-      "trend": "6 Months Trend",
-      "monthLabel": "M{month}"
+    "week": {
+      "title": "Visits this week"
     },
-    "bookingStatus": {
-      "title": "Booking Distribution",
-      "sub": "This Month"
+    "months": {
+      "title": "Visits in the last 6 months",
+      "short": "M{month}"
     },
-    "sourceBreakdown": {
-      "title": "Patient Source",
-      "sub": "Acquisition Channel",
-      "online": "Pre-booked (Online)",
-      "walkIn": "Walk-in",
-      "phone": "Via Phone",
-      "onlineShort": "Pre-booked",
-      "walkInShort": "Walk-in",
-      "phoneShort": "Phone"
+    "endings": {
+      "title": "How visits and appointments ended",
+      "sub": "This month",
+      "COMPLETED": "Finished",
+      "LEFT_EARLY": "Left early",
+      "CANCELLED": "Cancelled",
+      "NO_SHOW": "Did not come"
+    },
+    "sources": {
+      "title": "How patients came",
+      "online": "Booked online",
+      "walkIn": "Walked in",
+      "phone": "Booked by phone or at the desk"
     },
     "topServices": {
-      "title": "Top Services",
-      "sub": "By completed cases"
+      "title": "Most used services",
+      "sub": "Ordered or done by you, with a result"
     },
-    "clinicalKPIs": {
-      "title": "Clinical KPIs",
-      "sub": "Clinic Performance — last 6 months",
-      "avgWaitTime": "Avg Wait Time",
-      "avgWaitTimeHint": "Average queue wait time",
-      "returnRate": "Re-visit Rate",
-      "returnRateHint": "Patients returning at least once",
-      "labOrderRate": "Lab Order Rate",
-      "labOrderRateHint": "Records with at least 1 clinical order",
-      "icdUsageRate": "ICD-10 Usage Rate",
-      "icdUsageRateHint": "Records with ICD-10 diagnosis code",
-      "newPatientRate": "New Patient Rate",
-      "newPatientRateHint": "First exam with this doctor",
-      "followUpRate": "Follow-up Scheduled",
-      "followUpRateHint": "Records with scheduled follow-up date",
-      "meta": "Based on {bookings} visits · {records} records"
+    "figures": {
+      "title": "Clinical figures",
+      "sub": "Last 6 months: {visits, plural, one {# visit} other {# visits}}, {records, plural, one {# record} other {# records}}",
+      "avgWaitMinutes": "Average waiting time",
+      "returnRate": "Patients with 2 or more visits",
+      "newPatientRate": "Patients on their first visit",
+      "labOrderRate": "Records with a test",
+      "icdUsageRate": "Records with an ICD-10 code",
+      "followUpRate": "Records with a follow-up date"
     },
     "heatmap": {
-      "title": "Peak Hours",
-      "sub": "By hour × day of week (last 12 weeks)",
-      "less": "Less",
-      "more": "More",
-      "max": "Max: {count} visits",
-      "tooltip": "{count} visits"
+      "title": "When patients arrive",
+      "sub": "Last 12 weeks",
+      "hour": "Hour",
+      "cell": "{day}, {hour}:00: {count, plural, one {# visit} other {# visits}}"
     },
-    "recentPatients": {
-      "title": "Recent Patients",
-      "sub": "10 latest visits",
-      "defaultPatient": "Patient"
+    "recent": {
+      "title": "Latest visits"
     },
-    "todayTimeline": {
-      "title": "Today's Schedule",
-      "empty": "No schedule today",
-      "pendingCount": "{count} pending",
-      "remaining": "Remaining today: {count} cases"
+    "today": {
+      "title": "Today",
+      "empty": "No patients or appointments today"
     },
     "csv": {
-      "title": "DOCTOR PERSONAL ANALYTICS REPORT",
+      "title": "DOCTOR STATISTICS REPORT",
       "period": "Period: {period}",
-      "date": "Export Date: {date}",
-      "secSummary": "1. KEY OVERVIEW INDICATORS",
-      "summaryHeaders": "Indicator,Value,Comparison with previous period",
-      "secKPIs": "2. CLINICAL PERFORMANCE INDICATORS (LAST 6 MONTHS)",
-      "kpiHeaders": "Performance Indicator,Rate / Value",
-      "secDiagnoses": "3. TOP 5 COMMON DIAGNOSES (ICD-10 CODE)",
-      "diagnosesHeaders": "Rank,Disease Name,ICD-10 Code,Cases",
-      "secServices": "4. TOP 5 MOST PERFORMED SERVICES",
-      "serviceHeaders": "Rank,Service Name,Completed Cases"
-    }
+      "date": "Exported: {date}",
+      "secSummary": "1. OVERVIEW",
+      "value": "Value",
+      "change": "From the period before",
+      "figure": "Figure",
+      "secFigures": "2. CLINICAL FIGURES (LAST 6 MONTHS)",
+      "secDiagnoses": "3. MOST FREQUENT DIAGNOSES",
+      "rank": "Rank",
+      "diagnosis": "Diagnosis",
+      "code": "ICD-10 code",
+      "cases": "Cases",
+      "secServices": "4. MOST USED SERVICES",
+      "service": "Service",
+      "fileName": "Doctor_statistics"
+    },
+    "minutes": "{count} min"
   }
 }

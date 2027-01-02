@@ -1,0 +1,128 @@
+{
+  "title": "Cận lâm sàng",
+  "subtitle": "Làm, nhập kết quả, duyệt, rồi mới tới bác sĩ",
+  "tabs": {
+    "todo": "Cần làm",
+    "approve": "Chờ duyệt",
+    "done": "Đã trả",
+    "out": "Đã gửi ngoài"
+  },
+  "none": {
+    "todo": "Không có việc nào đang chờ.",
+    "approve": "Không có kết quả nào chờ duyệt.",
+    "done": "Hôm nay chưa trả kết quả nào.",
+    "out": "Không có mẫu nào gửi ngoài."
+  },
+  "sample": "Lấy mẫu",
+  "start": "Bắt đầu",
+  "enter": "Nhập kết quả",
+  "check": "Xem và duyệt",
+  "see": "Xem",
+  "label": "In nhãn",
+  "sendOut": "Gửi ngoài",
+  "correct": "Sửa kết quả",
+  "code": "Mẫu {code}",
+  "unpaid": "Chưa thu tiền",
+  "late": "Quá hẹn trả",
+  "left": "Đã về",
+  "redone": "Làm lại: {reason}",
+  "sentTo": "{place}, hẹn trả {date}",
+  "alert": {
+    "call": "Báo bác sĩ",
+    "notCalled": "Nguy hiểm, báo ngay",
+    "called": "Đã báo {time}, chờ bác sĩ",
+    "known": "Bác sĩ đã nhận",
+    "raised": "{name}, {doctor}. Nhập lúc {time}, chưa gọi báo."
+  },
+  "startDialog": {
+    "sampleTitle": "Lấy mẫu {service}",
+    "startTitle": "Bắt đầu {service}",
+    "identity": "Người bệnh tự đọc đúng họ tên và ngày sinh",
+    "fasting": "Cần nhịn ăn {hours} giờ. Đã hỏi người bệnh.",
+    "fastingFirst": "Hỏi người bệnh đã nhịn ăn chưa.",
+    "notPregnant": "Đã hỏi lại, người bệnh không có thai",
+    "pregnancyFirst": "Hỏi lại người bệnh có thai không.",
+    "pregnant": "Có thai hoặc nghi có thai. Bác sĩ vẫn chỉ định: {reason}. Che chắn trước khi chụp.",
+    "pregnantNoReason": "Có thai hoặc nghi có thai mà chưa có lý do của bác sĩ. Gọi bác sĩ trước.",
+    "note": "Dặn của bác sĩ: {note}",
+    "started": "Đã bắt đầu"
+  },
+  "labelDialog": {
+    "title": "Nhãn ống mẫu",
+    "hint": "Khổ 50 x 30 mm. Dán lên ống ngay trước mặt người bệnh."
+  },
+  "result": {
+    "read": "Mẫu {code}, {name}. Đọc lại mã trên ống trước khi nhập.",
+    "outside": "Nhập theo phiếu của {place}.",
+    "text": "Mô tả và kết luận",
+    "remark": "Ghi chú, nếu có",
+    "abnormal": "Có bất thường",
+    "critical": "Có dấu hiệu nguy hiểm, phải báo ngay",
+    "criticalWhat": "Dấu hiệu gì?",
+    "criticalValue": "{list} ở mức nguy hiểm. Kiểm tra số vừa gõ, gửi, rồi gọi bác sĩ ngay.",
+    "files": "Ảnh hoặc phiếu kết quả",
+    "addFile": "Thêm tệp",
+    "removeFile": "Bỏ tệp {number}",
+    "uploading": "Đang tải lên",
+    "fillAll": "Nhập đủ các chỉ số bằng số.",
+    "fillText": "Nhập mô tả.",
+    "fillCritical": "Ghi dấu hiệu nguy hiểm.",
+    "send": "Gửi duyệt",
+    "sent": "Đã gửi duyệt",
+    "corrected": "Đã sửa kết quả"
+  },
+  "approveDialog": {
+    "title": "Duyệt {service}",
+    "approve": "Duyệt và trả bác sĩ",
+    "approved": "Đã trả kết quả",
+    "callFirst": "Báo bác sĩ rồi mới duyệt.",
+    "compare": "Đối chiếu lại mẫu và tên trước khi duyệt.",
+    "redo": "Trả lại làm lại",
+    "enteredBy": "Người nhập: {name}"
+  },
+  "redoDialog": {
+    "title": "Làm lại {service}?",
+    "reason": "Vì sao",
+    "reasons": {
+      "HAEMOLYSED": "Mẫu bị tán huyết",
+      "CLOTTED": "Mẫu bị đông",
+      "TOO_LITTLE": "Không đủ mẫu",
+      "MIXED_UP": "Nghi nhầm mẫu",
+      "NO_MATCH": "Không khớp lâm sàng",
+      "UNCLEAR": "Hình không rõ"
+    },
+    "sample": "Mẫu",
+    "same": "Làm lại trên mẫu cũ",
+    "new": "Lấy mẫu mới",
+    "done": "Đã trả lại làm lại",
+    "choose": "Chọn lý do.",
+    "submit": "Trả lại"
+  },
+  "callDialog": {
+    "title": "Báo bác sĩ ngay",
+    "text": "Màn hình của {doctor} đã hiện cảnh báo, vẫn phải gọi trực tiếp.",
+    "to": "Ai nhận tin",
+    "how": "Báo bằng",
+    "PHONE": "Gọi điện",
+    "IN_PERSON": "Gặp trực tiếp",
+    "readBack": "Người nghe đã đọc lại đúng họ tên và kết quả",
+    "readBackFirst": "Nhờ người nghe đọc lại họ tên và kết quả.",
+    "save": "Ghi đã báo",
+    "saved": "Đã ghi giờ báo"
+  },
+  "outDialog": {
+    "title": "Gửi mẫu {code} ra ngoài",
+    "text": "Người bệnh quay lại bác sĩ ngay, không ngồi chờ. Kết quả về thì nhập ở mục Đã gửi ngoài.",
+    "place": "Nơi nhận làm",
+    "carrier": "Người mang mẫu đi",
+    "due": "Hẹn trả ngày",
+    "send": "Đã gửi",
+    "sent": "Đã ghi gửi mẫu"
+  },
+  "info": {
+    "previous": "Lần làm trước",
+    "enteredBy": "Người nhập",
+    "approvedBy": "Người duyệt",
+    "at": "Lúc"
+  }
+}

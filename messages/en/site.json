@@ -1,0 +1,243 @@
+{
+  "nav": {
+    "services": "Services and prices",
+    "doctors": "Doctors",
+    "about": "About",
+    "contact": "Contact",
+    "signIn": "Sign in",
+    "mine": "My page",
+    "skip": "Skip to main content",
+    "theme": "Switch light or dark"
+  },
+  "footer": {
+    "patients": "Patients",
+    "book": "Book a visit",
+    "tests": "Book a test",
+    "assistant": "Ask the assistant",
+    "questions": "Common questions",
+    "clinic": "Clinic",
+    "privacy": "Personal data",
+    "rules": "Booking and cancelling",
+    "terms": "Terms of use",
+    "staff": "For staff",
+    "license": "Operating licence {number}.",
+    "sample": "All names, prices and licence numbers on this page are sample data. Do not enter real health information."
+  },
+  "meta": {
+    "home": "Book a visit and see the prices and free times of each doctor before you come to the clinic.",
+    "services": "Prices of visits, lab tests, imaging and procedures, and how to prepare for them.",
+    "doctors": "Specialties, working hours, visit fees and licence numbers of everyone who practises here.",
+    "about": "How the clinic works, who leads its medical care, its address and its opening hours.",
+    "doctor": "{name}, {specialties}. Visit fee, working hours and free times.",
+    "service": "{name}: price {price}, how to prepare and how to book."
+  },
+  "bar": {
+    "label": "Book a visit",
+    "doctor": "Doctor",
+    "day": "Day",
+    "time": "Time",
+    "book": "Book a visit",
+    "full": "No free times",
+    "none": "This day is full. Please choose another.",
+    "failed": "The free times could not be loaded. Please try again."
+  },
+  "home": {
+    "title": "A calmer way <calm>to see a doctor</calm>",
+    "subtitle": "Pick your doctor, choose your time, and know the exact price before you walk through the door.",
+    "openToday": "Open today · {from} to {to}",
+    "closedToday": "Closed today",
+    "pillTitle": "General outpatient clinic",
+    "pillSubtitle": "{count, plural, one {# specialty} other {# specialties}}",
+    "photo": "A doctor listening to a patient describe their symptoms",
+    "visit": {
+      "title": "One visit, six clear steps",
+      "text": "Your phone shows the next step and room at every stage, with no guesswork.",
+      "steps": {
+        "RECEPTION": {
+          "title": "Check in",
+          "text": "Show your booking code and receive your queue number."
+        },
+        "CASHIER": {
+          "title": "Pay the visit fee",
+          "text": "Cash, bank transfer QR, or card."
+        },
+        "VITALS": {
+          "title": "Vital signs",
+          "text": "Pulse, blood pressure, temperature, and allergy check."
+        },
+        "DOCTOR": {
+          "title": "See the doctor",
+          "text": "A thorough exam, a clear explanation, and time for questions."
+        },
+        "LAB": {
+          "title": "Have tests",
+          "text": "Only when needed. You review the price and agree first."
+        },
+        "PHARMACY": {
+          "title": "Collect medicine",
+          "text": "Pick up at our pharmacy or take your prescription elsewhere."
+        }
+      }
+    },
+    "tests": {
+      "title": "Tests you can book ahead",
+      "all": "See the full price list",
+      "badge": "Suggested package",
+      "several": "Choose several at once",
+      "severalText": "A doctor checks each one before it is done.",
+      "text": "Choose a basic check-up package or individual tests, with fasting notes shown upfront.",
+      "checkup": "Basic health check"
+    },
+    "doctors": {
+      "title": "Our doctors",
+      "all": "See all doctors",
+      "free": "Free {time}, {day}"
+    },
+    "after": {
+      "title": "Look back at any visit",
+      "text": "Every visit stays organised in your record, ready to read on your phone whenever you need it.",
+      "results": "Results with an explanation",
+      "resultsText": "Your doctor writes what the results mean for you in plain language.",
+      "medicines": "Prescriptions and dose times",
+      "medicinesText": "What to take, when to take it, and how many days remain.",
+      "family": "Records for the whole family",
+      "familyText": "Keep track of visits and results for your children and parents.",
+      "open": "Open my records",
+      "phoneVisit": "A past visit shown on a phone",
+      "phoneMedicines": "Current medicines shown on a phone"
+    },
+    "clinicSubtitle": "Book online in advance or walk in during opening hours.",
+    "questions": {
+      "title": "Common questions",
+      "subtitle": "Practical answers patients ask before their first visit.",
+      "list": {
+        "insurance": {
+          "question": "Do you accept public health insurance?",
+          "answer": "No. This is a private clinic and you pay for your own care. You get a receipt for every payment, and an invoice if you need one."
+        },
+        "change": {
+          "question": "Can I change or cancel a booking?",
+          "answer": "Yes. Open Bookings, choose the appointment, then pick another time or cancel it. It is free until the appointment begins."
+        },
+        "tests": {
+          "question": "What if I only want a test?",
+          "answer": "Book the test on this website and choose a doctor. When you arrive, the doctor sees you and approves each item. You pay the visit fee of that doctor and the items that are done."
+        },
+        "family": {
+          "question": "Can I book for my child or parent?",
+          "answer": "Yes. When you book, choose a relative from the list or enter their details."
+        },
+        "bring": {
+          "question": "What should I bring?",
+          "answer": "Your ID card, any prescriptions you are using and past results if you have them. Please arrive 10 minutes early."
+        }
+      }
+    }
+  },
+  "clinic": {
+    "photo": "Two members of staff at the front desk",
+    "address": "Address",
+    "hours": "Opening hours",
+    "phone": "Phone",
+    "license": "Operating licence",
+    "sampleNumber": "{number} (sample number)",
+    "emergency": "In an emergency",
+    "emergencyText": "Trouble breathing, severe chest pain, seizures or heavy bleeding: call 115 now. Do not book a visit."
+  },
+  "hours": {
+    "day": "{day}, {from} to {to}",
+    "days": "{first} to {last}, {from} to {to}",
+    "closed": "Off",
+    "range": "{from} to {to}",
+    "unknown": "Ask the front desk"
+  },
+  "services": {
+    "title": "Services and prices",
+    "subtitle": "These are all the prices of the clinic. You always see the price and agree before anything is done.",
+    "groups": "Groups of services",
+    "all": "All",
+    "search": "Search services",
+    "group": {
+      "consultation": "Consultations",
+      "lab": "Lab tests",
+      "imaging": "Imaging and function tests",
+      "procedure": "Procedures"
+    },
+    "consultation": "{specialty} consultation",
+    "with": "With {name}",
+    "fast": "No food for {hours} hours",
+    "noFast": "No fasting needed",
+    "doctorFirst": "See a doctor first",
+    "ordered": "Ordered by the doctor at your visit",
+    "noMatch": "No service matches",
+    "noMatchHint": "Try a shorter word, or call the clinic."
+  },
+  "service": {
+    "procedureText": "Done at the clinic after a doctor has seen you and ordered it.",
+    "expect": "What to expect",
+    "before": "Before",
+    "beforeFast": "No food for {hours} hours. Water is fine.",
+    "beforeRadiation": "Tell the staff if you could be pregnant.",
+    "beforeNothing": "Eat and drink as usual. No preparation needed.",
+    "during": "During",
+    "duringSample": "The staff help you give a sample, such as blood or urine.",
+    "duringProcedure": "The staff explain each step first.",
+    "duringOther": "A technician guides you through each step. It takes about {minutes} minutes.",
+    "results": "Results",
+    "resultsText": "A doctor reads and explains it. It stays in your records.",
+    "resultsProcedure": "Written into your record afterwards.",
+    "who": "Who does it",
+    "whoText": "Licensed staff of the clinic.",
+    "others": "Other services",
+    "price": "Price",
+    "payment": "Payment",
+    "paymentText": "At the desk when you come",
+    "book": "Book this service",
+    "bookText": "A doctor sees you and approves it first.",
+    "visit": "Book a visit",
+    "visitText": "This cannot be booked alone. A doctor has to order it."
+  },
+  "doctors": {
+    "title": "Doctors and licensed staff",
+    "subtitle": "Choose a doctor to see their specialty, when they work and which times are free.",
+    "search": "Search doctors or specialties",
+    "noMatch": "No doctor matches",
+    "noMatchHint": "Try another name or specialty.",
+    "free": "Free {time}, {day}",
+    "full": "Full for the next 14 days",
+    "everyone": "Everyone who practises here",
+    "everyoneText": "Name, licence number and working hours of each person. Licence numbers are samples.",
+    "name": "Name",
+    "profession": "Profession",
+    "license": "Licence number",
+    "hours": "Working hours"
+  },
+  "doctor": {
+    "treats": "What they treat",
+    "services": "This doctor also does",
+    "hours": "Working hours",
+    "license": "Practising licence",
+    "fee": "Visit fee",
+    "freeTimes": "Free times",
+    "day": "Day",
+    "book": "Book a visit",
+    "moreTimes": "{count, plural, one {# more time} other {# more times}} when you book",
+    "free": "Move or cancel for free before it begins."
+  },
+  "about": {
+    "title": "A small clinic that keeps things clear",
+    "subtitle": "Outpatient care for adults, women and children. You come, see a doctor, understand the results and go home the same day.",
+    "how": "How we work",
+    "prices": "Prices first",
+    "pricesText": "Every price is public. If the doctor wants another test, you see its price and agree before it is done.",
+    "results": "Results you understand",
+    "resultsText": "The doctor writes an explanation next to each result. You can read it again at home.",
+    "private": "Kept private",
+    "privateText": "Only the people treating you can open your record. Every time it is opened is logged.",
+    "lead": "Medical lead",
+    "leadText": "Reviews records, handles medical incidents and answers complaints about care.",
+    "leadLicense": "Practising licence {number} (sample number)",
+    "contact": "Contact and directions",
+    "map": "Open the map"
+  }
+}

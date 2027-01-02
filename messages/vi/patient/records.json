@@ -1,0 +1,70 @@
+{
+  "list": {
+    "title": "Hồ sơ khám",
+    "visits": "Lần khám",
+    "results": "Kết quả",
+    "search": "Tìm bệnh, bác sĩ, xét nghiệm",
+    "noMatch": "Không có lần khám nào khớp.",
+    "noVisits": "Chưa có hồ sơ khám",
+    "noVisitsHint": "Hồ sơ hiện ra ở đây sau khi bác sĩ ký.",
+    "resultCount": "{count} kết quả",
+    "prescription": "Có đơn thuốc",
+    "noResults": "Chưa có kết quả",
+    "noResultsHint": "Kết quả hiện ra ở đây sau khi được duyệt.",
+    "openVisit": "Xem lần khám"
+  },
+  "result": {
+    "approved": "Duyệt ngày {date}",
+    "withheld": "Bác sĩ sẽ giải thích kết quả này",
+    "withheldText": "Kết quả này cần được bác sĩ giải thích trước. Phòng khám sẽ liên hệ bạn. Nếu thấy không khỏe, hãy gọi 115.",
+    "previous": "Lần trước {value} {unit}",
+    "explanation": "Bác sĩ giải thích",
+    "outOfRange": "Ngoài khoảng bình thường chưa chắc là có bệnh. Hỏi bác sĩ nếu bạn lo lắng."
+  },
+  "visit": {
+    "ended": "Lần khám đã dừng",
+    "today": "Lần khám hôm nay",
+    "toRecords": "Hồ sơ khám",
+    "toHome": "Trang chủ",
+    "openRecord": "Xem, tải hồ sơ",
+    "noRecord": "Lần khám này không có hồ sơ",
+    "advice": "Lời dặn của bác sĩ",
+    "noAdvice": "Không có lời dặn thêm.",
+    "prescription": "Đơn thuốc",
+    "replaces": "Đơn này thay đơn {code}",
+    "days": "{count} ngày",
+    "results": "Kết quả",
+    "outOfRange": "Ngoài khoảng bình thường chưa chắc là có bệnh. Xem lời giải thích của bác sĩ.",
+    "toCome": "Còn kết quả chưa có",
+    "toComeSigned": "Phòng khám báo cho bạn khi có.",
+    "toComeText": "Kết quả hiện ra ở đây sau khi được duyệt.",
+    "summary": "Tóm tắt lần khám",
+    "reason": "Lý do khám",
+    "history": "Diễn biến bệnh",
+    "diagnosis": "Chẩn đoán",
+    "otherDiagnoses": "Bệnh kèm theo",
+    "outcome": "Kết luận",
+    "addendum": "Bổ sung ngày {date}: {reason}",
+    "otherDoctors": "Khám thêm chuyên khoa",
+    "steps": "Các bước hôm nay",
+    "sentOut": "Mẫu đã gửi ra ngoài",
+    "sentOutUntil": "Mẫu đã gửi ra ngoài, có kết quả khoảng {date}",
+    "papers": "Giấy tờ",
+    "paper": {
+      "RECORD": "Bệnh án",
+      "PRESCRIPTION": "Đơn thuốc",
+      "SUMMARY": "Tóm tắt hồ sơ",
+      "TRANSFER": "Giấy chuyển cơ sở"
+    },
+    "signed": "{name} ký lúc {time}",
+    "vitals": "Sinh hiệu",
+    "costs": "Chi phí",
+    "due": "Còn phải trả {amount}.",
+    "toInvoices": "Xem hóa đơn"
+  },
+  "document": {
+    "back": "Lần khám",
+    "print": "In hoặc lưu PDF",
+    "pdfHint": "Muốn tải về, chọn \"Lưu dưới dạng PDF\" trong cửa sổ in."
+  }
+}

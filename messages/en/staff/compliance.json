@@ -1,0 +1,194 @@
+{
+  "title": "Legal and security",
+  "subtitle": "What the law asks of the clinic today",
+  "views": "Legal",
+  "tabs": {
+    "duties": "To do",
+    "log": "Access log",
+    "requests": "Data requests",
+    "roles": "Permissions"
+  },
+  "duties": {
+    "title": "What the clinic has to do itself",
+    "count": "{done} of {all} done",
+    "doneBy": "Ticked by {name} on {date}",
+    "saved": "Saved",
+    "EMR_RULES": {
+      "title": "Issue the rules for electronic records",
+      "text": "Who creates, changes, reads and keeps records, and how they are protected. The clinical lead signs.",
+      "law": "Circular 13/2025/TT-BYT",
+      "article": "Article 6"
+    },
+    "SIGNATURES": {
+      "title": "Give every doctor a digital signature",
+      "text": "Or biometrics or another legal electronic confirmation. No shared accounts.",
+      "law": "Circular 13/2025/TT-BYT",
+      "article": "Article 3"
+    },
+    "NATIONAL_PRESCRIPTIONS": {
+      "title": "Connect to the national prescription system",
+      "text": "Send each prescription right after the visit, with its own code.",
+      "law": "Circular 26/2025/TT-BYT",
+      "article": "Articles 10 and 12"
+    },
+    "HEALTH_BOOK": {
+      "title": "Connect to the electronic health book",
+      "text": "Data goes by the personal ID number of the patient.",
+      "law": "Decree 102/2025/ND-CP",
+      "article": "Article 10"
+    },
+    "IMPACT_ASSESSMENT": {
+      "title": "Write a data protection impact assessment",
+      "text": "Send it to the authority within 60 days of the first data processing.",
+      "law": "Personal Data Protection Law",
+      "article": "Article 21"
+    },
+    "BREACH_PLAN": {
+      "title": "Have a plan for data breaches",
+      "text": "Report within 72 hours when data leaks or is lost.",
+      "law": "Personal Data Protection Law",
+      "article": "Article 23"
+    },
+    "SECURITY_LEVEL": {
+      "title": "File the information security level",
+      "text": "A system for electronic records is level 2 or higher.",
+      "law": "Technical guide for electronic records",
+      "article": "Information security"
+    },
+    "BACKUPS": {
+      "title": "Back up, and practise restoring",
+      "text": "One copy in the clinic, one elsewhere, on a server in Vietnam.",
+      "law": "Technical guide for electronic records",
+      "article": "Storage"
+    },
+    "PUBLIC_NOTICES": {
+      "title": "Put up prices, hours and practitioners",
+      "text": "The website shows them already. Put them up at the desk too.",
+      "law": "Medical Examination and Treatment Law",
+      "article": "Article 60"
+    }
+  },
+  "deadline": {
+    "title": "Deadline for electronic records",
+    "days": "{count, plural, =0 {Today is the last day} one {# day left} other {# days left}}",
+    "over": "{count, plural, one {# day} other {# days}} overdue",
+    "text": "Until the end of {date}, for clinics with outpatient treatment."
+  },
+  "incomplete": {
+    "title": "Incomplete patient details",
+    "none": "No details are missing.",
+    "count": "{count, plural, one {# patient has} other {# patients have}} missing details. Reception fills them in.",
+    "missing": "{count, plural, one {# item} other {# items}} missing",
+    "fill": "Fill in",
+    "more": "and {count} more"
+  },
+  "clinic": {
+    "title": "The clinic",
+    "name": "Name",
+    "license": "Licence",
+    "code": "Facility code",
+    "lead": "Clinical lead",
+    "missing": "Not written down"
+  },
+  "requests": {
+    "add": "Add a request",
+    "none": "No patient has asked for anything yet.",
+    "columns": {
+      "what": "Request",
+      "from": "Patient",
+      "due": "Due",
+      "state": "Status"
+    },
+    "kind": {
+      "ACCESS": "See their data",
+      "COPY": "Get a copy",
+      "CORRECT": "Correct wrong data",
+      "DELETE": "Delete data",
+      "RESTRICT": "Restrict processing",
+      "WITHDRAW_CONSENT": "Withdraw consent"
+    },
+    "received": "Received {date}",
+    "late": "Overdue",
+    "status": {
+      "OPEN": "In progress",
+      "DONE": "Done",
+      "REFUSED": "Refused"
+    },
+    "finish": "Answer",
+    "form": {
+      "title": "Data request from a patient",
+      "needPatient": "Choose the patient.",
+      "kind": "Kind of request",
+      "needKind": "Choose the kind of request.",
+      "detail": "What the patient asks for",
+      "receivedOn": "Received on",
+      "save": "Save request",
+      "saved": "Saved, with its deadline"
+    },
+    "answer": {
+      "title": "Answer request {number}",
+      "status": "Outcome",
+      "DONE": "Done",
+      "REFUSED": "Refused",
+      "what": "What was done, and what the patient was told",
+      "why": "Why, and what the patient was told",
+      "save": "Save",
+      "saved": "Saved"
+    }
+  },
+  "roles": {
+    "text": "One account per person, who only sees what the work needs. Several roles add up. No role can change a signed record.",
+    "columns": {
+      "role": "Role",
+      "read": "Can see",
+      "write": "Can write",
+      "sign": "Can sign"
+    },
+    "RECEPTIONIST": {
+      "read": "Personal details, no records",
+      "write": "Personal details, appointments",
+      "sign": "Nothing"
+    },
+    "CASHIER": {
+      "read": "Charges, no records",
+      "write": "Charges",
+      "sign": "Nothing"
+    },
+    "NURSE": {
+      "read": "Vital signs, allergies, ordered procedures",
+      "write": "Vital signs, allergies, procedures",
+      "sign": "Nothing"
+    },
+    "DOCTOR": {
+      "read": "Records of their own patients",
+      "write": "Records not signed yet",
+      "sign": "Records, prescriptions, corrections"
+    },
+    "TECHNICIAN": {
+      "read": "Tests to do",
+      "write": "Results",
+      "sign": "Result sheets"
+    },
+    "PHARMACIST": {
+      "read": "Prescriptions, allergies",
+      "write": "Dispensing, stock",
+      "sign": "Nothing"
+    },
+    "CLINICAL_LEAD": {
+      "read": "All records, the log, incidents",
+      "write": "Missing details, incidents, merging patients",
+      "sign": "Alarm limits, diseases to report"
+    },
+    "OWNER": {
+      "read": "Overall numbers, no records",
+      "write": "Staff, prices, the visit flow",
+      "sign": "Nothing"
+    },
+    "PATIENT": {
+      "name": "Patient",
+      "read": "Their own and family records",
+      "write": "Contact details",
+      "sign": "Giving and withdrawing consent"
+    }
+  }
+}

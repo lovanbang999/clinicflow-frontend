@@ -1,19 +1,19 @@
 {
   "visit": {
     "loading": "Loading medical record...",
-    "backToExam": "Back to Exam",
     "timeline": {
       "noDiagnosis": "No confirmed diagnosis",
       "doctor": "Doctor",
       "diagnosis": "Diagnosis",
-      "prescription": "Prescription"
+      "prescription": "Prescription",
+      "bp": "BP",
+      "pulse": "Pulse",
+      "temp": "Temp"
     },
-    "generalExam": "General Exam",
     "shared": {
       "back": "Back",
       "readOnly": "READ ONLY"
     },
-    "unlockTitle": "Complete previous step to unlock",
     "tabLabels": {
       "symptoms": "Symptoms",
       "services": "Service Orders",
@@ -35,7 +35,10 @@
       "saveSuccess": "Information saved successfully",
       "saveError": "Error saving information",
       "orderSuccess": "Service configuration saved",
-      "orderError": "Error saving service orders"
+      "orderError": "Error saving service orders",
+      "fetchError": "Could not load the record. Reload the page.",
+      "resultReady": "The result of {test} is ready",
+      "signed": "Record signed and visit ended"
     },
     "serviceSelection": {
       "title": "Specialized Service Selection",
@@ -53,7 +56,7 @@
     },
     "consultation": {
       "title": "Inquiry & Consultation",
-      "guideTitle": "💡 Consultation Guide:",
+      "guideTitle": "Consultation Guide:",
       "guideContent": "Please discuss the patient's initial health status. Based on needs and symptoms, select the most appropriate <strong>Specialized Service</strong> for the patient to facilitate examination and payment at the reception desk."
     },
     "stepLabels": {
@@ -74,13 +77,13 @@
       "COMPLETED": "Completed"
     },
     "workflow": {
-      "b1": "B1 Reception",
-      "b2": "B2 Exam & Orders",
-      "b3": "B3 Test Payment",
-      "b4b5": "B4–B5 Execution",
-      "b7": "B7 Conclusion",
-      "b3b6": "B3-B6 Payment & Labs",
-      "b7_long": "B7 Conclusion & Rx"
+      "b1": "1. Reception",
+      "b2": "2. Exam & Orders",
+      "b3": "3. Test Payment",
+      "b4b5": "4-5. Execution",
+      "b7": "7. Conclusion",
+      "b3b6": "3-6. Payment & Labs",
+      "b7_long": "7. Conclusion & Rx"
     },
     "exitWarning": {
       "title": "Consultation In Progress",
@@ -136,7 +139,10 @@
         "normal": "Normal",
         "overweight": "Overweight",
         "obese": "Obese"
-      }
+      },
+      "quick": {},
+      "illnessHistory": "History of this illness",
+      "illnessHistoryPlaceholder": "When it began, how it developed, what was taken for it..."
     },
     "services": {
       "tooltip": "Optional step – Only add services if the patient requires laboratory tests, imaging, or procedures. If not needed, click ‘Skip this step’ to proceed to Results & Diagnosis.",
@@ -187,7 +193,7 @@
       "saveAndNext": "Save & Next",
       "technician": "Technician",
       "technicianInstruction": "You can select a specific technician or let the system auto-assign.",
-      "selectTechnicianTitle": "Select performing technician (optional — leave blank to assign automatically):",
+      "selectTechnicianTitle": "Select performing technician (optional, leave blank to assign automatically):",
       "autoAssign": "Auto-assign",
       "autoAssignDesc": "System assigns based on specialization",
       "noTechnicians": "No technicians available",
@@ -200,20 +206,16 @@
       "headerKtv": "Results from Technicians",
       "pendingBadge": "pending",
       "headerForm": "Results & Diagnosis",
-      "pendingAlert": "Please wait for technicians to complete <strong>{count} services</strong> before diagnosing.",
+      "pendingAlert": "Please wait for technicians to complete {count, plural, one {# service} other {# services}} before diagnosing.",
       "icdCode": "ICD-10 Code",
       "icdPlaceholder": "e.g. J06.9",
       "diagnosis": "Diagnosis",
       "diagnosisPlaceholder": "e.g. Acute upper respiratory infection",
       "treatment": "Treatment Plan",
       "treatmentPlaceholder": "Treatment regimen...",
-      "doctorAdvice": "Doctor's Advice / Notes",
-      "advicePlaceholder": "Internal notes or instructions for patient...",
-      "suggestions": {
-        "diagnosis": ["Acute Pharyngitis", "Allergic Rhinitis", "Digestive Disorder", "Hypertension", "Type 2 Diabetes", "Body Asthenia"],
-        "treatment": ["Take medicine as prescribed", "Rest and light diet", "Limit fatty foods", "Follow-up if fever persists", "Drink plenty of water"],
-        "advice": ["Avoid staying up late", "Keep throat warm", "Gargle with salt water"]
-      },
+      "doctorAdvice": "Advice for the patient",
+      "advicePlaceholder": "The patient can read this in their record",
+      "suggestions": {},
       "followUpDate": "Follow-up Date",
       "followUpNote": "Follow-up Instructions",
       "followUpNotePlaceholder": "Follow-up notes...",
@@ -228,7 +230,18 @@
       "back": "Back",
       "noCodeFound": "Code not found",
       "requiredCode": "ICD-10 Code is required",
-      "requiredName": "Diagnosis is required"
+      "requiredName": "Diagnosis is required",
+      "outcome": "How the visit ends",
+      "outcomePlaceholder": "Choose one",
+      "outcomes": {
+        "STABLE_HOME": "Stable, goes home",
+        "IMPROVED_OUTPATIENT": "Better, treated as an outpatient",
+        "UNCHANGED": "Unchanged",
+        "WORSE_TRANSFERRED": "Worse, sent to a hospital",
+        "PATIENT_REQUEST": "Leaves at own request"
+      },
+      "transferTo": "Sent to",
+      "transferReason": "Reason"
     },
     "prescription": {
       "tooltip": "Smart Prescription System – You can prescribe per service results or create a general prescription for the entire visit.",
@@ -282,7 +295,7 @@
       "saving": "Saving...",
       "save": "Complete & Prescribe",
       "pendingWarning": "Diagnosis must be completed first",
-      "success": "Prescription saved — visit completed",
+      "success": "Prescription saved: visit completed",
       "error": "Error saving prescription",
       "stickyTitle": "Step 4/4 - Prescription",
       "back": "Back",
@@ -303,7 +316,7 @@
       "pending": "Pending",
       "printBtn": "Print Result Report",
       "finishBtn": "Finish Consultation",
-      "stickyTitle": "Final Step — Visit Summary",
+      "stickyTitle": "Final Step: Visit Summary",
       "sections": {
         "symptoms": "Symptoms & Vitals",
         "labResults": "Laboratory Results",
@@ -321,7 +334,7 @@
       },
       "printHeader": {
         "title": "MEDICAL EXAMINATION REPORT",
-        "clinicName": "Smart Clinic Healthcare System",
+        "clinicName": "{brand}",
         "clinicAddress": "123 Lang St., Dong Da Dist, Hanoi",
         "clinicPhone": "Hotline: 1900 6789 - 024.3322.1100"
       },
@@ -334,9 +347,34 @@
         "phone": "Phone",
         "doctor": "Referring Physician"
       },
-      "doctorSignature": "Doctor's Signature (Sign and write full name)"
+      "doctorSignature": "Doctor's Signature (Sign and write full name)",
+      "generalPrescription": "General prescription",
+      "print": {
+        "indicator": "Measure",
+        "value": "Result",
+        "unit": "Unit",
+        "reference": "Reference",
+        "device": "Device",
+        "comment": "Note",
+        "fvc": "FVC (forced vital capacity)",
+        "fev1": "FEV1 (volume in the first second)",
+        "ratio": "FEV1/FVC ratio",
+        "pef": "PEF (peak flow)",
+        "mvv": "MVV (maximum ventilation)",
+        "predicted": "L / % predicted",
+        "perMinute": "L/min",
+        "before": "Before bronchodilator",
+        "after": "After bronchodilator",
+        "quality": "Quality",
+        "gold": "GOLD stage",
+        "description": "Description",
+        "conclusion": "Conclusion",
+        "specialistService": "Specialist service",
+        "resultAndAdvice": "Result and advice",
+        "abnormal": "Abnormal finding"
+      },
+      "unknownService": "Other service"
     },
-    "historyTabButton": "📋 Visit History",
     "rightPanel": {
       "statusTitle": "Consultation Status",
       "workflow": {
@@ -353,7 +391,7 @@
       "labs": "Labs",
       "listPrice": "List Price",
       "readyB3": "Ready for Next Step",
-      "readyB3Desc": "{count} orders created. Receptionist will collect payment and print the ticket.",
+      "readyB3Desc": "{count, plural, one {# order} other {# orders}} created. Receptionist will collect payment and print the ticket.",
       "readyB7": "Ready for Conclusion",
       "readyB7Desc": "Please review the results, make a diagnosis, and prescribe medicine.",
       "finalizedTitle": "Visit Completed",
@@ -365,7 +403,7 @@
       "useTabPrefix": "Use the",
       "useTabSuffix": "tab to save prescription and end the visit.",
       "vsoStatus": "Results available:",
-      "btnFinish": "Complete — Back to home",
+      "btnFinish": "Complete: Back to home",
       "btnSaveAndFinish": "Save Orders & Finish",
       "btnBackToList": "Back to list",
       "performedBy": "Specialist:",
@@ -382,7 +420,8 @@
       "dr": "Dr.",
       "waitingResultsTitle": "Awaiting Results",
       "waitingResultsDesc": "The record is locked for data integrity while waiting for ordered services to complete. Please return to the queue to call another patient.",
-      "btnExit": "Exit session"
+      "btnExit": "Exit session",
+      "guideConclude": "Add orders if tests are needed. If not, go on to Diagnosis."
     },
     "leftPanel": {
       "profile": "Patient Profile",
@@ -391,7 +430,7 @@
       "phoneNumber": "Phone Number",
       "bookingCode": "Booking Code",
       "unknownPatient": "Unknown Patient",
-      "queueStt": "Queue STT #{position}",
+      "queueStt": "Queue no. {position}",
       "bloodType": "Blood Type",
       "height": "Height",
       "weight": "Weight",
@@ -401,7 +440,6 @@
       "originalReason": "Original Reason",
       "noNote": "No notes recorded",
       "clinicalWarning": "Clinical Warning",
-      "allergyTitle": "ALLERGIES",
       "noAllergies": "No known allergies",
       "chronicConditions": "Chronic Conditions",
       "none": "None",
@@ -413,7 +451,12 @@
       "resultRequirement": "Please record corresponding specialist results.",
       "status": "Status",
       "paidBadge": "Paid",
-      "emptyOrders": "No orders selected."
+      "emptyOrders": "No orders selected.",
+      "reasonForVisit": "Reason for visit",
+      "notRecorded": "Not recorded",
+      "feePaid": "Paid",
+      "feeUnpaid": "Unpaid",
+      "feeNoInvoice": "No invoice yet"
     },
     "patientBanner": {
       "male": "Male",
@@ -423,7 +466,6 @@
     "patientInfo": {
       "yearsOld": "yrs"
     },
-    "pageTitle": "Consultation",
     "servicesTab": {
       "statuses": {
         "pendingPayment": "Awaiting Payment",
@@ -437,16 +479,16 @@
         "removeError": "Can only remove orders in Awaiting Payment status"
       },
       "title": "Specialist Service Orders",
-      "group2": "Group 2 — Performed by Specialist",
+      "group2": "Group 2: Performed by Specialist",
       "description": "This service will be performed by a specialist at the specialty clinic after the patient pays the fee at the reception desk.",
       "emptyList": "No specialist orders yet.",
       "draft": "Unsaved",
       "discard": "Discard",
       "totalOrders": "specialist order(s)",
       "totalPrice": "Total Price:",
-      "cantRemove": "Cannot remove — already paid or in progress",
+      "cantRemove": "Cannot remove: already paid or in progress",
       "removeOrder": "Remove order",
-      "placeholder": "— Select specialist service —",
+      "placeholder": "Select specialist service",
       "addBtn": "Add",
       "selectDoctor": "-- Select performing doctor --",
       "performedBy": "Performed by:",
@@ -456,19 +498,18 @@
       "errors": {
         "save": "Error saving notes"
       },
-      "doctorNote": "Doctor's Notes (Internal)",
-      "clinicalComment": "Clinical Comments",
-      "clinicalCommentPlaceholder": "Internal notes, not printed for patients...",
+      "doctorNote": "Comments and advice for the patient",
+      "clinicalComment": "Doctor's comments",
+      "clinicalCommentPlaceholder": "The patient can read this in their record",
       "instructions": "Preparation Instructions (for patient)",
       "instructionsPlaceholder": "e.g. Fasting before blood test...",
       "wipFeature": "This feature will be deployed in a future version"
     },
     "prescriptionTab": {
-      "unitPill": "pill",
       "systemMedicine": "System Medicine",
-      "manualMedicine": "Manual Entry",
       "errors": {
-        "incomplete": "Please fill in Medicine Name, Dosage, Frequency, and Quantity"
+        "incomplete": "Choose each medicine from the list and fill in dose, route, frequency, days and quantity",
+        "required": "Required"
       },
       "addMedTitle": "Add Medicine",
       "emptyList": "No medicines prescribed. Click to add medicine.",
@@ -496,16 +537,52 @@
       "vsoHeader": "For: {name}",
       "labHeader": "For: {name}",
       "medForThis": "Prescribe this",
-      "emptyDetailedHint": "No specific medicine for this item"
+      "emptyDetailedHint": "No specific medicine for this item",
+      "finish": "Save prescription and end visit",
+      "finishWithout": "End visit without a prescription",
+      "confirm": {
+        "title": "End this visit?",
+        "withItems": "The prescription with {count, plural, one {# medicine} other {# medicines}} will be saved and the visit will close. The record and prescription cannot be edited after that.",
+        "noItems": "The visit will close without any medicine. The record cannot be edited after that.",
+        "back": "Go back"
+      },
+      "searching": "Searching...",
+      "strength": "Strength",
+      "form": "Form",
+      "unitLabel": "Unit",
+      "route": "Route",
+      "frequency": "How often",
+      "timing": "When",
+      "typed": "Other, type it",
+      "notStated": "Not stated",
+      "days": "Days",
+      "accompaniedBy": "Who came with the child",
+      "allergyReason": "Why it is given in spite of the allergy",
+      "notInCatalogue": "Choose from the list"
     },
     "resultsTab": {
       "emptyList": "No laboratory data available.",
       "statusReady": "Result Ready",
       "statusPending": "Pending",
       "resultLabel": "Result:",
-      "abnormalLabel": "Abnormal:",
+      "abnormalLabel": "Some values are abnormal",
       "noNote": "No notes",
-      "viewAttachment": "View attachment"
+      "viewAttachment": "View attachment",
+      "openFileError": "Could not open the file. Please try again.",
+      "high": "High",
+      "low": "Low",
+      "reference": "Reference",
+      "fields": {
+        "results": "Values",
+        "device": "Device",
+        "generalComment": "General comment",
+        "probe": "Probe",
+        "organs": "Findings by organ",
+        "findings": "Findings",
+        "description": "Description",
+        "conclusion": "Conclusion"
+      },
+      "imageAlt": "Result image {number}"
     },
     "specialist": {
       "recordResultTitle": "Record Specialist Examination Results",
@@ -555,10 +632,10 @@
           "title": "Ophthalmology",
           "subtitle": "Eye exam, vision, IOP, fundus",
           "visualAcuity": "Visual Acuity",
-          "vaRightNone": "Right Eye — uncorrected",
-          "vaRightGlass": "Right Eye — corrected",
-          "vaLeftNone": "Left Eye — uncorrected",
-          "vaLeftGlass": "Left Eye — corrected",
+          "vaRightNone": "Right Eye: uncorrected",
+          "vaRightGlass": "Right Eye: corrected",
+          "vaLeftNone": "Left Eye: uncorrected",
+          "vaLeftGlass": "Left Eye: corrected",
           "iop": "IOP (mmHg)",
           "iopRight": "Right Eye IOP",
           "iopLeft": "Left Eye IOP",
@@ -574,10 +651,10 @@
           "title": "Dentistry & Maxillofacial",
           "subtitle": "Dental exam, tooth chart, diagnosis & treatment",
           "toothChart": "Tooth Chart (click to mark problematic teeth)",
-          "upperRight": "Upper — Right",
-          "upperLeft": "Upper — Left",
-          "lowerRight": "Lower — Right",
-          "lowerLeft": "Lower — Left",
+          "upperRight": "Upper: Right",
+          "upperLeft": "Upper: Left",
+          "lowerRight": "Lower: Right",
+          "lowerLeft": "Lower: Left",
           "gumStatus": "Gum Status",
           "bite": "Bite / Occlusion",
           "oralHygiene": "Oral Hygiene",
@@ -588,7 +665,8 @@
           "periodontitis": "Periodontitis",
           "hygieneGood": "Good",
           "hygieneAvg": "Average",
-          "hygienePoor": "Poor"
+          "hygienePoor": "Poor",
+          "noteExample": "Example: tooth 36, dentine caries grade II"
         },
         "ENT": {
           "title": "Otolaryngology (ENT)",
@@ -614,7 +692,8 @@
           "severeLoss": "Severe Loss",
           "deviated": "Deviated",
           "mucous": "Mucous",
-          "bloody": "Bloody"
+          "bloody": "Bloody",
+          "clear": "Clear"
         },
         "CARDIOLOGY": {
           "title": "Cardiology",
@@ -643,7 +722,6 @@
           "murmurSystolic": "Systolic Murmur",
           "murmurDiastolic": "Diastolic Murmur",
           "arrhythmic": "Arrhythmic",
-          "heartSuggestions": ["Normal S1, S2", "Systolic Murmur", "Diastolic Murmur"],
           "pulseWeak": "Weak",
           "edemaMild": "Mild Edema",
           "edemaPitting": "Pitting Edema"
@@ -658,7 +736,14 @@
           "size": "Size (cm)",
           "quantity": "Quantity",
           "itchPain": "Itch / Pain",
-          "hairNail": "Hair & Nails"
+          "hairNail": "Hair & Nails",
+          "types": {
+            "macule": "Macule",
+            "papule": "Papule",
+            "plaque": "Plaque",
+            "vesicle": "Vesicle"
+          },
+          "distributionExample": "Example: head, face, right arm"
         },
         "GYNECOLOGY": {
           "title": "Obstetrics & Gynecology",
@@ -731,9 +816,7 @@
           "biopsy": "Biopsy Findings",
           "wallSoft": "Soft",
           "wallDistended": "Distended",
-          "wallTender": "Tender",
-          "liverSuggestions": ["Not palpable", "1cm below costal margin", "2cm below costal margin"],
-          "spleenSuggestions": ["Not palpable", "Grade I", "Grade II"]
+          "wallTender": "Tender"
         },
         "ENDOCRINOLOGY": {
           "title": "Endocrinology",
@@ -794,229 +877,95 @@
           "statusPlaceholder": "Enter description of findings during examination..."
         }
       }
+    },
+    "allergy": {
+      "substances": "Allergic to what? Separate with commas",
+      "yes": "Has allergies",
+      "none": "No allergies",
+      "change": "Change",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "missing": {
+      "title": "Saved, but not signed yet. The record still needs:",
+      "fields": {
+        "chiefComplaint": "Chief complaint",
+        "illnessHistory": "History of this illness",
+        "exam": "Clinical findings",
+        "diagnosis": "Diagnosis",
+        "allergies": "The answer about allergies",
+        "prescriptionDetails": "Dose, route, frequency and days for each medicine",
+        "dateOfBirth": "The patient’s date of birth (reception fills it in)",
+        "weight": "The child’s weight",
+        "accompaniedBy": "Who came with the child",
+        "outcome": "How the visit ends",
+        "transfer": "Where the patient is sent, and why"
+      }
     }
   },
   "history": {
-    "title": "Visit History ({count})",
-    "loading": "Loading history...",
-    "empty": "No visit history data available",
-    "noRecord": "No diagnosis",
-    "completed": "Completed",
-    "dateColumn": "Visit\nDate",
-    "rxLabel": "meds",
     "generalVisit": "General Visit / Consultation",
-    "detail": {
-      "title": "Visit Details",
-      "info": "Visit Information",
-      "doctor": "Doctor",
-      "service": "Service",
-      "date": "Visit Date",
-      "reason": "Reason for Visit",
-      "symptoms": "Symptoms & Clinical Findings",
-      "chiefComplaint": "Chief Complaint",
-      "clinicalFindings": "Clinical Findings",
-      "vitals": "Vitals",
-      "vitalBP": "Blood Pressure",
-      "vitalHR": "Heart Rate",
-      "vitalTemp": "Temperature",
-      "vitalWeight": "Weight",
-      "vitalHeight": "Height",
-      "labOrders": "Lab Orders ({count})",
-      "labDone": "Result Ready",
-      "labPending": "Pending",
-      "abnormal": "⚠ Abnormal",
-      "viewImage": "View Image",
-      "viewFile": "View File",
-      "diagnosis": "Diagnosis",
-      "treatmentPlan": "Treatment Plan",
-      "followUp": "Follow-up",
-      "prescription": "Prescription ({count} items)",
-      "rxDosage": "Dosage",
-      "rxFrequency": "Frequency",
-      "rxDays": "days",
-      "rxQty": "Qty",
-      "noDetailYet": "No detailed information available for this visit yet"
-    },
     "timeline": {
       "booking": "Booking",
-      "bookingOffline": "Walk-in",
-      "bookingOnline": "Online Booking",
+      "walkIn": "Walked in",
       "checkIn": "Check-in",
       "checkInDesc": "Checked in at reception",
       "symptoms": "Symptoms & Vitals",
-      "services": "Service Orders",
       "laboratory": "Lab Results & Imaging",
       "diagnosis": "Diagnosis",
       "prescription": "Prescription",
-      "btnViewProfile": "View Profile",
-      "btnViewFile": "View File/Image",
-      "vitals": {
-        "hr": "HR: {value} bpm",
-        "bp": "BP: {value}",
-        "temp": "Temp: {value}°C",
-        "spo2": "SpO2: {value}%"
-      },
       "completed": "Completed",
-      "pending": "Pending",
       "cancelled": "Cancelled",
       "noPrescription": "No prescription found",
       "noDiagnosis": "No confirmed diagnosis",
-      "loadError": "Could not load medical history",
-      "transactionEnded": "Transaction Ended",
+      "leftEarly": "Left early",
+      "inProgress": "In progress",
       "reasonForVisit": "Reason for visit",
       "serviceDone": "Done",
       "servicePending": "Waiting",
-      "modalTitle": "Patient Medical Record",
-      "modalDesc": "View detailed health records and visit history. Click on each visit to view the detailed timeline.",
       "bloodType": "Blood Type",
-      "nationalId": "National ID",
       "allergyPrefix": "ALLERGY: ",
       "historyListTitle": "Visit History",
-      "visitCountPostFix": "visits"
-    }
-  },
-  "lab": {
-    "createOrder": "New Lab Order",
-    "testName": "Test Name / Service (*)",
-    "testNamePlaceholder": "E.g. Thyroid ultrasound...",
-    "selectService": "-- Select Lab/Clinical Service --",
-    "customService": "Other (Enter custom test name)",
-    "description": "Notes / Description",
-    "descriptionPlaceholder": "e.g. Check left lobe carefully...",
-    "submitBtn": "Order",
-    "listTitle": "Ordered Tests ({count})",
-    "emptyList": "No lab orders created yet.",
-    "printOrderBtn": "Print Lab Order",
-    "printSuccess": "Order Printed Successfully",
-    "paymentReminder": "Please remind the patient to pay at the reception desk before testing.",
-    "printTitle": "LABORATORY ORDER TICKET",
-    "status": {
-      "pending": "Pending",
-      "paid": "Paid (Ready to Perform)",
-      "inProgress": "In Progress",
-      "completed": "Result Available",
-      "cancelled": "Cancelled"
+      "visitCountPostFix": "visits",
+      "days": "{count, plural, one {# day} other {# days}}"
     },
-    "noteLabel": "Note:",
-    "orderedAt": "Ordered at:",
-    "abnormal": "Abnormal",
-    "normal": "Normal",
-    "noDetailDesc": "No detailed description",
-    "viewFile": "View / Download Result",
-    "deleteAction": "Cancel order",
-    "listTitleShort": "Lab & Imaging Orders",
-    "group1": "Group 1 — Performed by Technician",
-    "fallbackCategory": "Other Services",
-    "add": "Add",
-    "draft": "Unsaved",
-    "discard": "Discard",
-    "countUnit": "test(s)",
-    "totalFee": "Total Fee:",
-    "cantDelete": "Cannot delete — already paid or in progress",
-    "toasts": {
-      "deleteSuccess": "Lab order removed",
-      "deleteError": "Can only remove unpaid orders"
-    }
-  },
-  "prescription": {
-    "title": "Prescription",
-    "addMedicine": "Add Medicine",
-    "emptyList": "No medicines prescribed yet. Click \"Add Medicine\" to start.",
-    "deleteAction": "Remove from prescription",
-    "medicineName": "Medicine Name (*)",
-    "medicinePlaceholder": "e.g. Paracetamol 500mg",
-    "dosage": "Dosage (*)",
-    "dosagePlaceholder": "e.g. 1 pill",
-    "frequency": "Frequency (*)",
-    "frequencyPlaceholder": "e.g. Morning 1, Evening 1",
-    "durationDays": "Duration (Days)",
-    "durationPlaceholder": "Days",
-    "quantity": "Qty (*)",
-    "quantityPlaceholder": "Qty",
-    "unit": "Unit (*)",
-    "unitPlaceholder": "Pill",
-    "instructionsPlaceholder": "Additional notes (e.g. After meal)...",
-    "printBtn": "Print Prescription",
-    "printTitle": "PRESCRIPTION",
-    "confirmBtn": "Confirm Add",
-    "editAction": "Edit"
-  },
-  "form": {
-    "title": "Consultation Result",
-    "chiefComplaint": "Reason for Visit (Chief Complaint)",
-    "clinicalFindings": "Clinical Results & Findings",
-    "diagnosis": "Diagnosis (ICD-10 Code)",
-    "treatmentPlan": "Treatment Plan / Prescriptions",
-    "followUpDate": "Follow-up Date",
-    "placeholders": {
-      "chiefComplaint": "Patient presents with...",
-      "clinicalFindings": "Vitals stable. Throat shows mild erythema...",
-      "diagnosis": "Search ICD-10... e.g., J00",
-      "treatmentPlan": "Rest, fluids, Paracetamol 500mg prn...",
-      "doctorNotes": "Notes for doctor only...",
-      "selectDate": "Select date..."
-    },
-    "actions": {
-      "saveDraft": "Save Draft",
-      "finishVisit": "Finish & Generate Invoice",
-      "callNext": "Call Next Patient",
-      "print": "Print",
-      "share": "Share",
-      "finishAndNext": "Complete & Call Next"
-    },
-    "sections": {
-      "clinicalExam": "Clinical Examination",
-      "instructionsNotes": "Instructions & Notes",
+    "summary": {
+      "vitals": "Vital signs",
+      "bloodPressure": "Blood pressure",
+      "heartRate": "Heart rate",
+      "heartRateUnit": "bpm",
+      "temperature": "Temperature",
+      "reason": "Reason for visit",
+      "notRecorded": "Not recorded",
+      "advice": "Doctor's comments and advice",
       "diagnosis": "Diagnosis",
-      "followUp": "Follow-up Appointment"
+      "treatment": "Treatment plan"
     },
-    "fields": {
-      "chiefComplaint": "Reason for Visit & Clinical Findings",
-      "clinicalFindings": "Clinical Results",
-      "treatmentPlan": "Treatment Instructions",
-      "internalNotes": "Internal Notes",
-      "icd10": "ICD-10 Code",
-      "confirmedDiagnosis": "Confirmed Diagnosis",
-      "appointmentDate": "Appointment Date"
-    },
-    "labels": {
-      "diagnosisTemplate": "Diagnosis Template",
-      "lastVisit": "Last visit ({date}): {diagnosis}",
-      "days7": "7 Days",
-      "days14": "14 Days",
-      "days30": "30 Days"
-    },
-    "messages": {
-      "visitCompleted": "Visit completed successfully!",
-      "savedDraft": "Draft saved successfully!",
-      "saveError": "Failed to save medical record.",
-      "noHistoryMsg": "The patient currently has no prior visits recorded in the system.",
-      "pharmacyInvoiceCreated": "Pharmacy Invoice Created",
-      "pharmacyInvoiceDesc": "The system automatically created a Pharmacy Invoice for this prescription. The receptionist should collect payment from the patient."
+    "tabs": {
+      "summary": "Summary",
+      "labs": "Test results",
+      "prescription": "Prescription",
+      "cancelled": "Cancelled",
+      "completed": "Completed",
+      "inProgress": "In progress",
+      "abnormal": "Some values are abnormal",
+      "doctorNote": "Note",
+      "noDetail": "No result yet.",
+      "orderCode": "Order",
+      "waiting": "Waiting for the test",
+      "openFile": "Open result file",
+      "noLabs": "No tests in this visit",
+      "noPrescription": "No medicine was prescribed in this visit",
+      "advice": "Doctor's advice",
+      "medicine": "Medicine",
+      "dosage": "Dose and frequency",
+      "days": "Days",
+      "quantity": "Quantity",
+      "usage": "How to take",
+      "dayCount": "{count, plural, one {# day} other {# days}}",
+      "unit": "tablets",
+      "previous": "Previous",
+      "next": "Next"
     }
-  },
-  "shared": {
-    "status": {
-      "pending": "Pending",
-      "inProgress": "In Progress",
-      "completed": "Results Ready",
-      "cancelled": "Cancelled"
-    },
-    "remove": "Remove",
-    "abnormal": "Abnormal",
-    "emptyResult": "No text content for result",
-    "viewFile": "View result file",
-    "back": "Back"
-  },
-  "patientInfo": {
-    "noData": "No patient selected",
-    "yearsOld": "years old",
-    "medicalHistory": "Medical History",
-    "allergies": "Prominent Allergies",
-    "noneReported": "None reported",
-    "chronicConditions": "Chronic Conditions",
-    "recentVisits": "Recent Visits",
-    "noRecentVisits": "No recent visits",
-    "dr": "Dr."
   }
 }

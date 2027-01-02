@@ -1,79 +1,415 @@
 {
-  "auth": {
-    "register": {
-      "emailExists": "This email is already registered",
-      "failed": "Registration failed. Please try again"
+  "AUTH": {
+    "LOGIN": {
+      "INVALID_CREDENTIALS": "Wrong username or password.",
+      "LOCKED": "Too many wrong passwords. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+      "NOT_VERIFIED": "Verify your email before signing in.",
+      "ACCOUNT_INACTIVE": "This account is no longer active."
     },
-    "login": {
-      "invalidCredentials": "Invalid email or password",
-      "notVerified": "Please verify your email before logging in",
-      "failed": "Login failed. Please try again",
-      "accountInactive": "The account has been blocked"
+    "PASSWORD": {
+      "CHANGE_REQUIRED": "Change your temporary password first.",
+      "CURRENT_WRONG": "The current password is wrong."
     },
-    "verify": {
-      "invalidOtp": "Invalid OTP code",
-      "expiredOtp": "OTP code has expired",
-      "failed": "Verification failed. Please try again"
+    "PERMISSION_DENIED": "You do not have permission to do this.",
+    "REFRESH": {
+      "INVALID_TOKEN": "Your session is over. Sign in again.",
+      "TOKEN_EXPIRED": "Your session is over. Sign in again."
     },
-    "resetPassword": {
-      "otpVerified": "OTP verified successfully",
-      "success": "Password reset successfully",
-      "invalidOtp": "Invalid OTP code. Please request a new one",
-      "expiredOtp": "OTP code has expired. Please request a new one",
-      "failed": "Password reset failed. Please try again"
+    "VERIFY": {
+      "INVALID_OTP": "The code is wrong or no longer works. Check it, or ask for a new one."
     },
-    "refresh": {
-      "invalidToken": "Invalid refresh token",
-      "expired": "Session expired. Please login again"
+    "PHONE": {
+      "INVALID": "Enter a Vietnamese mobile number with 10 digits.",
+      "WAIT": "Wait {seconds} seconds before asking for a new code.",
+      "DAY_LIMIT": "This number has asked for {max} codes today. Try again tomorrow.",
+      "ADDRESS_LIMIT": "Too many requests from your network. Try again later.",
+      "CODE_OVER": "The code has expired. Ask for a new one.",
+      "NO_TRIES": "Too many wrong tries. Ask for a new code.",
+      "WRONG_CODE": "Wrong code. {count, plural, one {# try} other {# tries}} left.",
+      "BIRTHDAY": "This date of birth is not possible.",
+      "TOO_YOUNG": "Under {age}, use the account of a parent.",
+      "AGREE": "You need to agree to the use of your data.",
+      "IN_USE": "This number belongs to another account."
     }
   },
-  "user": {
-    "notFound": "User not found",
-    "emailExists": "Email already exists",
-    "phoneExists": "Phone number already exists",
-    "password": {
-      "sameAsOld": "New password cannot be the same as old password"
-    }
-  },
-  "category": {
-    "notFound": "Category not found",
-    "codeExists": "Category code already exists",
-    "hasServices": "Cannot delete category with associated services"
-  },
-  "service": {
-    "notFound": "Service not found",
-    "nameExists": "Service name already exists",
-    "hasActiveBookings": "Cannot delete service with active bookings"
-  },
-  "booking": {
-    "notFound": "Booking not found",
-    "duplicate": "You already have a booking at this time",
-    "invalidDate": "Invalid booking date",
-    "invalidTransition": "Cannot change booking to this status",
-    "update": {
-      "doctorBusy": "The doctor is currently busy with another patient"
-    }
-  },
-  "queue": {
-    "notFound": "Queue entry not found",
-    "slotFull": "This time slot is full"
-  },
-  "network": {
-    "error": "Network connection error",
-    "timeout": "Request timeout"
-  },
-  "server": {
-    "error": "Internal server error. Please try again later"
-  },
-  "billing": {
-    "invoice": {
-      "notFound": "Invoice not found",
-      "alreadyPaid": "This invoice is already paid",
-      "finalized": "This invoice is finalized and cannot be modified"
+  "ACCESS": {
+    "RECORD": {
+      "NOT_IN_CARE": "This is not your patient. If you need the record now, use Emergency access."
     },
-    "payment": {
-      "failed": "Payment failed. Please try again"
+    "EMERGENCY": {
+      "NOT_FOUND": "This emergency access was not found.",
+      "NOT_NEEDED": "You can already open this record.",
+      "ALREADY_REVIEWED": "This emergency access was already reviewed.",
+      "OWN_REVIEW": "Somebody else has to review your own emergency access."
     }
   },
-  "generic": "An error occurred. Please try again"
+  "AI": {
+    "SESSION": {
+      "NOT_FOUND": "This conversation was not found."
+    },
+    "ASSISTANT": {
+      "OFF": "The assistant is switched off. Please call the clinic."
+    },
+    "NOTICE_NEEDED": "Please read and accept the notice first."
+  },
+  "BILLING": {
+    "NOTHING_TO_PAY": "There is nothing left to pay.",
+    "NOTHING_TO_REFUND": "There is nothing to refund.",
+    "NO_MEDICINE_DISCOUNT": "Medicine cannot be discounted.",
+    "DISCOUNT_TOO_HIGH": "You can give at most {max}% off.",
+    "CHARGE_NEEDED": "Choose at least one charge.",
+    "CHARGE_NOT_FOUND": "This charge was not found.",
+    "AMOUNT_CHANGED": "The full amount of {amount, number} VND has to be paid. Reload the page.",
+    "RECEIPT_NOT_FOUND": "This receipt was not found.",
+    "CASH_SHORT": "The cash given is less than the total.",
+    "DISCOUNT_PENDING": "The owner has not answered about the discount yet. Wait, or drop the request.",
+    "KEY_REUSED": "This payment belongs to another visit. Open the bill again.",
+    "REQUEST_DECIDED": "Somebody has already decided this request."
+  },
+  "BOOKING": {
+    "NOT_FOUND": "The appointment was not found.",
+    "ACCESS_FORBIDDEN": "This appointment is not yours.",
+    "CREATE": {
+      "DOCTOR_INACTIVE": "This doctor no longer sees patients.",
+      "DOCTOR_OFF": "The doctor does not work on this day.",
+      "DUPLICATE": "The patient already has an appointment with this doctor on this day.",
+      "INVALID_DATE": "Choose a time in the future.",
+      "INVALID_TIME": "Choose a time for the appointment.",
+      "OUTSIDE_HOURS": "The doctor works from {from} to {to}.",
+      "SLOT_TAKEN": "Somebody has just taken this time. Choose another one."
+    },
+    "UPDATE": {
+      "INVALID_STATUS": "This appointment has already changed. Reload the page.",
+      "INVALID_TRANSITION": "The appointment cannot change to this status. Reload the page."
+    },
+    "DOCTOR_BUSY": "The doctor is with another patient.",
+    "INVALID_STATUS": "This booking cannot be checked in.",
+    "DOCTOR_NOT_FOUND": "No active doctor was found.",
+    "ALREADY_IN_QUEUE": "The patient is already in the queue.",
+    "SLOT_TAKEN": "The doctor is not free at this time. Choose another time.",
+    "TOO_LATE": "The appointment time has come, so it cannot be changed. Please call the clinic."
+  },
+  "CATALOGUE": {
+    "UNKNOWN_LANGUAGE": "The system does not have this language.",
+    "NAME_REQUIRED": "Enter a name.",
+    "NAME_TAKEN": "This name is already in the catalogue.",
+    "NOT_ONLINE": "A service with X-rays has to be ordered by a doctor and cannot be booked online.",
+    "RANGE": "{name}: the normal range is not correct."
+  },
+  "CATEGORY": {
+    "NOT_FOUND": "The category was not found.",
+    "CREATE": {
+      "CODE_EXISTS": "This category code already exists."
+    },
+    "DELETE": {
+      "HAS_SERVICES": "This category still has services, so it cannot be deleted."
+    }
+  },
+  "EMR": {
+    "NOT_FOUND": "The medical record was not found.",
+    "RESULTS_FIRST": "Some orders have no result yet, so the conclusion has to wait.",
+    "ORDER_NOT_FOUND": "The order was not found.",
+    "ORDER_STARTED": "The order has already started, so it cannot be removed.",
+    "ORDER_UNPAID": "The patient has to pay before this can start.",
+    "RECORD_INCOMPLETE": "The record is not complete, so it cannot be signed yet.",
+    "NOT_SIGNED": "The record is not signed yet. Edit it directly.",
+    "VERSION_CONFLICT": "Somebody else has just changed this record. Load it again before you go on.",
+    "EXPLAIN_FIRST": "Explain this result to the patient first."
+  },
+  "MEDICINE": {
+    "OUT_OF_STOCK": "There is not enough {medicine} in stock.",
+    "IS_SUPPLEMENT": "This is a supplement, not a medicine.",
+    "CODE_EXISTS": "This medicine code already exists."
+  },
+  "PATIENT": {
+    "NOT_FOUND": "The patient was not found.",
+    "CANNOT_MERGE": "Only two profiles that are both in use can be merged.",
+    "CHECK_PAPERS": "Compare the identity papers first.",
+    "HAS_OPEN_VISIT": "The patient is at the clinic now. Merge after the visit.",
+    "MERGE_NOT_FOUND": "There is nothing to undo.",
+    "SAME_NATIONAL_ID": "This national ID belongs to {patientCode}, {fullName}.",
+    "SAME_PERSON": "A profile with this name and date of birth exists: {patientCode}, {fullName}.",
+    "SAME_PHONE": "This phone number belongs to {patientCode}, {fullName}.",
+    "TWO_ACCOUNTS": "Both profiles have an account to sign in with, so they cannot be merged."
+  },
+  "PRESCRIPTION": {
+    "NOT_SIGNED": "The record is not signed, so medicine cannot be handed out.",
+    "NOT_IN_CATALOGUE": "{medicine} is not in the medicine list. Choose it from the list.",
+    "ALLERGY": "The patient is allergic to {substance}. Change {medicine}, or say why it is still given.",
+    "TOO_LONG": "{medicine}: at most {max} days.",
+    "ANSWERED": "This question is already answered.",
+    "IDENTITY_FIRST": "Check the name and date of birth before handing out medicine.",
+    "INTERACTION": "{medicine} does not go together with {other}. Change it, or say why it is still needed.",
+    "NOT_WAITING": "This prescription is no longer waiting at the pharmacy.",
+    "TOO_OLD": "The prescription is used up. The patient needs a new visit.",
+    "SUPPLEMENT": "{medicine} is a supplement and cannot be prescribed."
+  },
+  "QUEUE": {
+    "FULL": "This doctor already has the maximum of {max, plural, one {# walk-in} other {# walk-ins}} today."
+  },
+  "ROOM": {
+    "NOT_FOUND": "The room was not found.",
+    "CREATE": {
+      "NAME_EXISTS": "There is already a room with this name."
+    },
+    "DELETE": {
+      "HAS_ACTIVE_SLOTS": "The room still has {count, plural, one {# shift} other {# shifts}}, so it cannot be closed."
+    }
+  },
+  "SCHEDULE": {
+    "FORBIDDEN": "You can only change your own schedule.",
+    "PAST_TIME_SLOT": "This time has already passed.",
+    "PAST_DATE": "Choose today or a later day.",
+    "SLOT_LOCKED": "Somebody else is holding this time. Try again in a few minutes.",
+    "START_AFTER_END": "The start has to be before the end.",
+    "BREAK_OUTSIDE_HOURS": "The break has to be within working hours.",
+    "LEAVE_DECIDED": "Somebody has already decided this.",
+    "LEAVE_OVERLAP": "There is already leave on these days.",
+    "WRONG_PERIOD": "The last day must be after the first, {days} days at most."
+  },
+  "SERVICE": {
+    "NOT_FOUND": "The service was not found or is no longer offered."
+  },
+  "UPLOAD": {
+    "NO_FILE": "Choose a file.",
+    "TYPE_NOT_ALLOWED": "This kind of file is not accepted.",
+    "TOO_LARGE": "The file is larger than {size}.",
+    "NOT_FOUND": "The file was not found.",
+    "VIEW_DENIED": "You are not allowed to see this file."
+  },
+  "USER": {
+    "NOT_FOUND": "This person was not found.",
+    "OWN_ACCOUNT": "You cannot lock or delete your own account.",
+    "EMAIL": {
+      "EXISTS": "This email is already in use."
+    },
+    "PHONE": {
+      "EXISTS": "This phone number is already in use."
+    },
+    "USERNAME": {
+      "EXISTS": "This username is already in use."
+    },
+    "PASSWORD": {
+      "SAME_AS_OLD": "The new password has to be different from the old one."
+    },
+    "LICENSE": {
+      "REQUIRED": "This role needs a practising certificate number and its issue date."
+    },
+    "ROLES": {
+      "LAST_OWNER": "The clinic needs at least one active owner."
+    },
+    "ONE_LEAD": "{name} is the clinical lead. Take the role away there first."
+  },
+  "VALIDATION": {
+    "FAILED": "Some information is not valid. Please check it.",
+    "IS_NOT_EMPTY": "This cannot be empty.",
+    "IS_EMAIL": "This is not a valid email.",
+    "IS_PHONE_NUMBER": "This is not a valid phone number.",
+    "MATCHES": "The format is not right.",
+    "MIN_LENGTH": "Use at least {limit, plural, one {# character} other {# characters}}.",
+    "MAX_LENGTH": "Use at most {limit, plural, one {# character} other {# characters}}.",
+    "IS_LENGTH": "Use between {limit} and {max} characters.",
+    "MIN": "The lowest value is {limit}.",
+    "MAX": "The highest value is {limit}.",
+    "IS_INT": "This has to be a whole number.",
+    "IS_NUMBER": "This has to be a number.",
+    "IS_POSITIVE": "This has to be more than 0.",
+    "IS_DATE_STRING": "This is not a valid date.",
+    "IS_ENUM": "Choose one of the options.",
+    "IS_IN": "Choose one of the options.",
+    "IS_UUID": "Choose one of the options.",
+    "ARRAY_MIN_SIZE": "Choose at least {limit, plural, one {# item} other {# items}}.",
+    "ARRAY_MAX_SIZE": "Choose at most {limit, plural, one {# item} other {# items}}.",
+    "INVALID": "This is not valid."
+  },
+  "NETWORK": {
+    "ERROR": "Could not reach the system. Check your connection.",
+    "TIMEOUT": "The system took too long to answer. Try again."
+  },
+  "HTTP": {
+    "400": "The request is not valid. Please check it.",
+    "401": "Your session is over. Sign in again.",
+    "403": "You do not have permission to do this.",
+    "404": "The data was not found.",
+    "409": "The data has just changed. Reload the page.",
+    "413": "The file is too large.",
+    "429": "Too many requests. Try again in a few minutes.",
+    "500": "Something went wrong on our side. Try again."
+  },
+  "GENERIC": "Something went wrong. Try again.",
+  "VISIT": {
+    "NOT_FOUND": "This visit was not found.",
+    "NOT_ARRIVED": "The patient has not arrived yet.",
+    "ALREADY_OPEN": "This patient already has an open visit.",
+    "ENDED": "This visit has ended.",
+    "FEE_UNPAID": "The consultation fee has to be paid first.",
+    "NOT_WAITING": "The patient is no longer waiting at this step. Reload the page.",
+    "OTHER_DOCTOR": "This patient is waiting for another doctor.",
+    "VITALS_FIRST": "Take the vital signs first.",
+    "EXAMINE_FIRST": "Examine the patient first.",
+    "ORDER_PAID": "This order is paid. Refund it before removing it.",
+    "ORDER_NOT_WAITING": "This order is no longer waiting to be done.",
+    "ORDER_FINISHED": "This order is already finished.",
+    "NOTHING_TO_APPROVE": "There is no result to approve.",
+    "RESULT_NOT_READY": "The result is not ready yet.",
+    "REFERRAL_STARTED": "The invited doctor has already started.",
+    "IN_CHARGE_SIGNS": "Only the doctor in charge can sign the record.",
+    "ORDERS_OPEN": "Some orders are not finished yet.",
+    "INVITED_CANNOT_REFER": "An invited doctor cannot refer the patient on.",
+    "DOCTOR_TAKES_PART": "This doctor already takes part in the visit.",
+    "OTHER_PART_OPEN": "Another doctor has not finished their part.",
+    "ALREADY_SEEN": "The patient has been seen, so the doctor cannot be changed.",
+    "NOT_IN_CHARGE": "You are not in charge of this visit.",
+    "NOT_WITH_DOCTOR": "The patient is not in your room.",
+    "NO_MEDICINE_WAITING": "There is no medicine waiting to be handed out.",
+    "MEDICINE_UNPAID": "The medicine is not paid yet.",
+    "NOT_SIGNED": "The doctor has not signed the record yet.",
+    "NO_ORDERS": "Choose at least one service.",
+    "PROCEDURES_OFF": "Procedures are switched off in the settings.",
+    "OUTSIDE_LAB_OFF": "Outside laboratories are switched off in the settings.",
+    "REASON_NEEDED": "Give a reason.",
+    "NOTES_NEEDED": "Write the specialist notes first.",
+    "PREGNANCY_NEEDED": "Ask whether the patient is pregnant before an X-ray.",
+    "REPEAT_REASON": "{service} is already ordered in this visit. Say why it is done again.",
+    "XRAY_REASON": "The patient is pregnant. Say why the X-ray is still needed.",
+    "PART_CLOSED": "This part is already signed, or is not yours."
+  },
+  "ALLERGY": {
+    "SUBSTANCE_NEEDED": "Say what the patient is allergic to."
+  },
+  "CALL": {
+    "DONE": "Somebody has already made this call.",
+    "NO_CONSENT": "The patient has not agreed to messages. Please call.",
+    "WRONG_RESULT": "This result does not fit the reason of the call."
+  },
+  "CASHIER": {
+    "DIFFERENCE_REASON": "The count differs from the receipts. Say why.",
+    "LEFT_TOO_MUCH": "More would stay in the drawer than there is.",
+    "NOT_RECEIVER": "This shift is not waiting for you.",
+    "NO_SHIFT": "Open a shift before taking or giving back cash.",
+    "OPENING_NOTE": "The last shift left {amount, number} ₫. Say why it differs.",
+    "SHIFT_OPEN": "You already have an open shift.",
+    "WRONG_RECEIVER": "Hand over to the owner or another cashier."
+  },
+  "DISEASE": {
+    "REPORTED": "This was already reported.",
+    "ONSET": "It cannot have started after it was found.",
+    "REPORT_FIRST": "Write down the report first.",
+    "UNKNOWN": "This case was not found.",
+    "CODE_UNKNOWN": "Unknown disease code: {codes}."
+  },
+  "INCIDENT": {
+    "MEDICINE_NEEDED": "Write the name and batch of the medicine.",
+    "CALL_FIRST": "A severe incident needs the phone call before it can be closed.",
+    "CALL_TIME": "The call has to be after the incident and not in the future.",
+    "CAUSE_NEEDED": "Write the cause before closing.",
+    "PREVENTION_NEEDED": "Write what will stop it from happening again.",
+    "RESPONSIBLE_NEEDED": "Choose who is responsible, and by when.",
+    "SEND_FIRST": "Write when the report was sent before closing.",
+    "SENT_BOTH": "Write both the day and who received it.",
+    "SENT_ON": "It cannot be sent before the incident or in the future.",
+    "CLOSED": "This incident is closed.",
+    "UNKNOWN": "This incident was not found."
+  },
+  "INVOICE": {
+    "CANNOT_REPLACE": "Only an invoice for one patient can be replaced.",
+    "NOTHING_LEFT": "Everything is on an invoice already.",
+    "NOT_IN_USE": "This invoice is no longer in use.",
+    "ONE_PATIENT": "One invoice is for one visit.",
+    "NOT_FOUND": "This invoice was not found.",
+    "NOT_SENT": "The provider does not have this invoice yet.",
+    "NO_ANSWER": "The invoice provider does not answer. Try again later."
+  },
+  "PROCEDURE": {
+    "ALLERGIES_FIRST": "Ask about allergies before using medicine.",
+    "CONSENT_NEEDED": "Nobody has agreed to the procedure yet.",
+    "EARLY_REASON": "The observation time is not over. Say why it ends early.",
+    "EXPIRED": "The medicine is past its date.",
+    "IDENTITY_FIRST": "Check the name and date of birth first.",
+    "MEDICINE_NEEDED": "Write the name, batch and expiry date of the medicine.",
+    "NOT_OBSERVING": "Nobody is being watched for this procedure.",
+    "RECALLED": "This batch is recalled."
+  },
+  "REQUEST": {
+    "CALL_FIRST": "Call the patient first and write down what they said.",
+    "HANDLED": "Somebody has already handled this request.",
+    "NOTHING_TO_ORDER": "Everything that was approved is already ordered.",
+    "NOT_FOUND": "This request was not found.",
+    "NO_XRAY": "A doctor has to see you before ordering {service}.",
+    "REASON_NEEDED": "Tell the patient why.",
+    "MORNING_ONLY": "These services need fasting. Choose a time before {time}."
+  },
+  "RESULT": {
+    "CALL_DOCTOR_FIRST": "Dangerous result: call the doctor before approving it.",
+    "EMPTY": "Enter the result first.",
+    "NO_ALERT": "Nothing dangerous is open for this order.",
+    "READ_BACK": "Ask the doctor to read the result back.",
+    "VALUE_MISSING": "{name} is missing."
+  },
+  "STOCK": {
+    "COUNT_REASON": "The books say {expected}, you counted {counted}. Say why.",
+    "EXPIRED": "This batch is past its date.",
+    "HELD": "Batch {lot} is recalled. Keep it apart.",
+    "NOT_FOUND": "Medicine or batch not found.",
+    "OTHER_EXPIRY": "Batch {lot} was received with another date. Check the box."
+  },
+  "VITALS": {
+    "CONFIRM": "Some values are unusual. Measure again or confirm them.",
+    "WEIGHT_NEEDED": "A child under 6 has to be weighed."
+  },
+  "REPORT": {
+    "PERIOD": "The first date has to come before the last.",
+    "TOO_LONG": "A report covers at most {max} days."
+  },
+  "PRICE": {
+    "PAST": "A price cannot start in the past.",
+    "SAME": "This is the price already.",
+    "STARTED": "This price is already in use, so it cannot be dropped.",
+    "UNKNOWN": "This price change was not found."
+  },
+  "REVIEW": {
+    "GONE": "This has already been dealt with."
+  },
+  "LIMITS": {
+    "CHANGED": "The list has just changed. Look again, then sign.",
+    "INSIDE": "{name}: alarm limits have to be outside the normal range.",
+    "ORDER": "{name}: the low limit has to be below the high one.",
+    "NEGATIVE": "{name}: a limit cannot be negative."
+  },
+  "PRIVACY": {
+    "DONE": "This request was already answered.",
+    "RECEIVED": "The day it came in cannot be in the future."
+  },
+  "MESSAGE": {
+    "NOT_CONNECTED": "The clinic cannot send messages yet. Please call us."
+  },
+  "FAMILY": {
+    "TOO_MANY": "An account can have at most {max} relatives.",
+    "MUST_AGREE": "Anyone aged {age} or over has to be there and agree.",
+    "HANDLED": "Somebody has already handled this.",
+    "RECORD_CLOSED": "This record is not open yet. Bring papers to the front desk."
+  },
+  "DISPLAY": {
+    "NAME_TAKEN": "Another screen has this name.",
+    "CODE": "Wrong or expired code. Get a new one at the desk.",
+    "CLOSED": "This screen was removed. Get a new code at the desk.",
+    "NOT_FOUND": "Screen not found."
+  },
+  "COMMON": {
+    "NOT_FOUND": "Not found."
+  },
+  "CONNECTION": {
+    "NOT_FOUND": "This was not found. It may have been replaced.",
+    "NOT_YOURS": "Somebody with another role sends this again."
+  },
+  "QR_PAYMENT": {
+    "BAD_SIGNATURE": "The signature of this notice is wrong.",
+    "NOT_CONNECTED": "No payment provider is connected.",
+    "NOT_FOUND": "This payment was not found, or somebody has already handled it.",
+    "NOT_SIMULATED": "Real payments cannot be simulated.",
+    "NO_ANSWER": "The payment provider does not answer. Take the money another way."
+  },
+  "SIGNED_DOCUMENT": {
+    "NO_SIGNATURE": "There is no electronic signature in this file."
+  }
 }

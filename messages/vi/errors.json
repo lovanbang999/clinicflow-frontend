@@ -1,84 +1,415 @@
 {
-  "auth": {
-    "register": {
-      "emailExists": "Email này đã được đăng ký",
-      "failed": "Đăng ký thất bại. Vui lòng thử lại"
+  "AUTH": {
+    "LOGIN": {
+      "INVALID_CREDENTIALS": "Sai tên đăng nhập hoặc mật khẩu.",
+      "LOCKED": "Nhập sai mật khẩu nhiều lần. Thử lại sau {minutes} phút.",
+      "NOT_VERIFIED": "Hãy xác thực email trước khi đăng nhập.",
+      "ACCOUNT_INACTIVE": "Tài khoản này đã ngừng hoạt động."
     },
-    "login": {
-      "invalidCredentials": "Email hoặc mật khẩu không đúng",
-      "notVerified": "Vui lòng xác thực email trước khi đăng nhập",
-      "failed": "Đăng nhập thất bại. Vui lòng thử lại",
-      "accountInactive": "Tài khoản đã bị khóa"
+    "PASSWORD": {
+      "CHANGE_REQUIRED": "Hãy đổi mật khẩu tạm trước.",
+      "CURRENT_WRONG": "Mật khẩu hiện tại chưa đúng."
     },
-    "verify": {
-      "invalidOtp": "Mã OTP không đúng",
-      "expiredOtp": "Mã OTP đã hết hạn",
-      "failed": "Xác thực thất bại. Vui lòng thử lại"
+    "PERMISSION_DENIED": "Bạn không có quyền làm việc này.",
+    "REFRESH": {
+      "INVALID_TOKEN": "Phiên làm việc đã hết. Hãy đăng nhập lại.",
+      "TOKEN_EXPIRED": "Phiên làm việc đã hết. Hãy đăng nhập lại."
     },
-    "resetPassword": {
-      "otpVerified": "Xác nhận OTP thành công",
-      "success": "Đặt lại mật khẩu thành công",
-      "invalidOtp": "Mã OTP không đúng. Vui lòng yêu cầu mã mới",
-      "expiredOtp": "Mã OTP đã hết hạn. Vui lòng yêu cầu mã mới",
-      "failed": "Đặt lại mật khẩu thất bại. Vui lòng thử lại"
+    "VERIFY": {
+      "INVALID_OTP": "Mã không đúng hoặc không còn dùng được. Hãy kiểm tra lại, hoặc xin mã mới."
     },
-    "refresh": {
-      "invalidToken": "Token không hợp lệ",
-      "expired": "Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại"
+    "PHONE": {
+      "INVALID": "Nhập số di động Việt Nam có 10 chữ số.",
+      "WAIT": "Đợi {seconds} giây rồi hãy xin mã mới.",
+      "DAY_LIMIT": "Hôm nay số này đã xin đủ {max} mã. Hãy thử lại ngày mai.",
+      "ADDRESS_LIMIT": "Có quá nhiều yêu cầu từ mạng của bạn. Hãy thử lại sau.",
+      "CODE_OVER": "Mã đã hết hạn. Hãy xin mã mới.",
+      "NO_TRIES": "Nhập sai quá nhiều lần. Hãy xin mã mới.",
+      "WRONG_CODE": "Mã không đúng. Bạn còn {count} lần thử.",
+      "BIRTHDAY": "Ngày sinh chưa đúng.",
+      "TOO_YOUNG": "Chưa đủ {age} tuổi thì dùng tài khoản của bố mẹ.",
+      "AGREE": "Cần đồng ý cho dùng dữ liệu để tạo tài khoản.",
+      "IN_USE": "Số này đã dùng cho tài khoản khác."
     }
   },
-  "user": {
-    "notFound": "Không tìm thấy người dùng",
-    "emailExists": "Email đã tồn tại",
-    "phoneExists": "Số điện thoại đã tồn tại",
-    "password": {
-      "sameAsOld": "Mật khẩu mới không được trùng với mật khẩu cũ"
-    }
-  },
-  "category": {
-    "notFound": "Không tìm thấy danh mục",
-    "codeExists": "Mã danh mục đã tồn tại",
-    "hasServices": "Không thể xóa danh mục đang chứa dịch vụ"
-  },
-  "service": {
-    "notFound": "Không tìm thấy dịch vụ",
-    "nameExists": "Tên dịch vụ đã tồn tại",
-    "hasActiveBookings": "Không thể xóa dịch vụ đang có lịch hẹn"
-  },
-  "booking": {
-    "notFound": "Không tìm thấy lịch hẹn",
-    "duplicate": "Bạn đã có lịch hẹn vào thời gian này",
-    "invalidDate": "Ngày đặt lịch không hợp lệ",
-    "invalidTransition": "Không thể chuyển sang trạng thái này",
-    "update": {
-      "doctorBusy": "Bác sĩ đang trong một ca khám khác"
-    }
-  },
-  "queue": {
-    "notFound": "Không tìm thấy hàng đợi",
-    "slotFull": "Khung giờ này đã đầy"
-  },
-  "network": {
-    "error": "Lỗi kết nối mạng",
-    "timeout": "Hết thời gian chờ"
-  },
-  "server": {
-    "error": "Lỗi máy chủ. Vui lòng thử lại sau"
-  },
-  "billing": {
-    "invoice": {
-      "notFound": "Không tìm thấy hóa đơn",
-      "alreadyPaid": "Hóa đơn này đã được thanh toán",
-      "finalized": "Hóa đơn này đã được chốt, không thể thay đổi"
+  "ACCESS": {
+    "RECORD": {
+      "NOT_IN_CARE": "Đây không phải bệnh nhân của bạn. Nếu cần xem ngay, hãy dùng Truy cập khẩn cấp."
     },
-    "payment": {
-      "failed": "Thanh toán thất bại. Vui lòng thử lại"
+    "EMERGENCY": {
+      "NOT_FOUND": "Không tìm thấy lượt truy cập khẩn cấp này.",
+      "NOT_NEEDED": "Bạn đã có quyền xem hồ sơ này.",
+      "ALREADY_REVIEWED": "Lượt truy cập này đã được duyệt.",
+      "OWN_REVIEW": "Người khác phải duyệt lượt truy cập của chính bạn."
     }
   },
-  "generic": "Đã có lỗi xảy ra. Vui lòng thử lại",
-  "http": {
-    "400": {
-      "failed": "Yêu cầu không hợp lệ. Vui lòng kiểm tra lại."
+  "AI": {
+    "SESSION": {
+      "NOT_FOUND": "Không tìm thấy cuộc trò chuyện này."
+    },
+    "ASSISTANT": {
+      "OFF": "Trợ lý đang tắt. Bạn hãy gọi phòng khám."
+    },
+    "NOTICE_NEEDED": "Bạn hãy đọc và đồng ý với lưu ý trước."
+  },
+  "BILLING": {
+    "NOTHING_TO_PAY": "Không còn khoản nào cần thu.",
+    "NOTHING_TO_REFUND": "Không có khoản nào để hoàn.",
+    "NO_MEDICINE_DISCOUNT": "Không giảm giá thuốc.",
+    "DISCOUNT_TOO_HIGH": "Bạn chỉ được giảm tối đa {max}%.",
+    "CHARGE_NEEDED": "Hãy chọn ít nhất một khoản.",
+    "CHARGE_NOT_FOUND": "Không tìm thấy khoản thu.",
+    "AMOUNT_CHANGED": "Phải thu đủ {amount, number} ₫. Hãy tải lại trang.",
+    "RECEIPT_NOT_FOUND": "Không tìm thấy phiếu thu.",
+    "CASH_SHORT": "Tiền khách đưa chưa đủ.",
+    "DISCOUNT_PENDING": "Đang chờ chủ phòng khám trả lời về miễn giảm. Hãy chờ hoặc bỏ yêu cầu.",
+    "KEY_REUSED": "Lần thu này đã ghi cho lượt khám khác. Hãy mở lại phiếu.",
+    "REQUEST_DECIDED": "Yêu cầu này đã có người trả lời."
+  },
+  "BOOKING": {
+    "NOT_FOUND": "Không tìm thấy lịch hẹn.",
+    "ACCESS_FORBIDDEN": "Lịch hẹn này không thuộc về bạn.",
+    "CREATE": {
+      "DOCTOR_INACTIVE": "Bác sĩ này không còn nhận khám.",
+      "DOCTOR_OFF": "Bác sĩ không làm việc ngày này.",
+      "DUPLICATE": "Bệnh nhân đã có lịch với bác sĩ này trong ngày.",
+      "INVALID_DATE": "Hãy chọn thời điểm trong tương lai.",
+      "INVALID_TIME": "Hãy chọn giờ khám.",
+      "OUTSIDE_HOURS": "Bác sĩ chỉ làm việc từ {from} đến {to}.",
+      "SLOT_TAKEN": "Giờ này vừa có người đặt. Hãy chọn giờ khác."
+    },
+    "UPDATE": {
+      "INVALID_STATUS": "Lịch hẹn này đã thay đổi. Hãy tải lại trang.",
+      "INVALID_TRANSITION": "Lịch hẹn không chuyển được sang trạng thái này. Hãy tải lại trang."
+    },
+    "DOCTOR_BUSY": "Bác sĩ đang khám bệnh nhân khác.",
+    "INVALID_STATUS": "Lịch hẹn này không nhận vào khám được.",
+    "DOCTOR_NOT_FOUND": "Không tìm thấy bác sĩ đang làm việc.",
+    "ALREADY_IN_QUEUE": "Bệnh nhân đã có trong hàng đợi.",
+    "SLOT_TAKEN": "Bác sĩ không còn trống giờ này. Hãy chọn giờ khác.",
+    "TOO_LATE": "Đã đến giờ hẹn nên không đổi hoặc hủy được. Hãy gọi phòng khám."
+  },
+  "CATALOGUE": {
+    "UNKNOWN_LANGUAGE": "Hệ thống chưa có ngôn ngữ này.",
+    "NAME_REQUIRED": "Hãy nhập tên.",
+    "NAME_TAKEN": "Tên này đã có trong danh mục.",
+    "NOT_ONLINE": "Dịch vụ có tia X phải do bác sĩ chỉ định, không đặt online được.",
+    "RANGE": "{name}: khoảng bình thường chưa đúng."
+  },
+  "CATEGORY": {
+    "NOT_FOUND": "Không tìm thấy danh mục.",
+    "CREATE": {
+      "CODE_EXISTS": "Mã danh mục này đã có."
+    },
+    "DELETE": {
+      "HAS_SERVICES": "Danh mục còn dịch vụ nên chưa xóa được."
     }
+  },
+  "EMR": {
+    "NOT_FOUND": "Không tìm thấy bệnh án.",
+    "RESULTS_FIRST": "Còn chỉ định chưa có kết quả nên chưa kết luận được.",
+    "ORDER_NOT_FOUND": "Không tìm thấy chỉ định.",
+    "ORDER_STARTED": "Chỉ định đã bắt đầu thực hiện nên không bỏ được.",
+    "ORDER_UNPAID": "Bệnh nhân cần đóng tiền trước khi thực hiện.",
+    "RECORD_INCOMPLETE": "Bệnh án còn thiếu thông tin nên chưa ký được.",
+    "NOT_SIGNED": "Bệnh án chưa ký. Hãy sửa trực tiếp.",
+    "VERSION_CONFLICT": "Người khác vừa sửa bệnh án này. Hãy tải lại trước khi sửa tiếp.",
+    "EXPLAIN_FIRST": "Kết quả này cần được giải thích cho người bệnh trước."
+  },
+  "MEDICINE": {
+    "OUT_OF_STOCK": "{medicine} không đủ trong kho.",
+    "IS_SUPPLEMENT": "Đây là thực phẩm bổ sung, không phải thuốc.",
+    "CODE_EXISTS": "Mã thuốc này đã có."
+  },
+  "PATIENT": {
+    "NOT_FOUND": "Không tìm thấy bệnh nhân.",
+    "CANNOT_MERGE": "Chỉ gộp được hai hồ sơ đang dùng.",
+    "CHECK_PAPERS": "Hãy đối chiếu giấy tờ của cả hai trước.",
+    "HAS_OPEN_VISIT": "Người bệnh đang ở phòng khám. Gộp sau khi khám xong.",
+    "MERGE_NOT_FOUND": "Không có lần gộp nào để tách.",
+    "SAME_NATIONAL_ID": "Số CCCD này thuộc hồ sơ {patientCode}, {fullName}.",
+    "SAME_PERSON": "Đã có hồ sơ trùng tên và ngày sinh: {patientCode}, {fullName}.",
+    "SAME_PHONE": "Số điện thoại này thuộc hồ sơ {patientCode}, {fullName}.",
+    "TWO_ACCOUNTS": "Cả hai hồ sơ đều có tài khoản đăng nhập nên không gộp được."
+  },
+  "PRESCRIPTION": {
+    "NOT_SIGNED": "Bác sĩ chưa ký bệnh án nên chưa cấp thuốc được.",
+    "NOT_IN_CATALOGUE": "{medicine} không có trong danh mục thuốc. Hãy chọn từ danh sách.",
+    "ALLERGY": "Bệnh nhân dị ứng {substance}. Hãy đổi {medicine} hoặc ghi lý do vẫn dùng.",
+    "TOO_LONG": "{medicine}: chỉ kê tối đa {max} ngày.",
+    "ANSWERED": "Câu hỏi này đã có trả lời.",
+    "IDENTITY_FIRST": "Đối chiếu họ tên và ngày sinh trước khi giao thuốc.",
+    "INTERACTION": "{medicine} không dùng chung với {other}. Hãy đổi thuốc hoặc ghi lý do vẫn dùng.",
+    "NOT_WAITING": "Đơn này không còn chờ ở nhà thuốc.",
+    "TOO_OLD": "Đơn đã quá hạn dùng. Người bệnh cần khám lại.",
+    "SUPPLEMENT": "{medicine} là thực phẩm bổ sung nên không kê vào đơn được."
+  },
+  "QUEUE": {
+    "FULL": "Bác sĩ đã đủ {max} khách không hẹn trong hôm nay."
+  },
+  "ROOM": {
+    "NOT_FOUND": "Không tìm thấy phòng.",
+    "CREATE": {
+      "NAME_EXISTS": "Tên phòng này đã có."
+    },
+    "DELETE": {
+      "HAS_ACTIVE_SLOTS": "Phòng còn {count} ca làm việc nên chưa đóng được."
+    }
+  },
+  "SCHEDULE": {
+    "FORBIDDEN": "Bạn chỉ sửa được lịch của mình.",
+    "PAST_TIME_SLOT": "Giờ này đã qua.",
+    "PAST_DATE": "Hãy chọn ngày từ hôm nay trở đi.",
+    "SLOT_LOCKED": "Người khác đang giữ giờ này. Hãy thử lại sau ít phút.",
+    "START_AFTER_END": "Giờ bắt đầu phải trước giờ kết thúc.",
+    "BREAK_OUTSIDE_HOURS": "Giờ nghỉ phải nằm trong giờ làm việc.",
+    "LEAVE_DECIDED": "Đơn này đã có người trả lời.",
+    "LEAVE_OVERLAP": "Những ngày này đã có đơn nghỉ.",
+    "WRONG_PERIOD": "Ngày cuối phải sau ngày đầu, tối đa {days} ngày."
+  },
+  "SERVICE": {
+    "NOT_FOUND": "Không tìm thấy dịch vụ hoặc dịch vụ đã ngừng."
+  },
+  "UPLOAD": {
+    "NO_FILE": "Hãy chọn một tệp.",
+    "TYPE_NOT_ALLOWED": "Loại tệp này không dùng được.",
+    "TOO_LARGE": "Tệp lớn hơn {size}.",
+    "NOT_FOUND": "Không tìm thấy tệp.",
+    "VIEW_DENIED": "Bạn không được xem tệp này."
+  },
+  "USER": {
+    "NOT_FOUND": "Không tìm thấy người này.",
+    "OWN_ACCOUNT": "Bạn không thể khóa hoặc xóa tài khoản của chính mình.",
+    "EMAIL": {
+      "EXISTS": "Email này đã được dùng."
+    },
+    "PHONE": {
+      "EXISTS": "Số điện thoại này đã được dùng."
+    },
+    "USERNAME": {
+      "EXISTS": "Tên đăng nhập này đã được dùng."
+    },
+    "PASSWORD": {
+      "SAME_AS_OLD": "Mật khẩu mới phải khác mật khẩu cũ."
+    },
+    "LICENSE": {
+      "REQUIRED": "Vai trò này cần số và ngày cấp giấy phép hành nghề."
+    },
+    "ROLES": {
+      "LAST_OWNER": "Phòng khám cần ít nhất một chủ phòng khám đang hoạt động."
+    },
+    "ONE_LEAD": "{name} đang phụ trách chuyên môn. Bỏ vai trò ở người đó trước."
+  },
+  "VALIDATION": {
+    "FAILED": "Có thông tin chưa hợp lệ. Hãy kiểm tra lại.",
+    "IS_NOT_EMPTY": "Không được để trống.",
+    "IS_EMAIL": "Email chưa đúng.",
+    "IS_PHONE_NUMBER": "Số điện thoại chưa đúng.",
+    "MATCHES": "Chưa đúng định dạng.",
+    "MIN_LENGTH": "Cần ít nhất {limit} ký tự.",
+    "MAX_LENGTH": "Nhiều nhất {limit} ký tự.",
+    "IS_LENGTH": "Cần từ {limit} đến {max} ký tự.",
+    "MIN": "Nhỏ nhất là {limit}.",
+    "MAX": "Lớn nhất là {limit}.",
+    "IS_INT": "Cần một số nguyên.",
+    "IS_NUMBER": "Cần một con số.",
+    "IS_POSITIVE": "Phải lớn hơn 0.",
+    "IS_DATE_STRING": "Ngày chưa đúng.",
+    "IS_ENUM": "Hãy chọn một mục trong danh sách.",
+    "IS_IN": "Hãy chọn một mục trong danh sách.",
+    "IS_UUID": "Hãy chọn một mục trong danh sách.",
+    "ARRAY_MIN_SIZE": "Cần chọn ít nhất {limit} mục.",
+    "ARRAY_MAX_SIZE": "Chọn nhiều nhất {limit} mục.",
+    "INVALID": "Chưa hợp lệ."
+  },
+  "NETWORK": {
+    "ERROR": "Không kết nối được với hệ thống. Hãy kiểm tra mạng.",
+    "TIMEOUT": "Hệ thống trả lời quá lâu. Hãy thử lại."
+  },
+  "HTTP": {
+    "400": "Yêu cầu chưa hợp lệ. Hãy kiểm tra lại.",
+    "401": "Phiên làm việc đã hết. Hãy đăng nhập lại.",
+    "403": "Bạn không có quyền làm việc này.",
+    "404": "Không tìm thấy dữ liệu.",
+    "409": "Dữ liệu vừa thay đổi. Hãy tải lại trang.",
+    "413": "Tệp quá lớn.",
+    "429": "Bạn thao tác quá nhanh. Hãy thử lại sau ít phút.",
+    "500": "Hệ thống gặp lỗi. Hãy thử lại."
+  },
+  "GENERIC": "Có lỗi xảy ra. Hãy thử lại.",
+  "VISIT": {
+    "NOT_FOUND": "Không tìm thấy lượt khám.",
+    "NOT_ARRIVED": "Bệnh nhân chưa đến phòng khám.",
+    "ALREADY_OPEN": "Bệnh nhân đang có một lượt khám chưa xong.",
+    "ENDED": "Lượt khám này đã kết thúc.",
+    "FEE_UNPAID": "Bệnh nhân cần đóng tiền khám trước.",
+    "NOT_WAITING": "Bệnh nhân không còn chờ ở bước này. Hãy tải lại trang.",
+    "OTHER_DOCTOR": "Bệnh nhân này đang chờ bác sĩ khác.",
+    "VITALS_FIRST": "Hãy đo sinh hiệu trước.",
+    "EXAMINE_FIRST": "Hãy khám bệnh nhân trước.",
+    "ORDER_PAID": "Chỉ định đã đóng tiền. Hãy hoàn tiền trước khi bỏ.",
+    "ORDER_NOT_WAITING": "Chỉ định này không còn chờ thực hiện.",
+    "ORDER_FINISHED": "Chỉ định này đã xong.",
+    "NOTHING_TO_APPROVE": "Không có kết quả nào chờ duyệt.",
+    "RESULT_NOT_READY": "Chưa có kết quả.",
+    "REFERRAL_STARTED": "Bác sĩ được mời đã bắt đầu khám.",
+    "IN_CHARGE_SIGNS": "Chỉ bác sĩ phụ trách ký được bệnh án.",
+    "ORDERS_OPEN": "Còn chỉ định chưa xong.",
+    "INVITED_CANNOT_REFER": "Bác sĩ được mời không chuyển tiếp cho người khác được.",
+    "DOCTOR_TAKES_PART": "Bác sĩ này đã tham gia lượt khám.",
+    "OTHER_PART_OPEN": "Còn phần khám của bác sĩ khác chưa xong.",
+    "ALREADY_SEEN": "Bệnh nhân đã được khám nên không đổi bác sĩ được.",
+    "NOT_IN_CHARGE": "Bạn không phụ trách lượt khám này.",
+    "NOT_WITH_DOCTOR": "Bệnh nhân chưa vào phòng khám của bạn.",
+    "NO_MEDICINE_WAITING": "Không có thuốc nào chờ cấp.",
+    "MEDICINE_UNPAID": "Tiền thuốc chưa đóng.",
+    "NOT_SIGNED": "Bác sĩ chưa ký bệnh án.",
+    "NO_ORDERS": "Hãy chọn ít nhất một dịch vụ.",
+    "PROCEDURES_OFF": "Phòng khám chưa bật thủ thuật.",
+    "OUTSIDE_LAB_OFF": "Phòng khám chưa bật gửi mẫu ra ngoài.",
+    "REASON_NEEDED": "Hãy ghi lý do.",
+    "NOTES_NEEDED": "Hãy ghi nhận xét chuyên khoa.",
+    "PREGNANCY_NEEDED": "Hỏi người bệnh có thai không trước khi chụp X-quang.",
+    "REPEAT_REASON": "{service} đã chỉ định trong lượt khám này. Hãy ghi vì sao làm lại.",
+    "XRAY_REASON": "Người bệnh có thai. Hãy ghi vì sao vẫn cần chụp X-quang.",
+    "PART_CLOSED": "Phần khám này đã ký hoặc không phải của bạn."
+  },
+  "ALLERGY": {
+    "SUBSTANCE_NEEDED": "Hãy ghi bệnh nhân dị ứng với gì."
+  },
+  "CALL": {
+    "DONE": "Cuộc gọi này đã có người làm.",
+    "NO_CONSENT": "Người bệnh chưa đồng ý nhận tin nhắn. Hãy gọi điện.",
+    "WRONG_RESULT": "Kết quả này không hợp với lý do gọi."
+  },
+  "CASHIER": {
+    "DIFFERENCE_REASON": "Số đếm lệch với phiếu thu. Hãy ghi lý do.",
+    "LEFT_TOO_MUCH": "Tiền để lại nhiều hơn tiền đếm được.",
+    "NOT_RECEIVER": "Ca này không chờ bạn nhận.",
+    "NO_SHIFT": "Mở ca trước khi thu hoặc hoàn tiền mặt.",
+    "OPENING_NOTE": "Ca trước để lại {amount, number} ₫. Hãy ghi vì sao khác.",
+    "SHIFT_OPEN": "Bạn đang có một ca chưa chốt.",
+    "WRONG_RECEIVER": "Bàn giao cho chủ phòng khám hoặc thu ngân khác."
+  },
+  "DISEASE": {
+    "REPORTED": "Ca bệnh này đã được báo.",
+    "ONSET": "Ngày khởi phát không thể sau ngày phát hiện.",
+    "REPORT_FIRST": "Ghi việc báo ca bệnh trước.",
+    "UNKNOWN": "Không tìm thấy ca bệnh này.",
+    "CODE_UNKNOWN": "Không có mã bệnh {codes}."
+  },
+  "INCIDENT": {
+    "MEDICINE_NEEDED": "Ghi tên và số lô thuốc.",
+    "CALL_FIRST": "Sự cố nặng phải ghi việc gọi báo trước khi đóng.",
+    "CALL_TIME": "Giờ gọi phải sau lúc xảy ra và không ở tương lai.",
+    "CAUSE_NEEDED": "Ghi nguyên nhân trước khi đóng.",
+    "PREVENTION_NEEDED": "Ghi việc sẽ làm để không lặp lại.",
+    "RESPONSIBLE_NEEDED": "Chọn người chịu trách nhiệm và hạn xong.",
+    "SEND_FIRST": "Ghi ngày gửi báo cáo trước khi đóng.",
+    "SENT_BOTH": "Ghi cả ngày gửi và nơi nhận.",
+    "SENT_ON": "Ngày gửi không thể trước lúc xảy ra hay ở tương lai.",
+    "CLOSED": "Sự cố này đã đóng.",
+    "UNKNOWN": "Không tìm thấy sự cố này."
+  },
+  "INVOICE": {
+    "CANNOT_REPLACE": "Chỉ thay được hóa đơn của một người bệnh.",
+    "NOTHING_LEFT": "Không còn khoản nào chưa có hóa đơn.",
+    "NOT_IN_USE": "Hóa đơn này không còn hiệu lực.",
+    "ONE_PATIENT": "Một hóa đơn chỉ dành cho một lượt khám.",
+    "NOT_FOUND": "Không tìm thấy hóa đơn này.",
+    "NOT_SENT": "Nhà cung cấp chưa có hóa đơn này.",
+    "NO_ANSWER": "Nhà cung cấp hóa đơn không trả lời. Hãy thử lại sau."
+  },
+  "PROCEDURE": {
+    "ALLERGIES_FIRST": "Hỏi dị ứng trước khi dùng thuốc.",
+    "CONSENT_NEEDED": "Chưa có người đồng ý làm thủ thuật.",
+    "EARLY_REASON": "Chưa hết giờ theo dõi. Hãy ghi vì sao kết thúc sớm.",
+    "EXPIRED": "Thuốc đã hết hạn.",
+    "IDENTITY_FIRST": "Đối chiếu họ tên và ngày sinh trước.",
+    "MEDICINE_NEEDED": "Ghi đủ tên, số lô và hạn dùng của thuốc.",
+    "NOT_OBSERVING": "Không có ai đang được theo dõi ở chỉ định này.",
+    "RECALLED": "Lô thuốc này đang bị thu hồi."
+  },
+  "REQUEST": {
+    "CALL_FIRST": "Hãy gọi cho người bệnh và ghi lại nội dung trước.",
+    "HANDLED": "Yêu cầu này đã có người xử lý.",
+    "NOTHING_TO_ORDER": "Không còn dịch vụ nào đã duyệt để chỉ định.",
+    "NOT_FOUND": "Không tìm thấy yêu cầu này.",
+    "NO_XRAY": "{service} cần bác sĩ khám rồi mới chỉ định.",
+    "REASON_NEEDED": "Hãy ghi lý do để người bệnh biết.",
+    "MORNING_ONLY": "Dịch vụ cần nhịn ăn, hãy chọn giờ trước {time}."
+  },
+  "RESULT": {
+    "CALL_DOCTOR_FIRST": "Kết quả nguy hiểm: gọi báo bác sĩ trước khi duyệt.",
+    "EMPTY": "Hãy nhập kết quả trước.",
+    "NO_ALERT": "Chỉ định này không có kết quả nguy hiểm nào đang chờ.",
+    "READ_BACK": "Nhờ bác sĩ đọc lại kết quả để chắc là nghe đúng.",
+    "VALUE_MISSING": "Còn thiếu {name}."
+  },
+  "STOCK": {
+    "COUNT_REASON": "Sổ ghi {expected}, đếm được {counted}. Hãy ghi lý do lệch.",
+    "EXPIRED": "Lô này đã hết hạn, không nhập được.",
+    "HELD": "Lô {lot} đang bị thu hồi. Hãy để riêng.",
+    "NOT_FOUND": "Không tìm thấy thuốc hoặc lô thuốc.",
+    "OTHER_EXPIRY": "Lô {lot} đã nhập với hạn dùng khác. Hãy xem lại hộp thuốc."
+  },
+  "VITALS": {
+    "CONFIRM": "Có số đo bất thường. Hãy đo lại hoặc xác nhận.",
+    "WEIGHT_NEEDED": "Trẻ dưới 6 tuổi phải cân."
+  },
+  "REPORT": {
+    "PERIOD": "Từ ngày phải trước đến ngày.",
+    "TOO_LONG": "Mỗi lần xem tối đa {max} ngày."
+  },
+  "PRICE": {
+    "PAST": "Ngày áp dụng không thể ở quá khứ.",
+    "SAME": "Giá này đang áp dụng.",
+    "STARTED": "Giá này đã áp dụng nên không bỏ được.",
+    "UNKNOWN": "Không tìm thấy lần đổi giá này."
+  },
+  "REVIEW": {
+    "GONE": "Mục này đã được xử lý rồi."
+  },
+  "LIMITS": {
+    "CHANGED": "Danh sách chỉ số vừa đổi. Xem lại rồi ký.",
+    "INSIDE": "{name}: ngưỡng báo ngay phải nằm ngoài khoảng bình thường.",
+    "ORDER": "{name}: ngưỡng thấp phải nhỏ hơn ngưỡng cao.",
+    "NEGATIVE": "{name}: ngưỡng không thể âm."
+  },
+  "PRIVACY": {
+    "DONE": "Yêu cầu này đã được trả lời.",
+    "RECEIVED": "Ngày nhận không thể ở tương lai."
+  },
+  "MESSAGE": {
+    "NOT_CONNECTED": "Phòng khám chưa gửi được tin nhắn. Hãy gọi cho chúng tôi."
+  },
+  "FAMILY": {
+    "TOO_MANY": "Mỗi tài khoản có tối đa {max} người thân.",
+    "MUST_AGREE": "Người từ {age} tuổi phải có mặt và đồng ý.",
+    "HANDLED": "Yêu cầu này đã có người xử lý.",
+    "RECORD_CLOSED": "Hồ sơ của người này chưa mở. Mang giấy tờ đến quầy tiếp đón."
+  },
+  "DISPLAY": {
+    "NAME_TAKEN": "Đã có màn hình tên này.",
+    "CODE": "Mã không đúng hoặc đã hết hạn. Xin mã mới ở quầy.",
+    "CLOSED": "Màn hình đã bị gỡ. Xin mã mới ở quầy.",
+    "NOT_FOUND": "Không tìm thấy màn hình."
+  },
+  "COMMON": {
+    "NOT_FOUND": "Không tìm thấy."
+  },
+  "CONNECTION": {
+    "NOT_FOUND": "Không tìm thấy. Có thể đã được thay thế.",
+    "NOT_YOURS": "Người có vai trò khác mới gửi lại được mục này."
+  },
+  "QR_PAYMENT": {
+    "BAD_SIGNATURE": "Chữ ký của thông báo này không đúng.",
+    "NOT_CONNECTED": "Chưa kết nối nhà cung cấp thanh toán.",
+    "NOT_FOUND": "Không tìm thấy khoản này, hoặc đã có người xử lý.",
+    "NOT_SIMULATED": "Không thể giả lập thanh toán thật.",
+    "NO_ANSWER": "Nhà cung cấp thanh toán không trả lời. Hãy thu bằng cách khác."
+  },
+  "SIGNED_DOCUMENT": {
+    "NO_SIGNATURE": "Tệp này không có chữ ký điện tử."
   }
 }

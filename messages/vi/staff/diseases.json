@@ -1,0 +1,115 @@
+{
+  "title": "Báo bệnh truyền nhiễm",
+  "subtitle": "Báo trạm y tế trong 24 giờ từ lúc phát hiện, kể cả mới nghi ngờ",
+  "views": "Ca bệnh",
+  "tabs": {
+    "open": "Cần làm",
+    "done": "Đã xong",
+    "list": "Bệnh phải báo",
+    "listWaiting": "Bệnh phải báo, chưa duyệt"
+  },
+  "columns": {
+    "patient": "Người bệnh",
+    "disease": "Bệnh",
+    "progress": "Tiến độ",
+    "code": "Mã"
+  },
+  "noneOpen": "Không còn ca nào cần báo.",
+  "noneDone": "Chưa có ca nào.",
+  "left": "Còn {hours} giờ {minutes} phút",
+  "over": "Quá hạn {hours} giờ {minutes} phút",
+  "due": "Trước {time}",
+  "late": "Báo trễ",
+  "step": {
+    "CASE_CODE": "Đã báo trạm, chưa nhập hệ thống",
+    "DONE": "Đã báo đủ",
+    "WITHDRAWN": "Đã rút, đổi chẩn đoán",
+    "CORRECTED": "Đã đính chính"
+  },
+  "see": "Xem",
+  "more": "Thêm thao tác với ca của {name}",
+  "report": {
+    "action": "Báo trạm",
+    "title": "Báo trạm y tế",
+    "call": "Gọi và đọc các thông tin dưới đây.",
+    "noStation": "Chưa có số trạm y tế. Chủ phòng khám thêm ở Thiết lập phòng khám.",
+    "onset": "Ngày khởi phát",
+    "certainty": "Phân loại",
+    "exposure": "Tiếp xúc, đi lại, ca bệnh quanh nhà hoặc ở lớp",
+    "how": "Báo bằng",
+    "to": "Người ở trạm đã nhận",
+    "needOnset": "Chọn ngày khởi phát.",
+    "needCertainty": "Chọn nghi ngờ hoặc xác định.",
+    "needTo": "Ghi tên người ở trạm đã nhận.",
+    "save": "Ghi đã báo",
+    "saved": "Đã ghi việc báo trạm y tế"
+  },
+  "certainty": {
+    "SUSPECTED": "Nghi ngờ",
+    "CONFIRMED": "Xác định"
+  },
+  "how": {
+    "PHONE": "Điện thoại",
+    "IN_PERSON": "Trực tiếp",
+    "ELECTRONIC": "Văn bản điện tử"
+  },
+  "caseCode": {
+    "action": "Ghi đã nhập",
+    "title": "Đã nhập hệ thống giám sát?",
+    "text": "Nhập ca bệnh trên Hệ thống thông tin giám sát trong phòng bệnh trước, rồi ghi mã ca bệnh vào đây.",
+    "code": "Mã ca bệnh trên hệ thống",
+    "short": "Nhập mã ca bệnh.",
+    "saved": "Đã ghi mã ca bệnh",
+    "save": "Ghi lại"
+  },
+  "correct": {
+    "action": "Báo đính chính",
+    "title": "Báo đính chính",
+    "text": "Chẩn đoán đã đổi sau khi báo. Gọi lại trạm y tế, và sửa trên hệ thống giám sát nếu đã nhập.",
+    "what": "Đã báo gì, ai nhận",
+    "save": "Ghi đã báo",
+    "saved": "Đã ghi việc đính chính"
+  },
+  "withdraw": {
+    "action": "Rút ca này",
+    "title": "Rút ca này khỏi danh sách?",
+    "text": "Chỉ rút khi chẩn đoán đã đổi và chưa báo trạm y tế.",
+    "what": "Vì sao không còn phải báo",
+    "saved": "Đã rút ca bệnh"
+  },
+  "facts": {
+    "disease": "Bệnh",
+    "patient": "Người bệnh",
+    "address": "Địa chỉ",
+    "noAddress": "Chưa có, hỏi lễ tân",
+    "phone": "Điện thoại",
+    "work": "Nghề, nơi học",
+    "notWritten": "Chưa ghi",
+    "visit": "Ngày khám",
+    "tests": "Xét nghiệm",
+    "noTests": "Chưa làm",
+    "found": "Phát hiện",
+    "onset": "Khởi phát",
+    "certainty": "Phân loại",
+    "exposure": "Dịch tễ",
+    "reported": "Báo trạm",
+    "reportedLine": "{to} nhận, {by} báo",
+    "system": "Hệ thống",
+    "correction": "Đính chính",
+    "withdrawn": "Đã rút"
+  },
+  "list": {
+    "signed": "{name} ký duyệt lúc {time}.",
+    "waiting": "Danh sách chưa ai duyệt",
+    "waitingText": "Đối chiếu hướng dẫn của Cục Phòng bệnh rồi ký duyệt trước khi dùng. Danh sách chưa ký vẫn nhắc bác sĩ.",
+    "none": "Chưa chọn bệnh nào.",
+    "edit": "Sửa và ký duyệt",
+    "title": "Bệnh phải báo",
+    "search": "Tìm theo mã hoặc tên bệnh",
+    "choose": "Chọn ít nhất một bệnh.",
+    "chosen": "Đã chọn {count} bệnh",
+    "sign": "Ký duyệt",
+    "done": "Đã ký duyệt danh sách",
+    "remove": "Bỏ {name}"
+  }
+}

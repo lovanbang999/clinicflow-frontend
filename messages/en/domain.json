@@ -1,0 +1,269 @@
+{
+  "roles": {
+    "RECEPTIONIST": "Receptionist",
+    "CASHIER": "Cashier",
+    "NURSE": "Nurse",
+    "DOCTOR": "Doctor",
+    "TECHNICIAN": "Technician",
+    "PHARMACIST": "Pharmacist",
+    "CLINICAL_LEAD": "Clinical lead",
+    "OWNER": "Clinic owner"
+  },
+  "gender": {
+    "MALE": "Male",
+    "FEMALE": "Female",
+    "OTHER": "Other"
+  },
+  "age": {
+    "years": "{count, plural, one {# year old} other {# years old}}",
+    "months": "{count, plural, one {# month old} other {# months old}}"
+  },
+  "patient": {
+    "born": "born {date}",
+    "code": "ID {code}"
+  },
+  "allergy": {
+    "notAsked": "Allergies not asked",
+    "none": "No known allergies",
+    "known": "Allergies: {list}"
+  },
+  "channel": {
+    "SMS": "SMS",
+    "ZALO": "Zalo"
+  },
+  "station": {
+    "RECEPTION": "Check-in",
+    "CASHIER": "Cashier",
+    "VITALS": "Vital signs",
+    "DOCTOR": "Consultation",
+    "LAB": "Diagnostic services",
+    "PHARMACY": "Pharmacy"
+  },
+  "visitStep": {
+    "CHECK_IN": "Check-in",
+    "PAYMENT": "Payment",
+    "VITALS": "Vital signs",
+    "CONSULTATION": "Consultation",
+    "DIAGNOSTICS": "Diagnostic services",
+    "CONCLUSION": "Conclusion",
+    "PHARMACY": "Medicines and leaving"
+  },
+  "status": {
+    "booking": {
+      "PENDING": "Awaiting confirmation",
+      "CONFIRMED": "Booked",
+      "CHECKED_IN": "Waiting",
+      "QUEUED": "In the queue",
+      "IN_PROGRESS": "In consultation",
+      "AWAITING_RESULTS": "Awaiting results",
+      "COMPLETED": "Done",
+      "CANCELLED": "Cancelled",
+      "NO_SHOW": "Did not come"
+    },
+    "order": {
+      "PENDING": "Awaiting payment",
+      "PAID": "Ready to start",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Result ready",
+      "CANCELLED": "Withdrawn"
+    },
+    "invoice": {
+      "DRAFT": "Draft",
+      "OPEN": "Open",
+      "ISSUED": "To be paid",
+      "PAID": "Paid",
+      "CANCELLED": "Cancelled",
+      "REFUNDED": "Refunded"
+    },
+    "leave": {
+      "PENDING": "Awaiting approval",
+      "APPROVED": "Approved",
+      "REJECTED": "Not approved",
+      "REFUSED": "Refused",
+      "WITHDRAWN": "Withdrawn"
+    },
+    "visit": {
+      "PAYMENT": "Awaiting payment",
+      "VITALS": "Awaiting vital signs",
+      "WAITING": "Waiting",
+      "IN_CONSULTATION": "In consultation",
+      "DIAGNOSTICS": "In diagnostic services",
+      "CONCLUSION": "Awaiting conclusion",
+      "PHARMACY": "Medicines and leaving",
+      "DONE": "Done",
+      "LEFT": "Left early",
+      "DUE": "Payment due"
+    },
+    "progress": {
+      "UNPAID": "Not paid",
+      "ORDERED": "To do",
+      "IN_PROGRESS": "In progress",
+      "SENT_OUT": "Sent out",
+      "AWAITING_APPROVAL": "To approve",
+      "APPROVED": "Result ready",
+      "SEEN": "Seen by doctor",
+      "NOT_DONE": "Not done"
+    },
+    "appointment": {
+      "BOOKED": "Booked",
+      "ARRIVED": "Arrived",
+      "CANCELLED": "Cancelled",
+      "NO_SHOW": "No show"
+    },
+    "request": {
+      "WAITING": "To confirm",
+      "CONFIRMED": "Confirmed",
+      "REVIEWED": "Reviewed",
+      "CANCELLED": "Cancelled"
+    },
+    "medicine": {
+      "WAITING": "Waiting",
+      "READY": "Ready",
+      "DISPENSED": "Handed out",
+      "ELSEWHERE": "Bought elsewhere"
+    },
+    "taxInvoice": {
+      "WAITING": "To send",
+      "SENT": "Sent",
+      "REPLACED": "Replaced"
+    },
+    "job": {
+      "WAITING": "On its way",
+      "DONE": "Sent",
+      "REFUSED": "Refused"
+    },
+    "shift": {
+      "OPEN": "Open",
+      "CLOSED": "Waiting for handover",
+      "HANDED_OVER": "Handed over"
+    },
+    "batch": {
+      "OK": "Usable",
+      "SOON": "Expires soon",
+      "EXPIRED": "Expired",
+      "HELD": "Recalled"
+    }
+  },
+  "payment": {
+    "CASH": "Cash",
+    "BANK_TRANSFER": "Bank transfer",
+    "CARD": "Card",
+    "INSURANCE": "Insurance"
+  },
+  "wait": {
+    "minutes": "{count} min",
+    "near": "Nearly too long",
+    "late": "Waiting too long"
+  },
+  "reference": {
+    "high": "High",
+    "low": "Low",
+    "normal": "Normal",
+    "range": "Reference {low} - {high}",
+    "atMost": "Reference up to {high}",
+    "atLeast": "Reference from {low}"
+  },
+  "print": {
+    "translation": "Translation for reference",
+    "notOfficial": "The official copy is in Vietnamese. This translation is not signed and does not replace it.",
+    "page": "Print"
+  },
+  "prescription": {
+    "route": {
+      "ORAL": "By mouth",
+      "SUBLINGUAL": "Under the tongue",
+      "TOPICAL": "On the skin",
+      "INHALED": "Inhaled",
+      "EYE_DROPS": "Eye drops",
+      "EAR_DROPS": "Ear drops",
+      "NASAL": "In the nose",
+      "RECTAL": "Rectal",
+      "VAGINAL": "Vaginal",
+      "IM": "Injection into a muscle",
+      "IV": "Injection into a vein",
+      "SC": "Injection under the skin"
+    },
+    "frequency": {
+      "ONCE_DAILY": "Once a day",
+      "TWICE_DAILY": "Twice a day",
+      "THREE_DAILY": "3 times a day",
+      "FOUR_DAILY": "4 times a day",
+      "EVERY_4H": "Every 4 hours",
+      "EVERY_6H": "Every 6 hours",
+      "EVERY_8H": "Every 8 hours",
+      "EVERY_12H": "Every 12 hours",
+      "ONCE_WEEKLY": "Once a week",
+      "AS_NEEDED": "When needed"
+    },
+    "timing": {
+      "MORNING": "In the morning",
+      "NOON": "At noon",
+      "EVENING": "In the evening",
+      "BEDTIME": "At bedtime",
+      "BEFORE_MEAL": "Before meals",
+      "WITH_MEAL": "With meals",
+      "AFTER_MEAL": "After meals"
+    }
+  },
+  "specialty": {
+    "cardiology": "Cardiology",
+    "neurology": "Neurology",
+    "pediatrics": "Pediatrics",
+    "orthopedics": "Orthopedics",
+    "emergency": "Emergency",
+    "dermatology": "Dermatology",
+    "oncology": "Oncology",
+    "psychiatry": "Psychiatry",
+    "dentistry": "Dentistry",
+    "respiratory": "Respiratory",
+    "rehabilitation": "Rehabilitation",
+    "nutrition": "Nutrition",
+    "nha-khoa": "Dentistry",
+    "nhan-khoa": "Ophthalmology",
+    "da-lieu": "Dermatology",
+    "ho-hap": "Respiratory",
+    "phuc-hoi-chuc-nang": "Rehabilitation",
+    "dinh-duong": "Nutrition",
+    "noi-khoa": "Internal Medicine",
+    "ngoai-khoa": "Surgery",
+    "nhi-khoa": "Pediatrics",
+    "tai-mui-hong": "ENT",
+    "san-phu-khoa": "OB/GYN",
+    "chan-doan-hinh-anh": "Radiology",
+    "xet-nghiem": "Laboratory",
+    "chan-thuong-chinh-hinh": "Orthopedics",
+    "co-xuong-khop": "Musculoskeletal",
+    "tham-my": "Aesthetics",
+    "di-ung": "Allergy",
+    "mien-dich-lam-sang": "Clinical immunology",
+    "kham-suc-khoe-tong-quat": "General check-up",
+    "tim-mach": "Cardiology",
+    "noi-tiet": "Endocrinology",
+    "tieu-duong": "Diabetes",
+    "tam-ly-lam-sang": "Clinical psychology",
+    "suc-khoe-tam-than": "Mental health",
+    "than-kinh": "Neurology",
+    "tieu-hoa": "Gastroenterology",
+    "gan-mat": "Hepatology",
+    "cap-cuu": "Emergency",
+    "ung-buou": "Oncology",
+    "tam-than": "Psychiatry"
+  },
+  "queue": {
+    "title": "Now calling",
+    "nowServing": "Now serving",
+    "next": "Up next",
+    "none": "Nobody waiting"
+  },
+  "relation": {
+    "FATHER": "Father",
+    "MOTHER": "Mother",
+    "SPOUSE": "Spouse",
+    "CHILD": "Child",
+    "SIBLING": "Sibling",
+    "GRANDPARENT": "Grandparent",
+    "GUARDIAN": "Guardian",
+    "OTHER": "Other"
+  },
+  "file": "File {number}"
+}

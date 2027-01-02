@@ -9,6 +9,12 @@ export interface Service {
   price: number;
   maxSlotsPerHour: number;
   performerType?: PerformerType;
+  isProcedure?: boolean;
+  /** Uses X-rays. */
+  radiation?: boolean;
+  /** The patient has to agree in writing. */
+  invasive?: boolean;
+  fastingHours?: number;
   categoryId?: string;
   category?: {
     id: string;
@@ -32,18 +38,4 @@ export interface Service {
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface CreateServiceDto {
-  name: string;
-  description?: string;
-  iconUrl?: string;
-  durationMinutes: number;
-  price: number;
-  maxSlotsPerHour: number;
-  categoryId: string;
-}
-
-export interface UpdateServiceDto extends Partial<CreateServiceDto> {
-  isActive?: boolean;
 }
