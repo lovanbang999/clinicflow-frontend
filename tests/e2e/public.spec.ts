@@ -10,7 +10,11 @@ const service = (name: RegExp) => site['/services'].find((each) => name.test(eac
 
 const slot = (time: string, available = true) => ({ time, available });
 
-async function open(page: Page, path: string, slots = [slot('09:00', false), slot('09:30'), slot('10:00')]) {
+async function open(
+  page: Page,
+  path: string,
+  slots = [slot('09:00', false), slot('09:30'), slot('10:00')],
+) {
   await answerWith(page, { '/schedules/available-slots': { availableSlots: slots } });
   await page.goto(path);
 }
@@ -21,7 +25,9 @@ test('a visitor picks a doctor, a day and a time on the first page', async ({ pa
   const bar = page.getByRole('group', { name: 'Đặt lịch khám' });
 
   await bar.getByRole('button', { name: /^Bác sĩ/ }).click();
-  await expect(page.getByRole('button', { name: new RegExp(full.fullName.replace('BS. ', '')) })).toBeDisabled();
+  await expect(
+    page.getByRole('button', { name: new RegExp(full.fullName.replace('BS. ', '')) }),
+  ).toBeDisabled();
   await page.getByRole('button', { name: new RegExp(second.fullName.replace('BS. ', '')) }).click();
 
   const day = second.days.filter(({ isOpen }) => isOpen)[2].date;
@@ -54,7 +60,9 @@ test('the suggested package chooses all of its services at once', async ({ page 
 
 test('the booking bar works with the keyboard alone', async ({ page }) => {
   await open(page, '/vi');
-  const time = page.getByRole('group', { name: 'Đặt lịch khám' }).getByRole('button', { name: /^Giờ/ });
+  const time = page
+    .getByRole('group', { name: 'Đặt lịch khám' })
+    .getByRole('button', { name: /^Giờ/ });
   await expect(time).toContainText('09:30');
   await time.focus();
   await page.keyboard.press('Enter');
@@ -118,11 +126,8 @@ test('an unknown address says so and leads to real pages', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.getByRole('link', { name: home })).toBeVisible();
   }
-  await page
-    .getByRole('main')
-    .getByRole('link', { name: /^Services/ })
-    .click();
-  await expect(page).toHaveURL(/\/en\/services$/);
+  await page.getByRole('main').getByRole('link', { name: 'Book', exact: false }).click();
+  await expect(page).toHaveURL(/\/en\/login/);
 });
 
 test('everyone who practises is named with a licence number', async ({ page }) => {
@@ -130,7 +135,8 @@ test('everyone who practises is named with a licence number', async ({ page }) =
   const people = recorded.en['/public/practitioners'];
   const rows = page.getByRole('table').getByRole('row');
   await expect(rows).toHaveCount(people.length + 1);
-  for (const { licenseNumber } of people) await expect(page.getByRole('table')).toContainText(licenseNumber);
+  for (const { licenseNumber } of people)
+    await expect(page.getByRole('table')).toContainText(licenseNumber);
 });
 
 test('a free time of a doctor opens the booking page with it', async ({ page }) => {
@@ -186,10 +192,14 @@ test('a change of language keeps the theme and logs no error', async ({ page }) 
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.getByRole('button', { name: 'Switch light or dark' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  expect(errors.filter((text) => text.includes('script tag') || text.includes('hydrat'))).toEqual([]);
+  expect(errors.filter((text) => text.includes('script tag') || text.includes('hydrat'))).toEqual(
+    [],
+  );
 });
 
-test('on a phone the menu holds the language, the theme and the way to sign in', async ({ page }) => {
+test('on a phone the menu holds the language, the theme and the way to sign in', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, '/vi');
   const header = page.getByRole('banner');
@@ -199,7 +209,9 @@ test('on a phone the menu holds the language, the theme and the way to sign in',
   const menu = page.getByRole('dialog', { name: 'Menu' });
   await header.getByRole('button', { name: 'Mở menu' }).click();
   await expect(menu.getByRole('link', { name: 'Đăng nhập' })).toHaveAttribute('href', '/vi/login');
-  await expect(menu.getByRole('radiogroup', { name: 'Giao diện' }).getByRole('radio')).toHaveCount(2);
+  await expect(menu.getByRole('radiogroup', { name: 'Giao diện' }).getByRole('radio')).toHaveCount(
+    2,
+  );
   await menu.getByRole('radio', { name: 'Tối' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await menu.getByRole('radio', { name: 'English' }).click();
@@ -208,6 +220,9 @@ test('on a phone the menu holds the language, the theme and the way to sign in',
   await signInAsPatient(page);
   await page.goto('/vi');
   await header.getByRole('button', { name: 'Mở menu' }).click();
-  await expect(menu.getByRole('link', { name: 'Trang của tôi' })).toHaveAttribute('href', '/vi/patient');
+  await expect(menu.getByRole('link', { name: 'Trang của tôi' })).toHaveAttribute(
+    'href',
+    '/vi/patient',
+  );
   await expect(menu.getByRole('link', { name: 'Đăng nhập' })).toHaveCount(0);
 });

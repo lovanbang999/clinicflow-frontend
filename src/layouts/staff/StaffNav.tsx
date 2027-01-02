@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/components/core/Icon';
 import { Link, usePathname } from '@/i18n/navigation';
 import { findStaffPage, menuGroupsFor, staffHome } from '@/lib/auth/staff-pages';
 import { BRAND_NAME } from '@/lib/seo/site';
@@ -38,7 +38,12 @@ export function StaffNav({ user, isCollapsed = false, onNavigate }: StaffNavProp
 
       <nav aria-label={t('menu')} className="flex flex-col gap-4">
         {groups.map(({ group, pages }) => (
-          <div key={group} role="group" aria-label={t(`groups.${group}`)} className="flex flex-col gap-0.5">
+          <div
+            key={group}
+            role="group"
+            aria-label={t(`groups.${group}`)}
+            className="flex flex-col gap-0.5"
+          >
             {groups.length > 1 && !isCollapsed && (
               <p aria-hidden className="px-3 pb-1 text-xs font-semibold text-muted-foreground">
                 {t(`groups.${group}`)}

@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { PhoneIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { Surface } from '@/components/core/Surface';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PatientPage } from '@/features/patient-area/components/PatientPage';
 import { phoneLink } from '@/features/public-site/utils/links';
@@ -138,9 +139,12 @@ export function ChatScreen({ phone, isOn }: ChatScreenProps) {
             }}
           />
         )}
-        <section
+        <Surface
+          as="section"
+          look="large"
+          padding="none"
           aria-label={t('conversation')}
-          className="flex min-h-[calc(100dvh-20rem)] flex-col rounded-3xl bg-card shadow-card md:min-h-[min(680px,calc(100dvh-13rem))]"
+          className="flex min-h-[calc(100dvh-20rem)] flex-col md:min-h-[min(680px,calc(100dvh-13rem))]"
         >
           {!isOn ? (
             <EmptyState
@@ -207,7 +211,7 @@ export function ChatScreen({ phone, isOn }: ChatScreenProps) {
               />
             </>
           )}
-        </section>
+        </Surface>
       </div>
     </PatientPage>
   );

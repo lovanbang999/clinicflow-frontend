@@ -90,5 +90,19 @@
   "print": {
     "official": "Official copy, in Vietnamese",
     "translation": "Translation for reference"
+  },
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
+  "date": {
+    "open": "Open the calendar",
+    "calendar": "Calendar",
+    "today": "Today",
+    "placeholder": "dd/mm/yyyy",
+    "invalid": "Write a real date, like 28/12/2026.",
+    "early": "Choose {day} or later.",
+    "late": "Choose {day} or earlier.",
+    "time": "time"
   }
 }

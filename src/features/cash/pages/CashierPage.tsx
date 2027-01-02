@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { askedPage } from '@/components/clinic/askedPage';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { CountTabs } from '@/components/core/CountTabs';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import { boardsApi } from '@/features/visits/api/boards';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
@@ -57,7 +58,15 @@ function CashierPage({ asked }: { asked: string | null }) {
       cashApi.qrProblems(),
       cashApi.qrOptions(),
     ]);
-    return { visits, current, receipts, invoices, shifts, qrProblems, hasQr: qrOptions.isConnected };
+    return {
+      visits,
+      current,
+      receipts,
+      invoices,
+      shifts,
+      qrProblems,
+      hasQr: qrOptions.isConnected,
+    };
   }, [today, maySeeShifts]);
 
   const {
@@ -105,7 +114,12 @@ function CashierPage({ asked }: { asked: string | null }) {
             name: visit.patientProfile.fullName,
           })}
           action={
-            <Button size="sm" variant="secondary" disabled={isBusy} onClick={() => openVisit('refund', visit.id)}>
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={isBusy}
+              onClick={() => openVisit('refund', visit.id)}
+            >
               {t('refund')}
             </Button>
           }
@@ -123,13 +137,17 @@ function CashierPage({ asked }: { asked: string | null }) {
             { value: 'due', label: t('tabs.due'), count: due.length },
             { value: 'paid', label: t('tabs.paid'), count: receipts.length },
             { value: 'invoices', label: t('tabs.invoices'), count: openBills.length },
-            ...(maySeeShifts ? [{ value: 'shifts' as const, label: t('tabs.shifts'), count: shifts.length }] : []),
+            ...(maySeeShifts
+              ? [{ value: 'shifts' as const, label: t('tabs.shifts'), count: shifts.length }]
+              : []),
           ]}
         >
           {tab === 'invoices' && (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-muted-foreground">
-                {openBills.length ? t('invoice.left', { count: openBills.length }) : t('invoice.allDone')}
+                {openBills.length
+                  ? t('invoice.left', { count: openBills.length })
+                  : t('invoice.allDone')}
               </p>
               {openAmount > 0 && (
                 <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'daily' })}>
@@ -150,8 +168,12 @@ function CashierPage({ asked }: { asked: string | null }) {
                   isBusy={isBusy}
                   onPay={(id) => openVisit('pay', id)}
                   onPrintReceipt={print}
-                  onMakeInvoice={(name, receiptIds) => setDialog({ kind: 'invoice', name, receiptIds })}
-                  onAdjustInvoice={(refund, invoice) => setDialog({ kind: 'adjust', refund, invoice })}
+                  onMakeInvoice={(name, receiptIds) =>
+                    setDialog({ kind: 'invoice', name, receiptIds })
+                  }
+                  onAdjustInvoice={(refund, invoice) =>
+                    setDialog({ kind: 'adjust', refund, invoice })
+                  }
                   onViewShift={(shift) => setDialog({ kind: 'slip', shift })}
                 />
               )}
@@ -202,7 +224,11 @@ function CashierPage({ asked }: { asked: string | null }) {
           onPaid={(receiptId, wantsInvoice) => {
             setDialog(
               receiptId && wantsInvoice
-                ? { kind: 'invoice', name: dialog.visit.patientProfile.fullName, receiptIds: [receiptId] }
+                ? {
+                    kind: 'invoice',
+                    name: dialog.visit.patientProfile.fullName,
+                    receiptIds: [receiptId],
+                  }
                 : null,
             );
             if (receiptId) void printReceipt(receiptId).then(reload);
@@ -256,7 +282,12 @@ function CashierPage({ asked }: { asked: string | null }) {
         />
       )}
       {dialog?.kind === 'adjust' && (
-        <AdjustDialog refund={dialog.refund} invoice={dialog.invoice} onClose={closeDialog} onDone={reload} />
+        <AdjustDialog
+          refund={dialog.refund}
+          invoice={dialog.invoice}
+          onClose={closeDialog}
+          onDone={reload}
+        />
       )}
     </StaffPage>
   );

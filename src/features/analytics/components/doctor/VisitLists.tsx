@@ -1,10 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { TextLink } from '@/components/core/TextLink';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
 import { visitStep } from '@/features/visits/utils/visit-step';
 import { useFormat } from '@/hooks/useFormat';
-import { Link } from '@/i18n/navigation';
 import { analyticsApi, type RecentVisit } from '../../api/analytics';
 import { ReportCard } from './ReportCard';
 
@@ -24,9 +24,9 @@ function Row({ name, detail, lead, visitId, badge }: RowProps) {
       {lead && <span className="w-12 shrink-0 text-muted-foreground tabular-nums">{lead}</span>}
       <div className="min-w-0 flex-1">
         {visitId ? (
-          <Link href={`/staff/record/${visitId}`} className="focus-ring rounded font-semibold hover:underline">
+          <TextLink href={`/staff/record/${visitId}`} tone="plain">
             {name}
-          </Link>
+          </TextLink>
         ) : (
           <p className="font-semibold">{name}</p>
         )}
@@ -55,7 +55,13 @@ export function TodayCard() {
               detail={booking?.serviceName}
               lead={time}
               visitId={visit ? id : undefined}
-              badge={visit ? <VisitPlace visit={visit} /> : booking && <StatusBadge kind="booking" status={booking.status} />}
+              badge={
+                visit ? (
+                  <VisitPlace visit={visit} />
+                ) : (
+                  booking && <StatusBadge kind="booking" status={booking.status} />
+                )
+              }
             />
           ))}
         </ul>
@@ -75,7 +81,9 @@ export function RecentVisitsCard() {
             <Row
               key={visit.id}
               name={visit.patientProfile.fullName}
-              detail={[format.date(visit.visitDate), visit.medicalRecord?.diagnosisName].filter(Boolean).join(', ')}
+              detail={[format.date(visit.visitDate), visit.medicalRecord?.diagnosisName]
+                .filter(Boolean)
+                .join(', ')}
               visitId={visit.id}
               badge={<VisitPlace visit={visit} />}
             />

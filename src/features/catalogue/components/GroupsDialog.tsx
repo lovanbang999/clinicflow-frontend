@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Button } from '@/components/ui/button';
+import { SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Button } from '@/components/core/Button';
 import { categoriesApi } from '@/features/services/api/categories';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
@@ -20,7 +20,11 @@ export function GroupsDialog({ onClose, onDone }: { onClose: () => void; onDone:
   const t = useTranslations('catalog.groups');
   const { run, isBusy } = useAction();
   const texts = useCatalogueTexts('category');
-  const { data: groups } = useApiData(async () => (await categoriesApi.getAll({ limit: 100 })).items, [], []);
+  const { data: groups } = useApiData(
+    async () => (await categoriesApi.getAll({ limit: 100 })).items,
+    [],
+    [],
+  );
   const [id, setId] = useState(NEW_GROUP);
   const [name, setName] = useState('');
   const isNew = id === NEW_GROUP;
@@ -54,7 +58,9 @@ export function GroupsDialog({ onClose, onDone }: { onClose: () => void; onDone:
             type="button"
             variant="outline"
             disabled={isBusy}
-            onClick={() => run(() => categoriesApi.delete(id), { done: t('removed'), then: onDone })}
+            onClick={() =>
+              run(() => categoriesApi.delete(id), { done: t('removed'), then: onDone })
+            }
           >
             {t('remove')}
           </Button>

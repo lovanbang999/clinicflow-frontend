@@ -11,11 +11,13 @@ import {
   PillIcon,
   type Icon as Glyph,
 } from '@phosphor-icons/react';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Avatar } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { TextLink } from '@/components/core/TextLink';
+import { Surface } from '@/components/core/Surface';
+import { Panel } from '@/components/core/Panel';
+import { Avatar } from '@/components/core/Avatar';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PhoneDialog } from '@/features/auth/components/PhoneDialog';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
@@ -61,7 +63,11 @@ function Home({ home }: { home: HomeData }) {
         <Section title={t('here')}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
             {here.map((visit) => (
-              <Link key={visit.id} href={`/patient/visits/${visit.id}`} className="focus-ring rounded-2xl">
+              <Link
+                key={visit.id}
+                href={`/patient/visits/${visit.id}`}
+                className="focus-ring rounded-2xl"
+              >
                 <VisitTicket visit={visit} />
               </Link>
             ))}
@@ -72,7 +78,10 @@ function Home({ home }: { home: HomeData }) {
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-9 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-9">
           <Attention home={home} />
-          <Section title={t('upcoming')} link={{ href: '/patient/bookings', label: t('allBookings') }}>
+          <Section
+            title={t('upcoming')}
+            link={{ href: '/patient/bookings', label: t('allBookings') }}
+          >
             {upcoming.length ? (
               <Rows>
                 {upcoming.map((appointment) => (
@@ -80,18 +89,25 @@ function Home({ home }: { home: HomeData }) {
                     key={appointment.id}
                     href={`/patient/bookings/${appointment.id}`}
                     date={appointment.bookingDate}
-                    title={[appointment.startTime, format.longDate(appointment.bookingDate)].filter(Boolean).join(', ')}
+                    title={[appointment.startTime, format.longDate(appointment.bookingDate)]
+                      .filter(Boolean)
+                      .join(', ')}
                     detail={`${appointment.patientName}, ${doctorName(appointment.doctor.fullName)}`}
                     end={<AppointmentTag appointment={appointment} />}
                   />
                 ))}
               </Rows>
             ) : (
-              <p className="rounded-2xl bg-card p-5 text-muted-foreground shadow-card">{t('noUpcoming')}</p>
+              <Surface as="p" className="text-muted-foreground">
+                {t('noUpcoming')}
+              </Surface>
             )}
           </Section>
           {(recent.length > 0 || !here.length) && (
-            <Section title={t('recent')} link={{ href: '/patient/records', label: t('allRecords') }}>
+            <Section
+              title={t('recent')}
+              link={{ href: '/patient/records', label: t('allRecords') }}
+            >
               {recent.length ? (
                 <Rows>
                   {recent.map((visit) => (
@@ -105,17 +121,25 @@ function Home({ home }: { home: HomeData }) {
                   ))}
                 </Rows>
               ) : (
-                <p className="rounded-2xl bg-card p-5 text-muted-foreground shadow-card">{t('noRecent')}</p>
+                <Surface as="p" className="text-muted-foreground">
+                  {t('noRecent')}
+                </Surface>
               )}
             </Section>
           )}
         </div>
 
         <aside className="grid grid-cols-[minmax(0,1fr)] gap-5">
-          <Panel title={t('medicines')} actions={<PanelLink href="/patient/meds" label={t('detail')} />}>
+          <Panel
+            title={t('medicines')}
+            actions={<PanelLink href="/patient/meds" label={t('detail')} />}
+          >
             <MedicinesToday courses={medicines} />
           </Panel>
-          <Panel title={t('family')} actions={<PanelLink href="/patient/account" label={t('manage')} />}>
+          <Panel
+            title={t('family')}
+            actions={<PanelLink href="/patient/account" label={t('manage')} />}
+          >
             {relatives.length ? (
               <ul className="grid gap-3.5">
                 {relatives.map((person) => (
@@ -149,9 +173,9 @@ function Home({ home }: { home: HomeData }) {
 }
 
 const PanelLink = ({ href, label }: { href: string; label: string }) => (
-  <Link href={href} className="focus-ring rounded-md py-1 font-medium text-primary hover:underline">
+  <TextLink href={href} className="py-1">
     {label}
-  </Link>
+  </TextLink>
 );
 
 function Hero({ home: { people, upcoming } }: { home: HomeData }) {
@@ -176,10 +200,10 @@ function Hero({ home: { people, upcoming } }: { home: HomeData }) {
             : t('nothing')}
         </p>
         <div className="mt-3 flex flex-wrap gap-2.5">
-          <Button asChild size="lg" className="bg-on-deep text-deep hover:bg-on-deep/90">
+          <Button variant="on-deep" asChild size="lg">
             <Link href="/patient/book">{t('book')}</Link>
           </Button>
-          <Button asChild size="lg" className="bg-on-deep/15 text-on-deep hover:bg-on-deep/25">
+          <Button variant="on-deep-quiet" asChild size="lg">
             <Link href="/patient/services">{t('services')}</Link>
           </Button>
         </div>
@@ -251,7 +275,9 @@ function Attention({ home }: { home: HomeData }) {
       .map(({ visitId, followUpDate, patientName, doctor }) => ({
         key: `again-${visitId}`,
         icon: CalendarCheckIcon,
-        title: t(daysTo(followUpDate) < 0 ? 'followUpLate' : 'followUp', { date: format.dayMonth(followUpDate) }),
+        title: t(daysTo(followUpDate) < 0 ? 'followUpLate' : 'followUp', {
+          date: format.dayMonth(followUpDate),
+        }),
         detail: `${patientName}, ${doctorName(doctor.fullName)}`,
         action: t('book'),
         href: `/patient/book?followUp=${visitId}`,
@@ -298,7 +324,7 @@ function ClinicInfo() {
   const { name, address, phone } = useClinicProfile();
   return (
     <Section title={name || t('title')}>
-      <dl className="grid gap-x-10 gap-y-4 rounded-2xl bg-card p-5 shadow-card sm:grid-cols-3">
+      <Surface as="dl" className="grid gap-x-10 gap-y-4 sm:grid-cols-3">
         {address && (
           <div>
             <dt className="text-sm text-muted-foreground">{t('address')}</dt>
@@ -309,9 +335,9 @@ function ClinicInfo() {
           <div>
             <dt className="text-sm text-muted-foreground">{t('phone')}</dt>
             <dd>
-              <a href={`tel:${phone.replace(/\s/g, '')}`} className="font-semibold text-primary hover:underline">
+              <TextLink href={`tel:${phone.replace(/\s/g, '')}`} className="font-semibold">
                 {phone}
-              </a>
+              </TextLink>
             </dd>
           </div>
         )}
@@ -319,7 +345,7 @@ function ClinicInfo() {
           <dt className="text-sm text-muted-foreground">{t('emergency')}</dt>
           <dd>{t('emergencyText')}</dd>
         </div>
-      </dl>
+      </Surface>
     </Section>
   );
 }

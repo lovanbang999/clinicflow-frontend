@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ChoiceField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { ChoiceField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { MoneyRow } from '@/components/clinic/MoneyRow';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
@@ -54,7 +54,10 @@ export function RefundDialog({ visit, hasShift, onClose, onDone }: RefundDialogP
               note: form.note.trim(),
               idempotencyKey,
             }),
-          { done: t('done', { amount: format.money(amount) }), then: ({ receiptId }) => onDone(receiptId) },
+          {
+            done: t('done', { amount: format.money(amount) }),
+            then: ({ receiptId }) => onDone(receiptId),
+          },
         )
       }
     >
@@ -69,7 +72,12 @@ export function RefundDialog({ visit, hasShift, onClose, onDone }: RefundDialogP
         onValueChange={(method) => set({ method })}
         options={METHODS.map((value) => ({ value, label: tMethod(value) }))}
       />
-      <TextField label={t('reason')} value={form.note} onValueChange={(note) => set({ note })} maxLength={500} />
+      <TextField
+        label={t('reason')}
+        value={form.note}
+        onValueChange={(note) => set({ note })}
+        maxLength={500}
+      />
       <p className="text-sm text-muted-foreground">{t('invoiced')}</p>
     </FormDialog>
   );

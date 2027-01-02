@@ -1,9 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { DateField, SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
 import { useDoctorName } from '@/hooks/useDoctorName';
@@ -58,7 +58,8 @@ export function LeaveForm({ mayChoose, ownId, doctors, onClose, onDone }: LeaveF
       submitLabel={mayChoose ? t('add') : t('form.send')}
       isBusy={isBusy}
       blocked={
-        (!isPeriod && t('form.days')) || (form.reason.trim().length < 3 && tCare('tooShort', { min: 3 }))
+        (!isPeriod && t('form.days')) ||
+        (form.reason.trim().length < 3 && tCare('tooShort', { min: 3 }))
       }
       onSubmit={() =>
         run(() => leavesApi.ask({ ...period, reason: form.reason.trim() }), {
@@ -82,20 +83,27 @@ export function LeaveForm({ mayChoose, ownId, doctors, onClose, onDone }: LeaveF
         />
       )}
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField
+        <DateField
           label={t('form.from')}
-          type="date"
           min={today}
           value={form.from}
           onValueChange={(from) => set({ from, to: form.to < from ? from : form.to })}
         />
-        <TextField label={t('form.to')} type="date" min={form.from} value={form.to} onValueChange={(to) => set({ to })} />
+        <DateField
+          label={t('form.to')}
+          min={form.from}
+          value={form.to}
+          onValueChange={(to) => set({ to })}
+        />
       </div>
       <SelectField
         label={t('form.part')}
         value={form.part}
         onValueChange={(part) => set({ part })}
-        options={([ALL_DAY, 'MORNING', 'AFTERNOON'] as const).map((value) => ({ value, label: t(`part.${value}`) }))}
+        options={([ALL_DAY, 'MORNING', 'AFTERNOON'] as const).map((value) => ({
+          value,
+          label: t(`part.${value}`),
+        }))}
       />
       <TextField
         label={t('form.reason')}

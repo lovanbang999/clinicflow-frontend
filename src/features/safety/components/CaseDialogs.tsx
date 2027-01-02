@@ -2,15 +2,10 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { Facts } from '@/components/clinic/Facts';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { TextField } from '@/components/core/fields';
+import { Facts } from '@/components/core/Facts';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useAction } from '@/hooks/useAction';
 import { useFormat } from '@/hooks/useFormat';
 import { safetyApi, type DiseaseReport } from '../api/safety';
@@ -57,8 +52,13 @@ export function CaseTextDialog({
       submitLabel={step === 'withdraw' ? t('withdraw.action') : t(`${step}.save`)}
       isDestructive={step === 'withdraw'}
       isBusy={isBusy}
-      blocked={text.trim().length < min && (step === 'caseCode' ? t('caseCode.short') : tCare('tooShort', { min }))}
-      onSubmit={() => run(() => save(report.id, text.trim()), { done: t(`${step}.saved`), then: onDone })}
+      blocked={
+        text.trim().length < min &&
+        (step === 'caseCode' ? t('caseCode.short') : tCare('tooShort', { min }))
+      }
+      onSubmit={() =>
+        run(() => save(report.id, text.trim()), { done: t(`${step}.saved`), then: onDone })
+      }
     >
       <TextField
         label={step === 'caseCode' ? t('caseCode.code') : t(`${step}.what`)}
@@ -99,7 +99,10 @@ export function SeeCaseDialog({ report, onClose }: { report: DiseaseReport; onCl
                   <p className="text-sm text-muted-foreground">
                     {[
                       report.reportedHow && t(`how.${report.reportedHow}`),
-                      t('facts.reportedLine', { to: report.receivedBy ?? '', by: report.reportedBy ?? '' }),
+                      t('facts.reportedLine', {
+                        to: report.receivedBy ?? '',
+                        by: report.reportedBy ?? '',
+                      }),
                     ]
                       .filter(Boolean)
                       .join(', ')}
@@ -112,7 +115,9 @@ export function SeeCaseDialog({ report, onClose }: { report: DiseaseReport; onCl
               report.caseCode && (
                 <>
                   <p>{report.caseCode}</p>
-                  <p className="text-sm text-muted-foreground">{signed(report.caseCodeAt, report.caseCodeBy)}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {signed(report.caseCodeAt, report.caseCodeBy)}
+                  </p>
                 </>
               ),
             ],
@@ -121,7 +126,9 @@ export function SeeCaseDialog({ report, onClose }: { report: DiseaseReport; onCl
               report.correction && (
                 <>
                   <p>{report.correction}</p>
-                  <p className="text-sm text-muted-foreground">{signed(report.correctedAt, report.correctedBy)}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {signed(report.correctedAt, report.correctedBy)}
+                  </p>
                 </>
               ),
             ],
@@ -130,7 +137,9 @@ export function SeeCaseDialog({ report, onClose }: { report: DiseaseReport; onCl
               report.withdrawnReason && (
                 <>
                   <p>{report.withdrawnReason}</p>
-                  <p className="text-sm text-muted-foreground">{signed(report.withdrawnAt, report.withdrawnBy)}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {signed(report.withdrawnAt, report.withdrawnBy)}
+                  </p>
                 </>
               ),
             ],

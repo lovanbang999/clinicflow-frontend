@@ -1,16 +1,19 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ListTable } from '@/components/clinic/ListTable';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { DataState } from '@/components/ui/data-state';
+import { ListTable } from '@/components/core/ListTable';
+import { Panel } from '@/components/core/Panel';
+import { Badge } from '@/components/core/Badge';
+import { DataState } from '@/components/core/DataState';
 import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
 import { connectionsApi, type ConnectionMode } from '../api/connections';
 import { JobStatus, RetryButton } from './JobState';
 
-const TONES = { NONE: 'secondary', SIMULATED: 'warn', REAL: 'done' } as const satisfies Record<ConnectionMode, string>;
+const TONES = { NONE: 'secondary', SIMULATED: 'warn', REAL: 'done' } as const satisfies Record<
+  ConnectionMode,
+  string
+>;
 
 /** What the clinic is connected to, and what did not arrive there. */
 export function ConnectionsOverview() {
@@ -34,7 +37,9 @@ export function ConnectionsOverview() {
                   cell: ({ name }) => (
                     <>
                       <span className="font-semibold">{t(`names.${name}`)}</span>
-                      <span className="block text-sm text-muted-foreground">{t(`texts.${name}`)}</span>
+                      <span className="block text-sm text-muted-foreground">
+                        {t(`texts.${name}`)}
+                      </span>
                     </>
                   ),
                 },
@@ -50,7 +55,9 @@ export function ConnectionsOverview() {
                     <>
                       {t('waiting', { count: waiting })}
                       {refused > 0 && (
-                        <span className="block font-semibold text-destructive">{t('refused', { count: refused })}</span>
+                        <span className="block font-semibold text-destructive">
+                          {t('refused', { count: refused })}
+                        </span>
                       )}
                     </>
                   ),
@@ -101,7 +108,9 @@ export function ConnectionsOverview() {
                     header: t('columns.actions'),
                     align: 'right',
                     isAction: true,
-                    cell: (job) => <RetryButton job={job} label={job.label} onDone={board.reload} />,
+                    cell: (job) => (
+                      <RetryButton job={job} label={job.label} onDone={board.reload} />
+                    ),
                   },
                 ]}
               />

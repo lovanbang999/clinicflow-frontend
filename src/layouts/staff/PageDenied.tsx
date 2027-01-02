@@ -3,7 +3,8 @@
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { LockKeyIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
+import { Surface } from '@/components/core/Surface';
+import { Button } from '@/components/core/Button';
 import { accessApi } from '@/features/access/api/access';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { Link } from '@/i18n/navigation';
@@ -22,7 +23,7 @@ export function PageDenied({ user, path }: { user: User; path: string }) {
 
   return (
     <div className="flex min-h-full items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl bg-card p-8 shadow-card">
+      <Surface padding="none" className="w-full max-w-md p-8">
         <LockKeyIcon size={32} className="text-muted-foreground" />
         <h1 className="mt-4 text-xl font-bold text-foreground">{t('denied.title')}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-ink">
@@ -40,7 +41,7 @@ export function PageDenied({ user, path }: { user: User; path: string }) {
             {t('logout')}
           </Button>
         </div>
-      </div>
+      </Surface>
     </div>
   );
 }

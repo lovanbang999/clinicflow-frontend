@@ -3,16 +3,16 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlusIcon, ReceiptIcon } from '@phosphor-icons/react';
-import { Facts } from '@/components/clinic/Facts';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ChoiceField, SelectField, TextField } from '@/components/clinic/fields';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Avatar } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
-import { Switch } from '@/components/ui/switch';
+import { Facts } from '@/components/core/Facts';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ChoiceField, SelectField, TextField } from '@/components/core/fields';
+import { Panel } from '@/components/core/Panel';
+import { Avatar } from '@/components/core/Avatar';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
+import { Switch } from '@/components/core/Switch';
 import { PhoneDialog } from '@/features/auth/components/PhoneDialog';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
@@ -22,7 +22,12 @@ import { Link } from '@/i18n/navigation';
 import { STAFF_ROLES, type StaffRole } from '@/lib/auth/permissions';
 import { MESSAGE_CHANNELS } from '@/types';
 import { meApi } from '../api/me';
-import { DATA_REQUESTS, type DataRequestKind, type FamilyMember, type MyAccount } from '../api/types';
+import {
+  DATA_REQUESTS,
+  type DataRequestKind,
+  type FamilyMember,
+  type MyAccount,
+} from '../api/types';
 import { PersonDialog } from '../components/Family';
 import { PatientPage } from '../components/PatientPage';
 import { Row, Rows } from '../components/Rows';
@@ -64,7 +69,12 @@ function Account({
       <aside className="grid grid-cols-[minmax(0,1fr)] gap-5">
         <Health account={account} />
         <Rows>
-          <Row icon={ReceiptIcon} href="/patient/invoices" title={t('invoices')} detail={t('invoicesText')} />
+          <Row
+            icon={ReceiptIcon}
+            href="/patient/invoices"
+            title={t('invoices')}
+            detail={t('invoicesText')}
+          />
         </Rows>
         <OpenedBy account={account} />
       </aside>
@@ -78,7 +88,9 @@ function Details({ account, onChanged }: { account: MyAccount; onChanged: () => 
   const format = useFormat();
   const [isChanging, setIsChanging] = useState(false);
   const { loginPhone, phone, nationalId, dateOfBirth, gender } = account;
-  const emergency = [account.emergencyContactName, account.emergencyContactPhone].filter(Boolean).join(', ');
+  const emergency = [account.emergencyContactName, account.emergencyContactPhone]
+    .filter(Boolean)
+    .join(', ');
   return (
     <Panel
       title={t('details')}
@@ -140,7 +152,13 @@ function Family({ people, onChanged }: { people: FamilyMember[]; onChanged: () =
                 <p className="text-sm text-muted-foreground">{line(person)}</p>
               </div>
               <Badge
-                variant={person.status === 'VERIFIED' ? 'done' : person.status === 'WAITING' ? 'warn' : 'secondary'}
+                variant={
+                  person.status === 'VERIFIED'
+                    ? 'done'
+                    : person.status === 'WAITING'
+                      ? 'warn'
+                      : 'secondary'
+                }
               >
                 {t(`status.${person.status}`)}
               </Badge>
@@ -190,7 +208,14 @@ function Privacy({ account, onChanged }: { account: MyAccount; onChanged: () => 
   const { run, isBusy } = useAction();
   const [isAsking, setIsAsking] = useState(false);
   const tChannel = useTranslations('domain.channel');
-  const { allowsReminders, messageChannel, allowsStatistics, remindersSince, statisticsSince, requests } = account;
+  const {
+    allowsReminders,
+    messageChannel,
+    allowsStatistics,
+    remindersSince,
+    statisticsSince,
+    requests,
+  } = account;
   const decided = { allowsReminders, messageChannel, allowsStatistics };
   const consents = [
     { name: 'allowsReminders', isOn: allowsReminders, since: remindersSince },
@@ -206,7 +231,8 @@ function Privacy({ account, onChanged }: { account: MyAccount; onChanged: () => 
                 <span className="block font-semibold">{t(`${name}.title`)}</span>
                 <span className="block text-sm text-muted-foreground">
                   {t(`${name}.text`)}
-                  {since && ` ${t(isOn ? 'agreedOn' : 'withdrawnOn', { date: format.date(since) })}`}
+                  {since &&
+                    ` ${t(isOn ? 'agreedOn' : 'withdrawnOn', { date: format.date(since) })}`}
                 </span>
               </span>
               <Switch
@@ -258,8 +284,12 @@ function Privacy({ account, onChanged }: { account: MyAccount; onChanged: () => 
                 </p>
                 {result && <p className="mt-1 text-sm">{t('answer', { text: result })}</p>}
               </div>
-              <Badge variant={status === 'DONE' ? 'done' : status === 'OPEN' ? 'warn' : 'secondary'}>
-                {status === 'OPEN' ? t('due', { date: format.date(dueOn) }) : t(status === 'DONE' ? 'done' : 'refused')}
+              <Badge
+                variant={status === 'DONE' ? 'done' : status === 'OPEN' ? 'warn' : 'secondary'}
+              >
+                {status === 'OPEN'
+                  ? t('due', { date: format.date(dueOn) })
+                  : t(status === 'DONE' ? 'done' : 'refused')}
               </Badge>
             </li>
           ))}
@@ -301,8 +331,16 @@ function RequestDialog({ onClose, onAsked }: { onClose: () => void; onAsked: () 
         onValueChange={setKind}
         options={DATA_REQUESTS.map((value) => ({ value, label: t(`short.${value}`) }))}
       />
-      <p className="rounded-xl bg-muted px-3.5 py-2.5 text-sm text-muted-ink">{t(`about.${kind}`)}</p>
-      <TextField label={t('detail')} rows={3} value={detail} onValueChange={setDetail} maxLength={500} />
+      <p className="rounded-xl bg-muted px-3.5 py-2.5 text-sm text-muted-ink">
+        {t(`about.${kind}`)}
+      </p>
+      <TextField
+        label={t('detail')}
+        rows={3}
+        value={detail}
+        onValueChange={setDetail}
+        maxLength={500}
+      />
     </FormDialog>
   );
 }
@@ -318,7 +356,8 @@ function Health({ account }: { account: MyAccount }) {
             [t('blood'), bloodType],
             [
               t('allergies'),
-              allergyList.map(({ substance }) => substance).join(', ') || (allergyStatus === 'NONE' && t('noAllergy')),
+              allergyList.map(({ substance }) => substance).join(', ') ||
+                (allergyStatus === 'NONE' && t('noAllergy')),
             ],
             [t('conditions'), chronicConditions],
             [t('family'), familyHistory],
@@ -337,7 +376,13 @@ function Health({ account }: { account: MyAccount }) {
   );
 }
 
-const ACTIONS = ['RECORD_VIEW', 'RECORD_EDIT', 'RECORD_PRINT', 'RECORD_EXPORT', 'EMERGENCY_OPEN'] as const;
+const ACTIONS = [
+  'RECORD_VIEW',
+  'RECORD_EDIT',
+  'RECORD_PRINT',
+  'RECORD_EXPORT',
+  'EMERGENCY_OPEN',
+] as const;
 type Action = (typeof ACTIONS)[number];
 const isAction = (action: string): action is Action => ACTIONS.some((known) => known === action);
 const isRole = (role: string): role is StaffRole => STAFF_ROLES.some((known) => known === role);
@@ -356,7 +401,9 @@ function OpenedBy({ account }: { account: MyAccount }) {
         <ul className="divide-y divide-border">
           {rows.slice(0, isAll ? undefined : SHOWN).map(({ id, action, createdAt, by, roles }) => (
             <li key={id} className="py-2.5">
-              <p className="font-medium">{(roles.includes('DOCTOR') ? doctorName(by) : by) || t('somebody')}</p>
+              <p className="font-medium">
+                {(roles.includes('DOCTOR') ? doctorName(by) : by) || t('somebody')}
+              </p>
               <p className="text-sm text-muted-foreground">
                 {[
                   ...roles.filter(isRole).map((role) => tRole(role)),

@@ -10,8 +10,8 @@ import {
   FileTextIcon,
   XCircleIcon,
 } from '@phosphor-icons/react';
-import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
+import { Surface } from '@/components/core/Surface';
+import { Badge } from '@/components/core/Badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent } from '@/components/ui/sheet';
 import {
@@ -34,7 +34,11 @@ interface DoctorPatientDrawerProps {
 
 /** A record of before the visits has no visit and was finished with its booking. */
 const endOf = ({ visit }: VisitHistoryItem) =>
-  visit?.status === 'LEFT_EARLY' ? 'leftEarly' : visit?.status === 'OPEN' ? 'inProgress' : 'completed';
+  visit?.status === 'LEFT_EARLY'
+    ? 'leftEarly'
+    : visit?.status === 'OPEN'
+      ? 'inProgress'
+      : 'completed';
 
 export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatientDrawerProps) {
   const formats = useFormat();
@@ -105,7 +109,9 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                     <div className="h-12 w-12 rounded-full border-4 border-primary/25" />
                     <CircleNotchIcon className="absolute inset-0 h-12 w-12 animate-spin text-primary" />
                   </div>
-                  <p className="animate-pulse text-xs font-medium text-muted-foreground">{tEmr('visit.loading')}</p>
+                  <p className="animate-pulse text-xs font-medium text-muted-foreground">
+                    {tEmr('visit.loading')}
+                  </p>
                 </div>
               ) : error ? (
                 <div className="rounded-3xl border border-destructive/25 bg-destructive-soft p-8 text-center animate-in zoom-in duration-500">
@@ -124,7 +130,8 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                           {tEmr('history.timeline.historyListTitle')}
                         </h3>
                         <p className="text-xs font-medium text-muted-foreground opacity-60">
-                          {historyData.visits?.length || 0} {tEmr('history.timeline.visitCountPostFix')}
+                          {historyData.visits?.length || 0}{' '}
+                          {tEmr('history.timeline.visitCountPostFix')}
                         </p>
                       </div>
                     </div>
@@ -133,7 +140,9 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                   {!historyData.visits || historyData.visits.length === 0 ? (
                     <div className="space-y-4 rounded-3xl border-2 border-dashed border-border bg-surface/50 py-20 text-center">
                       <ClipboardTextIcon className="mx-auto h-10 w-10 text-muted-foreground" />
-                      <p className="text-xs font-medium text-muted-foreground">{t('drawer.noHistory')}</p>
+                      <p className="text-xs font-medium text-muted-foreground">
+                        {t('drawer.noHistory')}
+                      </p>
                     </div>
                   ) : (
                     <div className="space-y-4">
@@ -141,9 +150,10 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                         const isExpanded = expandedVisitId === visit.id;
                         const isCancelled = visit.booking?.status === 'CANCELLED';
                         return (
-                          <Card
+                          <Surface
+                            padding="none"
                             key={visit.id}
-                            className={`group relative flex flex-col gap-0 overflow-hidden rounded-2xl border py-0 shadow-none transition-all duration-500 ${
+                            className={`group relative flex flex-col overflow-hidden border shadow-none transition-all duration-500 ${
                               isExpanded
                                 ? 'scale-[1.01] border-primary/25 bg-card shadow-float ring-1 ring-primary/25'
                                 : 'border-border bg-surface/50 hover:border-border hover:bg-card hover:shadow-xl'
@@ -181,7 +191,10 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
                                     </span>
                                     <span className="text-muted-foreground">/</span>
                                     <span className="truncate">
-                                      {doctorName(visit.visit?.doctor.fullName ?? visit.booking?.doctor?.fullName)}
+                                      {doctorName(
+                                        visit.visit?.doctor.fullName ??
+                                          visit.booking?.doctor?.fullName,
+                                      )}
                                     </span>
                                   </div>
                                 </div>
@@ -189,11 +202,11 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
 
                               <div className="flex shrink-0 items-center gap-4">
                                 {isCancelled ? (
-                                  <Badge className="rounded-lg border-none bg-destructive-soft px-2.5 py-1 text-xs font-medium text-destructive">
+                                  <Badge variant="destructive">
                                     {tEmr('history.timeline.cancelled')}
                                   </Badge>
                                 ) : (
-                                  <Badge className="rounded-lg border-none bg-done-soft px-2.5 py-1 text-xs font-medium text-done">
+                                  <Badge variant="done">
                                     {tEmr(`history.timeline.${endOf(visit)}`)}
                                   </Badge>
                                 )}
@@ -211,14 +224,16 @@ export function DoctorPatientDrawer({ patient, open, onOpenChange }: DoctorPatie
 
                             <div
                               className={`grid transition-all duration-500 ease-in-out ${
-                                isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] overflow-hidden opacity-0'
+                                isExpanded
+                                  ? 'grid-rows-[1fr] opacity-100'
+                                  : 'grid-rows-[0fr] overflow-hidden opacity-0'
                               }`}
                             >
                               <div className="overflow-hidden">
                                 <VisitHistoryTimeline visit={visit} />
                               </div>
                             </div>
-                          </Card>
+                          </Surface>
                         );
                       })}
                     </div>

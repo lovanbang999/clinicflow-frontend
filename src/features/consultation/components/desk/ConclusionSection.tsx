@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
+import { CheckField, DateField, SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
 import {
   TRANSFER_REASONS,
   TRANSPORTS,
@@ -26,7 +26,11 @@ interface ConclusionSectionProps {
   onTransfer: () => void;
 }
 
-export function ConclusionSection({ draft: { form, set }, canEdit, onTransfer }: ConclusionSectionProps) {
+export function ConclusionSection({
+  draft: { form, set },
+  canEdit,
+  onTransfer,
+}: ConclusionSectionProps) {
   const t = useTranslations('consult');
   const today = getClinicDateString();
   const followUp = form.followUpDate?.slice(0, 10) ?? '';
@@ -71,18 +75,24 @@ export function ConclusionSection({ draft: { form, set }, canEdit, onTransfer }:
           }}
           options={[
             { value: 'none', label: t('followUp.none') },
-            ...DAYS.map((days) => ({ value: days, label: t('followUp.days', { count: Number(days) }) })),
+            ...DAYS.map((days) => ({
+              value: days,
+              label: t('followUp.days', { count: Number(days) }),
+            })),
             { value: 'other', label: t('followUp.other') },
           ]}
           disabled={!canEdit}
         />
         {choice === 'other' && (
-          <TextField
+          <DateField
             label={t('followUp.date')}
-            type="date"
             min={today}
             value={followUp}
-            onValueChange={(date) => set({ followUpDate: date || null })}
+            onValueChange={(date) => {
+              // Without it the box would go away while the day is half written
+              setIsOther(true);
+              set({ followUpDate: date || null });
+            }}
             disabled={!canEdit}
           />
         )}
@@ -153,7 +163,13 @@ export function ConclusionSection({ draft: { form, set }, canEdit, onTransfer }:
 }
 
 /** The letter that goes with the patient to another hospital. */
-export function TransferDialog({ draft: { form: record, set: save }, onClose }: { draft: RecordDraft; onClose: () => void }) {
+export function TransferDialog({
+  draft: { form: record, set: save },
+  onClose,
+}: {
+  draft: RecordDraft;
+  onClose: () => void;
+}) {
   const t = useTranslations('consult.transfer');
   const tField = useTranslations('consult.fields');
   const tCare = useTranslations('care');
@@ -172,7 +188,13 @@ export function TransferDialog({ draft: { form: record, set: save }, onClose }: 
   });
 
   const blocked = () => {
-    if (!form.to.trim() || !form.reason || !form.condition.trim() || !form.treatment.trim() || !form.transport) {
+    if (
+      !form.to.trim() ||
+      !form.reason ||
+      !form.condition.trim() ||
+      !form.treatment.trim() ||
+      !form.transport
+    ) {
       return tCare('fillAll');
     }
     if (form.reason === 'PATIENT_REQUEST' && !form.hasCommitted) return t('commitment');
@@ -207,7 +229,12 @@ export function TransferDialog({ draft: { form: record, set: save }, onClose }: 
       }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField label={tField('transferTo')} value={form.to} onValueChange={(to) => set({ to })} maxLength={150} />
+        <TextField
+          label={tField('transferTo')}
+          value={form.to}
+          onValueChange={(to) => set({ to })}
+          maxLength={150}
+        />
         <SelectField
           label={tField('transferReason')}
           value={form.reason}
@@ -227,9 +254,24 @@ export function TransferDialog({ draft: { form: record, set: save }, onClose }: 
         checked={form.isEmergency}
         onCheckedChange={(isEmergency) => set({ isEmergency })}
       />
-      <TextField label={t('condition')} rows={2} value={form.condition} onValueChange={(condition) => set({ condition })} />
-      <TextField label={t('treatment')} rows={2} value={form.treatment} onValueChange={(treatment) => set({ treatment })} />
-      <TextField label={t('plan')} rows={2} value={form.plan} onValueChange={(plan) => set({ plan })} />
+      <TextField
+        label={t('condition')}
+        rows={2}
+        value={form.condition}
+        onValueChange={(condition) => set({ condition })}
+      />
+      <TextField
+        label={t('treatment')}
+        rows={2}
+        value={form.treatment}
+        onValueChange={(treatment) => set({ treatment })}
+      />
+      <TextField
+        label={t('plan')}
+        rows={2}
+        value={form.plan}
+        onValueChange={(plan) => set({ plan })}
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         <SelectField
           label={t('transport')}
@@ -243,7 +285,12 @@ export function TransferDialog({ draft: { form: record, set: save }, onClose }: 
           onValueChange={(companion) => set({ companion })}
           maxLength={150}
         />
-        <TextField label={t('contact')} value={form.contact} onValueChange={(contact) => set({ contact })} maxLength={150} />
+        <TextField
+          label={t('contact')}
+          value={form.contact}
+          onValueChange={(contact) => set({ contact })}
+          maxLength={150}
+        />
       </div>
     </FormDialog>
   );

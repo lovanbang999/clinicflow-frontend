@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Panel } from '@/components/clinic/StaffPage';
-import { DataState, SkeletonRows } from '@/components/ui/data-state';
+import { Panel } from '@/components/core/Panel';
+import { DataState, SkeletonRows } from '@/components/core/DataState';
 import { useApiData } from '@/hooks/useApiData';
 
 interface CardProps<T> {

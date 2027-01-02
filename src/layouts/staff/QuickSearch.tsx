@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { SearchBox, type Suggestion } from '@/components/ui/search-box';
+import { SearchBox, type Suggestion } from '@/components/core/SearchBox';
 import { patientsDeskApi } from '@/features/patients/api/patients-desk';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useRouter } from '@/i18n/navigation';
@@ -19,7 +19,15 @@ const PATIENTS = '/staff/patients';
 const MAX_PATIENTS = 5;
 
 /** Jumps to any screen in the person's own menu, and to patients when their role lists them. */
-export function QuickSearch({ user, onDone, className }: { user: User; onDone?: () => void; className?: string }) {
+export function QuickSearch({
+  user,
+  onDone,
+  className,
+}: {
+  user: User;
+  onDone?: () => void;
+  className?: string;
+}) {
   const t = useTranslations('staff');
   const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
@@ -48,7 +56,9 @@ export function QuickSearch({ user, onDone, className }: { user: User; onDone?: 
         patients.slice(0, MAX_PATIENTS).map((patient) => ({
           id: patient.id,
           label: patient.fullName,
-          detail: [t('quickSearch.patient'), patient.patientCode, patient.phone].filter(Boolean).join(', '),
+          detail: [t('quickSearch.patient'), patient.patientCode, patient.phone]
+            .filter(Boolean)
+            .join(', '),
           href: `${PATIENTS}?id=${patient.id}`,
         })),
       )
@@ -60,7 +70,12 @@ export function QuickSearch({ user, onDone, className }: { user: User; onDone?: 
   }, [asked, findsPatients, t]);
 
   const pages: Hit[] = menuFor(user)
-    .map(({ key, href }) => ({ id: href.slice(1).replaceAll('/', '-'), label: t(`nav.${key}`), detail: t('quickSearch.page'), href }))
+    .map(({ key, href }) => ({
+      id: href.slice(1).replaceAll('/', '-'),
+      label: t(`nav.${key}`),
+      detail: t('quickSearch.page'),
+      href,
+    }))
     .filter(({ label }) => withoutAccents(label).includes(withoutAccents(query.trim())));
   const isLoading = findsPatients && query.trim().length > 1 && patients.for !== query.trim();
 

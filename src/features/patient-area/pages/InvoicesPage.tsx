@@ -2,13 +2,14 @@
 
 import { useTranslations } from 'next-intl';
 import { FileTextIcon, ReceiptIcon } from '@phosphor-icons/react';
+import { Surface } from '@/components/core/Surface';
 import { MoneyRow } from '@/components/clinic/MoneyRow';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
+import { Panel } from '@/components/core/Panel';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
 import { useFormat } from '@/hooks/useFormat';
@@ -52,7 +53,7 @@ function Bills({ people, bills: all }: { people: FamilyMember[]; bills: VisitBil
       <WhoFilter people={people} />
       <ClosedNote people={people} />
       {bills.length > 0 && (
-        <dl className="flex flex-wrap gap-x-12 gap-y-4 rounded-2xl bg-card p-5 shadow-card">
+        <Surface as="dl" className="flex flex-wrap gap-x-12 gap-y-4">
           <div>
             <dt className="text-sm text-muted-foreground">{t('paidThisYear', { year })}</dt>
             <dd className="text-[26px] font-bold tracking-[-0.03em]">
@@ -62,10 +63,12 @@ function Bills({ people, bills: all }: { people: FamilyMember[]; bills: VisitBil
           {due > 0 && (
             <div>
               <dt className="text-sm text-muted-foreground">{t('due')}</dt>
-              <dd className="text-[26px] font-bold tracking-[-0.03em] text-warn">{format.money(due)}</dd>
+              <dd className="text-[26px] font-bold tracking-[-0.03em] text-warn">
+                {format.money(due)}
+              </dd>
             </div>
           )}
-        </dl>
+        </Surface>
       )}
       {bills.length ? (
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-2">
@@ -74,12 +77,7 @@ function Bills({ people, bills: all }: { people: FamilyMember[]; bills: VisitBil
           ))}
         </div>
       ) : (
-        <EmptyState
-          icon={ReceiptIcon}
-          title={t('none')}
-          hint={t('noneHint')}
-          className="rounded-2xl bg-card shadow-card"
-        />
+        <EmptyState icon={ReceiptIcon} title={t('none')} hint={t('noneHint')} isCard />
       )}
       <p className="text-sm text-muted-foreground">{t('payThere')}</p>
     </>
@@ -91,7 +89,8 @@ function Bill({ bill }: { bill: VisitBill }) {
   const tMethod = useTranslations('domain.payment');
   const format = useFormat();
   const { run, isBusy } = useAction();
-  const { code, visitDate, patientName, charges, receipts, taxInvoices, paid, due, refunded } = bill;
+  const { code, visitDate, patientName, charges, receipts, taxInvoices, paid, due, refunded } =
+    bill;
   return (
     <Panel
       title={format.date(visitDate)}
@@ -106,7 +105,8 @@ function Bill({ bill }: { bill: VisitBill }) {
           label={quantity > 1 ? `${serviceName} x ${format.number(quantity)}` : serviceName}
           detail={
             [
-              discount > 0 && t('discount', { price: format.money(listPrice), amount: format.money(discount) }),
+              discount > 0 &&
+                t('discount', { price: format.money(listPrice), amount: format.money(discount) }),
               status === 'REFUNDED' && t('refundedOne'),
             ]
               .filter(Boolean)

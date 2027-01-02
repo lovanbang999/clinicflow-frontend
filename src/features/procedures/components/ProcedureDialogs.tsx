@@ -1,9 +1,15 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { CheckField, ChoiceField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import {
+  CheckField,
+  ChoiceField,
+  DateField,
+  SelectField,
+  TextField,
+} from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { AllergyBadge } from '@/components/clinic/PatientBanner';
 import { allergiesOf, usePatientLine } from '@/components/clinic/Person';
 import { orderWorkApi } from '@/features/visits/api/order-work';
@@ -58,12 +64,16 @@ export function ProcedureDialog({ order, patient, onClose, onDone }: DialogProps
     minutes: String(suggested),
   });
   const minutes = form.minutes.trim() ? Number(form.minutes) : NaN;
-  const consentName = form.consentName.trim() || (form.consent === 'PATIENT' ? patient.fullName : '');
+  const consentName =
+    form.consentName.trim() || (form.consent === 'PATIENT' ? patient.fullName : '');
 
   const blocked = () => {
     if (!form.isIdentified) return tCare('identityFirst');
     if (needsConsent && (!form.consent || !consentName)) return t('consent.needed');
-    if (needsMedicine && ![form.medicine, form.dose, form.lot, form.expiry].every((text) => text.trim())) {
+    if (
+      needsMedicine &&
+      ![form.medicine, form.dose, form.lot, form.expiry].every((text) => text.trim())
+    ) {
       return t('medicine.needed');
     }
     if (form.note.trim().length < 5) return `${t('what')}: ${tCare('tooShort', { min: 5 })}`;
@@ -78,7 +88,14 @@ export function ProcedureDialog({ order, patient, onClose, onDone }: DialogProps
       observeMinutes: minutes,
       medicines: [
         ...(needsMedicine
-          ? [{ name: form.medicine.trim(), dose: form.dose.trim(), lot: form.lot.trim(), expiry: form.expiry }]
+          ? [
+              {
+                name: form.medicine.trim(),
+                dose: form.dose.trim(),
+                lot: form.lot.trim(),
+                expiry: form.expiry,
+              },
+            ]
           : []),
         ...(form.supplies.trim() ? [{ name: form.supplies.trim() }] : []),
       ],
@@ -121,10 +138,12 @@ export function ProcedureDialog({ order, patient, onClose, onDone }: DialogProps
               value={form.consent}
               onValueChange={(consent) => set({ consent, consentName: '' })}
               hint={form.consent === 'LEAD' && t('consent.leadHint')}
-              options={CONSENT_BY.filter((value) => value !== 'PATIENT' || !isMinor).map((value) => ({
-                value,
-                label: t(`consent.${value}`),
-              }))}
+              options={CONSENT_BY.filter((value) => value !== 'PATIENT' || !isMinor).map(
+                (value) => ({
+                  value,
+                  label: t(`consent.${value}`),
+                }),
+              )}
             />
             {form.consent && form.consent !== 'PATIENT' && (
               <TextField
@@ -141,12 +160,26 @@ export function ProcedureDialog({ order, patient, onClose, onDone }: DialogProps
         <fieldset className="grid gap-3 rounded-2xl bg-muted p-4 [--field:var(--card)]">
           <legend className="float-left font-semibold">{t('medicine.title')}</legend>
           <div className="clear-both grid gap-4 sm:grid-cols-2">
-            <TextField label={t('medicine.name')} value={form.medicine} onValueChange={(medicine) => set({ medicine })} maxLength={200} />
-            <TextField label={t('medicine.dose')} value={form.dose} onValueChange={(dose) => set({ dose })} maxLength={100} />
-            <TextField label={t('medicine.lot')} value={form.lot} onValueChange={(lot) => set({ lot })} maxLength={50} />
             <TextField
+              label={t('medicine.name')}
+              value={form.medicine}
+              onValueChange={(medicine) => set({ medicine })}
+              maxLength={200}
+            />
+            <TextField
+              label={t('medicine.dose')}
+              value={form.dose}
+              onValueChange={(dose) => set({ dose })}
+              maxLength={100}
+            />
+            <TextField
+              label={t('medicine.lot')}
+              value={form.lot}
+              onValueChange={(lot) => set({ lot })}
+              maxLength={50}
+            />
+            <DateField
               label={t('medicine.expiry')}
-              type="date"
               min={getClinicDateString()}
               value={form.expiry}
               onValueChange={(expiry) => set({ expiry })}
@@ -154,8 +187,18 @@ export function ProcedureDialog({ order, patient, onClose, onDone }: DialogProps
           </div>
         </fieldset>
       )}
-      <TextField label={t('supplies')} value={form.supplies} onValueChange={(supplies) => set({ supplies })} maxLength={200} />
-      <TextField label={t('what')} rows={2} value={form.note} onValueChange={(note) => set({ note })} />
+      <TextField
+        label={t('supplies')}
+        value={form.supplies}
+        onValueChange={(supplies) => set({ supplies })}
+        maxLength={200}
+      />
+      <TextField
+        label={t('what')}
+        rows={2}
+        value={form.note}
+        onValueChange={(note) => set({ note })}
+      />
       <TextField
         label={t('observe')}
         unit={t('minutes')}
@@ -189,7 +232,8 @@ export function EndObservationDialog({
 
   const blocked = () => {
     if (!form.state) return t('choose');
-    if (form.state === 'bad') return form.reaction.trim().length < 5 && tCare('tooShort', { min: 5 });
+    if (form.state === 'bad')
+      return form.reaction.trim().length < 5 && tCare('tooShort', { min: 5 });
     return isEarly && form.early.trim().length < 3 && tCare('tooShort', { min: 3 });
   };
 
@@ -220,10 +264,21 @@ export function EndObservationDialog({
         options={(['ok', 'bad'] as const).map((value) => ({ value, label: t(value) }))}
       />
       {form.state === 'bad' && (
-        <TextField label={t('what')} rows={2} value={form.reaction} onValueChange={(next) => set({ reaction: next })} maxLength={500} />
+        <TextField
+          label={t('what')}
+          rows={2}
+          value={form.reaction}
+          onValueChange={(next) => set({ reaction: next })}
+          maxLength={500}
+        />
       )}
       {isEarly && form.state !== '' && (
-        <TextField label={t('early')} value={form.early} onValueChange={(early) => set({ early })} maxLength={500} />
+        <TextField
+          label={t('early')}
+          value={form.early}
+          onValueChange={(early) => set({ early })}
+          maxLength={500}
+        />
       )}
     </FormDialog>
   );

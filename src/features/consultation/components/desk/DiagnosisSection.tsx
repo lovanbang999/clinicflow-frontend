@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 import { XIcon } from '@phosphor-icons/react';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { DiseasePicker } from '@/features/medical-records/components/DiseasePicker';
 import type { RecordGaps } from '@/features/visits/api/visits';
 import type { RecordDraft } from '../../hooks/useRecordDraft';
@@ -25,7 +25,9 @@ export function DiagnosisSection({ draft: { form, set }, gaps, canEdit }: Diagno
         <p className="text-sm font-medium">{t('fields.diagnosisCode')}</p>
         {form.diagnosisName ? (
           <div className="flex items-center justify-between gap-3 rounded-xl bg-muted px-4 py-3">
-            <p className="font-semibold">{[form.diagnosisCode, form.diagnosisName].filter(Boolean).join(' ')}</p>
+            <p className="font-semibold">
+              {[form.diagnosisCode, form.diagnosisName].filter(Boolean).join(' ')}
+            </p>
             {canEdit && (
               <Button
                 type="button"
@@ -51,7 +53,10 @@ export function DiagnosisSection({ draft: { form, set }, gaps, canEdit }: Diagno
         {others.length > 0 && (
           <ul className="flex flex-wrap gap-2">
             {others.map(({ code, name }) => (
-              <li key={code} className="flex items-center gap-1 rounded-lg bg-fill py-1 pr-1 pl-3.5">
+              <li
+                key={code}
+                className="flex items-center gap-1 rounded-lg bg-fill py-1 pr-1 pl-3.5"
+              >
                 {code} {name}
                 {canEdit && (
                   <Button
@@ -59,7 +64,9 @@ export function DiagnosisSection({ draft: { form, set }, gaps, canEdit }: Diagno
                     size="icon-sm"
                     variant="ghost"
                     aria-label={t('diagnosis.remove', { name })}
-                    onClick={() => set({ secondaryDiagnoses: others.filter((other) => other.code !== code) })}
+                    onClick={() =>
+                      set({ secondaryDiagnoses: others.filter((other) => other.code !== code) })
+                    }
                   >
                     <Icon icon={XIcon} size={14} />
                   </Button>
@@ -72,7 +79,10 @@ export function DiagnosisSection({ draft: { form, set }, gaps, canEdit }: Diagno
           <DiseasePicker
             label={t('diagnosis.add')}
             onPick={(disease) => {
-              if (disease.code !== form.diagnosisCode && !others.some(({ code }) => code === disease.code)) {
+              if (
+                disease.code !== form.diagnosisCode &&
+                !others.some(({ code }) => code === disease.code)
+              ) {
                 set({ secondaryDiagnoses: [...others, disease] });
               }
             }}

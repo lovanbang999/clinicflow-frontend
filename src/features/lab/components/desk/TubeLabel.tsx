@@ -2,13 +2,21 @@
 
 import { useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { FormDialog } from '@/components/core/FormDialog';
 import { useFormat } from '@/hooks/useFormat';
 import { printElement } from '@/lib/utils/print-html';
 import type { WorkOrder } from '@/types';
 
 /** 50 x 30 mm. Two things that name the patient, as the safety rules ask. */
-export function TubeLabelDialog({ order, code, onClose }: { order: WorkOrder; code: string; onClose: () => void }) {
+export function TubeLabelDialog({
+  order,
+  code,
+  onClose,
+}: {
+  order: WorkOrder;
+  code: string;
+  onClose: () => void;
+}) {
   const t = useTranslations('labDesk.labelDialog');
   const tDesk = useTranslations('labDesk');
   const tGender = useTranslations('domain.gender');
@@ -33,7 +41,10 @@ export function TubeLabelDialog({ order, code, onClose }: { order: WorkOrder; co
         <strong className="font-mono">{code}</strong>
         <b>{patient.fullName}</b>
         <span>
-          {[patient.dateOfBirth && format.date(patient.dateOfBirth), patient.gender && tGender(patient.gender)]
+          {[
+            patient.dateOfBirth && format.date(patient.dateOfBirth),
+            patient.gender && tGender(patient.gender),
+          ]
             .filter(Boolean)
             .join(', ')}
         </span>

@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useTranslations } from "next-intl";
+import { useTranslations } from 'next-intl';
 import {
   BellIcon,
   CalendarBlankIcon,
@@ -15,16 +15,17 @@ import {
   WalletIcon,
   WarningIcon,
   type Icon as Glyph,
-} from "@phosphor-icons/react";
-import { SkeletonRows } from "@/components/ui/data-state";
-import { EmptyState } from "@/components/ui/empty-state";
-import { Icon } from "@/components/ui/icon";
-import type { InAppNotification } from "@/features/notifications/api/notifications";
-import { useFormat } from "@/hooks/useFormat";
-import { Link } from "@/i18n/navigation";
-import { useAuthStore } from "@/lib/store/authStore";
-import { cn } from "@/lib/utils";
-import { notificationHref } from "../utils/notification-href";
+} from '@phosphor-icons/react';
+import { PlainButton } from '@/components/core/PlainButton';
+import { SkeletonRows } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
+import type { InAppNotification } from '@/features/notifications/api/notifications';
+import { useFormat } from '@/hooks/useFormat';
+import { Link } from '@/i18n/navigation';
+import { useAuthStore } from '@/lib/store/authStore';
+import { cn } from '@/lib/utils';
+import { notificationHref } from '../utils/notification-href';
 
 const ICONS: Record<string, Glyph> = {
   BOOKING_CONFIRMED: CalendarCheckIcon,
@@ -47,9 +48,7 @@ const CODE_ICONS: [pattern: RegExp, icon: Glyph][] = [
 ];
 
 const iconOf = ({ code, type }: InAppNotification) =>
-  CODE_ICONS.find(([pattern]) => pattern.test(code ?? ""))?.[1] ??
-  ICONS[type] ??
-  BellIcon;
+  CODE_ICONS.find(([pattern]) => pattern.test(code ?? ''))?.[1] ?? ICONS[type] ?? BellIcon;
 
 interface NotificationListProps {
   notifications: InAppNotification[];
@@ -67,51 +66,41 @@ export function NotificationList({
   onOpen,
   className,
 }: NotificationListProps) {
-  const t = useTranslations("common.notifications");
-  const tUi = useTranslations("ui.notifications");
+  const t = useTranslations('common.notifications');
+  const tUi = useTranslations('ui.notifications');
   const { ago } = useFormat();
   const user = useAuthStore((state) => state.user);
 
   if (isLoading && notifications.length === 0) return <SkeletonRows rows={3} />;
   if (notifications.length === 0) {
-    return (
-      <EmptyState icon={BellIcon} title={t("empty")} hint={t("emptyDesc")} />
-    );
+    return <EmptyState icon={BellIcon} title={t('empty')} hint={t('emptyDesc')} />;
   }
 
   return (
-    <ul className={cn("flex flex-col gap-0.5", className)}>
+    <ul className={cn('flex flex-col gap-0.5', className)}>
       {notifications.map((notification) => {
         const { id, title, content, isRead, createdAt } = notification;
         const href = user && notificationHref(notification, user);
         const look =
-          "focus-ring flex w-full gap-3 rounded-2xl p-3 text-left transition-colors hover:bg-fill";
+          'focus-ring flex w-full gap-3 rounded-2xl p-3 text-left transition-colors hover:bg-fill';
         const inside = (
           <>
             <span
               className={cn(
-                "grid size-10 shrink-0 place-items-center rounded-xl",
-                isRead ? "bg-muted text-icon" : "bg-soft text-primary",
+                'grid size-10 shrink-0 place-items-center rounded-xl',
+                isRead ? 'bg-muted text-icon' : 'bg-soft text-primary',
               )}
             >
               <Icon icon={iconOf(notification)} active={!isRead} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="flex items-baseline justify-between gap-3">
-                <span className={isRead ? "font-medium" : "font-semibold"}>
-                  {title}
-                </span>
-                <span className="shrink-0 text-xs text-muted-foreground">
-                  {ago(createdAt)}
-                </span>
+                <span className={isRead ? 'font-medium' : 'font-semibold'}>{title}</span>
+                <span className="shrink-0 text-xs text-muted-foreground">{ago(createdAt)}</span>
               </span>
-              <span className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
-                {content}
-              </span>
+              <span className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{content}</span>
               {!isRead && (
-                <span className="mt-1 block text-xs font-medium text-primary">
-                  {tUi("unread")}
-                </span>
+                <span className="mt-1 block text-xs font-medium text-primary">{tUi('unread')}</span>
               )}
             </span>
           </>
@@ -130,13 +119,9 @@ export function NotificationList({
                 {inside}
               </Link>
             ) : (
-              <button
-                type="button"
-                className={look}
-                onClick={() => !isRead && markAsRead(id)}
-              >
+              <PlainButton className={look} onClick={() => !isRead && markAsRead(id)}>
                 {inside}
-              </button>
+              </PlainButton>
             )}
           </li>
         );

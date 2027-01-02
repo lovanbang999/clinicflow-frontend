@@ -3,8 +3,8 @@
 import { useTheme } from 'next-themes';
 import { useTranslations } from 'next-intl';
 import { MoonIcon, SunIcon } from '@phosphor-icons/react';
-import { Icon } from '@/components/ui/icon';
-import { SegmentedControl } from '@/components/ui/segmented-control';
+import { Icon } from '@/components/core/Icon';
+import { SegmentedControl } from '@/components/core/SegmentedControl';
 
 const THEMES = [
   { value: 'light', icon: SunIcon },
@@ -29,7 +29,12 @@ export function ThemeSwitch({ compact = false }: { compact?: boolean }) {
         value,
         label: (
           <span className="flex items-center gap-2">
-            <Icon icon={icon} size={18} active={value === current} label={compact ? t(value) : undefined} />
+            <Icon
+              icon={icon}
+              size={18}
+              active={value === current}
+              label={compact ? t(value) : undefined}
+            />
             {!compact && t(value)}
           </span>
         ),

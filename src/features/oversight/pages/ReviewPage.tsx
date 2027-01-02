@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { CountTabs } from '@/components/core/CountTabs';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import { useBoard } from '@/hooks/useBoard';
 import { oversightApi } from '../api/oversight';
 import { AlarmLimits } from '../components/AlarmLimits';
@@ -30,14 +31,21 @@ export default function ReviewPage() {
         tabs={[
           { value: 'findings', label: t('tabs.findings'), count: findings.data?.length },
           { value: 'signed', label: t('tabs.signed'), count: signed.data?.pagination.total },
-          { value: 'limits', label: t(limits.data?.waiting ? 'tabs.limitsWaiting' : 'tabs.limits') },
+          {
+            value: 'limits',
+            label: t(limits.data?.waiting ? 'tabs.limitsWaiting' : 'tabs.limits'),
+          },
         ]}
         value={tab}
         onValueChange={setTab}
       >
         {tab === 'findings' && (
           <Panel isFlush>
-            <DataState {...findings} onRetry={findings.reload} empty={<EmptyState title={t('none')} />}>
+            <DataState
+              {...findings}
+              onRetry={findings.reload}
+              empty={<EmptyState title={t('none')} />}
+            >
               {(rows) => <FindingsTable findings={rows} onDone={() => void findings.reload()} />}
             </DataState>
           </Panel>

@@ -3,17 +3,22 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { XIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
-import { SearchBox } from '@/components/ui/search-box';
-import { medicalRecordsApi, type MedicineResponse } from '@/features/medical-records/api/medical-records';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
+import { SearchBox } from '@/components/core/SearchBox';
+import {
+  medicalRecordsApi,
+  type MedicineResponse,
+} from '@/features/medical-records/api/medical-records';
 import { useMedicineUse } from '@/features/medical-records/hooks/useMedicineUse';
 import type { MedicineInput } from '@/features/visits/api/visits';
 import { useApiData } from '@/hooks/useApiData';
 import { useDebounce } from '@/hooks/useDebounce';
 
 const nameOf = ({ genericName, concentration }: MedicineResponse) =>
-  concentration && !genericName.includes(concentration) ? `${genericName} ${concentration}` : genericName;
+  concentration && !genericName.includes(concentration)
+    ? `${genericName} ${concentration}`
+    : genericName;
 
 /** Medicines of the clinic's catalogue, with what the pharmacy still has. */
 export function MedicinePicker({ onPick }: { onPick: (medicine: MedicineInput) => void }) {
@@ -37,14 +42,23 @@ export function MedicinePicker({ onPick }: { onPick: (medicine: MedicineInput) =
         unit: medicine.defaultUnit,
         detail: [
           medicine.brandName,
-          medicine.stockQuantity > 0 ? t('inStock', { count: medicine.stockQuantity }) : t('outOfStock'),
+          medicine.stockQuantity > 0
+            ? t('inStock', { count: medicine.stockQuantity })
+            : t('outOfStock'),
         ]
           .filter(Boolean)
           .join(', '),
       }))}
       onSelect={({ id, label, unit }) => {
         setText('');
-        onPick({ medicineId: id, medicineName: label, dosage: '', frequency: '', quantity: 0, unit });
+        onPick({
+          medicineId: id,
+          medicineName: label,
+          dosage: '',
+          frequency: '',
+          quantity: 0,
+          unit,
+        });
       }}
     />
   );
@@ -64,7 +78,10 @@ export function MedicineList({ items, onEdit, onRemove }: MedicineListProps) {
   return (
     <ul className="divide-y divide-border">
       {items.map((item, index) => (
-        <li key={`${item.medicineName}-${index}`} className="flex items-start justify-between gap-3 py-3">
+        <li
+          key={`${item.medicineName}-${index}`}
+          className="flex items-start justify-between gap-3 py-3"
+        >
           <div className="min-w-0">
             <p className="font-semibold">{item.medicineName}</p>
             <p className="text-sm text-muted-foreground">
@@ -76,7 +93,9 @@ export function MedicineList({ items, onEdit, onRemove }: MedicineListProps) {
                 .filter(Boolean)
                 .join(', ')}
             </p>
-            {item.instructions && <p className="text-sm text-muted-foreground">{item.instructions}</p>}
+            {item.instructions && (
+              <p className="text-sm text-muted-foreground">{item.instructions}</p>
+            )}
             {[item.allergyReason, item.interactionReason].filter(Boolean).map((reason) => (
               <p key={reason} className="text-sm text-destructive">
                 {t('despite', { reason: reason ?? '' })}

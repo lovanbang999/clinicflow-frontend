@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'next-intl';
 import { MoneyRow } from '@/components/clinic/MoneyRow';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
+import { Panel } from '@/components/core/Panel';
+import { Button } from '@/components/core/Button';
 import { useFormat } from '@/hooks/useFormat';
 import type { BoardVisit, PayMethod } from '@/types';
 import type { CurrentShift, DayReceipt } from '../api/cash';
@@ -38,7 +38,9 @@ export function CashierSummaryPanel({
   return (
     <Panel className="max-xl:row-start-1">
       <p className="text-sm text-muted-foreground">{t('side.today')}</p>
-      <p className="text-[28px] font-bold tracking-[-0.03em]">{format.money(totalAmount(receipts))}</p>
+      <p className="text-[28px] font-bold tracking-[-0.03em]">
+        {format.money(totalAmount(receipts))}
+      </p>
       <div className="mt-3">
         {METHODS.map((method) => (
           <MoneyRow

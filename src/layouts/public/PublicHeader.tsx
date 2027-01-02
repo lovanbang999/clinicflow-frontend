@@ -2,10 +2,17 @@
 
 import { useTheme } from 'next-themes';
 import { useTranslations } from 'next-intl';
-import { HouseIcon, MapPinIcon, MoonIcon, StethoscopeIcon, SunIcon, TestTubeIcon } from '@phosphor-icons/react';
+import {
+  HouseIcon,
+  MapPinIcon,
+  MoonIcon,
+  StethoscopeIcon,
+  SunIcon,
+  TestTubeIcon,
+} from '@phosphor-icons/react';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { Link, usePathname } from '@/i18n/navigation';
 import { homeOf } from '@/lib/auth/landing';
 import { BRAND_NAME } from '@/lib/seo/site';
@@ -28,7 +35,9 @@ export function PublicHeader() {
   const { resolvedTheme, setTheme } = useTheme();
   const user = useAuthStore((state) => state.user);
 
-  const account = user ? { href: homeOf(user), label: t('mine') } : { href: '/login', label: t('signIn') };
+  const account = user
+    ? { href: homeOf(user), label: t('mine') }
+    : { href: '/login', label: t('signIn') };
   const switchTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
   const links = LINKS.map(({ key, href, icon }) => {
     const isActive = path === href || path.startsWith(`${href}/`);

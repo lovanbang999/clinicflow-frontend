@@ -78,8 +78,6 @@
     "usernameRequired": "Enter your username",
     "password": "Password",
     "passwordRequired": "Enter your password",
-    "showPassword": "Show password",
-    "hidePassword": "Hide password",
     "submit": "Sign in",
     "submitting": "Signing in...",
     "forgot": "Forgot your password? Ask the clinic owner for a new one.",

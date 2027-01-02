@@ -1,10 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ChoiceField, SelectField, TextField } from '@/components/clinic/fields';
-import { Facts } from '@/components/clinic/Facts';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { ChoiceField, DateField, SelectField, TextField } from '@/components/core/fields';
+import { Facts } from '@/components/core/Facts';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { usePatientLine } from '@/components/clinic/Person';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
@@ -12,7 +12,13 @@ import { useDoctorName } from '@/hooks/useDoctorName';
 import { useForm } from '@/hooks/useForm';
 import { useFormat } from '@/hooks/useFormat';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
-import { CERTAINTIES, REPORT_WAYS, safetyApi, type DiseaseBoard, type DiseaseReport } from '../api/safety';
+import {
+  CERTAINTIES,
+  REPORT_WAYS,
+  safetyApi,
+  type DiseaseBoard,
+  type DiseaseReport,
+} from '../api/safety';
 
 /** What the health station asks for on the phone. */
 export function DiseaseFacts({ report }: { report: DiseaseReport }) {
@@ -35,7 +41,10 @@ export function DiseaseFacts({ report }: { report: DiseaseReport }) {
         ],
         [t('address'), patient.address || <span className="text-warn">{t('noAddress')}</span>],
         [t('phone'), patient.phone],
-        [t('work'), [patient.occupation, patient.workplace].filter(Boolean).join(', ') || t('notWritten')],
+        [
+          t('work'),
+          [patient.occupation, patient.workplace].filter(Boolean).join(', ') || t('notWritten'),
+        ],
         [t('visit'), [format.date(visit.visitDate), doctorName(visit.doctor.fullName)].join(', ')],
         [t('tests'), visit.orders.map(({ serviceName }) => serviceName).join(', ') || t('noTests')],
       ]}
@@ -70,7 +79,12 @@ interface ReportDiseaseDialogProps {
   onDone: () => void;
 }
 
-export function ReportDiseaseDialog({ report, station, onClose, onDone }: ReportDiseaseDialogProps) {
+export function ReportDiseaseDialog({
+  report,
+  station,
+  onClose,
+  onDone,
+}: ReportDiseaseDialogProps) {
   const t = useTranslations('diseases');
   const { run, isBusy } = useAction();
   const [form, set] = useForm({
@@ -116,9 +130,8 @@ export function ReportDiseaseDialog({ report, station, onClose, onDone }: Report
         <DiseaseFacts report={report} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField
+        <DateField
           label={t('report.onset')}
-          type="date"
           max={getClinicDateString()}
           value={form.onsetOn}
           onValueChange={(onsetOn) => set({ onsetOn })}

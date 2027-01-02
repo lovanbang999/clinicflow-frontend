@@ -5,10 +5,10 @@ import { useParams, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { PrinterIcon } from '@phosphor-icons/react';
 import { PaperFrame } from '@/components/clinic/PaperFrame';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
-import { SegmentedControl } from '@/components/ui/segmented-control';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
+import { SegmentedControl } from '@/components/core/SegmentedControl';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useApiData } from '@/hooks/useApiData';
 import { useFormat } from '@/hooks/useFormat';
@@ -23,7 +23,11 @@ export default function DocumentPage() {
   const { id } = useParams<{ id: string }>();
   const visit = useApiData<MyVisitDetail | null>(() => meApi.visit(id), null, [id]);
   return (
-    <DataState {...visit} onRetry={visit.refetch} loading={<Skeleton className="h-140 rounded-2xl" />}>
+    <DataState
+      {...visit}
+      onRetry={visit.refetch}
+      loading={<Skeleton className="h-140 rounded-2xl" />}
+    >
       {(found) => <Papers visit={found} />}
     </DataState>
   );
@@ -35,10 +39,11 @@ function Papers({ visit }: { visit: MyVisitDetail }) {
   const asked = useSearchParams().get('kind');
   const papers = papersOf(visit);
   const [kind, setKind] = useState(papers.find((paper) => paper === asked) ?? 'RECORD');
-  const html = useApiData<string | null>(async () => (papers.length ? meApi.document(visit.id, kind) : ''), null, [
-    visit.id,
-    kind,
-  ]);
+  const html = useApiData<string | null>(
+    async () => (papers.length ? meApi.document(visit.id, kind) : ''),
+    null,
+    [visit.id, kind],
+  );
 
   return (
     <PatientPage

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
-import { FIELD_CLASS } from './field-styles';
+import { FIELD_CLASS } from '@/components/core/styles';
 
 function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
   return (

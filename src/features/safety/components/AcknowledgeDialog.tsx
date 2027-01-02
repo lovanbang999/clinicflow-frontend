@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { CheckField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { CheckField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { orderWorkApi } from '@/features/visits/api/order-work';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
@@ -35,10 +35,17 @@ export function AcknowledgeDialog({ alert, onClose, onDone }: AcknowledgeDialogP
       isBusy={isBusy}
       blocked={form.action.trim().length < 3 && tCare('tooShort', { min: 3 })}
       onSubmit={() =>
-        run(() => orderWorkApi.acknowledge(alert.orderId, { action: form.action.trim(), first: form.first }), {
-          done: t('saved'),
-          then: onDone,
-        })
+        run(
+          () =>
+            orderWorkApi.acknowledge(alert.orderId, {
+              action: form.action.trim(),
+              first: form.first,
+            }),
+          {
+            done: t('saved'),
+            then: onDone,
+          },
+        )
       }
     >
       <TextField
@@ -50,7 +57,11 @@ export function AcknowledgeDialog({ alert, onClose, onDone }: AcknowledgeDialogP
         maxLength={500}
         autoFocus
       />
-      <CheckField label={t('first')} checked={form.first} onCheckedChange={(first) => set({ first })} />
+      <CheckField
+        label={t('first')}
+        checked={form.first}
+        onCheckedChange={(first) => set({ first })}
+      />
     </FormDialog>
   );
 }

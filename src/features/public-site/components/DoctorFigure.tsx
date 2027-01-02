@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Avatar } from '@/components/ui/avatar';
+import { Avatar } from '@/components/core/Avatar';
 import { cn } from '@/lib/utils';
 import { resolveMediaUrl } from '@/lib/utils/media-url';
 
@@ -15,11 +15,13 @@ export function DoctorFigure({
 }) {
   const source = resolveMediaUrl(doctor.avatar);
   return (
-    <div className={cn('relative grid place-items-center overflow-hidden bg-avatar-soft', className)}>
+    <div
+      className={cn('relative grid place-items-center overflow-hidden bg-avatar-soft', className)}
+    >
       {source ? (
         <Image src={source} alt="" fill sizes={sizes} className="object-cover object-[50%_12%]" />
       ) : (
-        <Avatar name={doctor.fullName} className="size-20 text-2xl" />
+        <Avatar name={doctor.fullName} size="2xl" />
       )}
     </div>
   );

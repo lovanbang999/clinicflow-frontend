@@ -1,3 +1,4 @@
+import { Surface } from '@/components/core/Surface';
 import { cn } from '@/lib/utils';
 import type { AppMessages } from '@/i18n/messages';
 
@@ -26,20 +27,33 @@ export function QueueBoard({ words, rooms, className }: QueueBoardProps) {
   );
 
   return (
-    <div data-theme="dark" className={cn('flex flex-col gap-6 bg-canvas p-7 text-foreground', className)}>
+    <div
+      data-theme="dark"
+      className={cn('flex flex-col gap-6 bg-canvas p-7 text-foreground', className)}
+    >
       <h1 className="text-[30px] font-bold leading-tight">{both('title')}</h1>
       <div className="grid flex-1 grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-5">
         {rooms.map((room) => (
-          <section key={room.id} className="rounded-3xl bg-card p-6 text-[20px]">
+          <Surface
+            as="section"
+            look="flat"
+            padding="none"
+            key={room.id}
+            className="p-6 text-[20px]"
+          >
             <h2 className="text-[27px] font-semibold leading-tight">
               <span className="block">{room.name[0]}</span>
-              <span className="block text-[0.75em] font-medium text-muted-foreground">{room.name[1]}</span>
+              <span className="block text-[0.75em] font-medium text-muted-foreground">
+                {room.name[1]}
+              </span>
             </h2>
             <div className="my-5 rounded-2xl bg-primary px-6 py-5 text-primary-foreground [--muted-foreground:currentColor]">
               {room.current ? (
                 <>
                   <div className="font-semibold">{both('nowServing')}</div>
-                  <p className="text-[96px] font-bold leading-none tracking-[-0.05em]">{room.current}</p>
+                  <p className="text-[96px] font-bold leading-none tracking-[-0.05em]">
+                    {room.current}
+                  </p>
                 </>
               ) : (
                 <div className="font-semibold">{both('none')}</div>
@@ -51,7 +65,7 @@ export function QueueBoard({ words, rooms, className }: QueueBoardProps) {
                 <p className="text-right font-semibold">{room.next.join(', ')}</p>
               </div>
             )}
-          </section>
+          </Surface>
         ))}
       </div>
     </div>

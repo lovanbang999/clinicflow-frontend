@@ -2,10 +2,10 @@
 
 import { useTranslations } from 'next-intl';
 import { PlusIcon, XIcon } from '@phosphor-icons/react';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ChoiceField, TextField } from '@/components/clinic/fields';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ChoiceField, TextField } from '@/components/core/fields';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
@@ -18,7 +18,10 @@ export interface AllergyForm {
 
 const EMPTY_LINE = { substance: '', reaction: '' };
 
-export const allergyFormOf = ({ allergyStatus, allergyList }: Partial<VisitPatient>): AllergyForm => ({
+export const allergyFormOf = ({
+  allergyStatus,
+  allergyList,
+}: Partial<VisitPatient>): AllergyForm => ({
   answer: !allergyStatus || allergyStatus === 'UNKNOWN' ? '' : allergyStatus,
   list: allergyList?.length
     ? allergyList.map(({ substance, reaction, needsConfirming }) => ({
@@ -92,7 +95,9 @@ export function AllergyFields({
               >
                 <Icon icon={XIcon} size={18} />
               </Button>
-              {line.needsConfirming && <p className="col-span-full text-sm text-warn">{t('reported')}</p>}
+              {line.needsConfirming && (
+                <p className="col-span-full text-sm text-warn">{t('reported')}</p>
+              )}
             </div>
           ))}
           <Button

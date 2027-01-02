@@ -1,9 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { TablePagination } from '@/components/shared/TablePagination';
-import { Button } from '@/components/ui/button';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Pagination } from '@/components/core/Pagination';
+import { Button } from '@/components/core/Button';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
 import { Link } from '@/i18n/navigation';
@@ -11,7 +11,13 @@ import type { SignedPage } from '../api/oversight';
 
 type Row = SignedPage['visits'][number];
 
-export function SignedTable({ data, onPageChange }: { data: SignedPage; onPageChange: (page: number) => void }) {
+export function SignedTable({
+  data,
+  onPageChange,
+}: {
+  data: SignedPage;
+  onPageChange: (page: number) => void;
+}) {
   const t = useTranslations('review');
   const format = useFormat();
   const doctorName = useDoctorName();
@@ -23,7 +29,9 @@ export function SignedTable({ data, onPageChange }: { data: SignedPage; onPageCh
       cell: ({ patientProfile, code }) => (
         <>
           <p className="font-semibold">{patientProfile.fullName}</p>
-          <p className="text-sm text-muted-foreground">{[code, patientProfile.patientCode].join(', ')}</p>
+          <p className="text-sm text-muted-foreground">
+            {[code, patientProfile.patientCode].join(', ')}
+          </p>
         </>
       ),
     },
@@ -33,7 +41,11 @@ export function SignedTable({ data, onPageChange }: { data: SignedPage; onPageCh
       cell: ({ medicalRecord }) =>
         [medicalRecord?.diagnosisCode, medicalRecord?.diagnosisName].filter(Boolean).join(' '),
     },
-    { key: 'doctor', header: t('columns.signedBy'), cell: ({ doctor }) => doctorName(doctor.fullName) },
+    {
+      key: 'doctor',
+      header: t('columns.signedBy'),
+      cell: ({ doctor }) => doctorName(doctor.fullName),
+    },
     {
       key: 'when',
       header: t('columns.when'),
@@ -47,7 +59,10 @@ export function SignedTable({ data, onPageChange }: { data: SignedPage; onPageCh
       isAction: true,
       cell: ({ id, patientProfile }) => (
         <Button asChild size="sm" variant="secondary">
-          <Link aria-label={`${t('openRecord')}: ${patientProfile.fullName}`} href={`/staff/record/${id}`}>
+          <Link
+            aria-label={`${t('openRecord')}: ${patientProfile.fullName}`}
+            href={`/staff/record/${id}`}
+          >
             {t('openRecord')}
           </Link>
         </Button>
@@ -59,7 +74,7 @@ export function SignedTable({ data, onPageChange }: { data: SignedPage; onPageCh
     <>
       <ListTable label={t('tabs.signed')} columns={columns} rows={visits} />
       {pagination.totalPages > 1 && (
-        <TablePagination
+        <Pagination
           page={pagination.page}
           totalPages={pagination.totalPages}
           onPageChange={onPageChange}
@@ -67,7 +82,7 @@ export function SignedTable({ data, onPageChange }: { data: SignedPage; onPageCh
           nextLabel={t('next')}
         >
           {t('page', pagination)}
-        </TablePagination>
+        </Pagination>
       )}
     </>
   );

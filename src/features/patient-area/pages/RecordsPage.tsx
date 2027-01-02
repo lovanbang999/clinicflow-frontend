@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ClipboardTextIcon, FlaskIcon } from '@phosphor-icons/react';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { SearchBox } from '@/components/ui/search-box';
+import { CountTabs } from '@/components/core/CountTabs';
+import { Panel } from '@/components/core/Panel';
+import { Badge } from '@/components/core/Badge';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { SearchBox } from '@/components/core/SearchBox';
 import { useApiData } from '@/hooks/useApiData';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
@@ -32,7 +32,11 @@ interface Records {
 export default function RecordsPage() {
   const t = useTranslations('portalRecords.list');
   const records = useApiData<Records | null>(async () => {
-    const [people, visits, results] = await Promise.all([meApi.people(), meApi.visits(), meApi.results()]);
+    const [people, visits, results] = await Promise.all([
+      meApi.people(),
+      meApi.visits(),
+      meApi.results(),
+    ]);
     return { people, visits: visits.filter(({ isSigned }) => isSigned), results };
   }, null);
   return (
@@ -77,24 +81,29 @@ function Visits({ visits }: { visits: MyVisit[] }) {
   const term = withoutAccents(search.trim());
   const found = visits.filter(({ diagnosisName, patientName, doctor, resultNames }) =>
     withoutAccents(
-      [diagnosisName, patientName, doctor.fullName, ...resultNames.map(({ serviceName }) => serviceName)].join(' '),
+      [
+        diagnosisName,
+        patientName,
+        doctor.fullName,
+        ...resultNames.map(({ serviceName }) => serviceName),
+      ].join(' '),
     ).includes(term),
   );
   const months = Map.groupBy(found, ({ visitDate }) => visitDate.slice(0, 7));
 
   if (!visits.length) {
     return (
-      <EmptyState
-        icon={ClipboardTextIcon}
-        title={t('noVisits')}
-        hint={t('noVisitsHint')}
-        className="rounded-2xl bg-card shadow-card"
-      />
+      <EmptyState icon={ClipboardTextIcon} title={t('noVisits')} hint={t('noVisitsHint')} isCard />
     );
   }
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-      <SearchBox label={t('search')} value={search} onValueChange={setSearch} className="w-full max-w-md" />
+      <SearchBox
+        label={t('search')}
+        value={search}
+        onValueChange={setSearch}
+        className="w-full max-w-md"
+      />
       {!found.length && <p className="text-muted-foreground">{t('noMatch')}</p>}
       {[...months].map(([month, rows]) => (
         <Section key={month} title={format.monthYear(rows[0].visitDate)}>
@@ -110,7 +119,9 @@ function Visits({ visits }: { visits: MyVisit[] }) {
                         {t('resultCount', { count: visit.resultNames.length })}
                       </Badge>
                     )}
-                    {visit.hasPrescription && <Badge variant="secondary">{t('prescription')}</Badge>}
+                    {visit.hasPrescription && (
+                      <Badge variant="secondary">{t('prescription')}</Badge>
+                    )}
                   </>
                 }
                 detail={`${visit.patientName}, ${doctorName(visit.doctor.fullName)}`}
@@ -123,7 +134,15 @@ function Visits({ visits }: { visits: MyVisit[] }) {
   );
 }
 
-const VisitRow = ({ visit, detail, end }: { visit: MyVisit; detail: string; end: React.ReactNode }) => (
+const VisitRow = ({
+  visit,
+  detail,
+  end,
+}: {
+  visit: MyVisit;
+  detail: string;
+  end: React.ReactNode;
+}) => (
   <Row
     href={`/patient/visits/${visit.id}`}
     date={visit.visitDate}
@@ -142,7 +161,7 @@ function Results({ results }: { results: LatestResult[] }) {
         icon={FlaskIcon}
         title={t('list.noResults')}
         hint={t('list.noResultsHint')}
-        className="rounded-2xl bg-card shadow-card"
+        isCard
       />
     );
   }

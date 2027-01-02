@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ClockCounterClockwiseIcon, PlusIcon, XIcon } from '@phosphor-icons/react';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { useAction } from '@/hooks/useAction';
 import { useFormat } from '@/hooks/useFormat';
 import { Link } from '@/i18n/navigation';
@@ -29,7 +29,10 @@ export function ChatHistory({ sessions, openId, isBusy, onNew, onRemoved }: Chat
   const [asked, setAsked] = useState<ChatSession | null>(null);
 
   return (
-    <aside aria-label={t('earlier')} className="grid grid-cols-[minmax(0,1fr)] gap-3.5 md:sticky md:top-22">
+    <aside
+      aria-label={t('earlier')}
+      className="grid grid-cols-[minmax(0,1fr)] gap-3.5 md:sticky md:top-22"
+    >
       <div className="grid gap-2.5 max-md:grid-cols-[auto_minmax(0,1fr)]">
         <Button
           variant="secondary"
@@ -42,7 +45,12 @@ export function ChatHistory({ sessions, openId, isBusy, onNew, onRemoved }: Chat
           <Icon icon={PlusIcon} size={18} />
           {t('new')}
         </Button>
-        <Button variant="secondary" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="md:hidden">
+        <Button
+          variant="secondary"
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden"
+        >
           <Icon icon={ClockCounterClockwiseIcon} size={18} />
           {t('earlier')}
         </Button>
@@ -54,7 +62,10 @@ export function ChatHistory({ sessions, openId, isBusy, onNew, onRemoved }: Chat
           return (
             <li
               key={session.id}
-              className={cn('flex items-center rounded-xl', isCurrent ? 'bg-card shadow-thumb' : 'hover:bg-fill')}
+              className={cn(
+                'flex items-center rounded-xl',
+                isCurrent ? 'bg-card shadow-thumb' : 'hover:bg-fill',
+              )}
             >
               <Link
                 href={`/patient/chat/${session.id}`}
@@ -62,12 +73,24 @@ export function ChatHistory({ sessions, openId, isBusy, onNew, onRemoved }: Chat
                 onClick={() => setIsOpen(false)}
                 className="focus-ring min-w-0 flex-1 rounded-xl py-2 pl-3.5"
               >
-                <span className={cn('block truncate', isCurrent ? 'font-semibold text-primary' : 'font-medium')}>
+                <span
+                  className={cn(
+                    'block truncate',
+                    isCurrent ? 'font-semibold text-primary' : 'font-medium',
+                  )}
+                >
                   {title}
                 </span>
-                <span className="block text-sm text-muted-foreground">{format.date(session.startedAt)}</span>
+                <span className="block text-sm text-muted-foreground">
+                  {format.date(session.startedAt)}
+                </span>
               </Link>
-              <Button variant="ghost" size="icon" aria-label={t('remove', { title })} onClick={() => setAsked(session)}>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={t('remove', { title })}
+                onClick={() => setAsked(session)}
+              >
                 <Icon icon={XIcon} size={17} />
               </Button>
             </li>

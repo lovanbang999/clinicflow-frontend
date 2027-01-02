@@ -1,6 +1,6 @@
 import './globals.css';
 import { getTranslations } from 'next-intl/server';
-import { buttonVariants } from '@/components/ui/button';
+import { buttonVariants } from '@/components/core/styles';
 import { LANGUAGES, routing } from '@/i18n/routing';
 import { NotFoundNumber } from '@/layouts/public/NotFoundNumber';
 import { fontVariables } from '@/styles/fonts';

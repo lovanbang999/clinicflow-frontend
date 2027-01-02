@@ -3,13 +3,12 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { ArrowLeftIcon } from '@phosphor-icons/react';
-import { CheckField, SelectField, TextField } from '@/components/clinic/fields';
+import { BackLink, TextButton, TextLink } from '@/components/core/TextLink';
+import { CheckField, PasswordField, SelectField, TextField } from '@/components/core/fields';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { LearningNotice } from '@/components/shared/LearningNotice';
-import { BirthDateInput } from '@/components/ui/birth-date-input';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { BirthDateInput } from '@/components/core/BirthDateInput';
+import { Button } from '@/components/core/Button';
 import { useAction } from '@/hooks/useAction';
 import { useErrorText } from '@/hooks/useErrorText';
 import { useForm } from '@/hooks/useForm';
@@ -20,7 +19,6 @@ import type { Gender } from '@/types/user';
 import { authApi } from '../api/auth';
 import { phoneApi, type SentCode } from '../api/phone';
 import { CODE_LENGTH, CodeField } from '../components/CodeForm';
-import { PasswordField } from '../components/PasswordField';
 
 type Step = 'phone' | 'code' | 'account' | 'email';
 
@@ -73,12 +71,22 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-dvh bg-canvas p-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="relative overflow-hidden rounded-3xl max-lg:hidden">
-        <Image src="/images/patient/kham.jpg" alt="" fill priority sizes="(min-width: 1024px) 50vw, 1px" className="object-cover" />
+        <Image
+          src="/images/patient/kham.jpg"
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1024px) 50vw, 1px"
+          className="object-cover"
+        />
       </div>
       <div className="flex flex-col px-3 sm:px-8">
         <LearningNotice className="pt-0" />
         <div className="flex items-center justify-between py-3">
-          <Link href="/" className="focus-ring flex items-center gap-2.5 rounded-xl text-[17px] font-bold tracking-[-0.02em]">
+          <Link
+            href="/"
+            className="focus-ring flex items-center gap-2.5 rounded-xl text-[17px] font-bold tracking-[-0.02em]"
+          >
             <Image src="/logo.svg" alt="" width={32} height={32} priority />
             {BRAND_NAME}
           </Link>
@@ -86,18 +94,17 @@ export default function LoginPage() {
         </div>
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8">
           {step !== 'phone' && (
-            <button
-              type="button"
-              onClick={() => goTo('phone')}
-              className="focus-ring mb-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-md font-medium text-muted-ink hover:text-primary"
-            >
-              <Icon icon={ArrowLeftIcon} size={18} />
+            <BackLink onClick={() => goTo('phone')} className="mb-2 self-start">
               {t(step === 'email' ? 'usePhone' : 'otherPhone')}
-            </button>
+            </BackLink>
           )}
-          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em]">{t(`title.${step}`)}</h1>
+          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em]">
+            {t(`title.${step}`)}
+          </h1>
           <p className="mt-2 text-muted-ink">
-            {step === 'code' ? t('sentTo', { phone: sent?.answer.sentTo ?? '' }) : t(`subtitle.${step}`)}
+            {step === 'code'
+              ? t('sentTo', { phone: sent?.answer.sentTo ?? '' })
+              : t(`subtitle.${step}`)}
           </p>
           <div className="mt-7">
             {step === 'phone' && (
@@ -134,16 +141,12 @@ export default function LoginPage() {
           </div>
           {step === 'phone' && (
             <div className="mt-6 grid justify-items-start gap-1 text-sm">
-              <button
-                type="button"
-                onClick={() => goTo('email')}
-                className="focus-ring rounded-md py-1.5 font-medium text-primary hover:underline"
-              >
+              <TextButton onClick={() => goTo('email')} className="py-1.5">
                 {t('useEmail')}
-              </button>
-              <Link href="/staff/login" className="focus-ring rounded-md py-1.5 text-muted-ink hover:underline">
+              </TextButton>
+              <TextLink href="/staff/login" tone="muted" className="py-1.5">
                 {t('staff')}
-              </Link>
+              </TextLink>
             </div>
           )}
         </main>
@@ -177,7 +180,10 @@ function Form({
     >
       {children}
       {error && (
-        <p role="alert" className="rounded-xl bg-destructive-soft px-4 py-3 text-sm text-destructive">
+        <p
+          role="alert"
+          className="rounded-xl bg-destructive-soft px-4 py-3 text-sm text-destructive"
+        >
           {error}
         </p>
       )}
@@ -212,7 +218,15 @@ function AccountForm({ ticket }: { ticket: string }) {
     setError(null);
     if (fullName.trim().length < 2 || !dateOfBirth || !gender || !agrees) return;
     void run(
-      () => phoneApi.register({ ticket, fullName: fullName.trim(), dateOfBirth, gender, agrees, allowsReminders }),
+      () =>
+        phoneApi.register({
+          ticket,
+          fullName: fullName.trim(),
+          dateOfBirth,
+          gender,
+          agrees,
+          allowsReminders,
+        }),
       { isQuiet: true, onError: (reason) => setError(errorText(reason)) },
     );
   };
@@ -229,7 +243,11 @@ function AccountForm({ ticket }: { ticket: string }) {
         autoFocus
       />
       <div>
-        <BirthDateInput label={t('dateOfBirth')} value={dateOfBirth} onValueChange={(next) => set({ dateOfBirth: next })} />
+        <BirthDateInput
+          label={t('dateOfBirth')}
+          value={dateOfBirth}
+          onValueChange={(next) => set({ dateOfBirth: next })}
+        />
         {isChecked && !dateOfBirth && (
           <p role="alert" className="mt-1.5 text-sm text-destructive">
             {t('birthNeeded')}
@@ -246,7 +264,11 @@ function AccountForm({ ticket }: { ticket: string }) {
         error={isChecked && !gender && t('genderNeeded')}
       />
       <div className="grid gap-3">
-        <CheckField label={t('agrees')} checked={agrees} onCheckedChange={(next) => set({ agrees: next })} />
+        <CheckField
+          label={t('agrees')}
+          checked={agrees}
+          onCheckedChange={(next) => set({ agrees: next })}
+        />
         {isChecked && !agrees && (
           <p role="alert" className="text-sm text-destructive">
             {t('agreeNeeded')}
@@ -299,15 +321,13 @@ function EmailForm() {
       <PasswordField
         label={t('password')}
         value={password}
-        onChange={setPassword}
+        onValueChange={setPassword}
         autoComplete="current-password"
-        showLabel={t('show')}
-        hideLabel={t('hide')}
         error={isChecked && !password ? t('passwordNeeded') : undefined}
       />
-      <Link href="/forgot-password" className="focus-ring justify-self-start rounded-md text-sm font-medium text-primary hover:underline">
+      <TextLink href="/forgot-password" className="justify-self-start text-sm">
         {t('forgot')}
-      </Link>
+      </TextLink>
     </Form>
   );
 }

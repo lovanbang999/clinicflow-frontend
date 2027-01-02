@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { QrCodeIcon } from '@phosphor-icons/react';
-import { CheckField, ChoiceField, MoneyField, SelectField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { CheckField, ChoiceField, MoneyField, SelectField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { MoneyRow } from '@/components/clinic/MoneyRow';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
@@ -24,8 +24,10 @@ export const METHODS: PayMethod[] = ['CASH', 'BANK_TRANSFER', 'CARD'];
 const REFUSALS = ['notAgree', 'later', 'done'] as const;
 
 export const isDue = ({ status }: Charge) => status === 'UNPAID' || status === 'OWED';
-export const sumOf = (charges: readonly Charge[]) => charges.reduce((sum, { amount }) => sum + Number(amount), 0);
-export const printReceipt = async (receiptId: string) => printHtml(await visitsApi.receiptHtml(receiptId));
+export const sumOf = (charges: readonly Charge[]) =>
+  charges.reduce((sum, { amount }) => sum + Number(amount), 0);
+export const printReceipt = async (receiptId: string) =>
+  printHtml(await visitsApi.receiptHtml(receiptId));
 
 interface PayDialogProps {
   visit: VisitDetail;
@@ -39,7 +41,15 @@ interface PayDialogProps {
   onPaid: (receiptId: string | null, wantsInvoice: boolean) => void;
 }
 
-export function PayDialog({ visit, config, hasShift, hasQr, onChange, onClose, onPaid }: PayDialogProps) {
+export function PayDialog({
+  visit,
+  config,
+  hasShift,
+  hasQr,
+  onChange,
+  onClose,
+  onPaid,
+}: PayDialogProps) {
   const t = useTranslations('cashier.dialog');
   const tDiscount = useTranslations('cashier.discount');
   const tReason = useTranslations('care.discountReasons');
@@ -59,7 +69,8 @@ export function PayDialog({ visit, config, hasShift, hasQr, onChange, onClose, o
   });
 
   const due = visit.charges.filter(isDue);
-  const orderOf = ({ refId }: Charge) => visit.orders.find(({ id, progress }) => id === refId && progress === 'ORDERED');
+  const orderOf = ({ refId }: Charge) =>
+    visit.orders.find(({ id, progress }) => id === refId && progress === 'ORDERED');
   const kept = due.filter(({ id }) => !refused.values.has(id));
   const total = sumOf(kept);
   const isRefusing = kept.length < due.length;
@@ -72,14 +83,21 @@ export function PayDialog({ visit, config, hasShift, hasQr, onChange, onClose, o
     if (pending) return t('pending', { percent: pending.percent });
     if (isRefusing && !form.refusal) return t('chooseReason');
     if (total > 0 && form.method === 'CASH' && !hasShift) return t('openShift');
-    return total > 0 && form.method === 'CASH' && change !== null && change < 0 && t('short', { amount: format.money(-change) });
+    return (
+      total > 0 &&
+      form.method === 'CASH' &&
+      change !== null &&
+      change < 0 &&
+      t('short', { amount: format.money(-change) })
+    );
   };
 
   const refuse = async () => {
     let latest = visit;
     for (const charge of due.filter(({ id }) => refused.values.has(id))) {
       const order = orderOf(charge);
-      if (order && form.refusal) latest = await visitsApi.declineOrder(order.id, t(`reasons.${form.refusal}`));
+      if (order && form.refusal)
+        latest = await visitsApi.declineOrder(order.id, t(`reasons.${form.refusal}`));
     }
     onChange(latest);
   };
@@ -158,7 +176,10 @@ export function PayDialog({ visit, config, hasShift, hasQr, onChange, onClose, o
               size="sm"
               variant="secondary"
               onClick={() =>
-                run(() => visitsApi.dropDiscount(pending.id), { done: t('dropped'), then: (next) => onChange(next) })
+                run(() => visitsApi.dropDiscount(pending.id), {
+                  done: t('dropped'),
+                  then: (next) => onChange(next),
+                })
               }
             >
               {t('dropRequest')}
@@ -208,7 +229,12 @@ export function PayDialog({ visit, config, hasShift, hasQr, onChange, onClose, o
       <MoneyRow label={t('total')} amount={total} isTotal />
       {mayDiscount && !pending && (
         <div className="flex gap-2">
-          <Button type="button" size="sm" variant="secondary" onClick={() => setIsDiscounting(true)}>
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            onClick={() => setIsDiscounting(true)}
+          >
             {tDiscount(discounted.length ? 'change' : 'title')}
           </Button>
           {discounted.length > 0 && (
@@ -244,20 +270,33 @@ export function PayDialog({ visit, config, hasShift, hasQr, onChange, onClose, o
               hint={
                 change === null
                   ? t('givenHint')
-                  : change >= 0 && <b className="text-foreground">{t('change', { amount: format.money(change) })}</b>
+                  : change >= 0 && (
+                      <b className="text-foreground">
+                        {t('change', { amount: format.money(change) })}
+                      </b>
+                    )
               }
             />
           )}
           {form.method === 'BANK_TRANSFER' && hasQr && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted px-4 py-3">
               <p className="flex-1 basis-48 text-sm text-muted-foreground">{t('qrText')}</p>
-              <Button type="button" variant="secondary" disabled={isBusy || !!blocked()} onClick={askWithQr}>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={isBusy || !!blocked()}
+                onClick={askWithQr}
+              >
                 <Icon icon={QrCodeIcon} size={18} />
                 {t('qr')}
               </Button>
             </div>
           )}
-          <CheckField label={t('invoice')} checked={form.invoice} onCheckedChange={(invoice) => set({ invoice })} />
+          <CheckField
+            label={t('invoice')}
+            checked={form.invoice}
+            onCheckedChange={(invoice) => set({ invoice })}
+          />
         </>
       )}
     </FormDialog>

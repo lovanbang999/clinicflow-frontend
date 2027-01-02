@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/empty-state';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { EmptyState } from '@/components/core/EmptyState';
 import { numberOf } from '@/features/catalogue/utils';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
@@ -38,7 +38,15 @@ function useLimitText() {
   };
 }
 
-function SignLimitsDialog({ limits, onClose, onDone }: { limits: Limit[]; onClose: () => void; onDone: () => void }) {
+function SignLimitsDialog({
+  limits,
+  onClose,
+  onDone,
+}: {
+  limits: Limit[];
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const t = useTranslations('review.limits');
   const text = useLimitText();
   const { run, isBusy } = useAction();
@@ -67,7 +75,11 @@ function SignLimitsDialog({ limits, onClose, onDone }: { limits: Limit[]; onClos
         run(
           () =>
             oversightApi.signLimits(
-              limits.map(({ id }) => ({ id, low: numberOf(form[id].low), high: numberOf(form[id].high) })),
+              limits.map(({ id }) => ({
+                id,
+                low: numberOf(form[id].low),
+                high: numberOf(form[id].high),
+              })),
             ),
           { done: t('done'), then: onDone },
         )
@@ -89,7 +101,9 @@ function SignLimitsDialog({ limits, onClose, onDone }: { limits: Limit[]; onClos
                   inputMode="decimal"
                   maxLength={12}
                   value={form[limit.id][side]}
-                  onValueChange={(value) => set({ [limit.id]: { ...form[limit.id], [side]: value } })}
+                  onValueChange={(value) =>
+                    set({ [limit.id]: { ...form[limit.id], [side]: value } })
+                  }
                 />
               ))}
             </div>
@@ -111,7 +125,11 @@ export function AlarmLimits({ data, onDone }: { data: Limits; onDone: () => void
   if (!limits.length) return <EmptyState title={t('none')} />;
 
   const side = (value: number | null, unit: string) =>
-    value === null ? <span className="text-muted-foreground">{t('notSet')}</span> : `${format.number(value)} ${unit}`;
+    value === null ? (
+      <span className="text-muted-foreground">{t('notSet')}</span>
+    ) : (
+      `${format.number(value)} ${unit}`
+    );
   const columns: Column<Limit>[] = [
     {
       key: 'name',
@@ -125,7 +143,12 @@ export function AlarmLimits({ data, onDone }: { data: Limits; onDone: () => void
       ),
     },
     { key: 'normal', header: t('columns.normal'), cell: text.range },
-    { key: 'low', header: t('columns.low'), align: 'right', cell: ({ criticalLow, unit }) => side(criticalLow, unit) },
+    {
+      key: 'low',
+      header: t('columns.low'),
+      align: 'right',
+      cell: ({ criticalLow, unit }) => side(criticalLow, unit),
+    },
     {
       key: 'high',
       header: t('columns.high'),
@@ -141,11 +164,7 @@ export function AlarmLimits({ data, onDone }: { data: Limits; onDone: () => void
     },
   ];
   const edit = (
-    <Button
-      variant={waiting ? 'default' : 'secondary'}
-      className={waiting ? undefined : 'bg-card'}
-      onClick={() => setIsEditing(true)}
-    >
+    <Button variant={waiting ? 'default' : 'on-tint'} onClick={() => setIsEditing(true)}>
       {t('edit')}
     </Button>
   );
@@ -159,7 +178,11 @@ export function AlarmLimits({ data, onDone }: { data: Limits; onDone: () => void
       ) : (
         <Notice
           tone="info"
-          title={signedAt ? t('signed', { name: signedBy ?? '', time: format.dateTime(signedAt) }) : t('isSigned')}
+          title={
+            signedAt
+              ? t('signed', { name: signedBy ?? '', time: format.dateTime(signedAt) })
+              : t('isSigned')
+          }
           action={edit}
         />
       )}

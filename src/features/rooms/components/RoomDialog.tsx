@@ -2,8 +2,8 @@
 
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { officialText } from '@/features/catalogue/api/translations';
 import { TranslationFields } from '@/features/catalogue/components/TranslationFields';
 import { useCatalogueTexts } from '@/features/catalogue/hooks/useCatalogueTexts';
@@ -46,7 +46,9 @@ export function RoomDialog({ room, onClose, onDone }: RoomDialogProps) {
       capacity: Number(form.capacity),
       notes: form.notes.trim(),
     };
-    const saved = await (room ? adminRoomsApi.updateRoom(room.id, input) : adminRoomsApi.createRoom(input));
+    const saved = await (room
+      ? adminRoomsApi.updateRoom(room.id, input)
+      : adminRoomsApi.createRoom(input));
     await texts.save(saved.id);
   };
 

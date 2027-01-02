@@ -1,7 +1,10 @@
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
+import { surfaceVariants } from '@/components/core/styles';
 import { useTranslations } from 'next-intl';
 import { CaretRightIcon } from '@phosphor-icons/react/ssr';
-import { Icon } from '@/components/ui/icon';
+import { Surface } from '@/components/core/Surface';
+import { Icon } from '@/components/core/Icon';
 import { useFormat } from '@/hooks/useFormat';
 import { Link } from '@/i18n/navigation';
 import { resolveMediaUrl } from '@/lib/utils/media-url';
@@ -10,8 +13,10 @@ import { usePreparation } from '../hooks/usePreparation';
 import { servicesLink } from '../utils/links';
 import { Section } from './layout';
 
-const TILE =
-  'focus-ring group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-card';
+const TILE = cn(
+  surfaceVariants({ look: 'outlined', padding: 'none' }),
+  'focus-ring group flex flex-col overflow-hidden transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-card',
+);
 const ARROW =
   'ml-auto text-muted-foreground transition-transform group-hover:text-primary motion-safe:group-hover:translate-x-0.5';
 const TILES = 4;
@@ -24,7 +29,8 @@ const CHECKUP = [
   'chuc-nang-gan-ast-alt-ggt',
   'sieu-am-o-bung-tong-quat',
 ];
-const placeInCheckup = ({ iconUrl }: PublicService) => CHECKUP.findIndex((name) => iconUrl?.includes(`/${name}.`));
+const placeInCheckup = ({ iconUrl }: PublicService) =>
+  CHECKUP.findIndex((name) => iconUrl?.includes(`/${name}.`));
 
 /** Some of the services people can ask for before they come. */
 export function BookableTests({ services }: { services: PublicService[] }) {
@@ -35,16 +41,26 @@ export function BookableTests({ services }: { services: PublicService[] }) {
   const checkup = bookable
     .filter((service) => placeInCheckup(service) >= 0)
     .sort((a, b) => placeInCheckup(a) - placeInCheckup(b));
-  const pictured = bookable.filter((service) => !checkup.includes(service) && service.iconUrl?.includes('/'));
+  const pictured = bookable.filter(
+    (service) => !checkup.includes(service) && service.iconUrl?.includes('/'),
+  );
   const tiles = [...checkup, ...pictured].slice(0, TILES);
   const isPackage = checkup.length === CHECKUP.length;
   const others = bookable.filter((service) => !tiles.includes(service)).slice(0, OTHERS);
 
   return (
-    <Section title={t('title')} text={t('text')} link={{ href: '/services', label: t('all') }} isHome>
+    <Section
+      title={t('title')}
+      text={t('text')}
+      link={{ href: '/services', label: t('all') }}
+      isHome
+    >
       <ul className="grid grid-cols-2 gap-3.5 md:gap-4 lg:grid-cols-[1.3fr_1fr_1fr]">
         <li className="grid max-lg:col-span-2 lg:row-span-2">
-          <Link href={isPackage ? servicesLink(checkup.map(({ id }) => id)) : '/patient/services'} className={TILE}>
+          <Link
+            href={isPackage ? servicesLink(checkup.map(({ id }) => id)) : '/patient/services'}
+            className={TILE}
+          >
             <span className="relative min-h-52 flex-1 overflow-hidden bg-muted md:min-h-60">
               <Image
                 src="/images/patient/huyet-ap.jpg"
@@ -91,7 +107,9 @@ export function BookableTests({ services }: { services: PublicService[] }) {
                 />
               </span>
               <span className="flex flex-1 flex-col gap-1 px-4 py-4">
-                <b className="text-[15.5px] font-semibold tracking-[-0.012em] text-foreground">{service.name}</b>
+                <b className="text-[15.5px] font-semibold tracking-[-0.012em] text-foreground">
+                  {service.name}
+                </b>
                 <span className="text-[13px] text-muted-foreground">{preparation(service)}</span>
                 <span className="mt-auto flex items-center justify-between pt-3">
                   <strong className="text-[16px] font-bold tracking-[-0.02em] text-foreground">
@@ -105,21 +123,36 @@ export function BookableTests({ services }: { services: PublicService[] }) {
         ))}
       </ul>
       {others.length > 0 && (
-        <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-3xl border border-border bg-card sm:grid-cols-2 lg:grid-cols-3">
+        <Surface
+          as="ul"
+          look="outlined"
+          padding="none"
+          className="mt-4 grid grid-cols-[minmax(0,1fr)] overflow-hidden sm:grid-cols-2 lg:grid-cols-3"
+        >
           {others.map((service) => (
-            <li key={service.id} className="-mt-px -ml-px border-t border-l border-border px-5 py-4">
-              <Link href={`/services/${service.id}`} className="focus-ring group flex justify-between gap-3 rounded-md">
+            <li
+              key={service.id}
+              className="-mt-px -ml-px border-t border-l border-border px-5 py-4"
+            >
+              <Link
+                href={`/services/${service.id}`}
+                className="focus-ring group flex justify-between gap-3 rounded-md"
+              >
                 <span>
                   <b className="font-semibold text-foreground transition-colors group-hover:text-primary">
                     {service.name}
                   </b>
-                  <span className="block text-[13px] text-muted-foreground">{preparation(service)}</span>
+                  <span className="block text-[13px] text-muted-foreground">
+                    {preparation(service)}
+                  </span>
                 </span>
-                <b className="font-semibold whitespace-nowrap text-foreground">{format.money(service.price)}</b>
+                <b className="font-semibold whitespace-nowrap text-foreground">
+                  {format.money(service.price)}
+                </b>
               </Link>
             </li>
           ))}
-        </ul>
+        </Surface>
       )}
     </Section>
   );

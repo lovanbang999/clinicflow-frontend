@@ -1,11 +1,11 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { CheckField, SelectField, TextField } from '@/components/clinic/fields';
-import { Facts, type Fact } from '@/components/clinic/Facts';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { CheckField, DateField, SelectField, TextField } from '@/components/core/fields';
+import { Facts, type Fact } from '@/components/core/Facts';
+import { FormDialog } from '@/components/core/FormDialog';
 import { usePatientLine } from '@/components/clinic/Person';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
@@ -38,7 +38,9 @@ function Report({ incident }: { incident: Incident }) {
   const facts: Fact[] = [
     [
       t('review.patient'),
-      patient ? [patient.fullName, line(patient, { withBirth: false })].join(', ') : t('incidents.noPatient'),
+      patient
+        ? [patient.fullName, line(patient, { withBirth: false })].join(', ')
+        : t('incidents.noPatient'),
     ],
     [t('review.placeTime'), [incident.place, format.dateTime(incident.happenedAt)].join(', ')],
     [t('review.medicine'), incident.medicine],
@@ -51,7 +53,10 @@ function Report({ incident }: { incident: Incident }) {
     [
       t('review.called'),
       incident.calledAt &&
-        t('review.calledLine', { to: incident.calledTo ?? '', time: format.dateTime(incident.calledAt) }),
+        t('review.calledLine', {
+          to: incident.calledTo ?? '',
+          time: format.dateTime(incident.calledAt),
+        }),
     ],
   ];
   return (
@@ -73,7 +78,10 @@ function Report({ incident }: { incident: Incident }) {
   );
 }
 
-function ClosedIncident({ incident, onClose }: Pick<ReviewIncidentDialogProps, 'incident' | 'onClose'>) {
+function ClosedIncident({
+  incident,
+  onClose,
+}: Pick<ReviewIncidentDialogProps, 'incident' | 'onClose'>) {
   const t = useTranslations('safety');
   const format = useFormat();
   return (
@@ -93,16 +101,23 @@ function ClosedIncident({ incident, onClose }: Pick<ReviewIncidentDialogProps, '
                 t('review.responsible'),
                 incident.responsible &&
                   incident.dueOn &&
-                  t('review.before', { name: incident.responsible, date: format.date(incident.dueOn) }),
+                  t('review.before', {
+                    name: incident.responsible,
+                    date: format.date(incident.dueOn),
+                  }),
               ],
               [
                 t('review.sent'),
-                incident.sentOn && [incident.sentTo, format.date(incident.sentOn)].filter(Boolean).join(', '),
+                incident.sentOn &&
+                  [incident.sentTo, format.date(incident.sentOn)].filter(Boolean).join(', '),
               ],
               [
                 t('review.closedBy'),
                 incident.closedAt &&
-                  t('review.closedLine', { name: incident.closedBy ?? '', time: format.dateTime(incident.closedAt) }),
+                  t('review.closedLine', {
+                    name: incident.closedBy ?? '',
+                    time: format.dateTime(incident.closedAt),
+                  }),
               ],
             ]}
           />
@@ -190,18 +205,18 @@ function OpenIncident({ incident, onClose, onDone }: ReviewIncidentDialogProps) 
             value={form.responsibleId}
             onValueChange={(responsibleId) => set({ responsibleId })}
           />
-          <TextField
+          <DateField
             label={t('review.dueOn')}
-            type="date"
-            min={form.dueOn && form.dueOn < today ? form.dueOn : today}
+            min={
+              incident.dueOn && dayText(incident.dueOn) < today ? dayText(incident.dueOn) : today
+            }
             value={form.dueOn}
             onValueChange={(dueOn) => set({ dueOn })}
           />
           {mayBeSent && (
             <>
-              <TextField
+              <DateField
                 label={t(isReaction ? 'review.sentOnReaction' : 'review.sentOn')}
-                type="date"
                 max={today}
                 value={form.sentOn}
                 onValueChange={(sentOn) => set({ sentOn })}
@@ -216,12 +231,20 @@ function OpenIncident({ incident, onClose, onDone }: ReviewIncidentDialogProps) 
             </>
           )}
         </div>
-        <CheckField label={t('review.close')} checked={form.close} onCheckedChange={(close) => set({ close })} />
+        <CheckField
+          label={t('review.close')}
+          checked={form.close}
+          onCheckedChange={(close) => set({ close })}
+        />
       </section>
     </FormDialog>
   );
 }
 
 export function ReviewIncidentDialog(props: ReviewIncidentDialogProps) {
-  return props.incident.status === 'CLOSED' ? <ClosedIncident {...props} /> : <OpenIncident {...props} />;
+  return props.incident.status === 'CLOSED' ? (
+    <ClosedIncident {...props} />
+  ) : (
+    <OpenIncident {...props} />
+  );
 }

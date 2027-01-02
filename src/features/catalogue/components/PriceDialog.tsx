@@ -1,10 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { MoneyField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { DateField, MoneyField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
 import { useForm } from '@/hooks/useForm';
@@ -19,12 +19,25 @@ export interface Priced {
 }
 
 /** A price is never overwritten: every change has its day and the name of who made it. */
-export function PriceDialog({ item, onClose, onDone }: { item: Priced; onClose: () => void; onDone: () => void }) {
+export function PriceDialog({
+  item,
+  onClose,
+  onDone,
+}: {
+  item: Priced;
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const t = useTranslations('catalog.price');
+  const tCare = useTranslations('care');
   const format = useFormat();
   const today = getClinicDateString();
   const { run, isBusy } = useAction();
-  const history = useApiData<PriceHistory | null>(() => priceListApi.history(item.kind, item.id), null, [item.id]);
+  const history = useApiData<PriceHistory | null>(
+    () => priceListApi.history(item.kind, item.id),
+    null,
+    [item.id],
+  );
   const [form, set] = useForm({ price: null as number | null, from: today });
   const isLater = form.from > today;
 
@@ -35,7 +48,7 @@ export function PriceDialog({ item, onClose, onDone }: { item: Priced; onClose: 
       title={t('title', { name: item.name })}
       submitLabel={t('save')}
       isBusy={isBusy}
-      blocked={!form.price && t('enter')}
+      blocked={(!form.price && t('enter')) || (!form.from && `${t('from')}: ${tCare('required')}`)}
       onSubmit={() =>
         run(
           () =>
@@ -49,7 +62,12 @@ export function PriceDialog({ item, onClose, onDone }: { item: Priced; onClose: 
         )
       }
     >
-      <DataState data={history.data} isLoading={history.isLoading} error={history.error} onRetry={history.refetch}>
+      <DataState
+        data={history.data}
+        isLoading={history.isLoading}
+        error={history.error}
+        onRetry={history.refetch}
+      >
         {({ price, changes }) => (
           <>
             {price !== null && (
@@ -58,13 +76,16 @@ export function PriceDialog({ item, onClose, onDone }: { item: Priced; onClose: 
               </p>
             )}
             <div className="grid gap-4 sm:grid-cols-2">
-              <MoneyField label={t('next')} value={form.price} onValueChange={(next) => set({ price: next })} />
-              <TextField
+              <MoneyField
+                label={t('next')}
+                value={form.price}
+                onValueChange={(next) => set({ price: next })}
+              />
+              <DateField
                 label={t('from')}
-                type="date"
                 min={today}
                 value={form.from}
-                onValueChange={(from) => set({ from: from || today })}
+                onValueChange={(from) => set({ from })}
               />
             </div>
             <p className="text-sm text-muted-foreground">{t('text')}</p>
@@ -80,7 +101,10 @@ export function PriceDialog({ item, onClose, onDone }: { item: Priced; onClose: 
                           {t('since', { date: format.date(change.effectiveFrom) })}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          {[!change.appliedAt && t('upcoming'), change.createdBy && t('by', { name: change.createdBy })]
+                          {[
+                            !change.appliedAt && t('upcoming'),
+                            change.createdBy && t('by', { name: change.createdBy }),
+                          ]
                             .filter(Boolean)
                             .join(', ')}
                         </p>
@@ -89,8 +113,7 @@ export function PriceDialog({ item, onClose, onDone }: { item: Priced; onClose: 
                         <Button
                           type="button"
                           size="sm"
-                          variant="secondary"
-                          className="bg-card"
+                          variant="on-tint"
                           disabled={isBusy}
                           onClick={() =>
                             run(() => priceListApi.cancelPrice(change.id), {

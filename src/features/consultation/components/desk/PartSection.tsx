@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Badge } from '@/components/ui/badge';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Badge } from '@/components/core/Badge';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import { useDoctorName } from '@/hooks/useDoctorName';
@@ -15,7 +15,8 @@ export function Opinions({ visit, except }: { visit: VisitDetail; except?: strin
   const t = useTranslations('consult.part');
   const doctorName = useDoctorName();
   const others = visit.doctors.filter(
-    ({ role, status, doctorId }) => role === 'INVITED' && status !== 'CANCELLED' && doctorId !== except,
+    ({ role, status, doctorId }) =>
+      role === 'INVITED' && status !== 'CANCELLED' && doctorId !== except,
   );
   return (
     <ul className="divide-y divide-border">
@@ -68,7 +69,9 @@ export function PartForm({ visit, me, notes, onNotesChange }: PartFormProps) {
         onValueChange={onNotesChange}
         onBlur={() => {
           if (!notes.trim() || notes === saved) return;
-          void run(() => visitsApi.savePart(visit.id, notes.trim()), { then: () => setSaved(notes) });
+          void run(() => visitsApi.savePart(visit.id, notes.trim()), {
+            then: () => setSaved(notes),
+          });
         }}
       />
     </div>
@@ -95,7 +98,9 @@ export function FinishPartDialog({ visit, notes, onClose, onDone }: FinishPartDi
       description={t('text', { doctor })}
       submitLabel={t('finish', { doctor })}
       isBusy={isBusy}
-      onSubmit={() => run(() => visitsApi.finishPart(visit.id, notes.trim()), { done: t('done'), then: onDone })}
+      onSubmit={() =>
+        run(() => visitsApi.finishPart(visit.id, notes.trim()), { done: t('done'), then: onDone })
+      }
     >
       <p className="max-h-60 overflow-y-auto whitespace-pre-line">{notes}</p>
     </FormDialog>

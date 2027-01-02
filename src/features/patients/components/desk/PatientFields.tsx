@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ChoiceField, TextField } from '@/components/clinic/fields';
-import { BirthDateInput } from '@/components/ui/birth-date-input';
+import { ChoiceField, TextField } from '@/components/core/fields';
+import { BirthDateInput } from '@/components/core/BirthDateInput';
 import type { NewPatient } from '@/features/patients/api/patients-desk';
 import { validatePhone } from '@/lib/utils/validators';
 import type { Gender } from '@/types';
@@ -30,7 +30,13 @@ type Missing = 'nameNeeded' | 'birthNeeded' | 'genderNeeded' | 'phoneWrong' | 'n
 const NATIONAL_ID = /^\d{12}$/;
 
 /** What is still wrong with the form, as a key of `patientDesk.form`. */
-export function missingIn({ fullName, dateOfBirth, gender, phone, nationalId }: PersonForm): Missing | null {
+export function missingIn({
+  fullName,
+  dateOfBirth,
+  gender,
+  phone,
+  nationalId,
+}: PersonForm): Missing | null {
   if (fullName.trim().length < 2) return 'nameNeeded';
   if (!dateOfBirth) return 'birthNeeded';
   if (!gender) return 'genderNeeded';
@@ -78,7 +84,10 @@ export function PatientFields({
         label={t('gender')}
         value={form.gender}
         onValueChange={(gender) => onChange({ gender })}
-        options={(['FEMALE', 'MALE', 'OTHER'] as const).map((value) => ({ value, label: tGender(value) }))}
+        options={(['FEMALE', 'MALE', 'OTHER'] as const).map((value) => ({
+          value,
+          label: tGender(value),
+        }))}
       />
       <TextField
         label={t('phone')}
@@ -87,7 +96,11 @@ export function PatientFields({
         value={form.phone}
         onValueChange={(phone) => onChange({ phone })}
         maxLength={15}
-        error={form.phone.replace(/\s/g, '').length >= 10 && !validatePhone(form.phone) && t('phoneWrong')}
+        error={
+          form.phone.replace(/\s/g, '').length >= 10 &&
+          !validatePhone(form.phone) &&
+          t('phoneWrong')
+        }
       />
       <TextField
         label={t('nationalId')}

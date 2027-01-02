@@ -4,12 +4,12 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { TestTubeIcon } from '@phosphor-icons/react';
-import { TextField } from '@/components/clinic/fields';
+import { TextField } from '@/components/core/fields';
 import { MoneyRow } from '@/components/clinic/MoneyRow';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
+import { Panel } from '@/components/core/Panel';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
@@ -47,16 +47,32 @@ export default function BookPage() {
       meApi.people(),
       askedVisit ? meApi.appointments() : null,
     ]);
-    return { options, people, followUp: appointments?.followUps.find(({ visitId }) => visitId === askedVisit) };
+    return {
+      options,
+      people,
+      followUp: appointments?.followUps.find(({ visitId }) => visitId === askedVisit),
+    };
   }, null);
 
   return (
-    <PatientPage title={t('title')} subtitle={t('subtitle')} back={{ href: '/patient/bookings', label: t('back') }}>
-      <DataState {...start} onRetry={start.refetch} loading={<Skeleton className="h-120 rounded-2xl" />}>
+    <PatientPage
+      title={t('title')}
+      subtitle={t('subtitle')}
+      back={{ href: '/patient/bookings', label: t('back') }}
+    >
+      <DataState
+        {...start}
+        onRetry={start.refetch}
+        loading={<Skeleton className="h-120 rounded-2xl" />}
+      >
         {(found) => (
           <BookForm
             {...found}
-            asked={{ doctorId: query.get('doctorId'), date: query.get('date'), startTime: query.get('time') }}
+            asked={{
+              doctorId: query.get('doctorId'),
+              date: query.get('date'),
+              startTime: query.get('time'),
+            }}
           />
         )}
       </DataState>
@@ -71,7 +87,9 @@ function BookForm({ options, people: known, followUp, asked }: Start & { asked: 
   const doctorName = useDoctorName();
   const [people, setPeople] = useState(known);
   const { who } = useWho(people);
-  const [personId, setPersonId] = useState(followUp?.patientProfileId ?? who ?? people.find((p) => p.isSelf)?.id ?? '');
+  const [personId, setPersonId] = useState(
+    followUp?.patientProfileId ?? who ?? people.find((p) => p.isSelf)?.id ?? '',
+  );
   const [doctorId, setDoctorId] = useState(followUp?.doctor.id ?? asked.doctorId ?? '');
   const [date, setDate] = useState(() => {
     const days = options.doctors.find(({ id }) => id === doctorId)?.days;
@@ -118,16 +136,26 @@ function BookForm({ options, people: known, followUp, asked }: Start & { asked: 
   }, []);
 
   const book = () =>
-    void run(() => meApi.book({ patientProfileId: personId, doctorId, date, startTime, reason: reason.trim() }), {
-      then: ({ id }) => {
-        forget();
-        router.push(`/patient/bookings/${id}?new=1`);
+    void run(
+      () =>
+        meApi.book({
+          patientProfileId: personId,
+          doctorId,
+          date,
+          startTime,
+          reason: reason.trim(),
+        }),
+      {
+        then: ({ id }) => {
+          forget();
+          router.push(`/patient/bookings/${id}?new=1`);
+        },
+        onError: () => {
+          clearTime();
+          setVersion((now) => now + 1);
+        },
       },
-      onError: () => {
-        clearTime();
-        setVersion((now) => now + 1);
-      },
-    });
+    );
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -197,7 +225,10 @@ function BookForm({ options, people: known, followUp, asked }: Start & { asked: 
         <dl className="grid gap-3">
           <Line label={t('who')} value={person?.fullName} />
           <Line label={t('doctor')} value={doctor && doctorName(doctor.fullName)} />
-          <Line label={t('when')} value={date && `${startTime ? `${startTime}, ` : ''}${format.longDate(date)}`} />
+          <Line
+            label={t('when')}
+            value={date && `${startTime ? `${startTime}, ` : ''}${format.longDate(date)}`}
+          />
         </dl>
         {doctor && (
           <div className="mt-4 border-t border-border pt-2">
@@ -208,11 +239,20 @@ function BookForm({ options, people: known, followUp, asked }: Start & { asked: 
             />
           </div>
         )}
-        <Button className="mt-4 w-full" size="lg" disabled={!person || !startTime || isBusy} onClick={book}>
+        <Button
+          className="mt-4 w-full"
+          size="lg"
+          disabled={!person || !startTime || isBusy}
+          onClick={book}
+        >
           {t('submit')}
         </Button>
-        {!startTime && <p className="mt-2 text-center text-sm text-muted-foreground">{t('pickFirst')}</p>}
-        <p className="mt-4 rounded-xl bg-destructive-soft px-3.5 py-2.5 text-sm text-destructive">{t('emergency')}</p>
+        {!startTime && (
+          <p className="mt-2 text-center text-sm text-muted-foreground">{t('pickFirst')}</p>
+        )}
+        <p className="mt-4 rounded-xl bg-destructive-soft px-3.5 py-2.5 text-sm text-destructive">
+          {t('emergency')}
+        </p>
       </Panel>
     </div>
   );

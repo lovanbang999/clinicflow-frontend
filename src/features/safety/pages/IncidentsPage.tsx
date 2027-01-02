@@ -3,14 +3,15 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlusIcon } from '@phosphor-icons/react';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
 import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
 import { can } from '@/lib/auth/permissions';
@@ -25,11 +26,19 @@ export default function IncidentsPage() {
   const format = useFormat();
   const [isReporting, setIsReporting] = useState(false);
   const [sent, setSent] = useState<Incident | null>(null);
-  const isLead = can(useAuthStore((state) => state.user), 'emergency.review');
+  const isLead = can(
+    useAuthStore((state) => state.user),
+    'emergency.review',
+  );
   const board = useBoard(() => safetyApi.incidents());
 
   const columns: Column<Incident>[] = [
-    { key: 'number', header: t('incidents.number'), className: 'font-semibold', cell: ({ number }) => number },
+    {
+      key: 'number',
+      header: t('incidents.number'),
+      className: 'font-semibold',
+      cell: ({ number }) => number,
+    },
     {
       key: 'what',
       header: t('incidents.what'),
@@ -59,7 +68,9 @@ export default function IncidentsPage() {
       header: t('incidents.report'),
       cell: ({ status, reportedBy }) => (
         <>
-          <Badge variant={status === 'OPEN' ? 'waiting' : 'done'}>{t(`incidents.status.${status}`)}</Badge>
+          <Badge variant={status === 'OPEN' ? 'waiting' : 'done'}>
+            {t(`incidents.status.${status}`)}
+          </Badge>
           {reportedBy && <span className="block text-sm text-muted-foreground">{reportedBy}</span>}
         </>
       ),
@@ -82,7 +93,9 @@ export default function IncidentsPage() {
           tone={SEVERE_LEVELS.includes(sent.level) ? 'danger' : 'info'}
           isAlert
           title={
-            SEVERE_LEVELS.includes(sent.level) ? t('severe.call') : t('form.sent', { number: sent.number })
+            SEVERE_LEVELS.includes(sent.level)
+              ? t('severe.call')
+              : t('form.sent', { number: sent.number })
           }
         >
           {SEVERE_LEVELS.includes(sent.level) && t('severe.callText')}
@@ -90,11 +103,17 @@ export default function IncidentsPage() {
       )}
       {isLead ? (
         <DataState {...board} onRetry={board.reload} isEmpty={() => false}>
-          {(incidents) => <IncidentsToReview incidents={incidents} onDone={() => void board.reload()} />}
+          {(incidents) => (
+            <IncidentsToReview incidents={incidents} onDone={() => void board.reload()} />
+          )}
         </DataState>
       ) : (
         <Panel isFlush>
-          <DataState {...board} onRetry={board.reload} empty={<EmptyState title={t('incidents.none')} />}>
+          <DataState
+            {...board}
+            onRetry={board.reload}
+            empty={<EmptyState title={t('incidents.none')} />}
+          >
             {(rows) => <ListTable label={t('incidents.title')} columns={columns} rows={rows} />}
           </DataState>
         </Panel>

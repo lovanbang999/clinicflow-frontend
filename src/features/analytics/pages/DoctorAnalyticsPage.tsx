@@ -10,12 +10,13 @@ import {
   UserMinusIcon,
   WalletIcon,
 } from '@phosphor-icons/react';
-import { FigureTile } from '@/components/clinic/FigureTile';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
-import { DataState, SkeletonRows } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
-import { SegmentedControl } from '@/components/ui/segmented-control';
+import { FigureTile } from '@/components/core/FigureTile';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Button } from '@/components/core/Button';
+import { DataState, SkeletonRows } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
+import { SegmentedControl } from '@/components/core/SegmentedControl';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
 import { useFormat } from '@/hooks/useFormat';
@@ -25,7 +26,7 @@ import { Columns, ShareBars } from '../components/doctor/Bars';
 import { AnswerCard, ReportCard } from '../components/doctor/ReportCard';
 import { RecentVisitsCard, TodayCard } from '../components/doctor/VisitLists';
 import { useDoctorCsv } from '../hooks/useDoctorCsv';
-import { figureRows, partOf, PERIODS, signed, type Period } from '../utils/doctor-report';
+import { partOf, PERIODS, signed, type Period, figureRows } from '../utils/doctor-report';
 import { weekdayDate } from '../utils/weekday';
 
 const SOURCES = ['online', 'walkIn', 'phone'] as const;
@@ -36,7 +37,11 @@ export default function DoctorAnalyticsPage() {
   const t = useTranslations('doctorWorkspace.analytics');
   const format = useFormat();
   const [period, setPeriod] = useState<Period>('month');
-  const summary = useApiData<DoctorSummary | null>(() => analyticsApi.getDoctorSummary(period), null, [period]);
+  const summary = useApiData<DoctorSummary | null>(
+    () => analyticsApi.getDoctorSummary(period),
+    null,
+    [period],
+  );
   const exportCsv = useDoctorCsv();
   const { run, isBusy } = useAction();
 
@@ -149,7 +154,11 @@ export default function DoctorAnalyticsPage() {
             />
           )}
         </ReportCard>
-        <ReportCard title={t('topServices.title')} hint={t('topServices.sub')} load={analyticsApi.getDoctorTopServices}>
+        <ReportCard
+          title={t('topServices.title')}
+          hint={t('topServices.sub')}
+          load={analyticsApi.getDoctorTopServices}
+        >
           {(services) => (
             <ShareBars
               rows={services.map(({ name, count }) => ({
@@ -163,7 +172,9 @@ export default function DoctorAnalyticsPage() {
         </ReportCard>
         <ReportCard
           title={t('figures.title')}
-          hint={({ meta }) => t('figures.sub', { visits: meta.totalVisits, records: meta.totalRecords })}
+          hint={({ meta }) =>
+            t('figures.sub', { visits: meta.totalVisits, records: meta.totalRecords })
+          }
           load={analyticsApi.getDoctorClinicalFigures}
           isEmpty={({ meta }) => meta.totalVisits === 0}
         >
@@ -173,7 +184,10 @@ export default function DoctorAnalyticsPage() {
                 {
                   key: 'avgWaitMinutes',
                   label: t('figures.avgWaitMinutes'),
-                  value: figures.avgWaitMinutes === null ? '-' : t('minutes', { count: figures.avgWaitMinutes }),
+                  value:
+                    figures.avgWaitMinutes === null
+                      ? '-'
+                      : t('minutes', { count: figures.avgWaitMinutes }),
                 },
                 ...figureRows(figures).map(({ key, percent }) => ({
                   key,

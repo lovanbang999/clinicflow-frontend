@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Panel } from '@/components/core/Panel';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import { MissingTranslations } from '@/features/catalogue/components/MissingTranslations';
 import { useAction } from '@/hooks/useAction';
 import type { useBoard } from '@/hooks/useBoard';
@@ -47,7 +47,9 @@ export function RoomList({ rooms, isAdding, onAdded }: RoomListProps) {
         <>
           <p className="font-semibold">{name}</p>
           <p className="text-sm text-muted-foreground">
-            {[floor && t('floorOf', { floor }), t('holds', { count: capacity })].filter(Boolean).join(', ')}
+            {[floor && t('floorOf', { floor }), t('holds', { count: capacity })]
+              .filter(Boolean)
+              .join(', ')}
           </p>
         </>
       ),
@@ -103,7 +105,10 @@ export function RoomList({ rooms, isAdding, onAdded }: RoomListProps) {
             aria-label={`${t('reopen')}: ${room.name}`}
             disabled={isBusy}
             onClick={() =>
-              run(() => adminRoomsApi.updateRoom(room.id, { isActive: true }), { done: t('reopened'), then: finish })
+              run(() => adminRoomsApi.updateRoom(room.id, { isActive: true }), {
+                done: t('reopened'),
+                then: finish,
+              })
             }
           >
             {t('reopen')}
@@ -130,7 +135,9 @@ export function RoomList({ rooms, isAdding, onAdded }: RoomListProps) {
           submitLabel={t('close')}
           isDestructive
           isBusy={isBusy}
-          onSubmit={() => run(() => adminRoomsApi.deleteRoom(closing.id), { done: t('closedDone'), then: finish })}
+          onSubmit={() =>
+            run(() => adminRoomsApi.deleteRoom(closing.id), { done: t('closedDone'), then: finish })
+          }
         />
       )}
     </>

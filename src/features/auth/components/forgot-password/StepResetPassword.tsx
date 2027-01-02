@@ -2,10 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { PasswordInput } from '@/components/ui/password-input';
-import { Spinner } from '@/components/ui/spinner';
+import { PasswordField } from '@/components/core/fields';
+import { Button } from '@/components/core/Button';
 
 interface StepResetPasswordProps {
   email: string;
@@ -52,66 +50,30 @@ export function StepResetPassword({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      {/* New password */}
-      <div className="space-y-2">
-        <Label htmlFor="fp-new-password" className="text-sm font-medium">
-          {t('newPassword')} <span className="text-destructive">*</span>
-        </Label>
-        <PasswordInput
-          id="fp-new-password"
-          placeholder="••••••••"
-          value={newPassword}
-          onChange={(e) => {
-            setNewPassword(e.target.value);
-            if (error) setError('');
-          }}
-          disabled={isLoading}
-          toggleTabIndex={-1}
-          className={[
-            'h-11 bg-card focus-visible:ring-2 focus-visible:ring-primary/25',
-            error ? 'border-destructive' : '',
-          ].join(' ')}
-        />
-      </div>
-
-      {/* Confirm password */}
-      <div className="space-y-2">
-        <Label htmlFor="fp-confirm-password" className="text-sm font-medium">
-          {t('confirmPassword')} <span className="text-destructive">*</span>
-        </Label>
-        <PasswordInput
-          id="fp-confirm-password"
-          placeholder="••••••••"
-          value={confirmPassword}
-          onChange={(e) => {
-            setConfirmPassword(e.target.value);
-            if (error) setError('');
-          }}
-          disabled={isLoading}
-          toggleTabIndex={-1}
-          className={[
-            'h-11 bg-card focus-visible:ring-2 focus-visible:ring-primary/25',
-            error ? 'border-destructive' : '',
-          ].join(' ')}
-        />
-        {error && <p className="text-sm text-destructive">{error}</p>}
-      </div>
-
-      {/* Submit */}
-      <Button
-        type="submit"
+    <form onSubmit={handleSubmit} noValidate className="grid gap-5">
+      <PasswordField
+        label={t('newPassword')}
+        autoComplete="new-password"
+        value={newPassword}
+        onValueChange={(next) => {
+          setNewPassword(next);
+          setError('');
+        }}
         disabled={isLoading}
-        className="h-11 w-full cursor-pointer rounded-xl bg-primary text-base font-medium shadow-sm hover:bg-primary/90"
-      >
-        {isLoading ? (
-          <span className="flex items-center gap-2">
-            <Spinner />
-            {t('resetting')}
-          </span>
-        ) : (
-          t('resetButton')
-        )}
+      />
+      <PasswordField
+        label={t('confirmPassword')}
+        autoComplete="new-password"
+        value={confirmPassword}
+        onValueChange={(next) => {
+          setConfirmPassword(next);
+          setError('');
+        }}
+        error={error}
+        disabled={isLoading}
+      />
+      <Button type="submit" isBusy={isLoading} className="w-full">
+        {t(isLoading ? 'resetting' : 'resetButton')}
       </Button>
     </form>
   );

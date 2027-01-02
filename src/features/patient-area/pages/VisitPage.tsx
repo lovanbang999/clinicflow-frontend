@@ -3,13 +3,13 @@
 import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { CaretRightIcon, FileTextIcon } from '@phosphor-icons/react';
-import { Facts } from '@/components/clinic/Facts';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel } from '@/components/clinic/StaffPage';
+import { Facts } from '@/components/core/Facts';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useMedicineUse } from '@/features/medical-records/hooks/useMedicineUse';
 import { useBoard } from '@/hooks/useBoard';
@@ -34,7 +34,11 @@ export default function VisitPage() {
     return { visit, followUp: appointments.followUps.find(({ visitId }) => visitId === id) };
   }, [id]);
   return (
-    <DataState {...board} onRetry={board.reload} loading={<Skeleton className="h-140 rounded-2xl" />}>
+    <DataState
+      {...board}
+      onRetry={board.reload}
+      loading={<Skeleton className="h-140 rounded-2xl" />}
+    >
       {({ visit, followUp }) => <Visit visit={visit} followUp={followUp} />}
     </DataState>
   );
@@ -47,14 +51,19 @@ function Visit({ visit, followUp }: { visit: MyVisitDetail; followUp: FollowUp |
   const doctorName = useDoctorName();
   const specialtyName = useSpecialtyName();
   const medicineUse = useMedicineUse();
-  const { record, prescription, results, resultsToCome, otherDoctors, steps, vitals, doctor, now } = visit;
+  const { record, prescription, results, resultsToCome, otherDoctors, steps, vitals, doctor, now } =
+    visit;
   const isOver = !now && !record;
 
   return (
     <PatientPage
       title={record?.diagnosisName ?? t(isOver ? 'ended' : 'today')}
       subtitle={`${visit.patientName}, ${format.date(visit.visitDate)}, ${doctorName(doctor.fullName)}`}
-      back={record ? { href: '/patient/records', label: t('toRecords') } : { href: '/patient', label: t('toHome') }}
+      back={
+        record
+          ? { href: '/patient/records', label: t('toRecords') }
+          : { href: '/patient', label: t('toHome') }
+      }
       actions={
         record && (
           <Button asChild variant="secondary">
@@ -78,7 +87,10 @@ function Visit({ visit, followUp }: { visit: MyVisitDetail; followUp: FollowUp |
                 <div>
                   <h2 className="text-[18px] font-semibold tracking-[-0.018em]">{t('advice')}</h2>
                   <p className="text-sm text-muted-foreground">
-                    {[doctorName(doctor.fullName), doctor.doctorProfile?.specialties.map(specialtyName).join(', ')]
+                    {[
+                      doctorName(doctor.fullName),
+                      doctor.doctorProfile?.specialties.map(specialtyName).join(', '),
+                    ]
                       .filter(Boolean)
                       .join(', ')}
                   </p>
@@ -86,7 +98,11 @@ function Visit({ visit, followUp }: { visit: MyVisitDetail; followUp: FollowUp |
               </div>
               <p className="mt-3.5 whitespace-pre-line">{record.advice || t('noAdvice')}</p>
               {record.followUpDate && (
-                <FollowUpNote date={record.followUpDate} note={record.followUpNote} followUp={followUp} />
+                <FollowUpNote
+                  date={record.followUpDate}
+                  note={record.followUpNote}
+                  followUp={followUp}
+                />
               )}
             </Panel>
           )}
@@ -94,7 +110,11 @@ function Visit({ visit, followUp }: { visit: MyVisitDetail; followUp: FollowUp |
           {prescription && prescription.items.length > 0 && (
             <Panel title={t('prescription')}>
               {prescription.replaces && (
-                <Notice tone="warn" title={t('replaces', { code: prescription.replaces.code })} className="mb-3">
+                <Notice
+                  tone="warn"
+                  title={t('replaces', { code: prescription.replaces.code })}
+                  className="mb-3"
+                >
                   {prescription.replaceReason}
                 </Notice>
               )}
@@ -127,7 +147,9 @@ function Visit({ visit, followUp }: { visit: MyVisitDetail; followUp: FollowUp |
               <p className="mt-4 text-sm text-muted-foreground">{t('outOfRange')}</p>
             </Panel>
           )}
-          {resultsToCome && <Notice title={t('toCome')}>{t(record ? 'toComeSigned' : 'toComeText')}</Notice>}
+          {resultsToCome && (
+            <Notice title={t('toCome')}>{t(record ? 'toComeSigned' : 'toComeText')}</Notice>
+          )}
 
           {record && (
             <Panel title={t('summary')}>
@@ -143,9 +165,13 @@ function Visit({ visit, followUp }: { visit: MyVisitDetail; followUp: FollowUp |
               />
               {record.addenda.map(({ id, reason, content, signedAt, signedBy }) => (
                 <div key={id} className="mt-4 rounded-xl bg-muted px-3.5 py-3">
-                  <p className="font-semibold">{t('addendum', { date: format.date(signedAt), reason })}</p>
+                  <p className="font-semibold">
+                    {t('addendum', { date: format.date(signedAt), reason })}
+                  </p>
                   <p className="whitespace-pre-line">{content}</p>
-                  {signedBy && <p className="mt-1 text-sm text-muted-foreground">{doctorName(signedBy)}</p>}
+                  {signedBy && (
+                    <p className="mt-1 text-sm text-muted-foreground">{doctorName(signedBy)}</p>
+                  )}
                 </div>
               ))}
             </Panel>
@@ -178,7 +204,9 @@ function Visit({ visit, followUp }: { visit: MyVisitDetail; followUp: FollowUp |
                       <p className="font-medium">{serviceName}</p>
                       {sentOutTo && (
                         <p className="text-sm text-muted-foreground">
-                          {expectedAt ? t('sentOutUntil', { date: format.date(expectedAt) }) : t('sentOut')}
+                          {expectedAt
+                            ? t('sentOutUntil', { date: format.date(expectedAt) })
+                            : t('sentOut')}
                         </p>
                       )}
                     </div>
@@ -218,7 +246,9 @@ function Visit({ visit, followUp }: { visit: MyVisitDetail; followUp: FollowUp |
             </Panel>
           )}
           <Panel title={t('costs')}>
-            {visit.dueAmount > 0 && <p className="mb-3">{t('due', { amount: format.money(visit.dueAmount) })}</p>}
+            {visit.dueAmount > 0 && (
+              <p className="mb-3">{t('due', { amount: format.money(visit.dueAmount) })}</p>
+            )}
             <Button asChild variant="secondary" className="w-full">
               <Link href="/patient/invoices">{t('toInvoices')}</Link>
             </Button>

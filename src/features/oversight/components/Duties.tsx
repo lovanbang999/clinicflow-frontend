@@ -1,10 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { CheckField } from '@/components/clinic/fields';
-import { Facts } from '@/components/clinic/Facts';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
+import { CheckField } from '@/components/core/fields';
+import { Facts } from '@/components/core/Facts';
+import { Panel } from '@/components/core/Panel';
+import { Button } from '@/components/core/Button';
 import { useAction } from '@/hooks/useAction';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
@@ -28,7 +28,10 @@ export function Duties({ data, onDone }: { data: ComplianceOverview; onDone: () 
         title={t('duties.title')}
         actions={
           <span className="text-sm text-muted-foreground">
-            {t('duties.count', { done: duties.filter(({ doneAt }) => doneAt).length, all: duties.length })}
+            {t('duties.count', {
+              done: duties.filter(({ doneAt }) => doneAt).length,
+              all: duties.length,
+            })}
           </span>
         }
       >
@@ -43,7 +46,10 @@ export function Duties({ data, onDone }: { data: ComplianceOverview; onDone: () 
                 checked={!!doneAt}
                 disabled={isBusy}
                 onCheckedChange={(isDone) =>
-                  run(() => oversightApi.setDuty(key, isDone), { done: t('duties.saved'), then: onDone })
+                  run(() => oversightApi.setDuty(key, isDone), {
+                    done: t('duties.saved'),
+                    then: onDone,
+                  })
                 }
                 label={<span className="font-semibold">{t(`duties.${key}.title`)}</span>}
                 hint={
@@ -67,10 +73,16 @@ export function Duties({ data, onDone }: { data: ComplianceOverview; onDone: () 
       </Panel>
       <div className="grid gap-4">
         <Panel title={t('deadline.title')}>
-          <p className={daysLeft < 0 ? 'text-2xl font-bold text-destructive' : 'text-2xl font-bold'}>
-            {daysLeft < 0 ? t('deadline.over', { count: -daysLeft }) : t('deadline.days', { count: daysLeft })}
+          <p
+            className={daysLeft < 0 ? 'text-2xl font-bold text-destructive' : 'text-2xl font-bold'}
+          >
+            {daysLeft < 0
+              ? t('deadline.over', { count: -daysLeft })
+              : t('deadline.days', { count: daysLeft })}
           </p>
-          <p className="mt-1 text-sm text-muted-foreground">{t('deadline.text', { date: format.date(deadline) })}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t('deadline.text', { date: format.date(deadline) })}
+          </p>
         </Panel>
         <Panel title={t('incomplete.title')}>
           {names.length > 0 ? (
@@ -85,7 +97,10 @@ export function Duties({ data, onDone }: { data: ComplianceOverview; onDone: () 
                       </p>
                     </div>
                     <Button asChild size="sm" variant="secondary">
-                      <Link aria-label={`${t('incomplete.fill')}: ${fullName}`} href={`/staff/patients?id=${id}`}>
+                      <Link
+                        aria-label={`${t('incomplete.fill')}: ${fullName}`}
+                        href={`/staff/patients?id=${id}`}
+                      >
                         {t('incomplete.fill')}
                       </Link>
                     </Button>
@@ -100,7 +115,9 @@ export function Duties({ data, onDone }: { data: ComplianceOverview; onDone: () 
             </>
           ) : (
             <p className="text-muted-foreground">
-              {incomplete.count ? t('incomplete.count', { count: incomplete.count }) : t('incomplete.none')}
+              {incomplete.count
+                ? t('incomplete.count', { count: incomplete.count })
+                : t('incomplete.none')}
             </p>
           )}
         </Panel>
@@ -108,12 +125,20 @@ export function Duties({ data, onDone }: { data: ComplianceOverview; onDone: () 
           <Facts
             facts={[
               [t('clinic.name'), clinic.name],
-              [t('clinic.license'), clinic.licenseNumber || <span className="text-warn">{t('clinic.missing')}</span>],
-              [t('clinic.code'), clinic.facilityCode || <span className="text-warn">{t('clinic.missing')}</span>],
+              [
+                t('clinic.license'),
+                clinic.licenseNumber || <span className="text-warn">{t('clinic.missing')}</span>,
+              ],
+              [
+                t('clinic.code'),
+                clinic.facilityCode || <span className="text-warn">{t('clinic.missing')}</span>,
+              ],
               [
                 t('clinic.lead'),
                 clinic.lead ? (
-                  [doctorName(clinic.lead.fullName), clinic.lead.licenseNumber].filter(Boolean).join(', ')
+                  [doctorName(clinic.lead.fullName), clinic.lead.licenseNumber]
+                    .filter(Boolean)
+                    .join(', ')
                 ) : (
                   <span className="text-warn">{t('clinic.missing')}</span>
                 ),

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { surfaceVariants } from '@/components/core/styles';
 import { useTranslations } from 'next-intl';
 import {
   CalendarBlankIcon,
@@ -9,9 +10,9 @@ import {
   StethoscopeIcon,
   type Icon as Glyph,
 } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
-import { OptionButton } from '@/components/ui/option-button';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
+import { OptionButton } from '@/components/core/OptionButton';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { schedulesApi } from '@/features/schedules/api/schedules';
 import { useApiData } from '@/hooks/useApiData';
@@ -32,7 +33,9 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
   const format = useFormat();
   const doctorName = useDoctorName();
   const specialtyName = useSpecialtyName();
-  const [doctorId, setDoctorId] = useState((doctors.find(({ nextFree }) => nextFree) ?? doctors[0]).id);
+  const [doctorId, setDoctorId] = useState(
+    (doctors.find(({ nextFree }) => nextFree) ?? doctors[0]).id,
+  );
   const doctor = doctors.find(({ id }) => id === doctorId)!;
   const [chosen, setChosen] = useState(doctor.nextFree);
   const date = chosen?.date ?? '';
@@ -46,13 +49,18 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
   const free = data.filter(({ available }) => available);
   // Somebody may have taken it since the page was written
   const startTime =
-    isKnown && !free.some(({ time }) => time === chosen?.startTime) ? (free[0]?.time ?? '') : (chosen?.startTime ?? '');
+    isKnown && !free.some(({ time }) => time === chosen?.startTime)
+      ? (free[0]?.time ?? '')
+      : (chosen?.startTime ?? '');
 
   return (
     <div
       role="group"
       aria-label={t('label')}
-      className="grid grid-cols-2 gap-2 rounded-3xl border border-border bg-card p-2.5 shadow-card lg:grid-cols-[1.65fr_1fr_.85fr_auto] lg:gap-0 lg:p-2 dark:bg-surface"
+      className={cn(
+        surfaceVariants({ look: 'outlined', padding: 'none' }),
+        'grid grid-cols-2 gap-2 p-2.5 shadow-card lg:grid-cols-[1.65fr_1fr_.85fr_auto] lg:gap-0 lg:p-2 dark:bg-surface',
+      )}
     >
       <Segment
         icon={StethoscopeIcon}
@@ -74,7 +82,11 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
               }}
               className="flex w-full items-center gap-3 py-2 pr-4 pl-2 text-left"
             >
-              <DoctorFigure doctor={each} sizes="46px" className="size-11.5 shrink-0 rounded-full" />
+              <DoctorFigure
+                doctor={each}
+                sizes="46px"
+                className="size-11.5 shrink-0 rounded-full"
+              />
               <span className="min-w-0 flex-1">
                 <span className="block">{each.specialties.map(specialtyName).join(', ')}</span>
                 <span className="block text-sm font-normal">{doctorName(each.fullName)}</span>
@@ -150,10 +162,16 @@ export function BookingBar({ doctors }: { doctors: BookingDoctor[] }) {
           )
         }
       </Segment>
-      <Button asChild size="lg" className="h-auto min-h-13 rounded-lg px-7 max-lg:col-span-2 lg:ml-2 lg:min-h-15.5">
+      <Button
+        asChild
+        size="lg"
+        className="h-auto min-h-13 rounded-lg px-7 max-lg:col-span-2 lg:ml-2 lg:min-h-15.5"
+      >
         <Link
           href={bookingLink(doctorId, startTime ? { date, startTime } : null)}
-          aria-label={startTime ? `${t('book')}: ${startTime}, ${format.longDate(date)}` : undefined}
+          aria-label={
+            startTime ? `${t('book')}: ${startTime}, ${format.longDate(date)}` : undefined
+          }
         >
           {t('book')}
         </Link>
@@ -197,7 +215,9 @@ function Segment({
         <Icon icon={icon} size={20} active={isOpen} className="text-primary max-sm:hidden" />
         <span className="min-w-0 flex-1">
           <span className="block text-[13px] text-muted-foreground">{label}</span>
-          <span className="block truncate text-[15px] font-semibold tracking-[-0.015em] text-foreground">{value}</span>
+          <span className="block truncate text-[15px] font-semibold tracking-[-0.015em] text-foreground">
+            {value}
+          </span>
         </span>
         <Icon
           icon={CaretDownIcon}

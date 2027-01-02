@@ -2,7 +2,7 @@
 
 import { PrinterIcon } from '@phosphor-icons/react';
 import { useLocale, useTranslations, type Locale } from 'next-intl';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import {
   DropdownMenu,
   DropdownMenuContent,

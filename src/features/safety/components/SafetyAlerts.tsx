@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
 import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
 import { useNow } from '@/hooks/useNow';
@@ -42,7 +42,7 @@ export function SafetyAlerts() {
         title={`${t('critical.result')}: ${alert.patientName}`}
         action={
           mayExamine && (
-            <Button size="sm" variant="destructive" className="bg-card" onClick={() => setCritical(alert)}>
+            <Button size="sm" variant="on-tint" onClick={() => setCritical(alert)}>
               {t('critical.handle')}
             </Button>
           )
@@ -50,7 +50,8 @@ export function SafetyAlerts() {
       >
         {[
           t('critical.line', { name: alert.serviceName, finding: alert.finding }),
-          alert.calledAt && t('critical.called', { to: alert.calledTo ?? '', time: format.time(alert.calledAt) }),
+          alert.calledAt &&
+            t('critical.called', { to: alert.calledTo ?? '', time: format.time(alert.calledAt) }),
           alert.escalatedAt && t('critical.escalated'),
         ]
           .filter(Boolean)
@@ -63,7 +64,7 @@ export function SafetyAlerts() {
         tone="danger"
         title={t('severe.line', { number, level })}
         action={
-          <Button asChild size="sm" variant="secondary" className="bg-card">
+          <Button asChild size="sm" variant="on-tint">
             <Link href="/staff/incidents">{t('severe.open')}</Link>
           </Button>
         }
@@ -77,12 +78,15 @@ export function SafetyAlerts() {
           tone="danger"
           title={t('disease.line', { disease: report.name, time: format.dateTime(report.dueAt) })}
           action={
-            <Button size="sm" variant="secondary" className="bg-card" onClick={() => setDisease(report)}>
+            <Button size="sm" variant="on-tint" onClick={() => setDisease(report)}>
               {t('disease.report')}
             </Button>
           }
         >
-          {[report.visit.patientProfile.fullName, Date.parse(report.dueAt) < now && t('disease.late')]
+          {[
+            report.visit.patientProfile.fullName,
+            Date.parse(report.dueAt) < now && t('disease.late'),
+          ]
             .filter(Boolean)
             .join('. ')}
         </Notice>
@@ -92,10 +96,15 @@ export function SafetyAlerts() {
   if (!bars.length) return null;
   const reload = () => void board.reload();
   return (
-    <section aria-label={t('critical.result')} className="grid gap-2 px-4 pt-2 pb-3 md:px-6 print:hidden">
+    <section
+      aria-label={t('critical.result')}
+      className="grid gap-2 px-4 pt-2 pb-3 md:px-6 print:hidden"
+    >
       {bars.slice(0, MAX_BARS)}
       {bars.length > MAX_BARS && (
-        <p className="text-sm font-medium text-destructive">{t('more', { count: bars.length - MAX_BARS })}</p>
+        <p className="text-sm font-medium text-destructive">
+          {t('more', { count: bars.length - MAX_BARS })}
+        </p>
       )}
       {critical && (
         <AcknowledgeDialog

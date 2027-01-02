@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { FileTextIcon, PillIcon, UsersIcon } from '@phosphor-icons/react/ssr';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { H2 } from './layout';
@@ -28,7 +28,10 @@ export function AfterVisit() {
         <p className="mt-3 max-w-[40ch] text-[16px] leading-relaxed text-on-deep/85">{t('text')}</p>
         <ul className="mt-7 mb-8 grid gap-4.5">
           {POINTS.map(({ key, icon }) => (
-            <li key={key} className="grid grid-cols-[40px_minmax(0,1fr)] items-center gap-x-3.5 gap-y-0.5">
+            <li
+              key={key}
+              className="grid grid-cols-[40px_minmax(0,1fr)] items-center gap-x-3.5 gap-y-0.5"
+            >
               <span className="row-span-2 grid size-10 place-items-center rounded-xl bg-on-deep/15">
                 <Icon icon={icon} active size={20} />
               </span>
@@ -37,7 +40,7 @@ export function AfterVisit() {
             </li>
           ))}
         </ul>
-        <Button asChild size="lg" className="bg-on-deep text-deep hover:bg-on-deep/90">
+        <Button variant="on-deep" asChild size="lg">
           <Link href="/patient/records">{t('open')}</Link>
         </Button>
       </div>
@@ -47,7 +50,9 @@ export function AfterVisit() {
             key={name}
             className={cn(
               'w-[min(164px,43vw)] shrink-0 self-start overflow-hidden rounded-[26px] border-[5px] border-black/85 shadow-float transition-transform duration-300 ease-out sm:w-50 xl:w-58 lg:rounded-[34px]',
-              index === 0 ? 'group-hover:-translate-y-1.5' : 'mt-9 group-hover:-translate-y-2.5 lg:mt-13',
+              index === 0
+                ? 'group-hover:-translate-y-1.5'
+                : 'mt-9 group-hover:-translate-y-2.5 lg:mt-13',
             )}
           >
             {['', '-dark'].map((theme) => (

@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckField, ChoiceField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
-import { DataState } from '@/components/ui/data-state';
-import { SearchBox } from '@/components/ui/search-box';
+import { CheckField, ChoiceField, SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
+import { DataState } from '@/components/core/DataState';
+import { SearchBox } from '@/components/core/SearchBox';
 import { servicesApi } from '@/features/services/api/services';
 import { visitsApi } from '@/features/visits/api/visits';
 import { PregnancyDialog } from '@/features/visits/components/PregnancyDialog';
@@ -41,14 +41,20 @@ export function OrderDialog({ visit, onClose, onDone }: OrderDialogProps) {
   const [form, set] = useForm({ note: '', repeat: '', radiation: '' });
   const [pregnant, setPregnant] = useState(visit.pregnant ?? null);
   const [isAsking, setIsAsking] = useState(false);
-  const services = useApiData<Service[]>(() => servicesApi.getAll({ isActive: true, performedBy: 'TECHNICIAN' }), []);
+  const services = useApiData<Service[]>(
+    () => servicesApi.getAll({ isActive: true, performedBy: 'TECHNICIAN' }),
+    [],
+  );
 
   const tests = services.data.filter(({ isProcedure }) => !isProcedure);
   const picked = tests.filter(({ id }) => chosen.has(id));
   const nameOf = (service: Service) => testName({ testName: service.name, service });
-  const shown = tests.filter((service) => matchesText(nameOf(service), query) || chosen.has(service.id));
+  const shown = tests.filter(
+    (service) => matchesText(nameOf(service), query) || chosen.has(service.id),
+  );
   const repeated = picked.filter((service) => wasOrdered(visit, service));
-  const hasRays = picked.some(({ radiation }) => radiation) && visit.patientProfile.gender === 'FEMALE';
+  const hasRays =
+    picked.some(({ radiation }) => radiation) && visit.patientProfile.gender === 'FEMALE';
   const needsRadiationReason = hasRays && pregnant === true;
 
   const send = () =>
@@ -60,7 +66,8 @@ export function OrderDialog({ visit, onClose, onDone }: OrderDialogProps) {
             serviceId: service.id,
             note: form.note.trim() || undefined,
             repeatReason: repeated.includes(service) ? form.repeat.trim() : undefined,
-            radiationReason: needsRadiationReason && service.radiation ? form.radiation.trim() : undefined,
+            radiationReason:
+              needsRadiationReason && service.radiation ? form.radiation.trim() : undefined,
           })),
         ),
       { done: t('sent'), then: onDone },
@@ -68,7 +75,8 @@ export function OrderDialog({ visit, onClose, onDone }: OrderDialogProps) {
 
   const blocked = () => {
     if (!picked.length) return t('choose');
-    if (repeated.length && form.repeat.trim().length < 5) return `${t('why')} ${tCare('tooShort', { min: 5 })}`;
+    if (repeated.length && form.repeat.trim().length < 5)
+      return `${t('why')} ${tCare('tooShort', { min: 5 })}`;
     return needsRadiationReason && form.radiation.trim().length < 5 && t('radiation');
   };
 
@@ -104,7 +112,10 @@ export function OrderDialog({ visit, onClose, onDone }: OrderDialogProps) {
         {() => (
           <div className="grid max-h-[42vh] gap-1 overflow-y-auto">
             {shown.map((service) => (
-              <div key={service.id} className="flex items-start justify-between gap-3 rounded-xl px-2 py-2.5">
+              <div
+                key={service.id}
+                className="flex items-start justify-between gap-3 rounded-xl px-2 py-2.5"
+              >
                 <CheckField
                   label={nameOf(service)}
                   hint={[
@@ -116,7 +127,9 @@ export function OrderDialog({ visit, onClose, onDone }: OrderDialogProps) {
                   checked={chosen.has(service.id)}
                   onCheckedChange={() => toggle(service.id)}
                 />
-                <span className="shrink-0 font-medium whitespace-nowrap">{format.money(Number(service.price))}</span>
+                <span className="shrink-0 font-medium whitespace-nowrap">
+                  {format.money(Number(service.price))}
+                </span>
               </div>
             ))}
           </div>
@@ -124,7 +137,9 @@ export function OrderDialog({ visit, onClose, onDone }: OrderDialogProps) {
       </DataState>
       {picked.length > 0 && (
         <p className="font-semibold">
-          {t('total', { amount: format.money(picked.reduce((sum, { price }) => sum + Number(price), 0)) })}
+          {t('total', {
+            amount: format.money(picked.reduce((sum, { price }) => sum + Number(price), 0)),
+          })}
         </p>
       )}
       {repeated.length > 0 && (
@@ -144,7 +159,12 @@ export function OrderDialog({ visit, onClose, onDone }: OrderDialogProps) {
           maxLength={500}
         />
       )}
-      <TextField label={t('note')} value={form.note} onValueChange={(note) => set({ note })} maxLength={500} />
+      <TextField
+        label={t('note')}
+        value={form.note}
+        onValueChange={(note) => set({ note })}
+        maxLength={500}
+      />
     </FormDialog>
   );
 }
@@ -158,7 +178,13 @@ export function ProcedureOrderDialog({ visit, onClose, onDone }: OrderDialogProp
   const testName = useTestName();
   const me = useAuthStore((state) => state.user?.id);
   const { run, isBusy } = useAction();
-  const [form, set] = useForm({ serviceId: '', note: '', who: 'nurse' as 'nurse' | 'me', explained: false, repeat: '' });
+  const [form, set] = useForm({
+    serviceId: '',
+    note: '',
+    who: 'nurse' as 'nurse' | 'me',
+    explained: false,
+    repeat: '',
+  });
   const services = useApiData<Service[]>(() => servicesApi.getAll({ isActive: true }), []);
   const procedures = services.data.filter(({ isProcedure }) => isProcedure);
   const service = procedures.find(({ id }) => id === form.serviceId);
@@ -167,7 +193,8 @@ export function ProcedureOrderDialog({ visit, onClose, onDone }: OrderDialogProp
   const blocked = () => {
     if (!service) return t('service');
     if (form.note.trim().length < 3) return `${t('note')}: ${tCare('tooShort', { min: 3 })}`;
-    if (isRepeated && form.repeat.trim().length < 5) return `${tOrders('why')} ${tCare('tooShort', { min: 5 })}`;
+    if (isRepeated && form.repeat.trim().length < 5)
+      return `${tOrders('why')} ${tCare('tooShort', { min: 5 })}`;
     return !!service.invasive && !form.explained && t('explainFirst');
   };
 
@@ -207,7 +234,12 @@ export function ProcedureOrderDialog({ visit, onClose, onDone }: OrderDialogProp
           />
         )}
       </DataState>
-      <TextField label={t('note')} value={form.note} onValueChange={(note) => set({ note })} maxLength={500} />
+      <TextField
+        label={t('note')}
+        value={form.note}
+        onValueChange={(note) => set({ note })}
+        maxLength={500}
+      />
       {isRepeated && (
         <TextField
           label={tOrders('why')}
@@ -224,7 +256,11 @@ export function ProcedureOrderDialog({ visit, onClose, onDone }: OrderDialogProp
       />
       <Notice title={t(form.who === 'me' ? 'meText' : 'nurseText')} />
       {service?.invasive && (
-        <CheckField label={t('explained')} checked={form.explained} onCheckedChange={(explained) => set({ explained })} />
+        <CheckField
+          label={t('explained')}
+          checked={form.explained}
+          onCheckedChange={(explained) => set({ explained })}
+        />
       )}
     </FormDialog>
   );

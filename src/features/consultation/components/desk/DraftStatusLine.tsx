@@ -1,14 +1,19 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
 import type { RecordDraft } from '../../hooks/useRecordDraft';
 
-const textOf = (value: unknown) => (typeof value === 'string' ? value : value ? JSON.stringify(value) : '');
+const textOf = (value: unknown) =>
+  typeof value === 'string' ? value : value ? JSON.stringify(value) : '';
 
 /** Saved, saving, or what went wrong with it. */
-export function DraftStatusLine({ draft: { status, conflict, resolve, flush } }: { draft: RecordDraft }) {
+export function DraftStatusLine({
+  draft: { status, conflict, resolve, flush },
+}: {
+  draft: RecordDraft;
+}) {
   const t = useTranslations('consult');
   if (conflict) {
     const theirs = conflict.latest.medicalRecord;
@@ -16,7 +21,9 @@ export function DraftStatusLine({ draft: { status, conflict, resolve, flush } }:
       <Notice
         tone="danger"
         isAlert
-        title={t('draft.conflict', { fields: conflict.fields.map((field) => t(`fields.${field}`)).join(', ') })}
+        title={t('draft.conflict', {
+          fields: conflict.fields.map((field) => t(`fields.${field}`)).join(', '),
+        })}
         action={
           <span className="flex flex-wrap gap-2">
             <Button size="sm" variant="secondary" onClick={() => resolve('theirs')}>
@@ -28,7 +35,10 @@ export function DraftStatusLine({ draft: { status, conflict, resolve, flush } }:
           </span>
         }
       >
-        {theirs && t('draft.conflictText', { text: conflict.fields.map((field) => textOf(theirs[field])).join('. ') })}
+        {theirs &&
+          t('draft.conflictText', {
+            text: conflict.fields.map((field) => textOf(theirs[field])).join('. '),
+          })}
       </Notice>
     );
   }

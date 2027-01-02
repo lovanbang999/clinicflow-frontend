@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
+import { Surface } from '@/components/core/Surface';
+import { TextField } from '@/components/core/fields';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { LearningNotice } from '@/components/shared/LearningNotice';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAction } from '@/hooks/useAction';
 import { useErrorText } from '@/hooks/useErrorText';
@@ -101,7 +102,8 @@ function useQueueScreen(accessKey: string) {
       setIsLost(false);
     } catch (error) {
       // Taken off at the front desk: back to the code
-      if (error instanceof ApiError && (error.statusCode === 401 || error.statusCode === 403)) saveKey(null);
+      if (error instanceof ApiError && (error.statusCode === 401 || error.statusCode === 403))
+        saveKey(null);
       else setIsLost(true);
     }
   }, [accessKey]);
@@ -139,7 +141,10 @@ function Board({ accessKey }: { accessKey: string }) {
       </header>
       <h1 className="sr-only">{t('title')}</h1>
       {isLost && (
-        <p role="status" className="mx-6 mt-4 rounded-2xl bg-warn-soft px-4 py-3 font-semibold text-warn xl:mx-10">
+        <p
+          role="status"
+          className="mx-6 mt-4 rounded-2xl bg-warn-soft px-4 py-3 font-semibold text-warn xl:mx-10"
+        >
           {t('lost')}
         </p>
       )}
@@ -148,7 +153,9 @@ function Board({ accessKey }: { accessKey: string }) {
         {board?.rooms.map((room) => (
           <Room key={room.id} room={room} />
         ))}
-        {board?.rooms.length === 0 && <p className="m-auto text-[26px] text-muted-foreground">{t('noRooms')}</p>}
+        {board?.rooms.length === 0 && (
+          <p className="m-auto text-[26px] text-muted-foreground">{t('noRooms')}</p>
+        )}
       </div>
       <footer className="flex flex-wrap justify-between gap-x-8 gap-y-1 px-6 pb-6 text-[17px] text-muted-foreground xl:px-10">
         <p>{t('note')}</p>
@@ -161,14 +168,19 @@ function Board({ accessKey }: { accessKey: string }) {
 function Room({ room: { name, current, next, waiting, missed } }: { room: QueueRoom }) {
   const t = useTranslations('display');
   return (
-    <section className="flex min-w-0 flex-col rounded-3xl bg-card p-6">
+    <Surface as="section" look="flat" padding="none" className="flex min-w-0 flex-col p-6">
       <h2 className="text-[24px] font-semibold tracking-[-0.02em]">{name}</h2>
-      <div aria-live="polite" className="mt-4 rounded-2xl bg-soft px-5 py-6 text-center text-primary">
+      <div
+        aria-live="polite"
+        className="mt-4 rounded-2xl bg-soft px-5 py-6 text-center text-primary"
+      >
         <p className="text-[17px] font-medium">{t('now')}</p>
         {current.length ? (
           current.map(({ number, name: who }) => (
             <div key={number}>
-              <p className="text-[88px] font-bold leading-none tracking-[-0.05em] 2xl:text-[112px]">{number}</p>
+              <p className="text-[88px] font-bold leading-none tracking-[-0.05em] 2xl:text-[112px]">
+                {number}
+              </p>
               <p className="mt-2 text-[22px] font-semibold">{who}</p>
             </div>
           ))
@@ -182,10 +194,11 @@ function Room({ room: { name, current, next, waiting, missed } }: { room: QueueR
       )}
       {missed.length > 0 && (
         <p className="mt-auto pt-5 text-[19px] text-warn">
-          <span className="font-semibold">{t('missed')}</span> {missed.map(({ number }) => number).join(', ')}
+          <span className="font-semibold">{t('missed')}</span>{' '}
+          {missed.map(({ number }) => number).join(', ')}
         </p>
       )}
-    </section>
+    </Surface>
   );
 }
 

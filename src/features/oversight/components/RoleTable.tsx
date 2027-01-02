@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Panel } from '@/components/clinic/StaffPage';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Panel } from '@/components/core/Panel';
 import { STAFF_ROLES } from '@/lib/auth/permissions';
 
 const ROLES = [...STAFF_ROLES, 'PATIENT'] as const;

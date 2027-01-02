@@ -2,17 +2,17 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { SelectField, TextField } from '@/components/clinic/fields';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Panel } from '@/components/clinic/StaffPage';
-import { TablePagination } from '@/components/shared/TablePagination';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { DateField, SelectField, TextField } from '@/components/core/fields';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Panel } from '@/components/core/Panel';
+import { Pagination } from '@/components/core/Pagination';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import { useBoard } from '@/hooks/useBoard';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useFormat } from '@/hooks/useFormat';
 import { STAFF_ROLES, type StaffRole } from '@/lib/auth/permissions';
-import { accessApi, AUDIT_ACTIONS, type AuditAction, type AuditLogEntry } from '../api/access';
+import { accessApi, type AuditAction, type AuditLogEntry, AUDIT_ACTIONS } from '../api/access';
 
 const PAGE_SIZE = 20;
 const ALL = 'ALL';
@@ -51,13 +51,16 @@ export function AccessLog() {
       }),
     [query],
   );
-  const filter = (change: Partial<typeof filters>) => setFilters((now) => ({ ...now, page: 1, ...change }));
+  const filter = (change: Partial<typeof filters>) =>
+    setFilters((now) => ({ ...now, page: 1, ...change }));
 
   const roleNames = (roles: string | null) =>
     (roles ?? '')
       .split(',')
       .filter(Boolean)
-      .map((role) => (STAFF_ROLES.includes(role as StaffRole) ? tRoles(role as StaffRole) : t('patientRole')))
+      .map((role) =>
+        STAFF_ROLES.includes(role as StaffRole) ? tRoles(role as StaffRole) : t('patientRole'),
+      )
       .join(', ');
 
   const columns: Column<AuditLogEntry>[] = [
@@ -115,7 +118,11 @@ export function AccessLog() {
       <Panel>
         <p className="mb-4 text-sm text-muted-foreground">{t('subtitle')}</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1.4fr_1fr_1fr]">
-          <TextField label={t('search')} value={filters.search} onValueChange={(search) => filter({ search })} />
+          <TextField
+            label={t('search')}
+            value={filters.search}
+            onValueChange={(search) => filter({ search })}
+          />
           <SelectField
             label={t('action')}
             value={filters.action}
@@ -125,16 +132,14 @@ export function AccessLog() {
               ...AUDIT_ACTIONS.map((action) => ({ value: action, label: t(`actions.${action}`) })),
             ]}
           />
-          <TextField
+          <DateField
             label={t('from')}
-            type="date"
             max={filters.to || undefined}
             value={filters.from}
             onValueChange={(from) => filter({ from })}
           />
-          <TextField
+          <DateField
             label={t('to')}
-            type="date"
             min={filters.from || undefined}
             value={filters.to}
             onValueChange={(to) => filter({ to })}
@@ -151,7 +156,7 @@ export function AccessLog() {
           {({ items, pagination }) => (
             <>
               <ListTable label={t('title')} columns={columns} rows={items} />
-              <TablePagination
+              <Pagination
                 page={pagination.page}
                 totalPages={pagination.totalPages}
                 onPageChange={(page) => filter({ page })}
@@ -163,7 +168,7 @@ export function AccessLog() {
                   totalPages: pagination.totalPages,
                   total: pagination.total,
                 })}
-              </TablePagination>
+              </Pagination>
             </>
           )}
         </DataState>

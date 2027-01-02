@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
 import { useAction } from '@/hooks/useAction';
 import { useFormat } from '@/hooks/useFormat';
 import { cashApi, type QrProblem } from '../api/cash';
@@ -13,7 +13,13 @@ import { cashApi, type QrProblem } from '../api/cash';
 const MIN_NOTE = 5;
 
 /** Money on the bank account without a receipt. Stays here until somebody says what was done with it. */
-export function QrProblems({ problems, onDone }: { problems: readonly QrProblem[]; onDone: () => void }) {
+export function QrProblems({
+  problems,
+  onDone,
+}: {
+  problems: readonly QrProblem[];
+  onDone: () => void;
+}) {
   const t = useTranslations('cashier.qr');
   const tCare = useTranslations('care');
   const format = useFormat();

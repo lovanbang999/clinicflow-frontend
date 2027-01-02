@@ -1,13 +1,13 @@
 'use client';
 
-import { useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { PaperclipIcon, XIcon } from '@phosphor-icons/react';
-import { CheckField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { FileButton } from '@/components/core/FileButton';
+import { CheckField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { labOrdersApi } from '@/features/lab/api/lab-orders';
 import { resultSummary } from '@/features/lab/utils/result-summary';
 import { orderWorkApi } from '@/features/visits/api/order-work';
@@ -24,7 +24,8 @@ const MAX_FILES = 10;
 const toNumber = (text: string) => (text.trim() ? Number(text.trim().replace(',', '.')) : NaN);
 
 const isDangerous = ({ criticalLow, criticalHigh }: ServiceParameter, value: number) =>
-  (criticalLow !== null && value <= Number(criticalLow)) || (criticalHigh !== null && value >= Number(criticalHigh));
+  (criticalLow !== null && value <= Number(criticalLow)) ||
+  (criticalHigh !== null && value >= Number(criticalHigh));
 
 const measuredIn = (order: WorkOrder) =>
   Object.fromEntries((order.values ?? []).map(({ code, value }) => [code, String(Number(value))]));
@@ -40,7 +41,6 @@ export function ResultDialog({
   const format = useFormat();
   const { run, isBusy } = useAction();
   const upload = useAction();
-  const picker = useRef<HTMLInputElement>(null);
   const parameters = order.service?.parameters ?? [];
   const isCorrection = order.progress === 'APPROVED' || order.progress === 'SEEN';
   const [form, set] = useForm(() => ({
@@ -53,7 +53,10 @@ export function ResultDialog({
     files: order.files ?? [],
   }));
 
-  const typed = parameters.map((parameter) => ({ parameter, value: toNumber(form.values[parameter.code] ?? '') }));
+  const typed = parameters.map((parameter) => ({
+    parameter,
+    value: toNumber(form.values[parameter.code] ?? ''),
+  }));
   const dangerous = typed.filter(({ parameter, value }) => isDangerous(parameter, value));
 
   const blocked = () => {
@@ -63,8 +66,8 @@ export function ResultDialog({
     return form.isCritical && form.critical.trim().length < 3 && t('fillCritical');
   };
 
-  const addFiles = (files: FileList | null) => {
-    const picked = [...(files ?? [])].slice(0, MAX_FILES - form.files.length);
+  const addFiles = (files: File[]) => {
+    const picked = files.slice(0, MAX_FILES - form.files.length);
     if (!picked.length) return;
     void upload.run(() => Promise.all(picked.map((file) => labOrdersApi.uploadResultFile(file))), {
       then: (urls) => set({ files: [...form.files, ...urls] }),
@@ -115,7 +118,9 @@ export function ResultDialog({
               unit={parameter.unit ?? undefined}
               inputMode="decimal"
               value={form.values[parameter.code] ?? ''}
-              onValueChange={(value) => set({ values: { ...form.values, [parameter.code]: value } })}
+              onValueChange={(value) =>
+                set({ values: { ...form.values, [parameter.code]: value } })
+              }
               hint={
                 parameter.low !== null && parameter.high !== null
                   ? `${format.number(Number(parameter.low))} - ${format.number(Number(parameter.high))}`
@@ -147,27 +152,17 @@ export function ResultDialog({
         <p className="text-sm font-medium">{t('files')}</p>
         <ResultFiles urls={form.files} />
         <div className="flex flex-wrap gap-2">
-          <input
-            ref={picker}
-            type="file"
+          <FileButton
             multiple
-            hidden
             accept="image/*,.pdf"
-            onChange={(event) => {
-              addFiles(event.target.files);
-              event.target.value = '';
-            }}
-          />
-          <Button
-            type="button"
             size="sm"
             variant="secondary"
             disabled={upload.isBusy || form.files.length >= MAX_FILES}
-            onClick={() => picker.current?.click()}
+            onFiles={addFiles}
           >
             <Icon icon={PaperclipIcon} size={16} />
             {t(upload.isBusy ? 'uploading' : 'addFile')}
-          </Button>
+          </FileButton>
           {form.files.map((url, index) => (
             <Button
               key={url}

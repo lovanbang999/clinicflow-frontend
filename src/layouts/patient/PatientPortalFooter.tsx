@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { TextLink } from '@/components/core/TextLink';
 import { useClinicProfile } from '@/features/settings/hooks/useClinicProfile';
 import { Link } from '@/i18n/navigation';
 import { BRAND_NAME } from '@/lib/seo/site';
@@ -19,14 +20,16 @@ export function PatientPortalFooter() {
         <div>
           <p className="font-semibold">{name || BRAND_NAME}</p>
           {address && <p className="mt-1 text-muted-foreground">{address}</p>}
-          {licenseNumber && <p className="mt-1 text-muted-foreground">{t('license', { number: licenseNumber })}</p>}
+          {licenseNumber && (
+            <p className="mt-1 text-muted-foreground">{t('license', { number: licenseNumber })}</p>
+          )}
         </div>
         <div>
           <p className="font-semibold">{t('contact')}</p>
           {phone && (
-            <a href={`tel:${phone.replace(/\s/g, '')}`} className="mt-1 inline-block py-1 text-primary hover:underline">
+            <TextLink href={`tel:${phone.replace(/\s/g, '')}`} className="mt-1 inline-block py-1">
               {phone}
-            </a>
+            </TextLink>
           )}
           <p className="mt-1 text-muted-foreground">{t('emergency')}</p>
         </div>
@@ -35,7 +38,10 @@ export function PatientPortalFooter() {
           <ul className="mt-1">
             {links.map(({ href, label }) => (
               <li key={label}>
-                <Link href={href} className="focus-ring inline-block rounded-md py-1 text-muted-ink hover:text-primary">
+                <Link
+                  href={href}
+                  className="focus-ring inline-block rounded-md py-1 text-muted-ink hover:text-primary"
+                >
                   {label}
                 </Link>
               </li>

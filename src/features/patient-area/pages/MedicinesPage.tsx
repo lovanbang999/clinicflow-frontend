@@ -3,15 +3,16 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PillIcon, PlusIcon } from '@phosphor-icons/react';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { SelectField, TextField } from '@/components/clinic/fields';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
+import { Surface } from '@/components/core/Surface';
+import { FormDialog } from '@/components/core/FormDialog';
+import { SelectField, TextField } from '@/components/core/fields';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
 import { useMedicineUse } from '@/features/medical-records/hooks/useMedicineUse';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
@@ -117,12 +118,7 @@ function Lists({ people, medicines }: { people: FamilyMember[]; medicines: MyMed
                 ))}
               </div>
             ) : (
-              <EmptyState
-                icon={PillIcon}
-                title={t('none')}
-                hint={t('noneHint')}
-                className="rounded-2xl bg-card shadow-card"
-              />
+              <EmptyState icon={PillIcon} title={t('none')} hint={t('noneHint')} isCard />
             )}
           </Section>
           {old.length > 0 && (
@@ -177,10 +173,11 @@ function CourseCard({ course }: { course: Course }) {
   const t = useTranslations('portal.medicines');
   const format = useFormat();
   const medicineUse = useMedicineUse();
-  const { medicineName, patientName, instructions, daysLeft, endsOn, diagnosisName, visitId } = course;
+  const { medicineName, patientName, instructions, daysLeft, endsOn, diagnosisName, visitId } =
+    course;
   const isNearlyOut = daysLeft !== null && daysLeft <= NEARLY_OUT;
   return (
-    <article className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 rounded-2xl bg-card p-5 shadow-card">
+    <Surface as="article" className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
       <div className="min-w-0 flex-1 basis-60">
         <h3 className="text-[17px] font-semibold">{medicineName}</h3>
         <p>{medicineUse(course)}</p>
@@ -197,11 +194,15 @@ function CourseCard({ course }: { course: Course }) {
       </div>
       {daysLeft !== null && endsOn && (
         <div className="text-right max-sm:text-left">
-          <Badge variant={isNearlyOut ? 'warn' : 'secondary'}>{t('daysLeft', { count: daysLeft })}</Badge>
-          <p className="mt-1 text-sm text-muted-foreground">{t('until', { date: format.dayMonth(endsOn) })}</p>
+          <Badge variant={isNearlyOut ? 'warn' : 'secondary'}>
+            {t('daysLeft', { count: daysLeft })}
+          </Badge>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t('until', { date: format.dayMonth(endsOn) })}
+          </p>
         </div>
       )}
-    </article>
+    </Surface>
   );
 }
 
@@ -230,7 +231,12 @@ function AllergyDialog({ people, onClose, onReported }: AllergyDialogProps) {
       blocked={!substance.trim() && t('needSubstance')}
       onSubmit={() =>
         void run(
-          () => meApi.reportAllergy({ patientProfileId, substance: substance.trim(), reaction: reaction.trim() }),
+          () =>
+            meApi.reportAllergy({
+              patientProfileId,
+              substance: substance.trim(),
+              reaction: reaction.trim(),
+            }),
           {
             done: t('saved'),
             then: () => {

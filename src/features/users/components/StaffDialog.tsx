@@ -2,8 +2,14 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckField, MoneyField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import {
+  CheckField,
+  DateField,
+  MoneyField,
+  SelectField,
+  TextField,
+} from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { priceListApi } from '@/features/catalogue/api/price-list';
 import { adminRoomsApi, type RoomType } from '@/features/rooms/api/admin-rooms';
 import { useAction } from '@/hooks/useAction';
@@ -17,10 +23,10 @@ import {
   needsLicense,
   suggestUsername,
   toStaffForm,
-  toStaffPayload,
   validateStaffForm,
   type StaffFormErrors,
   type StaffFormValues,
+  toStaffPayload,
 } from '../lib/staff-form';
 
 /** Where a doctor can see patients. */
@@ -76,14 +82,19 @@ function DoctorFields({
   const t = useTranslations('team.form');
   const { data } = useApiData(
     async () => {
-      const [rooms, services] = await Promise.all([adminRoomsApi.getActiveRooms(), priceListApi.services()]);
+      const [rooms, services] = await Promise.all([
+        adminRoomsApi.getActiveRooms(),
+        priceListApi.services(),
+      ]);
       return { rooms, services: services.filter(({ isActive }) => isActive) };
     },
     null,
     [],
   );
 
-  const rooms = (data?.rooms ?? []).filter(({ id, type }) => DOCTOR_ROOMS.includes(type) || id === form.roomId);
+  const rooms = (data?.rooms ?? []).filter(
+    ({ id, type }) => DOCTOR_ROOMS.includes(type) || id === form.roomId,
+  );
 
   return (
     <fieldset className="grid gap-4 rounded-2xl bg-muted p-4 [--field:var(--card)]">
@@ -126,11 +137,17 @@ function DoctorFields({
               label={name}
               checked={form.serviceIds.includes(id)}
               onCheckedChange={(checked) =>
-                set({ serviceIds: checked ? [...form.serviceIds, id] : form.serviceIds.filter((one) => one !== id) })
+                set({
+                  serviceIds: checked
+                    ? [...form.serviceIds, id]
+                    : form.serviceIds.filter((one) => one !== id),
+                })
               }
             />
           ))}
-          {data?.services.length === 0 && <p className="text-sm text-muted-foreground">{t('noServices')}</p>}
+          {data?.services.length === 0 && (
+            <p className="text-sm text-muted-foreground">{t('noServices')}</p>
+          )}
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -171,7 +188,9 @@ export function StaffDialog({ member, taken, onClose, onDone }: StaffDialogProps
   const tStaff = useTranslations('staff');
   const tRoles = useTranslations('domain.roles');
   const { run, isBusy } = useAction();
-  const [form, set] = useForm<StaffFormValues>(() => (member ? toStaffForm(member) : EMPTY_STAFF_FORM));
+  const [form, set] = useForm<StaffFormValues>(() =>
+    member ? toStaffForm(member) : EMPTY_STAFF_FORM,
+  );
   const [doctor, setDoctor] = useForm<DoctorForm>(() => ({
     specialties: member?.doctor?.specialties.join(', ') ?? '',
     roomId: member?.doctor?.room?.id ?? NO_ROOM,
@@ -188,10 +207,15 @@ export function StaffDialog({ member, taken, onClose, onDone }: StaffDialogProps
 
   const change = (part: Partial<StaffFormValues>) => {
     set(part);
-    setErrors((now) => ({ ...now, ...Object.fromEntries(Object.keys(part).map((key) => [key, undefined])) }));
+    setErrors((now) => ({
+      ...now,
+      ...Object.fromEntries(Object.keys(part).map((key) => [key, undefined])),
+    }));
   };
   const setRole = (role: StaffRole, isOn: boolean) =>
-    change({ roles: STAFF_ROLES.filter((one) => (one === role ? isOn : form.roles.includes(one))) });
+    change({
+      roles: STAFF_ROLES.filter((one) => (one === role ? isOn : form.roles.includes(one))),
+    });
   const errorOf = (field: keyof StaffFormValues) => {
     const error = errors[field];
     return error && tStaff(`form.errors.${error}`);
@@ -201,7 +225,9 @@ export function StaffDialog({ member, taken, onClose, onDone }: StaffDialogProps
     if (!isDoctor) return null;
     if (!listOf(doctor.specialties).length) return t('needSpecialty');
     if (!member && !doctor.fee) return t('needFee');
-    return !(/^\d{1,2}$/.test(doctor.years) && Number(doctor.years) <= MAX_YEARS) && t('yearsWrong');
+    return (
+      !(/^\d{1,2}$/.test(doctor.years) && Number(doctor.years) <= MAX_YEARS) && t('yearsWrong')
+    );
   };
 
   const save = () => {
@@ -231,10 +257,21 @@ export function StaffDialog({ member, taken, onClose, onDone }: StaffDialogProps
             .map(({ field }) => [field, field]),
         ),
       );
-    if (member) return run(() => teamApi.update(member.id, input), { done: t('saved'), then: () => onDone(), onError });
+    if (member)
+      return run(() => teamApi.update(member.id, input), {
+        done: t('saved'),
+        then: () => onDone(),
+        onError,
+      });
     return run(() => teamApi.create(input), {
       then: ({ id, temporaryPassword }) =>
-        onDone({ id, fullName: input.fullName, username: input.username, password: temporaryPassword, isDoctor }),
+        onDone({
+          id,
+          fullName: input.fullName,
+          username: input.username,
+          password: temporaryPassword,
+          isDoctor,
+        }),
       onError,
     });
   };
@@ -257,7 +294,10 @@ export function StaffDialog({ member, taken, onClose, onDone }: StaffDialogProps
           error={errorOf('fullName')}
           autoFocus={!member}
           onValueChange={(fullName) =>
-            change({ fullName, ...(!ownUsername && { username: suggestUsername(fullName, taken) }) })
+            change({
+              fullName,
+              ...(!ownUsername && { username: suggestUsername(fullName, taken) }),
+            })
           }
         />
         <TextField
@@ -317,9 +357,8 @@ export function StaffDialog({ member, taken, onClose, onDone }: StaffDialogProps
             error={errorOf('licenseNumber')}
             onValueChange={(licenseNumber) => change({ licenseNumber })}
           />
-          <TextField
+          <DateField
             label={tStaff('form.licenseIssuedAt')}
-            type="date"
             value={form.licenseIssuedAt}
             error={errorOf('licenseIssuedAt')}
             onValueChange={(licenseIssuedAt) => change({ licenseIssuedAt })}

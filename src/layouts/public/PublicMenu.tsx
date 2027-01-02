@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { ListIcon, XIcon, type Icon as Glyph } from '@phosphor-icons/react';
 import { LanguageChoice } from '@/components/shared/LanguageSwitcher';
 import { ThemeSwitch } from '@/components/shared/ThemeSwitch';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import {
   Drawer,
   DrawerClose,
@@ -15,7 +15,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/components/core/Icon';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
@@ -46,7 +46,10 @@ export function PublicMenu({ links, account }: PublicMenuProps) {
             </Button>
           </DrawerClose>
         </DrawerHeader>
-        <nav aria-label={t('menu.main')} className="grid min-h-0 content-start gap-1 overflow-y-auto p-2">
+        <nav
+          aria-label={t('menu.main')}
+          className="grid min-h-0 content-start gap-1 overflow-y-auto p-2"
+        >
           {links.map(({ href, label, icon, isActive }) => (
             <Link
               key={href}

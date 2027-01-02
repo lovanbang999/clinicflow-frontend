@@ -2,17 +2,19 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { Surface } from '@/components/core/Surface';
 import { AllergyBadge } from '@/components/clinic/PatientBanner';
 import { allergiesOf, PriorityBadge, usePatientLine } from '@/components/clinic/Person';
-import { TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
+import { TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Avatar } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { Avatar } from '@/components/core/Avatar';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import { requestsApi } from '@/features/appointments/api/requests';
 import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
@@ -69,7 +71,9 @@ export default function DoctorQueuePage() {
   const mine = (visit: BoardVisit) => visit.currentDoctorId === user?.id;
   const current = visits.find((visit) => mine(visit) && visit.station === 'WITH_DOCTOR');
   const atTests = visits.filter((visit) => mine(visit) && visit.station === 'DIAGNOSTICS');
-  const away = visits.filter((visit) => !mine(visit) && visit.doctorId === user?.id && visit.status === 'OPEN');
+  const away = visits.filter(
+    (visit) => !mine(visit) && visit.doctorId === user?.id && visit.status === 'OPEN',
+  );
 
   const enter = (visit: BoardVisit, { early = false, pause = null as BoardVisit | null } = {}) =>
     run(
@@ -90,7 +94,11 @@ export default function DoctorQueuePage() {
     if (waitsFor(visit)) return null;
     if (current && visit.urgent) {
       return (
-        <Button size="sm" variant="destructive" onClick={() => setDialog({ kind: 'urgent', visit })}>
+        <Button
+          size="sm"
+          variant="destructive"
+          onClick={() => setDialog({ kind: 'urgent', visit })}
+        >
           {t('urgent.take')}
         </Button>
       );
@@ -114,7 +122,12 @@ export default function DoctorQueuePage() {
           >
             {t('absent')}
           </Button>
-          <Button size="sm" disabled={isBusy || !!current} onClick={() => enter(visit)} title={current && t('busy')}>
+          <Button
+            size="sm"
+            disabled={isBusy || !!current}
+            onClick={() => enter(visit)}
+            title={current && t('busy')}
+          >
             {t('enter')}
           </Button>
         </>
@@ -162,10 +175,17 @@ export default function DoctorQueuePage() {
           <Notice
             key={question.id}
             tone="warn"
-            title={t('medicine.title', { medicine: question.medicineName, name: visit.patientProfile.fullName })}
+            title={t('medicine.title', {
+              medicine: question.medicineName,
+              name: visit.patientProfile.fullName,
+            })}
             action={
               <span className="flex flex-wrap gap-2">
-                <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'answer', visit, question })}>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => setDialog({ kind: 'answer', visit, question })}
+                >
                   {t('medicine.answer')}
                 </Button>
                 <Button asChild size="sm">
@@ -179,7 +199,10 @@ export default function DoctorQueuePage() {
         )),
       )}
       {board.data?.lateResults.map((result) => (
-        <Panel key={result.id} title={t('late.title', { name: result.visit.patientProfile.fullName })}>
+        <Panel
+          key={result.id}
+          title={t('late.title', { name: result.visit.patientProfile.fullName })}
+        >
           <p className="mb-2 font-medium">{result.serviceName}</p>
           <ResultView order={result} />
           <Button size="sm" className="mt-3" onClick={() => setDialog({ kind: 'late', result })}>
@@ -199,18 +222,22 @@ export default function DoctorQueuePage() {
       )}
       {current && (
         <section className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-live-soft px-5 py-4">
-          <Avatar name={current.patientProfile.fullName} className="size-11" />
+          <Avatar name={current.patientProfile.fullName} size="lg" />
           <div className="min-w-0 flex-1 basis-48">
             <p className="font-semibold">{current.patientProfile.fullName}</p>
             <p className="text-sm">
-              {[current.code.split('-').at(-1), reasonOf(current, user?.id)].filter(Boolean).join(', ')}
+              {[current.code.split('-').at(-1), reasonOf(current, user?.id)]
+                .filter(Boolean)
+                .join(', ')}
             </p>
           </div>
           <Badge variant="live">{t('now')}</Badge>
           <Button
             variant="secondary"
             disabled={isBusy}
-            onClick={() => run(() => visitsApi.pause(current.id), { done: t('paused'), then: reload })}
+            onClick={() =>
+              run(() => visitsApi.pause(current.id), { done: t('paused'), then: reload })
+            }
           >
             {t('pause')}
           </Button>
@@ -228,9 +255,9 @@ export default function DoctorQueuePage() {
               queue.length ? (
                 <ul className="grid gap-3">
                   {queue.map((visit, index) => (
-                    <li key={visit.id} className="rounded-2xl bg-card p-5 shadow-card">
+                    <Surface as="li" key={visit.id}>
                       <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
-                        <Avatar name={visit.patientProfile.fullName} className="size-10 text-sm" />
+                        <Avatar name={visit.patientProfile.fullName} />
                         <div className="min-w-0 flex-1 basis-44">
                           <p className="font-semibold">{visit.patientProfile.fullName}</p>
                           <p className="text-sm text-muted-foreground">{subLine(visit)}</p>
@@ -238,15 +265,23 @@ export default function DoctorQueuePage() {
                         </div>
                         <div className="flex flex-wrap gap-2">{actionsOf(visit, index === 0)}</div>
                       </div>
-                      {reasonOf(visit, user?.id) && <p className="mt-3">{reasonOf(visit, user?.id)}</p>}
-                      {index === 0 && visit.station !== 'WAITING_VITALS' && (
-                        <VitalTiles vitals={visit.vitals} unusual={visit.unusualVitals} className="mt-3" />
+                      {reasonOf(visit, user?.id) && (
+                        <p className="mt-3">{reasonOf(visit, user?.id)}</p>
                       )}
-                    </li>
+                      {index === 0 && visit.station !== 'WAITING_VITALS' && (
+                        <VitalTiles
+                          vitals={visit.vitals}
+                          unusual={visit.unusualVitals}
+                          className="mt-3"
+                        />
+                      )}
+                    </Surface>
                   ))}
                 </ul>
               ) : (
-                <p className="rounded-2xl bg-card p-5 text-muted-foreground shadow-card">{t('none')}</p>
+                <Surface as="p" className="text-muted-foreground">
+                  {t('none')}
+                </Surface>
               )
             }
           </DataState>
@@ -260,7 +295,9 @@ export default function DoctorQueuePage() {
                 <li key={visit.id} className="grid gap-2 py-3 first:pt-0 last:pb-0">
                   <p className="font-semibold">
                     {visit.patientProfile.fullName}
-                    <span className="ml-2 font-normal text-muted-foreground">{visit.code.split('-').at(-1)}</span>
+                    <span className="ml-2 font-normal text-muted-foreground">
+                      {visit.code.split('-').at(-1)}
+                    </span>
                   </p>
                   {visit.orders.map((order) => (
                     <div key={order.id} className="flex items-center justify-between gap-2">
@@ -300,15 +337,25 @@ export default function DoctorQueuePage() {
             <Panel title={t('away.title')}>
               <ul className="divide-y divide-border">
                 {away.map((visit) => (
-                  <li key={visit.id} className="flex items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
+                  <li
+                    key={visit.id}
+                    className="flex items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
+                  >
                     <div className="min-w-0">
                       <p className="font-semibold">{visit.patientProfile.fullName}</p>
-                      <p className="text-sm text-muted-foreground">{doctorName(visit.currentDoctor.fullName)}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {doctorName(visit.currentDoctor.fullName)}
+                      </p>
                     </div>
                     {visit.doctors.some(
-                      ({ doctorId, status }) => doctorId === visit.currentDoctorId && status === 'WAITING',
+                      ({ doctorId, status }) =>
+                        doctorId === visit.currentDoctorId && status === 'WAITING',
                     ) && (
-                      <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'drop', visit })}>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => setDialog({ kind: 'drop', visit })}
+                      >
                         {t('away.drop')}
                       </Button>
                     )}
@@ -332,25 +379,44 @@ export default function DoctorQueuePage() {
           onSubmit={() => enter(dialog.visit, { pause: current })}
         />
       )}
-      {dialog?.kind === 'withdraw' && <WithdrawDialog order={dialog.order} onClose={closeDialog} onDone={finish} />}
+      {dialog?.kind === 'withdraw' && (
+        <WithdrawDialog order={dialog.order} onClose={closeDialog} onDone={finish} />
+      )}
       {dialog?.kind === 'drop' && (
         <DropReferralDialog
           visit={dialog.visit}
-          invited={dialog.visit.doctors.find(({ doctorId }) => doctorId === dialog.visit.currentDoctorId)!}
+          invited={dialog.visit.doctors.find(
+            ({ doctorId }) => doctorId === dialog.visit.currentDoctorId,
+          )!}
           onClose={closeDialog}
           onDone={finish}
         />
       )}
-      {dialog?.kind === 'late' && <LateDialog result={dialog.result} onClose={closeDialog} onDone={finish} />}
+      {dialog?.kind === 'late' && (
+        <LateDialog result={dialog.result} onClose={closeDialog} onDone={finish} />
+      )}
       {dialog?.kind === 'answer' && (
-        <AnswerDialog visit={dialog.visit} question={dialog.question} onClose={closeDialog} onDone={finish} />
+        <AnswerDialog
+          visit={dialog.visit}
+          question={dialog.question}
+          onClose={closeDialog}
+          onDone={finish}
+        />
       )}
     </StaffPage>
   );
 }
 
 /** The patient has gone: the doctor explains the result in writing. */
-function LateDialog({ result, onClose, onDone }: { result: LateResult; onClose: () => void; onDone: () => void }) {
+function LateDialog({
+  result,
+  onClose,
+  onDone,
+}: {
+  result: LateResult;
+  onClose: () => void;
+  onDone: () => void;
+}) {
   const t = useTranslations('doctorDesk.late');
   const tCare = useTranslations('care');
   const { run, isBusy } = useAction();
@@ -418,7 +484,14 @@ function AnswerDialog({
         })
       }
     >
-      <TextField label={t('yourAnswer')} rows={2} value={answer} onValueChange={setAnswer} maxLength={500} autoFocus />
+      <TextField
+        label={t('yourAnswer')}
+        rows={2}
+        value={answer}
+        onValueChange={setAnswer}
+        maxLength={500}
+        autoFocus
+      />
     </FormDialog>
   );
 }

@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Button } from '@/components/ui/button';
-import { SearchBox } from '@/components/ui/search-box';
+import { Button } from '@/components/core/Button';
+import { SearchBox } from '@/components/core/SearchBox';
 import { Person, usePatientLine } from '@/components/clinic/Person';
 import { patientsDeskApi, type PatientRow } from '@/features/patients/api/patients-desk';
 import { useApiData } from '@/hooks/useApiData';

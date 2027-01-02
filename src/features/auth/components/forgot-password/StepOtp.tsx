@@ -1,16 +1,12 @@
 'use client';
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { ArrowsClockwiseIcon } from '@phosphor-icons/react';
 
-import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { TextButton } from '@/components/core/TextLink';
+import { Input } from '@/components/core/Input';
+import { InlineError } from '@/components/core/InlineError';
+import { Button } from '@/components/core/Button';
 import { OTP_LENGTH, RESEND_COUNTDOWN } from './types';
 
 interface StepOtpProps {
@@ -21,13 +17,7 @@ interface StepOtpProps {
   onResendApi: (email: string) => Promise<unknown>;
 }
 
-export function StepOtp({
-  email,
-  isLoading,
-  onSuccess,
-  onVerifyApi,
-  onResendApi,
-}: StepOtpProps) {
+export function StepOtp({ email, isLoading, onSuccess, onVerifyApi, onResendApi }: StepOtpProps) {
   const t = useTranslations('auth.forgotPassword');
   const tValidation = useTranslations('validation');
 
@@ -54,8 +44,12 @@ export function StepOtp({
   }, [countdown]);
 
   // Helpers
-  const focusNext = (i: number) => { if (i < OTP_LENGTH - 1) inputRefs.current[i + 1]?.focus(); };
-  const focusPrev = (i: number) => { if (i > 0) inputRefs.current[i - 1]?.focus(); };
+  const focusNext = (i: number) => {
+    if (i < OTP_LENGTH - 1) inputRefs.current[i + 1]?.focus();
+  };
+  const focusPrev = (i: number) => {
+    if (i > 0) inputRefs.current[i - 1]?.focus();
+  };
 
   // Handlers
   const handleChange = (index: number, value: string) => {
@@ -126,84 +120,49 @@ export function StepOtp({
 
   const otpFilled = otp.every((d) => d !== '');
 
-  // Render
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      {/* OTP Boxes */}
-      <div className="space-y-3">
+    <form onSubmit={handleSubmit} className="grid gap-5">
+      <div className="grid gap-2">
         <div
-          className="flex justify-center gap-2 sm:gap-3"
+          role="group"
+          aria-label={t('verifyOtpTitle')}
+          className="grid grid-cols-6 gap-2"
           onPaste={handlePaste}
         >
           {otp.map((digit, index) => (
-            <input
+            <Input
               key={index}
-              ref={(el) => { inputRefs.current[index] = el; }}
-              id={`fp-otp-${index}`}
-              type="text"
+              ref={(box) => {
+                inputRefs.current[index] = box;
+              }}
+              aria-label={t('digit', { number: index + 1 })}
               inputMode="numeric"
               maxLength={1}
               value={digit}
-              onChange={(e) => handleChange(index, e.target.value)}
-              onKeyDown={(e) => handleKeyDown(index, e)}
+              onChange={(event) => handleChange(index, event.target.value)}
+              onKeyDown={(event) => handleKeyDown(index, event)}
               disabled={isLoading}
               autoComplete="one-time-code"
-              className={[
-                'h-12 w-10 sm:h-14 sm:w-12 rounded-xl border-2 text-center text-lg font-semibold',
-                'bg-card text-foreground outline-none transition-all duration-200',
-                'focus:border-primary focus:ring-2 focus:ring-primary/25',
-                digit ? 'border-primary bg-soft' : 'border-border',
-                error ? 'border-destructive bg-destructive-soft focus:border-destructive focus:ring-destructive/25' : '',
-                isLoading ? 'opacity-50 cursor-not-allowed' : '',
-              ].join(' ')}
+              aria-invalid={Boolean(error) || undefined}
+              className="px-0 text-center font-semibold"
             />
           ))}
         </div>
-
-        {error && (
-          <p className="text-center text-sm text-destructive animate-in fade-in duration-200">
-            {error}
-          </p>
-        )}
+        <InlineError>{error}</InlineError>
       </div>
 
-      {/* Verify button */}
-      <Button
-        type="submit"
-        disabled={isLoading || !otpFilled}
-        className="h-11 w-full rounded-xl bg-primary text-base font-medium shadow-sm hover:bg-primary/90 cursor-pointer disabled:opacity-50"
-      >
-        {isLoading ? (
-          <span className="flex items-center gap-2">
-            <Spinner />
-            {t('verifyingOtp')}
-          </span>
-        ) : (
-          t('verifyOtpButton')
-        )}
+      <Button type="submit" isBusy={isLoading} disabled={!otpFilled} className="w-full">
+        {t(isLoading ? 'verifyingOtp' : 'verifyOtpButton')}
       </Button>
 
-      {/* Resend */}
-      <div className="flex flex-col items-center gap-1 text-sm text-muted-foreground">
+      <div className="grid justify-items-center gap-1 text-sm text-muted-foreground">
         <span>{t('noCode')}</span>
         {canResend ? (
-          <button
-            type="button"
-            onClick={handleResend}
-            disabled={resending}
-            className="flex items-center gap-1.5 font-semibold text-primary hover:underline disabled:opacity-50 cursor-pointer"
-          >
-            {resending ? (
-              <>
-                <ArrowsClockwiseIcon className="h-3.5 w-3.5 animate-spin" />
-                {t('resendingOtp')}
-              </>
-            ) : (
-              t('resendOtp')
-            )}
-          </button>
+          <TextButton onClick={handleResend} disabled={resending} className="py-1.5">
+            {t(resending ? 'resendingOtp' : 'resendOtp')}
+          </TextButton>
         ) : (
-          <span className="text-muted-foreground">{t('resendIn', { seconds: countdown })}</span>
+          <span className="py-1.5">{t('resendIn', { seconds: countdown })}</span>
         )}
       </div>
     </form>

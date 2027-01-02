@@ -3,18 +3,20 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { DotsThreeIcon, PlusIcon, TelevisionIcon } from '@phosphor-icons/react';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { Facts } from '@/components/clinic/Facts';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
+import { SelectBox } from '@/components/core/SelectBox';
+import { CountTabs } from '@/components/core/CountTabs';
+import { Facts } from '@/components/core/Facts';
+import { ListTable, type Column } from '@/components/core/ListTable';
 import { Person, PriorityBadge } from '@/components/clinic/Person';
-import { SidePanel } from '@/components/clinic/SidePanel';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
+import { SidePanel } from '@/components/core/SidePanel';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
 import { VisitTrack } from '@/components/clinic/VisitTrack';
 import { WaitTime } from '@/components/clinic/WaitTime';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,10 +24,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
-import { SearchBox } from '@/components/ui/search-box';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
+import { SearchBox } from '@/components/core/SearchBox';
 import { appointmentsApi, type Appointment } from '@/features/appointments/api/appointments';
 import { MoveDialog } from '@/features/appointments/components/AppointmentDialogs';
 import { boardsApi } from '@/features/visits/api/boards';
@@ -52,7 +53,7 @@ import {
 } from '../components/DeskDialogs';
 import { StationBoard } from '../components/StationBoard';
 import { VisitBadges, VisitStatusBadge } from '../components/VisitBadges';
-import { canStillLeave, isHere, trackOf, visitStep } from '../utils/visit-step';
+import { canStillLeave, isHere, visitStep, trackOf } from '../utils/visit-step';
 
 /** Somebody who is here, or somebody who is expected. */
 type Row = { id: string; patient: VisitPatient; doctor: { id: string; fullName: string } } & (
@@ -115,9 +116,14 @@ export default function ReceptionPage() {
   const mayCollect = !!user && can(user, 'payment.collect');
   const board = useBoard(async () => {
     const today = getClinicDateString();
-    const [visits, calendar] = await Promise.all([boardsApi.day(), mayBook ? appointmentsApi.calendar(today) : null]);
+    const [visits, calendar] = await Promise.all([
+      boardsApi.day(),
+      mayBook ? appointmentsApi.calendar(today) : null,
+    ]);
     const names = new Map<string, string>([
-      ...visits.flatMap(({ doctors: list }) => list.map(({ doctor }) => [doctor.id, doctor.fullName] as const)),
+      ...visits.flatMap(({ doctors: list }) =>
+        list.map(({ doctor }) => [doctor.id, doctor.fullName] as const),
+      ),
       ...(calendar?.doctors.map(({ id, fullName }) => [id, fullName] as const) ?? []),
     ]);
     return {
@@ -158,7 +164,11 @@ export default function ReceptionPage() {
       inTab(row, tab) &&
       (doctorId === 'any' || row.doctor.id === doctorId) &&
       matchesText(
-        [row.visit?.code ?? row.appointment?.bookingCode, row.patient.fullName, row.patient.phone].join(' '),
+        [
+          row.visit?.code ?? row.appointment?.bookingCode,
+          row.patient.fullName,
+          row.patient.phone,
+        ].join(' '),
         query,
       ),
   );
@@ -167,15 +177,24 @@ export default function ReceptionPage() {
   const [hour, minute] = format.time(new Date(now)).match(/\d+/g)?.map(Number) ?? [0, 0];
   const isLate = ({ startTime }: Appointment) => hour * 60 + minute > minutesOfDay(startTime);
   const reasonOf = (row: Row) =>
-    row.visit ? (row.visit.booking?.patientNotes ?? row.visit.patientNotes) : row.appointment.patientNotes;
+    row.visit
+      ? (row.visit.booking?.patientNotes ?? row.visit.patientNotes)
+      : row.appointment.patientNotes;
 
   const setPriority = (visit: BoardVisit, change: { urgent?: boolean; pregnant?: boolean }) =>
-    run(() => visitsApi.setPriority(visit.id, change), { done: t('priorityDone'), then: () => void board.reload() });
+    run(() => visitsApi.setPriority(visit.id, change), {
+      done: t('priorityDone'),
+      then: () => void board.reload(),
+    });
 
   const menuOf = (row: Row) => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label={`${tCare('more')}: ${row.patient.fullName}`}>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={`${tCare('more')}: ${row.patient.fullName}`}
+        >
           <Icon icon={DotsThreeIcon} size={20} />
         </Button>
       </DropdownMenuTrigger>
@@ -185,7 +204,9 @@ export default function ReceptionPage() {
         </DropdownMenuItem>
         {row.appointment && (
           <>
-            <DropdownMenuItem onSelect={() => setDialog({ kind: 'move', appointment: row.appointment })}>
+            <DropdownMenuItem
+              onSelect={() => setDialog({ kind: 'move', appointment: row.appointment })}
+            >
               {t('menu.move')}
             </DropdownMenuItem>
             {isLate(row.appointment) && (
@@ -221,20 +242,29 @@ export default function ReceptionPage() {
                     </DropdownMenuItem>
                   ))}
                 {!row.visit.seenAt && (
-                  <DropdownMenuItem onSelect={() => setDialog({ kind: 'change', visit: row.visit })}>
+                  <DropdownMenuItem
+                    onSelect={() => setDialog({ kind: 'change', visit: row.visit })}
+                  >
                     {t('menu.changeDoctor')}
                   </DropdownMenuItem>
                 )}
-                <DropdownMenuItem onSelect={() => void setPriority(row.visit, { urgent: !row.visit.urgent })}>
+                <DropdownMenuItem
+                  onSelect={() => void setPriority(row.visit, { urgent: !row.visit.urgent })}
+                >
                   {t(row.visit.urgent ? 'menu.notUrgent' : 'menu.urgent')}
                 </DropdownMenuItem>
                 {row.patient.gender === 'FEMALE' && !row.visit.pregnant && (
-                  <DropdownMenuItem onSelect={() => void setPriority(row.visit, { pregnant: true })}>
+                  <DropdownMenuItem
+                    onSelect={() => void setPriority(row.visit, { pregnant: true })}
+                  >
                     {t('menu.pregnant')}
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" onSelect={() => setDialog({ kind: 'leave', visit: row.visit })}>
+                <DropdownMenuItem
+                  variant="destructive"
+                  onSelect={() => setDialog({ kind: 'leave', visit: row.visit })}
+                >
                   {t('menu.leave')}
                 </DropdownMenuItem>
               </>
@@ -279,14 +309,21 @@ export default function ReceptionPage() {
       key: 'status',
       header: tCare('columns.status'),
       cell: (row) =>
-        row.visit ? <VisitStatusBadge visit={row.visit} /> : <StatusBadge kind="appointment" status="BOOKED" />,
+        row.visit ? (
+          <VisitStatusBadge visit={row.visit} />
+        ) : (
+          <StatusBadge kind="appointment" status="BOOKED" />
+        ),
     },
     {
       key: 'waited',
       header: tCare('columns.waited'),
       cell: (row) => {
-        if (row.appointment) return isLate(row.appointment) && <Badge variant="warn">{t('lateFor')}</Badge>;
-        return tabOf(row) !== 'done' && <WaitTime minutes={minutesSince(row.visit.stationSince, now)} />;
+        if (row.appointment)
+          return isLate(row.appointment) && <Badge variant="warn">{t('lateFor')}</Badge>;
+        return (
+          tabOf(row) !== 'done' && <WaitTime minutes={minutesSince(row.visit.stationSince, now)} />
+        );
       },
     },
     {
@@ -297,7 +334,10 @@ export default function ReceptionPage() {
       cell: (row) => (
         <span className="inline-flex items-center gap-1">
           {row.appointment && (
-            <Button size="sm" onClick={() => setDialog({ kind: 'checkIn', appointment: row.appointment })}>
+            <Button
+              size="sm"
+              onClick={() => setDialog({ kind: 'checkIn', appointment: row.appointment })}
+            >
               {t('checkIn')}
             </Button>
           )}
@@ -342,19 +382,16 @@ export default function ReceptionPage() {
             onValueChange={setQuery}
             className="min-w-56 flex-1 sm:max-w-xs"
           />
-          <Select value={doctorId} onValueChange={setDoctorId}>
-            <SelectTrigger aria-label={tCare('pickDoctor')} className="w-52">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="any">{t('anyDoctor')}</SelectItem>
-              {doctors.map((doctor) => (
-                <SelectItem key={doctor.id} value={doctor.id}>
-                  {doctorName(doctor.fullName)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <SelectBox
+            aria-label={tCare('pickDoctor')}
+            value={doctorId}
+            onValueChange={setDoctorId}
+            options={[
+              { value: 'any', label: t('anyDoctor') },
+              ...doctors.map(({ id, fullName }) => ({ value: id, label: doctorName(fullName) })),
+            ]}
+            className="w-52"
+          />
         </div>
         <div className="flex items-start gap-5">
           <Panel isFlush className="min-w-0 flex-1">
@@ -393,7 +430,10 @@ export default function ReceptionPage() {
                 <Facts
                   facts={[
                     [tCare('facts.code'), selected.patient.patientCode],
-                    [tCare('facts.born'), selected.patient.dateOfBirth && format.date(selected.patient.dateOfBirth)],
+                    [
+                      tCare('facts.born'),
+                      selected.patient.dateOfBirth && format.date(selected.patient.dateOfBirth),
+                    ],
                     [tCare('facts.phone'), selected.patient.phone],
                     [tCare('facts.doctor'), doctorName(selected.doctor.fullName)],
                     [
@@ -406,9 +446,14 @@ export default function ReceptionPage() {
                     [tCare('facts.reason'), reasonOf(selected)],
                     [
                       tCare('facts.appointment'),
-                      selected.appointment?.startTime ?? selected.visit?.booking?.startTime ?? t('walkIn'),
+                      selected.appointment?.startTime ??
+                        selected.visit?.booking?.startTime ??
+                        t('walkIn'),
                     ],
-                    [tCare('facts.arrived'), selected.visit && format.time(selected.visit.arrivedAt)],
+                    [
+                      tCare('facts.arrived'),
+                      selected.visit && format.time(selected.visit.arrivedAt),
+                    ],
                   ]}
                 />
                 {selected.visit && selected.visit.status !== 'LEFT_EARLY' && (
@@ -420,19 +465,24 @@ export default function ReceptionPage() {
                 )}
                 <div className="flex flex-wrap gap-2 border-t border-border pt-4 empty:hidden *:flex-1">
                   {selected.appointment && (
-                    <Button onClick={() => setDialog({ kind: 'checkIn', appointment: selected.appointment })}>
+                    <Button
+                      onClick={() =>
+                        setDialog({ kind: 'checkIn', appointment: selected.appointment })
+                      }
+                    >
                       {t('checkIn')}
                     </Button>
                   )}
                   {selected.visit?.owes && mayCollect && isHere(selected.visit) && (
                     <Button asChild>
-                      <Link href={`/staff/cashier?visit=${selected.visit.id}`}>{t('menu.cashier')}</Link>
+                      <Link href={`/staff/cashier?visit=${selected.visit.id}`}>
+                        {t('menu.cashier')}
+                      </Link>
                     </Button>
                   )}
                   {selected.visit && canStillLeave(selected.visit) && !selected.visit.signedAt && (
                     <Button
-                      variant="secondary"
-                      className="text-destructive"
+                      variant="secondary-danger"
                       onClick={() => setDialog({ kind: 'leave', visit: selected.visit })}
                     >
                       {t('menu.leave')}
@@ -447,25 +497,45 @@ export default function ReceptionPage() {
 
       {dialog?.kind === 'screens' && <ScreensDialog onClose={closeDialog} />}
       {dialog?.kind === 'checkIn' && (
-        <CheckInDialog appointment={dialog.appointment} onClose={closeDialog} onDone={board.reload} />
+        <CheckInDialog
+          appointment={dialog.appointment}
+          onClose={closeDialog}
+          onDone={board.reload}
+        />
       )}
       {dialog?.kind === 'move' && (
         <MoveDialog
-          appointment={{ ...dialog.appointment, patientName: dialog.appointment.patientProfile.fullName }}
+          appointment={{
+            ...dialog.appointment,
+            patientName: dialog.appointment.patientProfile.fullName,
+          }}
           onClose={closeDialog}
           onDone={board.reload}
         />
       )}
       {dialog?.kind === 'noShow' && (
-        <NoShowDialog appointment={dialog.appointment} onClose={closeDialog} onDone={board.reload} />
+        <NoShowDialog
+          appointment={dialog.appointment}
+          onClose={closeDialog}
+          onDone={board.reload}
+        />
       )}
-      {dialog?.kind === 'leave' && <LeaveDialog visit={dialog.visit} onClose={closeDialog} onDone={board.reload} />}
+      {dialog?.kind === 'leave' && (
+        <LeaveDialog visit={dialog.visit} onClose={closeDialog} onDone={board.reload} />
+      )}
       {dialog?.kind === 'change' && (
         <ChangeDoctorDialog visit={dialog.visit} onClose={closeDialog} onDone={board.reload} />
       )}
-      {dialog?.kind === 'refer' && <ReferDialog visit={dialog.visit} onClose={closeDialog} onDone={board.reload} />}
+      {dialog?.kind === 'refer' && (
+        <ReferDialog visit={dialog.visit} onClose={closeDialog} onDone={board.reload} />
+      )}
       {dialog?.kind === 'drop' && (
-        <DropReferralDialog visit={dialog.visit} invited={dialog.invited} onClose={closeDialog} onDone={board.reload} />
+        <DropReferralDialog
+          visit={dialog.visit}
+          invited={dialog.invited}
+          onClose={closeDialog}
+          onDone={board.reload}
+        />
       )}
     </StaffPage>
   );

@@ -4,15 +4,16 @@ import { useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { ArrowLeftIcon, DownloadSimpleIcon, PrinterIcon } from '@phosphor-icons/react';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { Facts } from '@/components/clinic/Facts';
-import { ListTable } from '@/components/clinic/ListTable';
+import { CountTabs } from '@/components/core/CountTabs';
+import { Facts } from '@/components/core/Facts';
+import { ListTable } from '@/components/core/ListTable';
 import { PaperFrame } from '@/components/clinic/PaperFrame';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
 import { AUDIT_ACTIONS } from '@/features/access/api/access';
 import { SignedFilesPanel } from '@/features/connections/components/SignedFilesPanel';
 import { missingDetails } from '@/features/patients/utils/missing-details';
@@ -83,13 +84,16 @@ function RecordView({ visit, record, firstTab, isReplacing, onChanged }: RecordV
   const [tab, setTab] = useState<Tab>(
     isReplacing || (firstTab === 'transfer' && !record.transferTo) ? 'prescription' : firstTab,
   );
-  const [dialog, setDialog] = useState<'add' | 'replace' | null>(isReplacing && canReplace ? 'replace' : null);
+  const [dialog, setDialog] = useState<'add' | 'replace' | null>(
+    isReplacing && canReplace ? 'replace' : null,
+  );
   const [versionId, setVersionId] = useState<string>();
   const paper = tab === 'log' || (tab === 'prescription' && !prescription) ? null : tab;
 
   const options = { prescriptionId: tab === 'prescription' ? versionId : undefined };
   const html = useApiData<string | null>(
-    async () => (paper ? visitsApi.document(visit.id, PAPERS[paper], { ...options, purpose: 'VIEW' }) : null),
+    async () =>
+      paper ? visitsApi.document(visit.id, PAPERS[paper], { ...options, purpose: 'VIEW' }) : null,
     null,
     // `visit` too: an addition or a new prescription changes the paper
     [visit, paper, versionId],
@@ -106,7 +110,9 @@ function RecordView({ visit, record, firstTab, isReplacing, onChanged }: RecordV
   };
 
   const print = (kind: PaperTab) =>
-    run(() => visitsApi.document(visit.id, PAPERS[kind], { ...options, purpose: 'PRINT' }), { then: printHtml });
+    run(() => visitsApi.document(visit.id, PAPERS[kind], { ...options, purpose: 'PRINT' }), {
+      then: printHtml,
+    });
   const save = () =>
     run(() => visitsApi.exportJson(visit.id), {
       done: t('exported'),
@@ -117,9 +123,15 @@ function RecordView({ visit, record, firstTab, isReplacing, onChanged }: RecordV
         ),
     });
 
-  const tabs = (['record', 'prescription', 'summary', 'log', ...(record.transferTo ? ['transfer' as const] : [])] as const).map(
-    (value) => ({ value, label: t(`tabs.${value}`), count: undefined }),
-  );
+  const tabs = (
+    [
+      'record',
+      'prescription',
+      'summary',
+      'log',
+      ...(record.transferTo ? ['transfer' as const] : []),
+    ] as const
+  ).map((value) => ({ value, label: t(`tabs.${value}`), count: undefined }));
 
   return (
     <StaffPage
@@ -158,7 +170,12 @@ function RecordView({ visit, record, firstTab, isReplacing, onChanged }: RecordV
       }
     >
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_330px]">
-        <CountTabs label={visit.patientProfile.fullName} tabs={tabs} value={tab} onValueChange={setTab}>
+        <CountTabs
+          label={visit.patientProfile.fullName}
+          tabs={tabs}
+          value={tab}
+          onValueChange={setTab}
+        >
           {tab === 'log' && (
             <DataState {...log} onRetry={log.refetch}>
               {(entries) => <LogTable entries={entries ?? []} />}
@@ -171,7 +188,11 @@ function RecordView({ visit, record, firstTab, isReplacing, onChanged }: RecordV
           )}
           {paper && (
             <DataState {...html} onRetry={html.refetch}>
-              {(content) => content && <PaperFrame html={content} title={t('paper', { name: t(`tabs.${paper}`) })} />}
+              {(content) =>
+                content && (
+                  <PaperFrame html={content} title={t('paper', { name: t(`tabs.${paper}`) })} />
+                )
+              }
             </DataState>
           )}
         </CountTabs>
@@ -197,7 +218,9 @@ function RecordView({ visit, record, firstTab, isReplacing, onChanged }: RecordV
           <MissingPanel visit={visit} canFill={!!user && can(user, 'patient.edit')} />
         </aside>
       </div>
-      {dialog === 'add' && <AddendumDialog visit={visit} onClose={() => setDialog(null)} onDone={finish} />}
+      {dialog === 'add' && (
+        <AddendumDialog visit={visit} onClose={() => setDialog(null)} onDone={finish} />
+      )}
       {dialog === 'replace' && prescription && (
         <ReplaceDialog
           visit={visit}
@@ -213,7 +236,11 @@ function RecordView({ visit, record, firstTab, isReplacing, onChanged }: RecordV
 const missingOf = ({ patientProfile }: VisitDetail) => {
   const age = ageOf(patientProfile.dateOfBirth);
   return missingDetails(
-    { ...patientProfile, phone: patientProfile.phone ?? null, nationalId: patientProfile.nationalId ?? null },
+    {
+      ...patientProfile,
+      phone: patientProfile.phone ?? null,
+      nationalId: patientProfile.nationalId ?? null,
+    },
     !!age && (age.unit !== 'years' || age.count < ADULT_AGE),
   );
 };
@@ -247,35 +274,43 @@ interface VersionsPanelProps {
   onShow: (id: string) => void;
 }
 
-function VersionsPanel({ record: { prescription, allPrescriptions }, shownId, onShow }: VersionsPanelProps) {
+function VersionsPanel({
+  record: { prescription, allPrescriptions },
+  shownId,
+  onShow,
+}: VersionsPanelProps) {
   const t = useTranslations('emrRecord.versions');
   const format = useFormat();
   if (!prescription || !allPrescriptions.length) return null;
   return (
     <Panel title={t('title')}>
       <ul className="divide-y divide-border">
-        {[prescription, ...allPrescriptions.toReversed()].map(({ id, code, signedAt, replaceReason }) => (
-          <li key={id} className="grid gap-1 py-3 first:pt-0 last:pb-0">
-            <div className="flex items-center justify-between gap-2">
-              <p className="font-semibold">{code}</p>
-              <Badge variant={id === prescription.id ? 'done' : 'waiting'}>
-                {t(id === prescription.id ? 'current' : 'replaced')}
-              </Badge>
-            </div>
-            {signedAt && <p className="text-sm text-muted-foreground">{format.dateTime(signedAt)}</p>}
-            {replaceReason && <p className="text-sm">{t('why', { reason: replaceReason })}</p>}
-            <Button
-              size="sm"
-              variant="secondary"
-              className="justify-self-start"
-              disabled={id === shownId}
-              aria-label={t('viewLabel', { code: code ?? '' })}
-              onClick={() => onShow(id)}
-            >
-              {t(id === shownId ? 'shown' : 'view')}
-            </Button>
-          </li>
-        ))}
+        {[prescription, ...allPrescriptions.toReversed()].map(
+          ({ id, code, signedAt, replaceReason }) => (
+            <li key={id} className="grid gap-1 py-3 first:pt-0 last:pb-0">
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-semibold">{code}</p>
+                <Badge variant={id === prescription.id ? 'done' : 'waiting'}>
+                  {t(id === prescription.id ? 'current' : 'replaced')}
+                </Badge>
+              </div>
+              {signedAt && (
+                <p className="text-sm text-muted-foreground">{format.dateTime(signedAt)}</p>
+              )}
+              {replaceReason && <p className="text-sm">{t('why', { reason: replaceReason })}</p>}
+              <Button
+                size="sm"
+                variant="secondary"
+                className="justify-self-start"
+                disabled={id === shownId}
+                aria-label={t('viewLabel', { code: code ?? '' })}
+                onClick={() => onShow(id)}
+              >
+                {t(id === shownId ? 'shown' : 'view')}
+              </Button>
+            </li>
+          ),
+        )}
       </ul>
     </Panel>
   );

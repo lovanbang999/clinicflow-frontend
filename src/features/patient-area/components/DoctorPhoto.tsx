@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Avatar } from '@/components/ui/avatar';
+import { Avatar } from '@/components/core/Avatar';
 import { cn } from '@/lib/utils';
 import { resolveMediaUrl } from '@/lib/utils/media-url';
 

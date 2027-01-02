@@ -2,16 +2,22 @@
 
 import { useTranslations } from 'next-intl';
 import { CalendarBlankIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { Surface } from '@/components/core/Surface';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import { useBoard } from '@/hooks/useBoard';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
 import { Link } from '@/i18n/navigation';
 import { meApi } from '../api/me';
 import type { MyAppointment } from '../api/types';
-import { AppointmentTag, ChangeButtons, FollowUpRow, usePreparation } from '../components/AppointmentParts';
+import {
+  AppointmentTag,
+  ChangeButtons,
+  FollowUpRow,
+  usePreparation,
+} from '../components/AppointmentParts';
 import { WhoFilter } from '../components/Family';
 import { PatientPage, Section } from '../components/PatientPage';
 import { DateTile, Row, Rows } from '../components/Rows';
@@ -47,7 +53,11 @@ export default function BookingsPage() {
                 {upcoming.length ? (
                   <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">
                     {upcoming.map((appointment) => (
-                      <AppointmentCard key={appointment.id} appointment={appointment} onChanged={board.reload} />
+                      <AppointmentCard
+                        key={appointment.id}
+                        appointment={appointment}
+                        onChanged={board.reload}
+                      />
                     ))}
                   </div>
                 ) : (
@@ -55,7 +65,7 @@ export default function BookingsPage() {
                     icon={CalendarBlankIcon}
                     title={t('none')}
                     hint={t('noneHint')}
-                    className="rounded-2xl bg-card shadow-card"
+                    isCard
                   />
                 )}
               </Section>
@@ -85,14 +95,30 @@ export default function BookingsPage() {
   );
 }
 
-function AppointmentCard({ appointment, onChanged }: { appointment: MyAppointment; onChanged: () => void }) {
+function AppointmentCard({
+  appointment,
+  onChanged,
+}: {
+  appointment: MyAppointment;
+  onChanged: () => void;
+}) {
   const t = useTranslations('portalBooking.list');
   const format = useFormat();
   const doctorName = useDoctorName();
   const prepare = usePreparation();
-  const { id, bookingDate, startTime, patientName, doctor, reason, bookingCode, request, isDoctorAway } = appointment;
+  const {
+    id,
+    bookingDate,
+    startTime,
+    patientName,
+    doctor,
+    reason,
+    bookingCode,
+    request,
+    isDoctorAway,
+  } = appointment;
   return (
-    <article className="grid content-between gap-4 rounded-2xl bg-card p-5 shadow-card">
+    <Surface as="article" className="grid content-between gap-4">
       <div className="grid gap-3">
         <div className="flex items-start gap-3.5">
           <DateTile date={bookingDate} />
@@ -123,7 +149,7 @@ function AppointmentCard({ appointment, onChanged }: { appointment: MyAppointmen
           <Link href={`/patient/bookings/${id}`}>{t('detail')}</Link>
         </Button>
       </div>
-    </article>
+    </Surface>
   );
 }
 

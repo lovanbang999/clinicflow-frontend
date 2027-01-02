@@ -1,12 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ChoiceField, MoneyField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { ChoiceField, MoneyField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
-import { filled } from '@/lib/api/data';
 import { priceListApi, type PricedMedicine } from '../api/price-list';
+import { filled } from '@/lib/api/data';
 
 interface MedicineDialogProps {
   /** Nobody means a new one. */
@@ -15,7 +15,13 @@ interface MedicineDialogProps {
   onDone: () => void;
 }
 
-const SHORT = ['genericName', 'concentration', 'dosageForm', 'defaultUnit', 'registrationNumber'] as const;
+const SHORT = [
+  'genericName',
+  'concentration',
+  'dosageForm',
+  'defaultUnit',
+  'registrationNumber',
+] as const;
 const LONG = ['ingredients', 'usage', 'warnings'] as const;
 
 export function MedicineDialog({ medicine, onClose, onDone }: MedicineDialogProps) {
@@ -31,7 +37,10 @@ export function MedicineDialog({ medicine, onClose, onDone }: MedicineDialogProp
     usage: medicine?.usage ?? '',
     warnings: medicine?.warnings ?? '',
   }));
-  const [extra, setExtra] = useForm({ kind: medicine?.kind ?? ('DRUG' as const), price: null as number | null });
+  const [extra, setExtra] = useForm({
+    kind: medicine?.kind ?? ('DRUG' as const),
+    price: null as number | null,
+  });
 
   const problem = () => {
     if (form.genericName.trim().length < 2) return t('nameNeeded');
@@ -40,7 +49,9 @@ export function MedicineDialog({ medicine, onClose, onDone }: MedicineDialogProp
   };
 
   const save = () => {
-    const texts = Object.fromEntries(Object.entries(form).map(([field, text]) => [field, text.trim()]));
+    const texts = Object.fromEntries(
+      Object.entries(form).map(([field, text]) => [field, text.trim()]),
+    );
     return medicine
       ? priceListApi.changeMedicine(medicine.id, { ...texts, kind: extra.kind })
       : priceListApi.addMedicine({ ...filled(texts), kind: extra.kind, price: extra.price ?? 0 });
@@ -70,7 +81,11 @@ export function MedicineDialog({ medicine, onClose, onDone }: MedicineDialogProp
           />
         ))}
         {!medicine && (
-          <MoneyField label={t('price')} value={extra.price} onValueChange={(price) => setExtra({ price })} />
+          <MoneyField
+            label={t('price')}
+            value={extra.price}
+            onValueChange={(price) => setExtra({ price })}
+          />
         )}
         <ChoiceField
           className="sm:col-span-2"

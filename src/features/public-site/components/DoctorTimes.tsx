@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Button } from '@/components/ui/button';
-import { InlineError } from '@/components/ui/inline-error';
-import { OptionButton } from '@/components/ui/option-button';
+import { Button } from '@/components/core/Button';
+import { InlineError } from '@/components/core/InlineError';
+import { OptionButton } from '@/components/core/OptionButton';
 import { Skeleton } from '@/components/ui/skeleton';
 import { schedulesApi } from '@/features/schedules/api/schedules';
 import { useApiData } from '@/hooks/useApiData';
@@ -18,16 +18,23 @@ const SHOWN_DAYS = 3;
 const SHOWN_TIMES = 8;
 
 /** The next days this doctor works. A time opens the booking page with it filled in. */
-export function DoctorTimes({ doctor }: { doctor: Pick<BookingDoctor, 'id' | 'days' | 'nextFree'> }) {
+export function DoctorTimes({
+  doctor,
+}: {
+  doctor: Pick<BookingDoctor, 'id' | 'days' | 'nextFree'>;
+}) {
   const t = useTranslations('site.doctor');
   const tBar = useTranslations('site.bar');
   const tUi = useTranslations('ui.states');
   const format = useFormat();
   const from = doctor.nextFree?.date ?? '';
-  const days = doctor.days.filter(({ date, isOpen }) => isOpen && date >= from).slice(0, SHOWN_DAYS);
+  const days = doctor.days
+    .filter(({ date, isOpen }) => isOpen && date >= from)
+    .slice(0, SHOWN_DAYS);
   const [date, setDate] = useState(days[0]?.date ?? '');
   const { data, isLoading, error, refetch } = useApiData<TimeSlot[]>(
-    () => (date ? schedulesApi.getAvailableSlots({ doctorId: doctor.id, date }) : Promise.resolve([])),
+    () =>
+      date ? schedulesApi.getAvailableSlots({ doctorId: doctor.id, date }) : Promise.resolve([]),
     [],
     [doctor.id, date],
   );

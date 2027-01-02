@@ -3,18 +3,21 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { CaretLeftIcon, CaretRightIcon, PlusIcon } from '@phosphor-icons/react';
-import { Facts } from '@/components/clinic/Facts';
+import { PlusIcon } from '@phosphor-icons/react';
+import { PlainButton } from '@/components/core/PlainButton';
+import { DayCalendar } from '@/components/core/DayCalendar';
+import { DayStepper } from '@/components/core/DayStepper';
+import { Facts } from '@/components/core/Facts';
 import { Person } from '@/components/clinic/Person';
-import { SidePanel } from '@/components/clinic/SidePanel';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
+import { SidePanel } from '@/components/core/SidePanel';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
-import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
 import { patientsDeskApi } from '@/features/patients/api/patients-desk';
 import { NoShowDialog } from '@/features/visits/components/DeskDialogs';
 import { useApiData } from '@/hooks/useApiData';
@@ -24,19 +27,13 @@ import { useFormat } from '@/hooks/useFormat';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useNow } from '@/hooks/useNow';
 import { useSpecialtyName } from '@/hooks/useSpecialtyName';
-import { cn } from '@/lib/utils';
 import { getClinicDateString } from '@/lib/utils/clinic-date';
 import { appointmentsApi, type Appointment, type CalendarDoctor } from '../api/appointments';
 import { CancelDialog, MoveDialog } from '../components/AppointmentDialogs';
 import { BookDialog } from '../components/BookDialog';
 import { addDays, DAY_END, DAY_START, mustMove, restsOf, toMinutes } from '../utils/day-plan';
 
-const PX_PER_MINUTE = 1.7;
 const LATE_AFTER = 15;
-/** Two lines of text need this much, however short the appointment. */
-const EVENT_HEIGHT = 48;
-const top = (minutes: number) => (minutes - DAY_START) * PX_PER_MINUTE;
-const HOURS = Array.from({ length: (DAY_END - DAY_START) / 60 }, (_, index) => DAY_START / 60 + index);
 
 type Dialog = { kind: 'book' } | { kind: 'move' | 'cancel' | 'noShow'; appointment: Appointment };
 
@@ -63,7 +60,9 @@ export default function CalendarPage() {
   );
   const board = useBoard(() => appointmentsApi.calendar(day), [day]);
   const doctors = board.data?.doctors ?? [];
-  const bookings = [...(board.data?.bookings ?? [])].sort((a, b) => a.startTime.localeCompare(b.startTime));
+  const bookings = [...(board.data?.bookings ?? [])].sort((a, b) =>
+    a.startTime.localeCompare(b.startTime),
+  );
   const live = bookings.filter(({ appointment }) => appointment !== 'CANCELLED');
   const selected = bookings.find(({ id }) => id === selectedId);
   const closeDialog = () => setDialog(null);
@@ -83,34 +82,31 @@ export default function CalendarPage() {
     setSelectedId(null);
   };
 
-  const event = (booking: Appointment, doctor: CalendarDoctor) => {
-    const alert = alertOf(booking, doctor);
-    const notes = [
-      alert,
-      booking.serviceRequest?.status === 'WAITING' && t('unconfirmed'),
-      booking.serviceRequest && t('requested'),
-      booking.patientNotes,
-    ].filter(Boolean);
-    return (
-      <button
-        key={booking.id}
-        type="button"
-        aria-pressed={booking.id === selectedId}
-        onClick={() => setSelectedId(booking.id === selectedId ? null : booking.id)}
-        style={{ top: top(toMinutes(booking.startTime)) + 1, height: EVENT_HEIGHT }}
-        className={cn(
-          'focus-ring absolute inset-x-1.5 overflow-hidden rounded-xl px-2.5 py-1 text-left text-sm',
-          alert ? 'bg-warn-soft text-warn' : 'bg-live-soft text-live',
-          booking.appointment !== 'BOOKED' && 'bg-fill text-muted-ink',
-          booking.id === selectedId && 'outline-2 outline-ring',
-        )}
-      >
-        <span className="block truncate font-semibold">
-          {booking.startTime} {booking.patientProfile.fullName}
-        </span>
-        <span className="block truncate">{notes.join('. ')}</span>
-      </button>
+  const entryOf = (booking: Appointment) => {
+    const alert = alertOf(
+      booking,
+      doctors.find(({ id }) => id === booking.doctorId),
     );
+    return {
+      id: booking.id,
+      columnId: booking.doctorId,
+      start: toMinutes(booking.startTime),
+      title: `${booking.startTime} ${booking.patientProfile.fullName}`,
+      note: [
+        alert,
+        booking.serviceRequest?.status === 'WAITING' && t('unconfirmed'),
+        booking.serviceRequest && t('requested'),
+        booking.patientNotes,
+      ]
+        .filter(Boolean)
+        .join('. '),
+      tone:
+        booking.appointment !== 'BOOKED'
+          ? ('quiet' as const)
+          : alert
+            ? ('warn' as const)
+            : undefined,
+    };
   };
 
   return (
@@ -119,15 +115,13 @@ export default function CalendarPage() {
       subtitle={`${format.longDate(day)}, ${t('subtitle', { count: live.length })}`}
       actions={
         <>
-          <span className="flex items-center gap-1 max-sm:w-full max-sm:flex-none">
-            <Button variant="ghost" size="icon" aria-label={t('previous')} onClick={() => goTo(addDays(day, -1))}>
-              <Icon icon={CaretLeftIcon} size={18} />
-            </Button>
-            <Input type="date" aria-label={t('day')} value={day} onChange={(e) => goTo(e.target.value)} className="w-40 max-sm:flex-1" />
-            <Button variant="ghost" size="icon" aria-label={t('next')} onClick={() => goTo(addDays(day, 1))}>
-              <Icon icon={CaretRightIcon} size={18} />
-            </Button>
-          </span>
+          <DayStepper
+            value={day}
+            onValueChange={goTo}
+            previous={addDays(day, -1)}
+            next={addDays(day, 1)}
+            labels={{ day: t('day'), previous: t('previous'), next: t('next') }}
+          />
           {day !== today && (
             <Button variant="secondary" onClick={() => goTo(today)}>
               {t('today')}
@@ -152,16 +146,19 @@ export default function CalendarPage() {
                       const alert = alertOf(booking, doctor);
                       return (
                         <li key={booking.id}>
-                          <button
-                            type="button"
+                          <PlainButton
                             onClick={() => setSelectedId(booking.id)}
-                            className="focus-ring flex w-full items-start gap-3 px-4 py-3.5 text-left -outline-offset-2!"
+                            className="flex w-full items-start gap-3 px-4 py-3.5 -outline-offset-2!"
                           >
                             <span className="w-12 font-semibold">{booking.startTime}</span>
                             <span className="min-w-0 flex-1">
-                              <span className="block font-semibold">{booking.patientProfile.fullName}</span>
+                              <span className="block font-semibold">
+                                {booking.patientProfile.fullName}
+                              </span>
                               <span className="block text-sm text-muted-foreground">
-                                {[doctorName(doctor?.fullName), booking.patientNotes].filter(Boolean).join('. ')}
+                                {[doctorName(doctor?.fullName), booking.patientNotes]
+                                  .filter(Boolean)
+                                  .join('. ')}
                               </span>
                             </span>
                             {alert ? (
@@ -169,7 +166,7 @@ export default function CalendarPage() {
                             ) : (
                               <StatusBadge kind="appointment" status={booking.appointment} />
                             )}
-                          </button>
+                          </PlainButton>
                         </li>
                       );
                     })}
@@ -178,66 +175,25 @@ export default function CalendarPage() {
                   <EmptyState title={t('none')} />
                 )
               ) : (
-                <div
-                  role="region"
-                  aria-label={t('grid')}
-                  tabIndex={0}
-                  className="focus-ring max-h-[calc(100dvh-190px)] overflow-auto -outline-offset-2!"
-                >
-                  <div
-                    className="grid min-w-fit"
-                    style={{ gridTemplateColumns: `64px repeat(${doctors.length}, minmax(180px, 1fr))` }}
-                  >
-                    <div className="sticky top-0 left-0 z-3 bg-card" />
-                    {doctors.map((doctor) => (
-                      <div key={doctor.id} className="sticky top-0 z-2 border-b border-border bg-card px-3 py-3">
-                        <h2 className="truncate font-semibold">{doctorName(doctor.fullName)}</h2>
-                        <p className="truncate text-sm text-muted-foreground">
-                          {specialty(doctor.doctorProfile?.specialties[0])}
-                        </p>
-                      </div>
-                    ))}
-                    <div className="sticky left-0 z-1 bg-card" style={{ height: top(DAY_END) }}>
-                      {HOURS.map((hour) => (
-                        <span
-                          key={hour}
-                          style={{ top: top(hour * 60) }}
-                          className="absolute right-2.5 text-xs text-muted-foreground"
-                        >
-                          {String(hour).padStart(2, '0')}:00
-                        </span>
-                      ))}
-                    </div>
-                    {doctors.map((doctor) => (
-                      <div key={doctor.id} className="relative border-l border-border">
-                        {HOURS.map((hour) => (
-                          <span
-                            key={hour}
-                            aria-hidden
-                            style={{ top: top(hour * 60) }}
-                            className="absolute inset-x-0 border-t border-border"
-                          />
-                        ))}
-                        {restsOf(doctor, day).map(({ from, to, why }) => (
-                          <span
-                            key={from}
-                            style={{ top: top(from), height: (to - from) * PX_PER_MINUTE }}
-                            className="absolute inset-x-0 bg-muted px-3 py-2 text-xs text-muted-foreground"
-                          >
-                            {t(why)}
-                          </span>
-                        ))}
-                        {clock !== null && clock > DAY_START && clock < DAY_END && (
-                          <span
-                            style={{ top: top(clock) }}
-                            className="pointer-events-none absolute inset-x-0 z-1 border-t-2 border-destructive"
-                          />
-                        )}
-                        {live.filter(({ doctorId }) => doctorId === doctor.id).map((booking) => event(booking, doctor))}
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <DayCalendar
+                  label={t('grid')}
+                  columns={doctors.map((doctor) => ({
+                    id: doctor.id,
+                    title: doctorName(doctor.fullName),
+                    subtitle: specialty(doctor.doctorProfile?.specialties[0]),
+                    closed: restsOf(doctor, day).map(({ from, to, why }) => ({
+                      from,
+                      to,
+                      label: t(why),
+                    })),
+                  }))}
+                  entries={live.map(entryOf)}
+                  dayStart={DAY_START}
+                  dayEnd={DAY_END}
+                  now={clock}
+                  selectedId={selectedId}
+                  onSelect={(id) => setSelectedId(id === selectedId ? null : id)}
+                />
               )
             }
           </DataState>
@@ -250,27 +206,46 @@ export default function CalendarPage() {
         >
           {selected && (
             <div className="grid gap-4">
-              <Person patient={selected.patientProfile} code={selected.bookingCode} withBirth={false} withAvatar />
-              <StatusBadge kind="appointment" status={selected.appointment} className="justify-self-start" />
+              <Person
+                patient={selected.patientProfile}
+                code={selected.bookingCode}
+                withBirth={false}
+                withAvatar
+              />
+              <StatusBadge
+                kind="appointment"
+                status={selected.appointment}
+                className="justify-self-start"
+              />
               <Facts
                 facts={[
-                  [tCare('facts.appointment'), `${selected.startTime}, ${format.date(selected.bookingDate)}`],
-                  [tCare('facts.doctor'), doctorName(doctors.find(({ id }) => id === selected.doctorId)?.fullName)],
+                  [
+                    tCare('facts.appointment'),
+                    `${selected.startTime}, ${format.date(selected.bookingDate)}`,
+                  ],
+                  [
+                    tCare('facts.doctor'),
+                    doctorName(doctors.find(({ id }) => id === selected.doctorId)?.fullName),
+                  ],
                   [tCare('facts.phone'), selected.patientProfile.phone],
                   [tCare('facts.reason'), selected.patientNotes],
                 ]}
               />
               {selected.appointment === 'BOOKED' && (
                 <div className="flex flex-wrap gap-2 border-t border-border pt-4 *:flex-1">
-                  <Button onClick={() => setDialog({ kind: 'move', appointment: selected })}>{tMenu('move')}</Button>
+                  <Button onClick={() => setDialog({ kind: 'move', appointment: selected })}>
+                    {tMenu('move')}
+                  </Button>
                   {day <= today && (
-                    <Button variant="secondary" onClick={() => setDialog({ kind: 'noShow', appointment: selected })}>
+                    <Button
+                      variant="secondary"
+                      onClick={() => setDialog({ kind: 'noShow', appointment: selected })}
+                    >
                       {tMenu('noShow')}
                     </Button>
                   )}
                   <Button
-                    variant="secondary"
-                    className="text-destructive"
+                    variant="secondary-danger"
                     onClick={() => setDialog({ kind: 'cancel', appointment: selected })}
                   >
                     {tAppointments('cancel.submit')}
@@ -293,16 +268,24 @@ export default function CalendarPage() {
           }}
         />
       )}
-      {(dialog?.kind === 'move' || dialog?.kind === 'cancel') && (() => {
-        const props = {
-          appointment: { ...dialog.appointment, patientName: dialog.appointment.patientProfile.fullName },
-          onClose: closeDialog,
-          onDone: () => void board.reload(),
-        };
-        return dialog.kind === 'move' ? <MoveDialog {...props} /> : <CancelDialog {...props} />;
-      })()}
+      {(dialog?.kind === 'move' || dialog?.kind === 'cancel') &&
+        (() => {
+          const props = {
+            appointment: {
+              ...dialog.appointment,
+              patientName: dialog.appointment.patientProfile.fullName,
+            },
+            onClose: closeDialog,
+            onDone: () => void board.reload(),
+          };
+          return dialog.kind === 'move' ? <MoveDialog {...props} /> : <CancelDialog {...props} />;
+        })()}
       {dialog?.kind === 'noShow' && (
-        <NoShowDialog appointment={dialog.appointment} onClose={closeDialog} onDone={board.reload} />
+        <NoShowDialog
+          appointment={dialog.appointment}
+          onClose={closeDialog}
+          onDone={board.reload}
+        />
       )}
     </StaffPage>
   );

@@ -1,9 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { CheckField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { CheckField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { Person } from '@/components/clinic/Person';
 import { orderWorkApi } from '@/features/visits/api/order-work';
 import { useAction } from '@/hooks/useAction';
@@ -17,7 +17,12 @@ export interface OrderDialogProps {
 }
 
 /** Whoever lies on the table is the person on the order. Then the work begins. */
-export function StartDialog({ order, onClose, onSampled, onDone }: OrderDialogProps & { onSampled: (code: string) => void }) {
+export function StartDialog({
+  order,
+  onClose,
+  onSampled,
+  onDone,
+}: OrderDialogProps & { onSampled: (code: string) => void }) {
   const t = useTranslations('labDesk.startDialog');
   const tDesk = useTranslations('labDesk');
   const tCare = useTranslations('care');
@@ -53,14 +58,24 @@ export function StartDialog({ order, onClose, onSampled, onDone }: OrderDialogPr
       }
     >
       <Person patient={visit.patientProfile} code={visit.patientProfile.patientCode} />
-      {order.orderNote && <p className="rounded-xl bg-muted px-4 py-3">{t('note', { note: order.orderNote })}</p>}
+      {order.orderNote && (
+        <p className="rounded-xl bg-muted px-4 py-3">{t('note', { note: order.orderNote })}</p>
+      )}
       {isPregnant && (
         <Notice
           tone="danger"
-          title={order.radiationReason ? t('pregnant', { reason: order.radiationReason }) : t('pregnantNoReason')}
+          title={
+            order.radiationReason
+              ? t('pregnant', { reason: order.radiationReason })
+              : t('pregnantNoReason')
+          }
         />
       )}
-      <CheckField label={t('identity')} checked={form.identity} onCheckedChange={(identity) => set({ identity })} />
+      <CheckField
+        label={t('identity')}
+        checked={form.identity}
+        onCheckedChange={(identity) => set({ identity })}
+      />
       {couldBePregnant && !isPregnant && (
         <CheckField
           label={t('notPregnant')}

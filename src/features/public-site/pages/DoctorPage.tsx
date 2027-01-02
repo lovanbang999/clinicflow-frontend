@@ -1,14 +1,14 @@
 import { useLocale, useTranslations } from 'next-intl';
+import { Surface } from '@/components/core/Surface';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
 import { useSpecialtyName } from '@/hooks/useSpecialtyName';
-import { cn } from '@/lib/utils';
 import { WEEKDAYS, weekdayName } from '@/lib/weekdays';
 import type { PublicDoctor, WorkingDay } from '../api/site';
 import { Crumb } from '../components/Crumb';
 import { DoctorFigure } from '../components/DoctorFigure';
 import { DoctorTimes } from '../components/DoctorTimes';
-import { CARD, PageTitle, Section, SubPage } from '../components/layout';
+import { PageTitle, Section, SubPage } from '../components/layout';
 
 export function DoctorPage({ doctor }: { doctor: PublicDoctor }) {
   const t = useTranslations('site.doctor');
@@ -50,15 +50,19 @@ export function DoctorPage({ doctor }: { doctor: PublicDoctor }) {
           </Section>
           {doctor.licenseNumber && (
             <Section title={t('license')}>
-              <p className="text-[16px]">{tClinic('sampleNumber', { number: doctor.licenseNumber })}</p>
+              <p className="text-[16px]">
+                {tClinic('sampleNumber', { number: doctor.licenseNumber })}
+              </p>
             </Section>
           )}
         </div>
-        <aside className={cn(CARD, 'p-5.5 max-lg:-order-1 lg:sticky lg:top-22')}>
+        <Surface as="aside" padding="none" className="p-5.5 max-lg:-order-1 lg:sticky lg:top-22">
           <p className="text-sm text-muted-foreground">{t('fee')}</p>
-          <p className="text-[32px] font-bold leading-tight tracking-[-0.04em]">{format.money(doctor.fee)}</p>
+          <p className="text-[32px] font-bold leading-tight tracking-[-0.04em]">
+            {format.money(doctor.fee)}
+          </p>
           <DoctorTimes doctor={doctor} />
-        </aside>
+        </Surface>
       </div>
     </SubPage>
   );
@@ -68,7 +72,11 @@ function Week({ days }: { days: WorkingDay[] }) {
   const t = useTranslations('site.hours');
   const locale = useLocale();
   return (
-    <ul className={cn(CARD, 'grid grid-cols-[minmax(0,1fr)] px-4.5 py-1.5 md:grid-cols-7 md:px-2 md:py-4.5')}>
+    <Surface
+      as="ul"
+      padding="none"
+      className="grid grid-cols-[minmax(0,1fr)] px-4.5 py-1.5 md:grid-cols-7 md:px-2 md:py-4.5"
+    >
       {WEEKDAYS.map((day) => {
         const hours = days.filter(({ dayOfWeek }) => dayOfWeek === day);
         return (
@@ -76,7 +84,9 @@ function Week({ days }: { days: WorkingDay[] }) {
             key={day}
             className="flex justify-between gap-3 border-border py-2.5 not-first:border-t md:block md:px-1 md:py-0 md:text-center md:not-first:border-t-0 md:not-first:border-l"
           >
-            <span className="font-semibold md:mb-1 md:block md:text-sm">{weekdayName(locale, day)}</span>
+            <span className="font-semibold md:mb-1 md:block md:text-sm">
+              {weekdayName(locale, day)}
+            </span>
             <span className="text-sm text-muted-foreground">
               {hours.length
                 ? hours.map(({ startTime, endTime }) => (
@@ -89,6 +99,6 @@ function Week({ days }: { days: WorkingDay[] }) {
           </li>
         );
       })}
-    </ul>
+    </Surface>
   );
 }

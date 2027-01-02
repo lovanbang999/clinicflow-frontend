@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { CheckField, ChoiceField, SelectField, TextField } from '@/components/clinic/fields';
-import { Notice } from '@/components/clinic/Notice';
+import { FormDialog } from '@/components/core/FormDialog';
+import { CheckField, ChoiceField, SelectField, TextField } from '@/components/core/fields';
+import { Notice } from '@/components/core/Notice';
 import { Person } from '@/components/clinic/Person';
 import { appointmentsApi, type Appointment } from '@/features/appointments/api/appointments';
 import { useDoctorOptions } from '@/features/doctors/hooks/useDoctorOptions';
@@ -70,9 +70,12 @@ export function CheckInDialog({ appointment, onClose, onDone }: CheckInDialogPro
       return appointment.patientProfile.fullName;
     }
     const patient =
-      form.kind === 'known' && form.patient ? form.patient : await patientsDeskApi.create(toNewPatient(person));
+      form.kind === 'known' && form.patient
+        ? form.patient
+        : await patientsDeskApi.create(toNewPatient(person));
     // If the next step fails, the profile exists already: do not make it twice
-    if (form.kind === 'new') set({ kind: 'known', patient: { ...patient, lastVisit: null, oldCodes: [] } });
+    if (form.kind === 'new')
+      set({ kind: 'known', patient: { ...patient, lastVisit: null, oldCodes: [] } });
     await visitsApi.open({
       patientProfileId: patient.id,
       doctorId: form.doctorId,
@@ -119,7 +122,10 @@ export function CheckInDialog({ appointment, onClose, onDone }: CheckInDialogPro
             label={t('dialog.who')}
             value={form.kind}
             onValueChange={(kind) => set({ kind })}
-            options={(['known', 'new'] as const).map((value) => ({ value, label: t(`dialog.${value}`) }))}
+            options={(['known', 'new'] as const).map((value) => ({
+              value,
+              label: t(`dialog.${value}`),
+            }))}
           />
           {form.kind === 'known' ? (
             <PatientPicker value={form.patient} onValueChange={(patient) => set({ patient })} />

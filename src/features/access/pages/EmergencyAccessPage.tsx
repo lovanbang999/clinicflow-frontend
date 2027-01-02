@@ -3,11 +3,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { FirstAidIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { accessApi, type EmergencyAccess, type EmergencyPatient } from '@/features/access/api/access';
+import { Panel } from '@/components/core/Panel';
+import { Icon } from '@/components/core/Icon';
+import { TextField } from '@/components/core/fields';
+import { Button } from '@/components/core/Button';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import {
+  accessApi,
+  type EmergencyAccess,
+  type EmergencyPatient,
+} from '@/features/access/api/access';
 import { DoctorPatientDrawer } from '@/features/medical-records/components/DoctorPatientDrawer';
 import { useApiHandler } from '@/hooks/useApiHandler';
 import { ApiError } from '@/lib/api/client';
@@ -56,7 +61,9 @@ export default function EmergencyAccessPage() {
       showErrorToast: false,
       onSuccess: setPatient,
       onError: (error) =>
-        setSearchError(error instanceof ApiError && error.statusCode === 404 ? t('notFound') : errorText(error)),
+        setSearchError(
+          error instanceof ApiError && error.statusCode === 404 ? t('notFound') : errorText(error),
+        ),
     });
   };
 
@@ -79,104 +86,83 @@ export default function EmergencyAccessPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-6 sm:p-8">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">{t('title')}</h1>
-        <p className="mt-1.5 text-sm text-muted-ink">{t('subtitle')}</p>
-      </div>
-
-      <section className="rounded-2xl border border-border bg-card p-6">
-        <form onSubmit={handleSearch} noValidate className="space-y-2">
-          <Label htmlFor="emergency-query">{t('searchLabel')}</Label>
-          <div className="flex gap-3">
-            <Input
-              id="emergency-query"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              autoComplete="off"
-              aria-invalid={Boolean(searchError)}
-              aria-describedby="emergency-query-help"
-              className="h-10 rounded-xl"
-            />
-            <Button type="submit" variant="outline" disabled={isLoading} className="h-10 rounded-xl">
-              {isLoading && !patient ? t('searching') : t('search')}
-            </Button>
-          </div>
-          <p
-            id="emergency-query-help"
-            role={searchError ? 'alert' : undefined}
-            className={searchError ? 'text-sm text-destructive' : 'text-sm text-muted-foreground'}
-          >
-            {searchError ?? t('searchHint')}
-          </p>
+    <StaffPage title={t('title')} subtitle={t('subtitle')} className="max-w-3xl">
+      <Panel>
+        <form onSubmit={handleSearch} noValidate className="flex items-start gap-3">
+          <TextField
+            label={t('searchLabel')}
+            hint={t('searchHint')}
+            error={searchError}
+            value={query}
+            onValueChange={setQuery}
+            className="min-w-0 flex-1"
+          />
+          <Button type="submit" variant="secondary" disabled={isLoading} className="mt-5.5">
+            {isLoading && !patient ? t('searching') : t('search')}
+          </Button>
         </form>
 
         {patient && (
-          <div className="mt-6 border-t border-border pt-6">
-            <p className="text-base font-bold text-foreground">{patient.fullName}</p>
-            <p className="mt-0.5 text-sm text-muted-ink">
+          <div className="mt-5 border-t border-border pt-5">
+            <h2 className="text-[18px] font-semibold">{patient.fullName}</h2>
+            <p className="text-muted-foreground">
               {[patient.patientCode, patient.dateOfBirth && formats.date(patient.dateOfBirth)]
                 .filter(Boolean)
                 .join(', ')}
             </p>
 
             {patient.canOpen ? (
-              <div className="mt-4 space-y-4">
-                <p className="text-sm text-muted-ink">{t('canOpen')}</p>
-                <Button onClick={() => setRecord(patient)} className="bg-primary hover:bg-primary/90">
-                  {t('viewRecord')}
-                </Button>
+              <div className="mt-4 grid justify-items-start gap-4">
+                <p>{t('canOpen')}</p>
+                <Button onClick={() => setRecord(patient)}>{t('viewRecord')}</Button>
               </div>
             ) : (
-              <form onSubmit={handleOpen} noValidate className="mt-4 space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="emergency-reason">{t('reasonLabel')}</Label>
-                  <Textarea
-                    id="emergency-reason"
-                    value={reason}
-                    onChange={(event) => setReason(event.target.value)}
-                    maxLength={1000}
-                    rows={3}
-                    aria-invalid={Boolean(reasonError)}
-                    aria-describedby={reasonError ? 'emergency-reason-error' : undefined}
-                  />
-                  {reasonError && (
-                    <p id="emergency-reason-error" className="text-sm text-destructive">
-                      {reasonError}
-                    </p>
-                  )}
-                </div>
+              <form onSubmit={handleOpen} noValidate className="mt-4 grid gap-4">
+                <TextField
+                  label={t('reasonLabel')}
+                  rows={3}
+                  maxLength={1000}
+                  value={reason}
+                  onValueChange={setReason}
+                  error={reasonError}
+                />
                 <p className="text-sm text-muted-ink">{t('notice')}</p>
-                <Button type="submit" disabled={isLoading} className="bg-destructive hover:bg-destructive/90">
-                  <FirstAidIcon weight="fill" />
-                  {isLoading ? t('opening') : t('open')}
+                <Button
+                  type="submit"
+                  variant="danger"
+                  isBusy={isLoading}
+                  className="justify-self-start"
+                >
+                  <Icon icon={FirstAidIcon} active size={18} />
+                  {t(isLoading ? 'opening' : 'open')}
                 </Button>
               </form>
             )}
           </div>
         )}
-      </section>
+      </Panel>
 
-      <section>
-        <h2 className="text-base font-bold text-foreground">{t('active')}</h2>
+      <Panel title={t('active')}>
         {active.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-ink">{t('activeEmpty')}</p>
+          <p className="text-muted-foreground">{t('activeEmpty')}</p>
         ) : (
-          <ul className="mt-3 divide-y divide-border rounded-2xl border border-border bg-card">
+          <ul className="divide-y divide-border">
             {active.map((access) => (
-              <li key={access.id} className="flex items-center justify-between gap-4 p-4">
+              <li key={access.id} className="flex items-center justify-between gap-4 py-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-foreground">
+                  <p className="truncate font-semibold">
                     {access.patientProfile.fullName} ({access.patientProfile.patientCode})
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {t('until', { time: formats.time(access.expiresAt) })}
                   </p>
                 </div>
                 <Button
                   size="sm"
-                  variant="outline"
-                  onClick={() => setRecord({ ...access.patientProfile, id: access.patientProfileId })}
+                  variant="secondary"
+                  onClick={() =>
+                    setRecord({ ...access.patientProfile, id: access.patientProfileId })
+                  }
                 >
                   {t('viewRecord')}
                 </Button>
@@ -184,7 +170,7 @@ export default function EmergencyAccessPage() {
             ))}
           </ul>
         )}
-      </section>
+      </Panel>
 
       <DoctorPatientDrawer
         patient={record}
@@ -193,6 +179,6 @@ export default function EmergencyAccessPage() {
           if (!isOpen) setRecord(null);
         }}
       />
-    </div>
+    </StaffPage>
   );
 }

@@ -6,14 +6,17 @@ import { useTranslations } from 'next-intl';
 import { ArrowLeftIcon, FileTextIcon, PlusIcon } from '@phosphor-icons/react';
 import { AllergyBadge } from '@/components/clinic/PatientBanner';
 import { allergiesOf, PriorityBadge, usePatientLine } from '@/components/clinic/Person';
-import { Notice } from '@/components/clinic/Notice';
+import { Notice } from '@/components/core/Notice';
 import { VisitTrack } from '@/components/clinic/VisitTrack';
-import { Avatar } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { Icon } from '@/components/ui/icon';
+import { Avatar } from '@/components/core/Avatar';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { Icon } from '@/components/core/Icon';
 import { RedoDialog } from '@/features/lab/components/desk/CheckDialogs';
-import { EndObservationDialog, ProcedureDialog } from '@/features/procedures/components/ProcedureDialogs';
+import {
+  EndObservationDialog,
+  ProcedureDialog,
+} from '@/features/procedures/components/ProcedureDialogs';
 import { reactionIncident } from '@/features/procedures/utils/reaction';
 import type { IncidentInput } from '@/features/safety/api/safety';
 import { IncidentDialog } from '@/features/safety/components/IncidentDialog';
@@ -23,7 +26,6 @@ import { ReferDialog } from '@/features/visits/components/DeskDialogs';
 import { VitalsDialog } from '@/features/visits/components/VitalsDialog';
 import { VitalTiles } from '@/features/visits/components/VitalTiles';
 import { WithdrawDialog } from '@/features/visits/components/WithdrawDialog';
-import { stepFacts, trackOf } from '@/features/visits/utils/visit-step';
 import { useApiData } from '@/hooks/useApiData';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -37,12 +39,17 @@ import { DiagnosisSection } from '../components/desk/DiagnosisSection';
 import { DraftStatusLine } from '../components/desk/DraftStatusLine';
 import { ExamFields, HistoryFields } from '../components/desk/HistoryExamSections';
 import { OrderDialog, ProcedureOrderDialog } from '../components/desk/OrderDialogs';
-import { ProceduresSection, TestsSection, type OrderAction } from '../components/desk/OrdersSections';
+import {
+  ProceduresSection,
+  TestsSection,
+  type OrderAction,
+} from '../components/desk/OrdersSections';
 import { FinishPartDialog, Opinions, PartForm } from '../components/desk/PartSection';
 import { PrescriptionSection } from '../components/desk/PrescriptionSection';
 import { Contents, jumpTo, Section, type SectionId } from '../components/desk/Section';
 import { SignDialog } from '../components/desk/SignDialog';
 import { useRecordDraft } from '../hooks/useRecordDraft';
+import { stepFacts, trackOf } from '@/features/visits/utils/visit-step';
 
 const QUEUE = '/staff/doctor';
 const NOT_IN_CARE = 'ACCESS.RECORD.NOT_IN_CARE';
@@ -88,7 +95,10 @@ export default function ConsultPage() {
 }
 
 type Dialog =
-  | { kind: 'vitals' | 'allergies' | 'order' | 'procedure' | 'transfer' | 'refer' | 'sign' | 'finish' }
+  | {
+      kind:
+        'vitals' | 'allergies' | 'order' | 'procedure' | 'transfer' | 'refer' | 'sign' | 'finish';
+    }
   | { kind: OrderAction; order: VisitOrder }
   | { kind: 'incident'; start: Partial<IncidentInput> };
 
@@ -119,7 +129,8 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
 
   const isInCharge = visit.doctorId === me;
   const part = visit.doctors.find(({ doctorId, role }) => doctorId === me && role === 'INVITED');
-  const isInRoom = visit.status === 'OPEN' && visit.station === 'WITH_DOCTOR' && visit.currentDoctorId === me;
+  const isInRoom =
+    visit.status === 'OPEN' && visit.station === 'WITH_DOCTOR' && visit.currentDoctorId === me;
   const canEdit = isInCharge && isInRoom;
   const canWritePart = !!part && isInRoom;
   const [notes, setNotes] = useState(part?.opinion ?? '');
@@ -152,7 +163,8 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
   };
   /** What was typed is saved before anything moves the patient on. */
   const openAfterSaving = async (next: Dialog) => {
-    if (canWritePart && notes.trim()) await visitsApi.savePart(visit.id, notes.trim()).catch(() => {});
+    if (canWritePart && notes.trim())
+      await visitsApi.savePart(visit.id, notes.trim()).catch(() => {});
     if (canEdit && !(await flush())) return;
     setDialog(next);
   };
@@ -188,7 +200,8 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
 
   const readOnlyText = () => {
     if (visit.signedAt) return t('readOnly.signed');
-    if (!isInCharge && !part) return t('readOnly.other', { doctor: doctorName(visit.doctor.fullName) });
+    if (!isInCharge && !part)
+      return t('readOnly.other', { doctor: doctorName(visit.doctor.fullName) });
     return t('readOnly.away');
   };
 
@@ -200,10 +213,14 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
             <Icon icon={ArrowLeftIcon} size={20} />
           </Link>
         </Button>
-        <Avatar name={patient.fullName} className="size-11" />
+        <Avatar name={patient.fullName} size="lg" />
         <div className="min-w-0 flex-1 basis-52">
-          <h1 className="text-[24px] leading-tight font-bold tracking-[-0.03em]">{patient.fullName}</h1>
-          <p className="text-muted-foreground">{[visit.code.split('-').at(-1), line(patient)].join(', ')}</p>
+          <h1 className="text-[24px] leading-tight font-bold tracking-[-0.03em]">
+            {patient.fullName}
+          </h1>
+          <p className="text-muted-foreground">
+            {[visit.code.split('-').at(-1), line(patient)].join(', ')}
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <PriorityBadge {...visit} />
@@ -222,10 +239,15 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
 
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_330px]">
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
-          <Contents label={t('contents')} items={sections.map((id) => ({ id, title: t(`sections.${id}`) }))} />
+          <Contents
+            label={t('contents')}
+            items={sections.map((id) => ({ id, title: t(`sections.${id}`) }))}
+          />
           {sections[0] === 'part' && (
             <Section id="part" title={t('sections.part')}>
-              {canWritePart && <PartForm visit={visit} me={me} notes={notes} onNotesChange={setNotes} />}
+              {canWritePart && (
+                <PartForm visit={visit} me={me} notes={notes} onNotesChange={setNotes} />
+              )}
               {hasOpinions && <Opinions visit={visit} except={me} />}
             </Section>
           )}
@@ -234,7 +256,11 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
             title={t('sections.vitals')}
             actions={
               isActing && (
-                <Button size="sm" variant="secondary" onClick={() => void openAfterSaving({ kind: 'vitals' })}>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => void openAfterSaving({ kind: 'vitals' })}
+                >
                   {t(visit.medicalRecord?.systolic ? 'editVitals' : 'measure')}
                 </Button>
               )
@@ -248,7 +274,11 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
           <Section id="exam" title={t('sections.exam')}>
             <ExamFields draft={draft} canEdit={canEdit} />
           </Section>
-          <Section id="orders" title={t('sections.orders')} actions={add({ kind: 'order' }, t('orders.add'))}>
+          <Section
+            id="orders"
+            title={t('sections.orders')}
+            actions={add({ kind: 'order' }, t('orders.add'))}
+          >
             <TestsSection
               visit={visit}
               canEdit={isActing}
@@ -293,7 +323,9 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
           {canEdit && gaps.data && (
             <Checklist
               gaps={gaps.data}
-              onOpen={(field) => (field === 'allergies' ? setDialog({ kind: 'allergies' }) : jumpTo(PLACE_OF[field]))}
+              onOpen={(field) =>
+                field === 'allergies' ? setDialog({ kind: 'allergies' }) : jumpTo(PLACE_OF[field])
+              }
             />
           )}
           {canEdit && (
@@ -301,7 +333,11 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
               <Button size="lg" onClick={() => void openAfterSaving({ kind: 'sign' })}>
                 {t('sign.button')}
               </Button>
-              <Button size="lg" variant="secondary" onClick={() => void openAfterSaving({ kind: 'refer' })}>
+              <Button
+                size="lg"
+                variant="secondary"
+                onClick={() => void openAfterSaving({ kind: 'refer' })}
+              >
                 {t('refer')}
               </Button>
             </div>
@@ -317,7 +353,9 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
                 {t('part.finish', { doctor: doctorName(visit.doctor.fullName) })}
               </Button>
               <p id="part-note" className="text-sm text-muted-foreground">
-                {notes.trim() ? t('part.note', { doctor: doctorName(visit.doctor.fullName) }) : t('part.fill')}
+                {notes.trim()
+                  ? t('part.note', { doctor: doctorName(visit.doctor.fullName) })
+                  : t('part.fill')}
               </p>
             </div>
           )}
@@ -342,21 +380,36 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
         />
       )}
       {dialog?.kind === 'order' && <OrderDialog visit={visit} onClose={close} onDone={follow} />}
-      {dialog?.kind === 'procedure' && <ProcedureOrderDialog visit={visit} onClose={close} onDone={follow} />}
+      {dialog?.kind === 'procedure' && (
+        <ProcedureOrderDialog visit={visit} onClose={close} onDone={follow} />
+      )}
       {dialog?.kind === 'transfer' && <TransferDialog draft={draft} onClose={close} />}
-      {dialog?.kind === 'refer' && <ReferDialog visit={{ ...visit, ...stepFacts(visit) }} onClose={close} onDone={() => router.push(QUEUE)} />}
+      {dialog?.kind === 'refer' && (
+        <ReferDialog
+          visit={{ ...visit, ...stepFacts(visit) }}
+          onClose={close}
+          onDone={() => router.push(QUEUE)}
+        />
+      )}
       {dialog?.kind === 'sign' && (
         <SignDialog
           visit={visit}
           gaps={gaps.data}
           onClose={close}
           onDone={(signed) =>
-            router.push(signed.medicalRecord?.transferTo ? `/staff/record/${visit.id}?tab=transfer` : QUEUE)
+            router.push(
+              signed.medicalRecord?.transferTo ? `/staff/record/${visit.id}?tab=transfer` : QUEUE,
+            )
           }
         />
       )}
       {dialog?.kind === 'finish' && (
-        <FinishPartDialog visit={visit} notes={notes} onClose={close} onDone={() => router.push(QUEUE)} />
+        <FinishPartDialog
+          visit={visit}
+          notes={notes}
+          onClose={close}
+          onDone={() => router.push(QUEUE)}
+        />
       )}
       {withdrawn && <WithdrawDialog order={withdrawn} onClose={close} onDone={follow} />}
       {redone && (
@@ -368,7 +421,12 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
         />
       )}
       {done && (
-        <ProcedureDialog order={done} patient={patient} onClose={close} onDone={() => void reload()} />
+        <ProcedureDialog
+          order={done}
+          patient={patient}
+          onClose={close}
+          onDone={() => void reload()}
+        />
       )}
       {ended && (
         <EndObservationDialog
@@ -377,13 +435,19 @@ function Consult({ first, record }: { first: VisitDetail; record: VisitRecord })
           onClose={close}
           onDone={(reaction) => {
             void reload().then(() => {
-              if (reaction) setDialog({ kind: 'incident', start: reactionIncident(ended, visit, reaction) });
+              if (reaction)
+                setDialog({ kind: 'incident', start: reactionIncident(ended, visit, reaction) });
             });
           }}
         />
       )}
       {dialog?.kind === 'incident' && (
-        <IncidentDialog start={dialog.start} patientName={patient.fullName} onClose={close} onDone={close} />
+        <IncidentDialog
+          start={dialog.start}
+          patientName={patient.fullName}
+          onClose={close}
+          onDone={close}
+        />
       )}
     </div>
   );

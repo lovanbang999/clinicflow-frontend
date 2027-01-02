@@ -1,9 +1,9 @@
 'use client';
 
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { FloppyDiskIcon } from '@phosphor-icons/react';
 import { useTranslations } from 'next-intl';
+import { Button } from '@/components/core/Button';
+import { TextField } from '@/components/core/fields';
+import { Panel } from '@/components/core/Panel';
 
 interface PersonalInfoTabProps {
   fullName: string;
@@ -27,47 +27,22 @@ export function PersonalInfoTab({
   isLoading,
 }: PersonalInfoTabProps) {
   const t = useTranslations('doctorSettings.personal');
-
   return (
-    <div className="bg-card rounded-2xl border border-border shadow-sm p-6 space-y-4">
-      <h2 className="text-sm font-bold text-muted-ink uppercase tracking-wider">{t('title')}</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('fullName')}</label>
-          <Input
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="h-10 rounded-xl"
-          />
-        </div>
-        <div>
-          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('phone')}</label>
-          <Input
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="h-10 rounded-xl"
-            placeholder={t('phonePlaceholder')}
-          />
-        </div>
-        <div>
-          <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">{t('email')}</label>
-          <Input
-            value={email}
-            disabled
-            className="h-10 rounded-xl bg-surface text-muted-foreground"
-          />
-        </div>
+    <Panel title={t('title')}>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label={t('fullName')} value={fullName} onValueChange={setFullName} />
+        <TextField
+          label={t('phone')}
+          type="tel"
+          value={phone}
+          onValueChange={setPhone}
+          placeholder={t('phonePlaceholder')}
+        />
+        <TextField label={t('email')} value={email} onValueChange={() => {}} disabled />
       </div>
-      <div className="flex justify-end pt-2">
-        <Button
-          onClick={onSave}
-          disabled={savingProfile || isLoading}
-          className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer gap-2 rounded-xl"
-        >
-          <FloppyDiskIcon size={16} />
-          {savingProfile ? t('saving') : t('saveBtn')}
-        </Button>
-      </div>
-    </div>
+      <Button className="mt-5" isBusy={savingProfile} disabled={isLoading} onClick={onSave}>
+        {t(savingProfile ? 'saving' : 'saveBtn')}
+      </Button>
+    </Panel>
   );
 }

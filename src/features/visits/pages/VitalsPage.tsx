@@ -2,16 +2,17 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
+import { CountTabs } from '@/components/core/CountTabs';
+import { ListTable, type Column } from '@/components/core/ListTable';
 import { AllergyBadge } from '@/components/clinic/PatientBanner';
 import { allergiesOf, Person, PriorityBadge } from '@/components/clinic/Person';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
 import { WaitTime } from '@/components/clinic/WaitTime';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import { useBoard } from '@/hooks/useBoard';
 import { minutesSince, useNow } from '@/hooks/useNow';
 import type { BoardVisit, Vitals } from '@/types';
@@ -21,7 +22,8 @@ import { VitalsDialog } from '../components/VitalsDialog';
 
 type Tab = 'todo' | 'done';
 
-const isMeasured = (vitals: Vitals | null) => !!vitals && (!!vitals.heartRate || !!vitals.temperature);
+const isMeasured = (vitals: Vitals | null) =>
+  !!vitals && (!!vitals.heartRate || !!vitals.temperature);
 
 export default function VitalsPage() {
   const t = useTranslations('vitalsDesk');
@@ -44,7 +46,9 @@ export default function VitalsPage() {
           Number(!!b.priorityReason) - Number(!!a.priorityReason) ||
           a.stationSince.localeCompare(b.stationSince),
       ),
-    done: visits.filter(({ station, vitals }) => station !== 'WAITING_VITALS' && isMeasured(vitals)),
+    done: visits.filter(
+      ({ station, vitals }) => station !== 'WAITING_VITALS' && isMeasured(vitals),
+    ),
   };
   const isOn = board.data?.config.vitals ?? true;
 
@@ -91,7 +95,11 @@ export default function VitalsPage() {
         visit.signedAt ? (
           <Badge>{t('signed')}</Badge>
         ) : (
-          <Button size="sm" variant={tab === 'todo' ? 'default' : 'secondary'} onClick={() => setMeasuring(visit)}>
+          <Button
+            size="sm"
+            variant={tab === 'todo' ? 'default' : 'secondary'}
+            onClick={() => setMeasuring(visit)}
+          >
             {tab === 'todo' ? t('measure') : tCare('edit')}
           </Button>
         ),

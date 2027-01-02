@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 import { SirenIcon } from '@phosphor-icons/react';
-import { Avatar } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Icon } from '@/components/ui/icon';
+import { Avatar } from '@/components/core/Avatar';
+import { Badge } from '@/components/core/Badge';
+import { Icon } from '@/components/core/Icon';
 import { useFormat } from '@/hooks/useFormat';
 import { ageOf } from '@/lib/utils/patient.utils';
 import { cn } from '@/lib/utils';
@@ -39,11 +39,18 @@ interface PersonProps {
   className?: string;
 }
 
-export function Person({ patient, code, withAvatar = false, withBirth, children, className }: PersonProps) {
+export function Person({
+  patient,
+  code,
+  withAvatar = false,
+  withBirth,
+  children,
+  className,
+}: PersonProps) {
   const line = usePatientLine();
   return (
     <div className={cn('flex min-w-0 items-start gap-3', className)}>
-      {withAvatar && <Avatar name={patient.fullName} className="size-9 text-sm" />}
+      {withAvatar && <Avatar name={patient.fullName} size="sm" />}
       <div className="min-w-0">
         <p className="font-semibold">{patient.fullName}</p>
         <p className="text-sm text-muted-foreground">
@@ -56,7 +63,13 @@ export function Person({ patient, code, withAvatar = false, withBirth, children,
 }
 
 /** Why somebody goes first. */
-export function PriorityBadge({ urgent, priorityReason }: { urgent: boolean; priorityReason: PriorityReason | null }) {
+export function PriorityBadge({
+  urgent,
+  priorityReason,
+}: {
+  urgent: boolean;
+  priorityReason: PriorityReason | null;
+}) {
   const t = useTranslations('care.priority');
   if (urgent) {
     return (
@@ -77,4 +90,6 @@ export const allergiesOf = ({
   allergyStatus?: AllergyStatus;
   allergyList?: { substance: string }[];
 }) =>
-  !allergyStatus || allergyStatus === 'UNKNOWN' ? null : (allergyList ?? []).map(({ substance }) => substance);
+  !allergyStatus || allergyStatus === 'UNKNOWN'
+    ? null
+    : (allergyList ?? []).map(({ substance }) => substance);

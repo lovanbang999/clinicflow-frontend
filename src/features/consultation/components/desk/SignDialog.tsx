@@ -1,9 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Facts } from '@/components/clinic/Facts';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { Facts } from '@/components/core/Facts';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { visitsApi, type RecordGaps } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import { useDoctorName } from '@/hooks/useDoctorName';
@@ -27,7 +27,9 @@ export function SignDialog({ visit, gaps, onClose, onDone }: SignDialogProps) {
   const { run, isBusy } = useAction();
   const record = visit.medicalRecord;
   const medicines = record?.prescription?.items ?? [];
-  const pending = visit.orders.filter(({ progress }) => progress === 'IN_PROGRESS' || progress === 'AWAITING_APPROVAL');
+  const pending = visit.orders.filter(
+    ({ progress }) => progress === 'IN_PROGRESS' || progress === 'AWAITING_APPROVAL',
+  );
   const unexplained = visit.orders.filter(
     ({ isAbnormal, values, explanation }) =>
       (isAbnormal || values?.some((value) => value.isAbnormal)) && !explanation?.trim(),
@@ -42,21 +44,31 @@ export function SignDialog({ visit, gaps, onClose, onDone }: SignDialogProps) {
       description={t('after')}
       submitLabel={t('confirm')}
       isBusy={isBusy}
-      blocked={missing.length > 0 && t('missing', { list: missing.map((field) => tGap(field)).join(', ') })}
+      blocked={
+        missing.length > 0 && t('missing', { list: missing.map((field) => tGap(field)).join(', ') })
+      }
       onSubmit={() =>
         run(
-          () => visitsApi.sign(visit.id, { emergencyTransfer: !!record?.transferTo && !!record.transferLetter?.emergency }),
+          () =>
+            visitsApi.sign(visit.id, {
+              emergencyTransfer: !!record?.transferTo && !!record.transferLetter?.emergency,
+            }),
           { done: t('done'), then: onDone },
         )
       }
     >
       <Facts
         facts={[
-          [tField('diagnosisName'), [record?.diagnosisCode, record?.diagnosisName].filter(Boolean).join(' ')],
+          [
+            tField('diagnosisName'),
+            [record?.diagnosisCode, record?.diagnosisName].filter(Boolean).join(' '),
+          ],
           [
             tSection('prescription'),
             medicines.length
-              ? medicines.map(({ medicineName, quantity, unit }) => `${medicineName}, ${quantity} ${unit}`).join('; ')
+              ? medicines
+                  .map(({ medicineName, quantity, unit }) => `${medicineName}, ${quantity} ${unit}`)
+                  .join('; ')
               : t('noMedicine'),
           ],
         ]}
@@ -65,16 +77,23 @@ export function SignDialog({ visit, gaps, onClose, onDone }: SignDialogProps) {
       {unexplained.length > 0 && (
         <Notice
           tone="warn"
-          title={t('unexplained', { list: unexplained.map(({ serviceName }) => serviceName).join(', ') })}
+          title={t('unexplained', {
+            list: unexplained.map(({ serviceName }) => serviceName).join(', '),
+          })}
         />
       )}
       {!!gaps?.notifiable.length && (
-        <Notice tone="warn" title={t('report', { list: gaps.notifiable.map(({ name }) => name).join(', ') })} />
+        <Notice
+          tone="warn"
+          title={t('report', { list: gaps.notifiable.map(({ name }) => name).join(', ') })}
+        />
       )}
       {record?.transferTo && (
         <Notice title={tTransfer('done', { place: record.transferTo })}>{t('transfer')}</Notice>
       )}
-      <p className="text-sm text-muted-foreground">{t('signer', { name: doctorName(visit.doctor.fullName) })}</p>
+      <p className="text-sm text-muted-foreground">
+        {t('signer', { name: doctorName(visit.doctor.fullName) })}
+      </p>
     </FormDialog>
   );
 }

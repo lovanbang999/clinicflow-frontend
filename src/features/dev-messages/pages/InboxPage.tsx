@@ -2,9 +2,10 @@
 
 import { useTranslations } from 'next-intl';
 import { ChatCircleIcon } from '@phosphor-icons/react';
+import { Surface } from '@/components/core/Surface';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
 import { useBoard } from '@/hooks/useBoard';
 import { useFormat } from '@/hooks/useFormat';
 import { apiClient } from '@/lib/api/client';
@@ -37,19 +38,20 @@ export default function InboxPage() {
           messages.length ? (
             <ul className="grid gap-3">
               {messages.map(({ id, phone, channel, text, createdAt }) => (
-                <li key={id} className="rounded-2xl bg-card p-4 shadow-card">
+                <Surface as="li" padding="none" key={id} className="p-4">
                   <p className="flex justify-between gap-4 text-sm text-muted-foreground">
                     <span>
-                      <span className="font-semibold text-foreground">{phone}</span>, {tChannel(channel)}
+                      <span className="font-semibold text-foreground">{phone}</span>,{' '}
+                      {tChannel(channel)}
                     </span>
                     {format.dateTime(createdAt)}
                   </p>
                   <p className="mt-1.5">{text}</p>
-                </li>
+                </Surface>
               ))}
             </ul>
           ) : (
-            <EmptyState icon={ChatCircleIcon} title={t('none')} className="rounded-2xl bg-card shadow-card" />
+            <EmptyState icon={ChatCircleIcon} title={t('none')} isCard />
           )
         }
       </DataState>

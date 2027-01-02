@@ -1,11 +1,12 @@
 import { useTranslations } from 'next-intl';
+import { Surface } from '@/components/core/Surface';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useSpecialtyName } from '@/hooks/useSpecialtyName';
 import { cn } from '@/lib/utils';
 import type { Practitioner, PublicDoctor } from '../api/site';
 import { Hours } from '../components/Clinic';
 import { DoctorDirectory } from '../components/DoctorDirectory';
-import { CARD, PageTitle, Section, SubPage } from '../components/layout';
+import { PageTitle, Section, SubPage } from '../components/layout';
 import { Unavailable } from '../components/Unavailable';
 
 /** Doctors to book, then everyone with a licence, whom a clinic has to name. */
@@ -38,7 +39,7 @@ function Practitioners({ people }: { people: Practitioner[] }) {
   const doctorName = useDoctorName();
   const specialtyName = useSpecialtyName();
   return (
-    <div className={cn(CARD, 'overflow-hidden')}>
+    <Surface padding="none" className="overflow-hidden">
       <table className="w-full text-left align-top max-md:block">
         <thead className="max-md:sr-only">
           <tr className="text-sm text-muted-foreground">
@@ -57,10 +58,14 @@ function Practitioners({ people }: { people: Practitioner[] }) {
             >
               {/* The profession has its own column, so the title in front of the name goes */}
               <td className={cn(CELL, 'font-semibold max-md:text-foreground')}>
-                {roles.includes('DOCTOR') ? doctorName(fullName) : fullName.replace(/^[^\s.]{2,4}\.\s+/, '')}
+                {roles.includes('DOCTOR')
+                  ? doctorName(fullName)
+                  : fullName.replace(/^[^\s.]{2,4}\.\s+/, '')}
               </td>
               <td className={CELL}>
-                {[...roles.map((role) => tRole(role)), ...specialties.map(specialtyName)].join(', ')}
+                {[...roles.map((role) => tRole(role)), ...specialties.map(specialtyName)].join(
+                  ', ',
+                )}
               </td>
               <td className={cn(CELL, 'whitespace-nowrap')}>{licenseNumber}</td>
               <td className={CELL}>
@@ -70,6 +75,6 @@ function Practitioners({ people }: { people: Practitioner[] }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </Surface>
   );
 }

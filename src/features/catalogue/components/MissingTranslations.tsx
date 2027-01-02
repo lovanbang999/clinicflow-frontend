@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { TranslateIcon } from '@phosphor-icons/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
+import { Notice } from '@/components/core/Notice';
+import { TextField } from '@/components/core/fields';
+import { Button } from '@/components/core/Button';
 import {
   Dialog,
   DialogContent,
@@ -13,9 +14,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { translationsApi, type CatalogueType } from '@/features/catalogue/api/translations';
 import { useApiData } from '@/hooks/useApiData';
 import { useErrorText } from '@/hooks/useErrorText';
@@ -66,15 +64,15 @@ export function MissingTranslations({ types, onSaved }: MissingTranslationsProps
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-warn-soft px-4 py-3">
-        <TranslateIcon size={20} aria-hidden className="text-warn" />
-        <p className="min-w-0 flex-1 text-sm text-foreground">
-          {t('missing', { count: missing.length })}
-        </p>
-        <Button variant="outline" size="sm" onClick={() => setIsOpen(true)}>
-          {t('open')}
-        </Button>
-      </div>
+      <Notice
+        tone="warn"
+        title={t('missing', { count: missing.length })}
+        action={
+          <Button variant="on-tint" size="sm" onClick={() => setIsOpen(true)}>
+            {t('open')}
+          </Button>
+        }
+      />
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="sm:max-w-xl">
@@ -85,24 +83,16 @@ export function MissingTranslations({ types, onSaved }: MissingTranslationsProps
           <div className="max-h-[55vh] space-y-4 overflow-y-auto py-1">
             {missing.map((entry) => {
               const key = keyOf(entry);
-              const Field = entry.type === 'doctor' ? Textarea : Input;
               return (
-                <div key={key} className="space-y-1.5">
-                  <Label htmlFor={key}>
-                    {entry.name}
-                    <span className="font-normal text-muted-foreground">
-                      {t(`types.${entry.type}`)}, {languageName(entry.locale, locale)}
-                    </span>
-                  </Label>
-                  <Field
-                    id={key}
-                    lang={entry.locale}
-                    value={texts[key] ?? ''}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-                      setTexts((all) => ({ ...all, [key]: e.target.value }))
-                    }
-                  />
-                </div>
+                <TextField
+                  key={key}
+                  label={entry.name}
+                  hint={`${t(`types.${entry.type}`)}, ${languageName(entry.locale, locale)}`}
+                  lang={entry.locale}
+                  rows={entry.type === 'doctor' ? 3 : undefined}
+                  value={texts[key] ?? ''}
+                  onValueChange={(text) => setTexts((all) => ({ ...all, [key]: text }))}
+                />
               );
             })}
           </div>

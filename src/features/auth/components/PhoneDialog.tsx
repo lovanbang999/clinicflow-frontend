@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { TextField } from '@/components/clinic/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { TextField } from '@/components/core/fields';
 import { useAction } from '@/hooks/useAction';
 import { useErrorText } from '@/hooks/useErrorText';
 import { useAuthStore } from '@/lib/store/authStore';

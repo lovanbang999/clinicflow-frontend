@@ -1,7 +1,8 @@
 'use client';
 
 import { CaretRightIcon, type Icon as Glyph } from '@phosphor-icons/react';
-import { Icon } from '@/components/ui/icon';
+import { Surface } from '@/components/core/Surface';
+import { Icon } from '@/components/core/Icon';
 import { useFormat } from '@/hooks/useFormat';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
@@ -25,10 +26,20 @@ export function DateTile({ date }: { date: string }) {
   );
 }
 
-export const Rows = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <ul className={cn('divide-y divide-border overflow-hidden rounded-2xl bg-card shadow-card', className)}>
+export const Rows = ({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => (
+  <Surface
+    as="ul"
+    padding="none"
+    className={cn('divide-y divide-border overflow-hidden', className)}
+  >
     {children}
-  </ul>
+  </Surface>
 );
 
 interface RowProps {

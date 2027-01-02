@@ -78,8 +78,6 @@
     "usernameRequired": "Nhập tên đăng nhập",
     "password": "Mật khẩu",
     "passwordRequired": "Nhập mật khẩu",
-    "showPassword": "Hiện mật khẩu",
-    "hidePassword": "Ẩn mật khẩu",
     "submit": "Đăng nhập",
     "submitting": "Đang đăng nhập...",
     "forgot": "Quên mật khẩu? Nhờ chủ phòng khám cấp mật khẩu mới.",

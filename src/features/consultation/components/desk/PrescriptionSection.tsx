@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
-import { Notice } from '@/components/clinic/Notice';
-import { Button } from '@/components/ui/button';
+import { TextField } from '@/components/core/fields';
+import { Notice } from '@/components/core/Notice';
+import { Button } from '@/components/core/Button';
 import { visitsApi, type MedicineInput, type RecordGaps } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import type { VisitDetail } from '@/types';
@@ -22,10 +22,25 @@ interface PrescriptionSectionProps {
   onSaved: (visit: VisitDetail) => void;
 }
 
-const EFFECTS = ['RHABDOMYOLYSIS', 'QT', 'BLEEDING', 'LESS_EFFECT', 'KIDNEY', 'POTASSIUM', 'HYPOGLYCEMIA'] as const;
+const EFFECTS = [
+  'RHABDOMYOLYSIS',
+  'QT',
+  'BLEEDING',
+  'LESS_EFFECT',
+  'KIDNEY',
+  'POTASSIUM',
+  'HYPOGLYCEMIA',
+] as const;
 
 /** Every change is checked by the backend at once: allergies, interactions, how many days. */
-export function PrescriptionSection({ visit, gaps, canEdit, onAskAllergies, beforeSave, onSaved }: PrescriptionSectionProps) {
+export function PrescriptionSection({
+  visit,
+  gaps,
+  canEdit,
+  onAskAllergies,
+  beforeSave,
+  onSaved,
+}: PrescriptionSectionProps) {
   const t = useTranslations('consult');
   const { run, isBusy } = useAction();
   const prescription = visit.medicalRecord?.prescription ?? null;
@@ -45,10 +60,12 @@ export function PrescriptionSection({ visit, gaps, canEdit, onAskAllergies, befo
   };
   const saveTexts = () => {
     const isChanged =
-      notes.trim() !== (prescription?.notes ?? '') || accompaniedBy.trim() !== (prescription?.accompaniedBy ?? '');
+      notes.trim() !== (prescription?.notes ?? '') ||
+      accompaniedBy.trim() !== (prescription?.accompaniedBy ?? '');
     if (items.length && isChanged) void run(() => save(items));
   };
-  const needsAccompanied = !!prescription?.accompaniedBy || !!gaps?.required.includes('accompaniedBy');
+  const needsAccompanied =
+    !!prescription?.accompaniedBy || !!gaps?.required.includes('accompaniedBy');
 
   return (
     <div className="grid gap-4">
@@ -66,8 +83,12 @@ export function PrescriptionSection({ visit, gaps, canEdit, onAskAllergies, befo
       {canEdit && (
         <MedicinePicker
           onPick={(picked) => {
-            const index = items.findIndex(({ medicineName }) => medicineName === picked.medicineName);
-            setEditing(index < 0 ? { index: items.length, start: picked } : { index, start: items[index] });
+            const index = items.findIndex(
+              ({ medicineName }) => medicineName === picked.medicineName,
+            );
+            setEditing(
+              index < 0 ? { index: items.length, start: picked } : { index, start: items[index] },
+            );
           }}
         />
       )}
@@ -124,7 +145,11 @@ export function PrescriptionSection({ visit, gaps, canEdit, onAskAllergies, befo
           start={editing.start}
           onClose={() => setEditing(null)}
           onSave={(item) =>
-            save(editing.index < items.length ? items.map((old, i) => (i === editing.index ? item : old)) : [...items, item])
+            save(
+              editing.index < items.length
+                ? items.map((old, i) => (i === editing.index ? item : old))
+                : [...items, item],
+            )
           }
           onDone={() => setEditing(null)}
         />

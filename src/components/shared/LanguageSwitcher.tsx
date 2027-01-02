@@ -3,7 +3,7 @@
 import { DropdownMenu as DropdownMenuPrimitive } from 'radix-ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { CaretDownIcon, CheckIcon, GlobeIcon } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { SegmentedControl } from '@/components/ui/segmented-control';
+import { SegmentedControl } from '@/components/core/SegmentedControl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { LANGUAGES, PSEUDO_LOCALE, routing } from '@/i18n/routing';
 import { rememberChoice, saveLanguage } from '@/lib/api/locale';
@@ -36,7 +36,11 @@ function codeOf(locale: Locale) {
 function LocaleFlag({ locale }: { locale: Locale }) {
   if (locale === 'vi') {
     return (
-      <svg viewBox="0 0 24 16" aria-hidden="true" className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-border/70">
+      <svg
+        viewBox="0 0 24 16"
+        aria-hidden="true"
+        className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-border/70"
+      >
         <rect width="24" height="16" fill="#DA251D" />
         <polygon
           fill="#FFCD00"
@@ -48,7 +52,11 @@ function LocaleFlag({ locale }: { locale: Locale }) {
 
   if (locale === 'en') {
     return (
-      <svg viewBox="0 0 24 16" aria-hidden="true" className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-border/70">
+      <svg
+        viewBox="0 0 24 16"
+        aria-hidden="true"
+        className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-border/70"
+      >
         <rect width="24" height="16" fill="#012169" />
         <path d="M0,0 L24,16 M24,0 L0,16" stroke="#FFFFFF" strokeWidth="3.2" />
         <path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" strokeWidth="1.6" />
@@ -122,7 +130,10 @@ export function LanguageChoice() {
       label={t('label')}
       value={useLocale() as Locale}
       onValueChange={choose}
-      options={LANGUAGES.map((option) => ({ value: option, label: <span lang={option}>{nameOf(option)}</span> }))}
+      options={LANGUAGES.map((option) => ({
+        value: option,
+        label: <span lang={option}>{nameOf(option)}</span>,
+      }))}
       className="w-full"
     />
   );

@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@/components/clinic/fields';
+import { Button } from '@/components/core/Button';
+import { TextField } from '@/components/core/fields';
 import { ORGANS, type Organ } from '@/features/visits/api/visits';
 import type { DraftField, RecordDraft } from '../../hooks/useRecordDraft';
 
@@ -85,14 +86,15 @@ export function ExamFields(props: DraftSectionProps) {
           <p className="text-sm font-medium">{t('addOrgan')}</p>
           <div className="flex flex-wrap gap-1.5">
             {hidden.map((organ) => (
-              <button
+              <Button
                 key={organ}
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={() => setOpened([...opened, organ])}
-                className="focus-ring h-9 rounded-lg bg-fill px-3.5 text-sm font-medium hover:bg-fill-strong"
               >
                 {t(`organs.${organ}`)}
-              </button>
+              </Button>
             ))}
           </div>
         </div>

@@ -4,10 +4,9 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { SignOutIcon } from '@phosphor-icons/react';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { Field, PasswordField } from '@/components/core/fields';
+import { Button } from '@/components/core/Button';
 import { AuthFrame } from '@/features/auth/components/AuthFrame';
-import { PasswordField } from '@/features/auth/components/PasswordField';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { usersApi } from '@/features/users/api/users';
 import { ApiError } from '@/lib/api/client';
@@ -78,10 +77,8 @@ export default function ChangePasswordPage() {
     <PasswordField
       label={t(name)}
       value={values[name]}
-      onChange={(value) => setValues((current) => ({ ...current, [name]: value }))}
+      onValueChange={(value) => setValues((current) => ({ ...current, [name]: value }))}
       autoComplete={name === 'currentPassword' ? 'current-password' : 'new-password'}
-      showLabel={t('showPassword')}
-      hideLabel={t('hidePassword')}
       error={errors[name]}
       disabled={isSubmitting}
     />
@@ -102,12 +99,7 @@ export default function ChangePasswordPage() {
         {field('currentPassword')}
         {field('newPassword')}
         {field('confirmPassword')}
-        <Button
-          type="submit"
-          disabled={isSubmitting}
-          className="h-11 w-full rounded-xl bg-primary text-base hover:bg-primary/90"
-        >
-          {isSubmitting && <Spinner />}
+        <Button type="submit" isBusy={isSubmitting} className="w-full">
           {isSubmitting ? t('submitting') : t('submitButton')}
         </Button>
       </form>

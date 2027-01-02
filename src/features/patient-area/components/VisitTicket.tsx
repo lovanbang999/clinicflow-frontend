@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { Surface } from '@/components/core/Surface';
 import { useDoctorName } from '@/hooks/useDoctorName';
 import { useFormat } from '@/hooks/useFormat';
 import { cn } from '@/lib/utils';
@@ -22,12 +23,14 @@ export function VisitTicket({ visit, className }: { visit: MyVisit; className?: 
   const room = currentDoctor.doctorProfile?.room?.name;
   const values = { count: ahead ?? 0, amount: format.money(dueAmount), room: room ?? '' };
   return (
-    <div className={cn('flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card', className)}>
+    <Surface padding="none" className={cn('flex h-full flex-col overflow-hidden', className)}>
       <div className="p-5">
         <p className="text-sm text-muted-foreground">{t('number')}</p>
         <p className="text-[52px] font-bold leading-none tracking-[-0.04em]">{queueNumber(code)}</p>
         <p className="mt-2.5 font-semibold">{patientName}</p>
-        <p className="text-muted-foreground">{[doctorName(currentDoctor.fullName), room].filter(Boolean).join(', ')}</p>
+        <p className="text-muted-foreground">
+          {[doctorName(currentDoctor.fullName), room].filter(Boolean).join(', ')}
+        </p>
       </div>
       <div
         aria-live="polite"
@@ -43,6 +46,6 @@ export function VisitTicket({ visit, className }: { visit: MyVisit; className?: 
         <p className="text-[17px] font-semibold">{t(`${now}.title`, values)}</p>
         <p>{t(`${now}.text`, values)}</p>
       </div>
-    </div>
+    </Surface>
   );
 }

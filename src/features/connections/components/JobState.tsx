@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { StatusBadge } from '@/components/clinic/StatusBadge';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import { useAction } from '@/hooks/useAction';
 import { useFormat } from '@/hooks/useFormat';
 import { connectionsApi, type ConnectionJob } from '../api/connections';
@@ -18,7 +18,8 @@ export function JobProblem({ job }: { job: ConnectionJob }) {
     <span className="block text-sm text-muted-foreground">
       {t.has(key) ? t(key) : t('problems.FAILED')}
       {answer && ` ${t('answer', { answer })}`}
-      {status === 'WAITING' && ` ${t('nextTry', { count: attempts, time: format.time(nextTryAt) })}`}
+      {status === 'WAITING' &&
+        ` ${t('nextTry', { count: attempts, time: format.time(nextTryAt) })}`}
     </span>
   );
 }

@@ -4,19 +4,20 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlusIcon } from '@phosphor-icons/react';
 import { askedPage } from '@/components/clinic/askedPage';
-import { Facts } from '@/components/clinic/Facts';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Notice } from '@/components/clinic/Notice';
+import { Facts } from '@/components/core/Facts';
+import { FormDialog } from '@/components/core/FormDialog';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Notice } from '@/components/core/Notice';
 import { Person } from '@/components/clinic/Person';
-import { SidePanel } from '@/components/clinic/SidePanel';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
-import { SearchBox } from '@/components/ui/search-box';
+import { SidePanel } from '@/components/core/SidePanel';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Badge } from '@/components/core/Badge';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
+import { SearchBox } from '@/components/core/SearchBox';
 import { useAction } from '@/hooks/useAction';
 import { useApiData } from '@/hooks/useApiData';
 import { useDebounce } from '@/hooks/useDebounce';
@@ -86,7 +87,9 @@ function PatientsDeskPage({ asked }: { asked: string | null }) {
           {pairs.data.some(({ patients }) => patients.some(({ id }) => id === row.id)) && (
             <Badge variant="warn">{t('maybeTwice')}</Badge>
           )}
-          {row.oldCodes.length > 0 && <Badge>{`${t('file.oldCodes')}: ${row.oldCodes.join(', ')}`}</Badge>}
+          {row.oldCodes.length > 0 && (
+            <Badge>{`${t('file.oldCodes')}: ${row.oldCodes.join(', ')}`}</Badge>
+          )}
         </Person>
       ),
     },
@@ -94,7 +97,8 @@ function PatientsDeskPage({ asked }: { asked: string | null }) {
       key: 'phone',
       header: tCare('columns.phone'),
       className: 'whitespace-nowrap',
-      cell: ({ phone }) => phone ?? <span className="text-muted-foreground">{tCare('noPhone')}</span>,
+      cell: ({ phone }) =>
+        phone ?? <span className="text-muted-foreground">{tCare('noPhone')}</span>,
     },
     {
       key: 'profile',
@@ -113,7 +117,11 @@ function PatientsDeskPage({ asked }: { asked: string | null }) {
       header: t('columns.lastVisit'),
       className: 'max-lg:hidden',
       cell: ({ lastVisit }) =>
-        lastVisit ? format.date(lastVisit) : <span className="text-muted-foreground">{t('neverVisited')}</span>,
+        lastVisit ? (
+          format.date(lastVisit)
+        ) : (
+          <span className="text-muted-foreground">{t('neverVisited')}</span>
+        ),
     },
     {
       key: 'actions',
@@ -150,16 +158,26 @@ function PatientsDeskPage({ asked }: { asked: string | null }) {
           tone="warn"
           title={t('duplicates.maybe', { name: pair.patients[0].fullName })}
           action={
-            <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'merge', pair })}>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => setDialog({ kind: 'merge', pair })}
+            >
               {t('duplicates.compare')}
             </Button>
           }
         >
-          {t(`duplicates.why.${pair.why}`)}: {pair.patients.map(({ patientCode }) => patientCode).join(', ')}
+          {t(`duplicates.why.${pair.why}`)}:{' '}
+          {pair.patients.map(({ patientCode }) => patientCode).join(', ')}
         </Notice>
       ))}
       <OnlineChecks onChanged={reload} />
-      <SearchBox label={t('search')} value={query} onValueChange={setQuery} className="sm:max-w-md" />
+      <SearchBox
+        label={t('search')}
+        value={query}
+        onValueChange={setQuery}
+        className="sm:max-w-md"
+      />
       <div className="flex items-start gap-5">
         <Panel isFlush className="flex-1">
           <DataState
@@ -169,11 +187,20 @@ function PatientsDeskPage({ asked }: { asked: string | null }) {
             empty={<EmptyState title={t('none')} />}
           >
             {(rows) => (
-              <ListTable label={t('title')} columns={columns} rows={rows} selectedId={selectedId ?? undefined} />
+              <ListTable
+                label={t('title')}
+                columns={columns}
+                rows={rows}
+                selectedId={selectedId ?? undefined}
+              />
             )}
           </DataState>
         </Panel>
-        <SidePanel title={file.data?.fullName ?? t('title')} isOpen={!!selectedId} onClose={() => setSelectedId(null)}>
+        <SidePanel
+          title={file.data?.fullName ?? t('title')}
+          isOpen={!!selectedId}
+          onClose={() => setSelectedId(null)}
+        >
           <DataState {...file} onRetry={file.refetch}>
             {(patient) =>
               patient && (
@@ -260,7 +287,9 @@ function PatientDetails({ file, mayMerge, mayRead, onEdit, onUndo }: PatientDeta
       {missing.length > 0 && (
         <Notice
           tone="warn"
-          title={t('missingNote', { list: missing.map((name) => t(`missingFields.${name}`)).join(', ') })}
+          title={t('missingNote', {
+            list: missing.map((name) => t(`missingFields.${name}`)).join(', '),
+          })}
         />
       )}
       <Button variant="secondary" onClick={onEdit}>
@@ -282,12 +311,19 @@ function PatientDetails({ file, mayMerge, mayRead, onEdit, onUndo }: PatientDeta
           ],
           [
             t('form.relatives'),
-            file.relatives.map(({ fullName, phone }) => [fullName, phone].filter(Boolean).join(', ')).join('; '),
+            file.relatives
+              .map(({ fullName, phone }) => [fullName, phone].filter(Boolean).join(', '))
+              .join('; '),
           ],
-          [t('file.notice'), file.dataNoticeAt ? format.date(file.dataNoticeAt) : t('file.notGiven')],
+          [
+            t('file.notice'),
+            file.dataNoticeAt ? format.date(file.dataNoticeAt) : t('file.notGiven'),
+          ],
           [
             t('file.reminders'),
-            file.allowsReminders ? t('file.remindersBy', { channel: tChannel(file.messageChannel) }) : tCare('no'),
+            file.allowsReminders
+              ? t('file.remindersBy', { channel: tChannel(file.messageChannel) })
+              : tCare('no'),
           ],
           [t('file.statistics'), tCare(file.allowsStatistics ? 'yes' : 'no')],
         ]}
@@ -298,7 +334,9 @@ function PatientDetails({ file, mayMerge, mayRead, onEdit, onUndo }: PatientDeta
           <ul className="grid gap-1.5">
             {file.bookings.map(({ id, bookingDate, startTime, doctor }) => (
               <li key={id}>
-                {[format.date(bookingDate), startTime, doctor && doctorName(doctor.fullName)].filter(Boolean).join(', ')}
+                {[format.date(bookingDate), startTime, doctor && doctorName(doctor.fullName)]
+                  .filter(Boolean)
+                  .join(', ')}
               </li>
             ))}
           </ul>
@@ -335,7 +373,11 @@ function PatientDetails({ file, mayMerge, mayRead, onEdit, onUndo }: PatientDeta
             )
           }
         >
-          {t('file.mergedDetail', { by: merge.by ?? '', date: format.date(merge.createdAt), reason: merge.reason })}
+          {t('file.mergedDetail', {
+            by: merge.by ?? '',
+            date: format.date(merge.createdAt),
+            reason: merge.reason,
+          })}
         </Notice>
       ))}
     </div>

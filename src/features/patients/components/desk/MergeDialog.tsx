@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckField, ChoiceField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
+import { CheckField, ChoiceField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
 import { usePatientLine } from '@/components/clinic/Person';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/core/Button';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
 import { useFormat } from '@/hooks/useFormat';
@@ -136,7 +136,12 @@ export function MergeDialog({ pair, onClose, onDone }: MergeDialogProps) {
           ]}
         />
       ))}
-      <TextField label={t('reason')} value={form.reason} onValueChange={(reason) => set({ reason })} maxLength={500} />
+      <TextField
+        label={t('reason')}
+        value={form.reason}
+        onValueChange={(reason) => set({ reason })}
+        maxLength={500}
+      />
       <CheckField
         label={t('papers')}
         checked={form.papersChecked}

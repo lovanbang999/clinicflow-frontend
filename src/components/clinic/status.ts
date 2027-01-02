@@ -13,7 +13,7 @@ import {
   XCircleIcon,
   type Icon,
 } from '@phosphor-icons/react';
-import type { BadgeVariant } from '@/components/ui/badge';
+import type { BadgeVariant } from '@/components/core/Badge';
 import type { AppMessages } from '@/i18n/messages';
 
 export type StatusTexts = AppMessages['domain']['status'];

@@ -4,12 +4,13 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlusIcon } from '@phosphor-icons/react';
 import { askedPage } from '@/components/clinic/askedPage';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
+import { CountTabs } from '@/components/core/CountTabs';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
 import { AccessLog } from '@/features/access/components/AccessLog';
 import { useBoard } from '@/hooks/useBoard';
 import { can } from '@/lib/auth/permissions';
@@ -38,9 +39,10 @@ function CompliancePage({ asked }: { asked: string | null }) {
   const tab = tabs.find((one) => one === wanted) ?? 'duties';
   const [isAdding, setIsAdding] = useState(false);
   const board = useBoard(() => oversightApi.overview());
-  const requests = useBoard<DataRequest[]>(() => (mayAnswer ? oversightApi.requests() : Promise.resolve([])), [
-    mayAnswer,
-  ]);
+  const requests = useBoard<DataRequest[]>(
+    () => (mayAnswer ? oversightApi.requests() : Promise.resolve([])),
+    [mayAnswer],
+  );
 
   const counts: Partial<Record<Tab, number>> = {
     duties: board.data?.duties.filter(({ doneAt }) => !doneAt).length,
@@ -74,7 +76,11 @@ function CompliancePage({ asked }: { asked: string | null }) {
         {tab === 'log' && <AccessLog />}
         {tab === 'requests' && (
           <Panel isFlush>
-            <DataState {...requests} onRetry={requests.reload} empty={<EmptyState title={t('requests.none')} />}>
+            <DataState
+              {...requests}
+              onRetry={requests.reload}
+              empty={<EmptyState title={t('requests.none')} />}
+            >
               {(rows) => <DataRequests requests={rows} onDone={() => void requests.reload()} />}
             </DataState>
           </Panel>

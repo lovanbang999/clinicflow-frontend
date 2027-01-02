@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { CheckField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
+import { CheckField, SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
 import { AllergyBadge } from '@/components/clinic/PatientBanner';
 import { allergiesOf, usePatientLine } from '@/components/clinic/Person';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
 import { boardsApi, type UsableBatch } from '@/features/visits/api/boards';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
@@ -36,7 +36,11 @@ export function DispenseDialog({ visit, onClose, onDone }: DispenseDialogProps) 
   const [isAsking, setIsAsking] = useState(false);
   const { prescription, patientProfile: patient } = visit;
   const ids = [...new Set(prescription.items.flatMap(({ medicineId }) => medicineId ?? []))];
-  const batches = useApiData<UsableBatch[]>(async () => (ids.length ? boardsApi.batches(ids) : []), [], [ids.join()]);
+  const batches = useApiData<UsableBatch[]>(
+    async () => (ids.length ? boardsApi.batches(ids) : []),
+    [],
+    [ids.join()],
+  );
 
   const picks = pickFor(prescription.items, batches.data);
   const short = picks.filter(({ isShort }) => isShort).map(({ item }) => item.medicineName);
@@ -50,10 +54,15 @@ export function DispenseDialog({ visit, onClose, onDone }: DispenseDialogProps) 
     return !isChecked && t('identityFirst');
   };
   const step = (status: 'READY' | 'DISPENSED' | 'ELSEWHERE', done: string) =>
-    run(() => visitsApi.medicineStep(visit.id, { status, identityChecked: isChecked }), { done, then: onDone });
+    run(() => visitsApi.medicineStep(visit.id, { status, identityChecked: isChecked }), {
+      done,
+      then: onDone,
+    });
 
   if (isAsking) {
-    return <AskDialog visit={visit} short={short} onClose={() => setIsAsking(false)} onDone={onDone} />;
+    return (
+      <AskDialog visit={visit} short={short} onClose={() => setIsAsking(false)} onDone={onDone} />
+    );
   }
 
   return (
@@ -112,7 +121,11 @@ export function DispenseDialog({ visit, onClose, onDone }: DispenseDialogProps) 
                   <p className="font-semibold whitespace-nowrap">
                     {item.quantity} {item.unit}
                   </p>
-                  <p className={isShort ? 'text-sm text-destructive' : 'text-sm text-muted-foreground'}>
+                  <p
+                    className={
+                      isShort ? 'text-sm text-destructive' : 'text-sm text-muted-foreground'
+                    }
+                  >
                     {item.medicineId ? t('inStock', { count: inStock }) : t('notStocked')}
                   </p>
                 </div>
@@ -133,7 +146,13 @@ export function DispenseDialog({ visit, onClose, onDone }: DispenseDialogProps) 
           </Button>
         )}
         {prescription.dispenseStatus === 'WAITING' && !short.length && (
-          <Button type="button" size="sm" variant="secondary" disabled={isBusy} onClick={() => step('READY', t('readyDone'))}>
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            disabled={isBusy}
+            onClick={() => step('READY', t('readyDone'))}
+          >
             {t('ready')}
           </Button>
         )}

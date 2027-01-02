@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
+import { Panel } from '@/components/core/Panel';
+import { TextField } from '@/components/core/fields';
+import { Button } from '@/components/core/Button';
 import { useTranslations } from 'next-intl';
 import { useProfile } from '@/features/auth/hooks/useProfile';
 import { UpdateProfileDto } from '@/types';
@@ -34,10 +33,7 @@ export function AccountProfileTab() {
     init();
   }, [fetchProfile]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+  const change = (part: UpdateProfileDto) => setFormData((prev) => ({ ...prev, ...part }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,105 +44,45 @@ export function AccountProfileTab() {
     }
   };
 
-  if (initialLoading) {
-    return (
-      <Card className="border-none shadow-sm bg-card overflow-hidden">
-        <CardHeader>
-          <Skeleton className="h-8 w-48 mb-2" />
-          <Skeleton className="h-4 w-72" />
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Skeleton className="h-14 w-full" />
-            <Skeleton className="h-14 w-full" />
-            <Skeleton className="h-14 w-full" />
-          </div>
-        </CardContent>
-      </Card>
-    );
-  }
+  if (initialLoading) return <Skeleton className="h-80 rounded-2xl" />;
 
   return (
-    <Card className="border-none shadow-sm bg-card overflow-hidden">
-      <CardHeader>
-        <CardTitle className="text-xl font-bold flex items-center gap-2">
-          <span className="w-2 h-8 bg-primary rounded-full" />
-          {t('title')}
-        </CardTitle>
-        <CardDescription>
-          {t('desc')}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <Label htmlFor="fullName">{t('fullName')}</Label>
-              <Input
-                id="fullName"
-                name="fullName"
-                value={formData.fullName || ''}
-                onChange={handleChange}
-                placeholder={t('fullNamePlaceholder')}
-                className="bg-surface"
-                required
-              />
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="phone">{t('phone')}</Label>
-              <Input
-                id="phone"
-                name="phone"
-                value={formData.phone || ''}
-                onChange={handleChange}
-                placeholder={t('phonePlaceholder')}
-                className="bg-surface"
-                required
-              />
-            </div>
-
-            <div className="col-span-full space-y-2">
-              <Label htmlFor="address">{t('address')}</Label>
-              <Input
-                id="address"
-                name="address"
-                value={formData.address || ''}
-                onChange={handleChange}
-                placeholder={t('addressPlaceholder')}
-                className="bg-surface"
-              />
-            </div>
-
-            <div className="col-span-full space-y-2">
-              <Label htmlFor="email">{t('email')}</Label>
-              <Input
-                id="email"
-                value={user?.email || ''}
-                readOnly
-                className="bg-muted text-muted-foreground cursor-not-allowed"
-              />
-            </div>
-          </div>
-
-          <div className="flex justify-end pt-4">
-            <Button
-              type="submit"
-              disabled={isLoading}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground min-w-[140px] rounded-xl h-11"
-            >
-              {isLoading ? (
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-card/30 border-t-card rounded-full animate-spin" />
-                  {t('savingBtn')}
-                </div>
-              ) : (
-                t('saveBtn')
-              )}
-            </Button>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+    <Panel title={t('title')}>
+      <p className="mb-5 text-muted-foreground">{t('desc')}</p>
+      <form onSubmit={handleSubmit}>
+        <div className="grid gap-4 md:grid-cols-2">
+          <TextField
+            label={t('fullName')}
+            placeholder={t('fullNamePlaceholder')}
+            value={formData.fullName ?? ''}
+            onValueChange={(fullName) => change({ fullName })}
+            required
+          />
+          <TextField
+            label={t('phone')}
+            type="tel"
+            placeholder={t('phonePlaceholder')}
+            value={formData.phone ?? ''}
+            onValueChange={(phone) => change({ phone })}
+            required
+          />
+          <TextField
+            label={t('address')}
+            placeholder={t('addressPlaceholder')}
+            value={formData.address ?? ''}
+            onValueChange={(address) => change({ address })}
+          />
+          <TextField
+            label={t('email')}
+            value={user?.email ?? ''}
+            onValueChange={() => {}}
+            disabled
+          />
+        </div>
+        <Button type="submit" isBusy={isLoading} className="mt-5">
+          {t(isLoading ? 'savingBtn' : 'saveBtn')}
+        </Button>
+      </form>
+    </Panel>
   );
 }

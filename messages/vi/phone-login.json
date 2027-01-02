@@ -54,8 +54,6 @@
     "emailNeeded": "Nhập email.",
     "password": "Mật khẩu",
     "passwordNeeded": "Nhập mật khẩu.",
-    "show": "Hiện mật khẩu",
-    "hide": "Ẩn mật khẩu",
     "signIn": "Đăng nhập",
     "forgot": "Quên mật khẩu?"
   },

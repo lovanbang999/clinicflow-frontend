@@ -2,14 +2,19 @@
 
 import { useTranslations } from 'next-intl';
 import { PlusIcon, XIcon } from '@phosphor-icons/react';
-import { CheckField, SelectField, TextField } from '@/components/clinic/fields';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { CheckField, SelectField, TextField } from '@/components/core/fields';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Button } from '@/components/core/Button';
+import { Icon } from '@/components/core/Icon';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
 import { MESSAGE_CHANNELS, type MessageChannel, type Relative } from '@/types';
-import { patientsDeskApi, RELATIONS, type PatientFile, type Relation } from '../../api/patients-desk';
+import {
+  patientsDeskApi,
+  RELATIONS,
+  type PatientFile,
+  type Relation,
+} from '../../api/patients-desk';
 import { missingIn, PatientFields, toNewPatient, type PersonForm } from './PatientFields';
 
 const TEXTS = [
@@ -23,7 +28,8 @@ const TEXTS = [
   'emergencyContactPhone',
 ] as const;
 
-const isRelation = (relation: string): relation is Relation => (RELATIONS as readonly string[]).includes(relation);
+const isRelation = (relation: string): relation is Relation =>
+  (RELATIONS as readonly string[]).includes(relation);
 
 interface PatientDialogProps {
   /** Without it a new profile is made. */
@@ -47,20 +53,38 @@ export function PatientDialog({ file, onClose, onSaved }: PatientDialogProps) {
     sharesPhone: false,
   }));
   const [texts, setTexts] = useForm(
-    () => Object.fromEntries(TEXTS.map((name) => [name, file?.[name] ?? ''])) as Record<(typeof TEXTS)[number], string>,
+    () =>
+      Object.fromEntries(TEXTS.map((name) => [name, file?.[name] ?? ''])) as Record<
+        (typeof TEXTS)[number],
+        string
+      >,
   );
-  const [more, setMore] = useForm<{ relatives: Relative[]; notice: boolean; reminders: boolean; channel: MessageChannel; statistics: boolean }>(
-    () => ({
-      relatives: file?.relatives.map(({ fullName, relation, phone, isGuardian }) => ({ fullName, relation, phone, isGuardian })) ?? [],
-      notice: !!file?.dataNoticeAt,
-      reminders: file?.allowsReminders ?? false,
-      channel: file?.messageChannel ?? 'SMS',
-      statistics: file?.allowsStatistics ?? false,
-    }),
-  );
+  const [more, setMore] = useForm<{
+    relatives: Relative[];
+    notice: boolean;
+    reminders: boolean;
+    channel: MessageChannel;
+    statistics: boolean;
+  }>(() => ({
+    relatives:
+      file?.relatives.map(({ fullName, relation, phone, isGuardian }) => ({
+        fullName,
+        relation,
+        phone,
+        isGuardian,
+      })) ?? [],
+    notice: !!file?.dataNoticeAt,
+    reminders: file?.allowsReminders ?? false,
+    channel: file?.messageChannel ?? 'SMS',
+    statistics: file?.allowsStatistics ?? false,
+  }));
   const missing = missingIn(person);
   const changeRelative = (index: number, change: Partial<Relative>) =>
-    setMore({ relatives: more.relatives.map((relative, i) => (i === index ? { ...relative, ...change } : relative)) });
+    setMore({
+      relatives: more.relatives.map((relative, i) =>
+        i === index ? { ...relative, ...change } : relative,
+      ),
+    });
 
   const save = async () => {
     const id = file?.id ?? (await patientsDeskApi.create(toNewPatient(person))).id;
@@ -161,7 +185,10 @@ export function PatientDialog({ file, onClose, onSaved }: PatientDialogProps) {
           className="justify-self-start"
           onClick={() =>
             setMore({
-              relatives: [...more.relatives, { fullName: '', relation: 'MOTHER', phone: '', isGuardian: false }],
+              relatives: [
+                ...more.relatives,
+                { fullName: '', relation: 'MOTHER', phone: '', isGuardian: false },
+              ],
             })
           }
         >

@@ -3,16 +3,17 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlusIcon } from '@phosphor-icons/react';
-import { CountTabs } from '@/components/clinic/CountTabs';
-import { FormDialog } from '@/components/clinic/FormDialog';
-import { Notice } from '@/components/clinic/Notice';
-import { Panel, StaffPage } from '@/components/clinic/StaffPage';
-import { TablePagination } from '@/components/shared/TablePagination';
-import { Button } from '@/components/ui/button';
-import { DataState } from '@/components/ui/data-state';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Icon } from '@/components/ui/icon';
-import { SearchBox } from '@/components/ui/search-box';
+import { CountTabs } from '@/components/core/CountTabs';
+import { FormDialog } from '@/components/core/FormDialog';
+import { Notice } from '@/components/core/Notice';
+import { Panel } from '@/components/core/Panel';
+import { StaffPage } from '@/components/clinic/StaffPage';
+import { Pagination } from '@/components/core/Pagination';
+import { Button } from '@/components/core/Button';
+import { DataState } from '@/components/core/DataState';
+import { EmptyState } from '@/components/core/EmptyState';
+import { Icon } from '@/components/core/Icon';
+import { SearchBox } from '@/components/core/SearchBox';
 import { visitsApi } from '@/features/visits/api/visits';
 import { useAction } from '@/hooks/useAction';
 import { useBoard } from '@/hooks/useBoard';
@@ -39,7 +40,8 @@ type Dialog =
   | { kind: 'groups' }
   | { kind: 'stop'; name: string; stop: () => Promise<unknown> };
 
-const matches = (text: string, search: string) => withoutAccents(text).includes(withoutAccents(search.trim()));
+const matches = (text: string, search: string) =>
+  withoutAccents(text).includes(withoutAccents(search.trim()));
 
 /** What the clinic offers and sells, and the one price for each that every station uses. */
 export default function CatalogPage() {
@@ -63,7 +65,10 @@ export default function CatalogPage() {
 
   const [tests, procedures] = useMemo(() => {
     const all = services.data ?? [];
-    return [all.filter(({ isProcedure }) => !isProcedure), all.filter(({ isProcedure }) => isProcedure)];
+    return [
+      all.filter(({ isProcedure }) => !isProcedure),
+      all.filter(({ isProcedure }) => isProcedure),
+    ];
   }, [services.data]);
 
   const find = (text: string) => {
@@ -80,7 +85,8 @@ export default function CatalogPage() {
     close();
     reload();
   };
-  const resume = (save: () => Promise<unknown>) => run(save, { done: t('stop.resumed'), then: reload });
+  const resume = (save: () => Promise<unknown>) =>
+    run(save, { done: t('stop.resumed'), then: reload });
 
   const tabs = [
     { value: 'services', label: t('tabs.services'), count: services.data && tests.length },
@@ -90,12 +96,18 @@ export default function CatalogPage() {
   ] as const;
 
   const serviceActions = (service: PricedService) => {
-    const setActive = (isActive: boolean) => () => priceListApi.changeService(service.id, { isActive });
+    const setActive = (isActive: boolean) => () =>
+      priceListApi.changeService(service.id, { isActive });
     return (
       <RowActions
         name={service.name}
         isActive={service.isActive}
-        onPrice={() => setDialog({ kind: 'price', item: { kind: 'SERVICE', id: service.id, name: service.name } })}
+        onPrice={() =>
+          setDialog({
+            kind: 'price',
+            item: { kind: 'SERVICE', id: service.id, name: service.name },
+          })
+        }
         onEdit={() => setDialog({ kind: 'service', service, isProcedure: service.isProcedure })}
         onStop={() => setDialog({ kind: 'stop', name: service.name, stop: setActive(false) })}
         onResume={() => void resume(setActive(true))}
@@ -105,12 +117,15 @@ export default function CatalogPage() {
 
   const medicineActions = (medicine: PricedMedicine) => {
     const name = [medicine.genericName, medicine.concentration].filter(Boolean).join(' ');
-    const setActive = (isActive: boolean) => () => priceListApi.changeMedicine(medicine.id, { isActive });
+    const setActive = (isActive: boolean) => () =>
+      priceListApi.changeMedicine(medicine.id, { isActive });
     return (
       <RowActions
         name={name}
         isActive={medicine.isActive}
-        onPrice={() => setDialog({ kind: 'price', item: { kind: 'MEDICINE', id: medicine.id, name } })}
+        onPrice={() =>
+          setDialog({ kind: 'price', item: { kind: 'MEDICINE', id: medicine.id, name } })
+        }
         onEdit={() => setDialog({ kind: 'medicine', medicine })}
         onStop={() => setDialog({ kind: 'stop', name, stop: setActive(false) })}
         onResume={() => void resume(setActive(true))}
@@ -121,7 +136,10 @@ export default function CatalogPage() {
   const serviceList = (isProcedure: boolean) => (
     <DataState
       {...services}
-      data={services.data && (isProcedure ? procedures : tests).filter(({ name }) => matches(name, search))}
+      data={
+        services.data &&
+        (isProcedure ? procedures : tests).filter(({ name }) => matches(name, search))
+      }
       onRetry={services.reload}
       empty={<EmptyState title={t('none')} />}
     >
@@ -163,7 +181,9 @@ export default function CatalogPage() {
         <Button
           onClick={() =>
             setDialog(
-              isMedicine ? { kind: 'medicine', medicine: null } : { kind: 'service', service: null, isProcedure },
+              isMedicine
+                ? { kind: 'medicine', medicine: null }
+                : { kind: 'service', service: null, isProcedure },
             )
           }
         >
@@ -192,7 +212,12 @@ export default function CatalogPage() {
         }}
       >
         {tab !== 'doctors' && (
-          <SearchBox value={search} onValueChange={find} label={t('search')} className="w-full sm:max-w-sm" />
+          <SearchBox
+            value={search}
+            onValueChange={find}
+            label={t('search')}
+            className="w-full sm:max-w-sm"
+          />
         )}
         {tab === 'procedures' && flow.data && !flow.data.procedures && (
           <Notice tone="info" title={t('proceduresOff')} />
@@ -211,7 +236,7 @@ export default function CatalogPage() {
                 <>
                   <MedicineTable rows={rows} actions={medicineActions} />
                   {pagination.totalPages > 1 && (
-                    <TablePagination
+                    <Pagination
                       page={pagination.page}
                       totalPages={pagination.totalPages}
                       onPageChange={setPage}
@@ -219,7 +244,7 @@ export default function CatalogPage() {
                       nextLabel={t('next')}
                     >
                       {t('page', pagination)}
-                    </TablePagination>
+                    </Pagination>
                   )}
                 </>
               )}
@@ -231,7 +256,10 @@ export default function CatalogPage() {
                 <FeeTable
                   rows={rows}
                   onPrice={({ id, fullName }) =>
-                    setDialog({ kind: 'price', item: { kind: 'CONSULTATION', id, name: doctorName(fullName) } })
+                    setDialog({
+                      kind: 'price',
+                      item: { kind: 'CONSULTATION', id, name: doctorName(fullName) },
+                    })
                   }
                 />
               )}
@@ -240,7 +268,9 @@ export default function CatalogPage() {
         </Panel>
       </CountTabs>
 
-      {dialog?.kind === 'price' && <PriceDialog item={dialog.item} onClose={close} onDone={finish} />}
+      {dialog?.kind === 'price' && (
+        <PriceDialog item={dialog.item} onClose={close} onDone={finish} />
+      )}
       {dialog?.kind === 'service' && (
         <ServiceDialog
           service={dialog.service}
@@ -252,7 +282,9 @@ export default function CatalogPage() {
           }}
         />
       )}
-      {dialog?.kind === 'medicine' && <MedicineDialog medicine={dialog.medicine} onClose={close} onDone={finish} />}
+      {dialog?.kind === 'medicine' && (
+        <MedicineDialog medicine={dialog.medicine} onClose={close} onDone={finish} />
+      )}
       {dialog?.kind === 'groups' && <GroupsDialog onClose={close} onDone={finish} />}
       {dialog?.kind === 'stop' && (
         <FormDialog

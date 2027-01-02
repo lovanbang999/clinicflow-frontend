@@ -2,9 +2,9 @@
 
 import { useId } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { CheckField, TextField } from '@/components/clinic/fields';
-import { Panel } from '@/components/clinic/StaffPage';
-import { Button } from '@/components/ui/button';
+import { CheckField, TextField } from '@/components/core/fields';
+import { Panel } from '@/components/core/Panel';
+import { Button } from '@/components/core/Button';
 import { useAction } from '@/hooks/useAction';
 import { useForm } from '@/hooks/useForm';
 import { WEEKDAYS, weekdayName } from '@/lib/weekdays';
@@ -20,7 +20,11 @@ type FieldName = (typeof GROUPS)[number]['fields'][number];
 
 const FIELDS: FieldName[] = GROUPS.flatMap(({ fields }) => [...fields]);
 const WIDE = new Set<FieldName>(['name', 'address']);
-const TYPES: Partial<Record<FieldName, 'tel' | 'email'>> = { phone: 'tel', healthStationPhone: 'tel', email: 'email' };
+const TYPES: Partial<Record<FieldName, 'tel' | 'email'>> = {
+  phone: 'tel',
+  healthStationPhone: 'tel',
+  email: 'email',
+};
 const EMAIL = /^\S+@\S+\.\S+$/;
 
 /** Who the clinic is, as it stands on every paper. */
@@ -30,7 +34,11 @@ export function ProfileForm({ profile, onDone }: { profile: ClinicProfile; onDon
   const reasonId = useId();
   const { run, isBusy } = useAction();
   const [form, set] = useForm(
-    () => Object.fromEntries(FIELDS.map((name) => [name, profile[name] ?? ''])) as Record<FieldName, string>,
+    () =>
+      Object.fromEntries(FIELDS.map((name) => [name, profile[name] ?? ''])) as Record<
+        FieldName,
+        string
+      >,
   );
   const [hours, setHours] = useForm(() => ({
     openDays: profile.openDays ?? [],
@@ -46,7 +54,10 @@ export function ProfileForm({ profile, onDone }: { profile: ClinicProfile; onDon
   const problem = () => {
     if (!form.name.trim()) return t('profile.nameNeeded');
     if (changed.includes('email') && !EMAIL.test(form.email.trim())) return t('profile.emailWrong');
-    if (hoursChanged && !(hours.openDays.length && hours.openTime && hours.closeTime > hours.openTime)) {
+    if (
+      hoursChanged &&
+      !(hours.openDays.length && hours.openTime && hours.closeTime > hours.openTime)
+    ) {
       return t('profile.hoursWrong');
     }
     return changed.length || hoursChanged ? null : t('profile.unchanged');
@@ -78,7 +89,9 @@ export function ProfileForm({ profile, onDone }: { profile: ClinicProfile; onDon
     >
       {GROUPS.map(({ title, fields }) => (
         <Panel key={title} title={t(`profile.${title}`)}>
-          {title === 'title' && <p className="-mt-1 mb-4 text-sm text-muted-foreground">{t('profile.text')}</p>}
+          {title === 'title' && (
+            <p className="-mt-1 mb-4 text-sm text-muted-foreground">{t('profile.text')}</p>
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             {fields.map((name) => (
               <TextField
@@ -107,7 +120,9 @@ export function ProfileForm({ profile, onDone }: { profile: ClinicProfile; onDon
                 checked={hours.openDays.includes(day)}
                 onCheckedChange={(isOpen) =>
                   setHours({
-                    openDays: WEEKDAYS.filter((one) => (one === day ? isOpen : hours.openDays.includes(one))),
+                    openDays: WEEKDAYS.filter((one) =>
+                      one === day ? isOpen : hours.openDays.includes(one),
+                    ),
                   })
                 }
               />
@@ -127,7 +142,11 @@ export function ProfileForm({ profile, onDone }: { profile: ClinicProfile; onDon
         </div>
       </Panel>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" disabled={!!reason || isBusy} aria-describedby={reason ? reasonId : undefined}>
+        <Button
+          type="submit"
+          disabled={!!reason || isBusy}
+          aria-describedby={reason ? reasonId : undefined}
+        >
           {t('profile.save')}
         </Button>
         {reason && (

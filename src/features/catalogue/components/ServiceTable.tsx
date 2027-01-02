@@ -1,9 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ListTable, type Column } from '@/components/clinic/ListTable';
-import { Badge } from '@/components/ui/badge';
-import { Switch } from '@/components/ui/switch';
+import { ListTable, type Column } from '@/components/core/ListTable';
+import { Badge } from '@/components/core/Badge';
+import { Switch } from '@/components/core/Switch';
 import { useFormat } from '@/hooks/useFormat';
 import type { PricedService } from '../api/price-list';
 
@@ -17,17 +17,29 @@ interface ServiceTableProps {
 }
 
 /** Tests and procedures, with what matters when somebody orders one. */
-export function ServiceTable({ label, rows, isProcedure, isBusy, onOnline, actions }: ServiceTableProps) {
+export function ServiceTable({
+  label,
+  rows,
+  isProcedure,
+  isBusy,
+  onOnline,
+  actions,
+}: ServiceTableProps) {
   const t = useTranslations('catalog');
   const format = useFormat();
 
   const about: Column<PricedService>[] = isProcedure
     ? [
-        { key: 'consent', header: t('columns.consent'), cell: ({ invasive }) => t(invasive ? 'yes' : 'no') },
+        {
+          key: 'consent',
+          header: t('columns.consent'),
+          cell: ({ invasive }) => t(invasive ? 'yes' : 'no'),
+        },
         {
           key: 'observe',
           header: t('columns.observe'),
-          cell: ({ observeMinutes }) => (observeMinutes ? t('minutes', { count: observeMinutes }) : t('no')),
+          cell: ({ observeMinutes }) =>
+            observeMinutes ? t('minutes', { count: observeMinutes }) : t('no'),
         },
       ]
     : [
@@ -79,7 +91,12 @@ export function ServiceTable({ label, rows, isProcedure, isBusy, onOnline, actio
       cell: ({ category }) => category?.name ?? '',
     },
     ...about,
-    { key: 'price', header: t('columns.price'), align: 'right', cell: ({ price }) => format.money(price) },
+    {
+      key: 'price',
+      header: t('columns.price'),
+      align: 'right',
+      cell: ({ price }) => format.money(price),
+    },
     { key: 'actions', header: t('actions.edit'), align: 'right', isAction: true, cell: actions },
   ];
 

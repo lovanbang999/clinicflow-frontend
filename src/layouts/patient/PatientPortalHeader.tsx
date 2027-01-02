@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { ChatCircleIcon, ReceiptIcon, UserCircleIcon } from '@phosphor-icons/react';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
-import { Icon } from '@/components/ui/icon';
+import { Icon } from '@/components/core/Icon';
 import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 import { Link, usePathname } from '@/i18n/navigation';
 import { BRAND_NAME } from '@/lib/seo/site';
@@ -59,7 +59,9 @@ export function PatientPortalHeader({ user, hasAssistant }: { user: User; hasAss
           links={[
             { href: '/patient/account', label: t('nav.account'), icon: UserCircleIcon },
             { href: '/patient/invoices', label: t('menu.invoices'), icon: ReceiptIcon },
-            ...(hasAssistant ? [{ href: '/patient/chat', label: t('menu.chat'), icon: ChatCircleIcon }] : []),
+            ...(hasAssistant
+              ? [{ href: '/patient/chat', label: t('menu.chat'), icon: ChatCircleIcon }]
+              : []),
           ]}
         />
       </div>
