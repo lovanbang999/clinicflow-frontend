@@ -7,6 +7,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    pool: 'threads',
+    maxWorkers: 2,
     setupFiles: ['./vitest-setup.ts'],
     exclude: ['node_modules', 'tests/e2e/**'],
     alias: {

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params;
   const [t, doctors] = await Promise.all([getTranslations({ locale, namespace: 'site' }), loadDoctors(locale)]);
   const doctor = doctors?.find((each) => each.id === id);
-  if (!doctor) return { title: t('nav.doctors') };
+  if (!doctor) return { title: t(doctors ? 'notFound.title' : 'nav.doctors') };
   const { name, specialties } = await describe(locale, doctor);
   return createPageMetadata({
     locale,

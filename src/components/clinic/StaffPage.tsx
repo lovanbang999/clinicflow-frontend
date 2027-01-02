@@ -1,3 +1,4 @@
+import { SURFACE_CLASS } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
 interface StaffPageProps {
@@ -41,7 +42,7 @@ export function Panel({
 }) {
   return (
     <section
-      className={cn('min-w-0 rounded-2xl bg-card shadow-card', isFlush ? 'overflow-hidden' : 'p-5', className)}
+      className={cn('min-w-0', SURFACE_CLASS, isFlush ? 'overflow-hidden' : 'p-5', className)}
       {...props}
     >
       {(title || actions) && (

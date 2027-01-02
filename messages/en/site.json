@@ -23,6 +23,16 @@
     "license": "Operating licence {number}.",
     "sample": "All names, prices and licence numbers on this page are sample data. Do not enter real health information."
   },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This address does not exist or has moved. Please check the link you opened.",
+    "home": "Go to the home page",
+    "places": "Pages people often look for",
+    "services": "Prices, tests and how to prepare",
+    "doctors": "Specialties, fees and free times",
+    "questions": "Booking, cancelling and costs",
+    "contact": "Address, phone number and opening hours"
+  },
   "meta": {
     "home": "Book a visit and see the prices and free times of each doctor before you come to the clinic.",
     "services": "Prices of visits, lab tests, imaging and procedures, and how to prepare for them.",

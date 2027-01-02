@@ -32,11 +32,6 @@
     "year": "Year",
     "invalid": "This date of birth does not exist."
   },
-  "notFound": {
-    "title": "Page not found",
-    "description": "This address does not exist or has moved.",
-    "home": "Go to the first page"
-  },
   "crash": {
     "title": "Something went wrong on this page",
     "description": "Try again. If it keeps happening, reload the page."

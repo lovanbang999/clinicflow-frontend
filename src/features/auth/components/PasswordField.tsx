@@ -1,9 +1,8 @@
 'use client';
 
-import { useId, useState } from 'react';
-import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react';
-import { Input } from '@/components/ui/input';
+import { useId } from 'react';
 import { Label } from '@/components/ui/label';
+import { PasswordInput } from '@/components/ui/password-input';
 
 interface PasswordFieldProps {
   label: string;
@@ -27,33 +26,22 @@ export function PasswordField({
   disabled,
 }: PasswordFieldProps) {
   const id = useId();
-  const [isVisible, setIsVisible] = useState(false);
-  const ToggleIcon = isVisible ? EyeSlashIcon : EyeIcon;
 
   return (
     <div className="space-y-2">
       <Label htmlFor={id}>{label}</Label>
-      <div className="relative">
-        <Input
-          id={id}
-          type={isVisible ? 'text' : 'password'}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          autoComplete={autoComplete}
-          disabled={disabled}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${id}-error` : undefined}
-          className="h-11 rounded-xl pr-12"
-        />
-        <button
-          type="button"
-          onClick={() => setIsVisible((visible) => !visible)}
-          aria-label={isVisible ? hideLabel : showLabel}
-          className="absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-        >
-          <ToggleIcon size={18} />
-        </button>
-      </div>
+      <PasswordInput
+        id={id}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        autoComplete={autoComplete}
+        showLabel={showLabel}
+        hideLabel={hideLabel}
+        disabled={disabled}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className="h-11 rounded-xl"
+      />
       {error && (
         <p id={`${id}-error`} className="text-sm text-destructive">
           {error}

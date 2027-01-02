@@ -1,6 +1,6 @@
 'use client';
 
-import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
+import { DropdownMenu as DropdownMenuPrimitive } from 'radix-ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { CaretDownIcon, CheckIcon, GlobeIcon } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';

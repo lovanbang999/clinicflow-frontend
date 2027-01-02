@@ -102,8 +102,7 @@ export function StepOtp({
     try {
       await onVerifyApi(email, code);
       onSuccess(code);
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (_) {
+    } catch {
       // error toast shown by useAuth; reset boxes
       setOtp(Array(OTP_LENGTH).fill(''));
       inputRefs.current[0]?.focus();

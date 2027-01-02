@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import * as SelectPrimitive from "@radix-ui/react-select"
+import { Select as SelectPrimitive } from "radix-ui"
 import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon, CheckIcon } from '@phosphor-icons/react';
 
 import { cn } from "@/lib/utils"

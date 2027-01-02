@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { Dialog as DialogPrimitive } from 'radix-ui';
 import { useTranslations } from 'next-intl';
 import { XIcon } from '@phosphor-icons/react';
 
